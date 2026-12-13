@@ -188,7 +188,7 @@ function App() {
   }
 
   return <MotionConfig reducedMotion="user"><motion.main className="portal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, ease: "easeOut" }}>
-    {showIntro && <section className="military-loading-screen" aria-label="TNI Daily Activities loading screen">
+    <AnimatePresence>{showIntro && <motion.section className="military-loading-screen" aria-label="TNI Daily Activities loading screen" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, filter: 'blur(7px)', scale: 1.015 }} transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}>
       <div className="loading-grid"></div><div className="loading-topline"><span>TNI / DAILY ACTIVITIES</span><span>SYSTEM INITIALIZATION / 01</span></div>
       <div className="loading-center">
         <div className="loading-insignia"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={104} height={104} radius={0} tiltMax={14} idle shadow /></div>
@@ -201,7 +201,7 @@ function App() {
         {!introReady && <small className="loading-wait">MOHON TUNGGU, SISTEM SEDANG DISIAPKAN</small>}
       </div>
       <div className="loading-bottomline"><span>AUTHORIZED PERSONNEL REPORTING</span><span>EST. 2026</span><span>SYS / 001</span></div>
-    </section>}
+    </motion.section>}</AnimatePresence>
     {!session || !['dashboard', 'members', 'activities', 'notifications', 'settings'].includes(page) ? <>
       <div className="top-strip intelligence-strip"><span>INTELLIGENCE OPERATIONS / TNI DAILY ACTIVITIES</span><span><i className="signal-dot" /> SECURE PERSONNEL REPORTING NETWORK <b>SYS.01</b></span></div>
       <header className="public-nav intelligence-nav">
@@ -241,10 +241,10 @@ function App() {
           <div className="staff-footer"><span>TNI DAILY ACTIVITIES MANAGEMENT SYSTEM</span><span>2026 MABES TNI</span></div>
         </div>
       </section>
-      {detail && <ReportDetail report={detail} role={role} onClose={() => setDetail(null)} onUpdate={updateStatus} onDelete={deleteReport} />}
+      <AnimatePresence>{detail && <ReportDetail report={detail} role={role} onClose={() => setDetail(null)} onUpdate={updateStatus} onDelete={deleteReport} />}</AnimatePresence>
     </div>}
     {notice && !session && <div className="global-notice">{notice}<button onClick={() => setNotice('')}>TUTUP</button></div>}
-    {loginOpen && <LoginModal onClose={() => setLoginOpen(false)} onLogin={signIn} />}
+    <AnimatePresence>{loginOpen && <LoginModal onClose={() => setLoginOpen(false)} onLogin={signIn} />}</AnimatePresence>
   </motion.main></MotionConfig>
 }
 
@@ -449,7 +449,7 @@ function Settings({ staffName, role, email, onRefresh, onLogout }) {
 }
 
 function ReportDetail({ report, role, onClose, onUpdate, onDelete }) {
-  return <div className="detail-backdrop" onMouseDown={onClose}><section className="detail-modal" onMouseDown={e=>e.stopPropagation()}><div className="detail-top"><div><div className="eyebrow">DETAIL LAPORAN / {report.branch}</div><h2>Laporan Aktivitas</h2></div><button onClick={onClose}>TUTUP</button></div><div className="detail-status"><StatusBadge status={report.status} /><span>{fmtDate(report.activity_date)}</span></div><div className="detail-grid"><DetailField label="Nama Discord" value={report.discord_name}/><DetailField label="Nama Roblox" value={'@'+report.roblox_name}/><DetailField label="Pangkat" value={report.rank}/><DetailField label="Jabatan" value={report.position}/><DetailField label="Matra" value={report.branch}/><DetailField label="Kategori" value={report.category}/></div><div className="detail-description"><span>DESKRIPSI AKTIVITAS</span><p>{report.description}</p></div><div className="detail-actions"><button className="outline-button" onClick={onClose}>TUTUP</button>{report.status!=='reviewed'&&<button className="primary-button" onClick={()=>onUpdate(report.id,'reviewed')}>OK TANDAI DITINJAU</button>}{report.status!=='rejected'&&<button className="reject-button" onClick={()=>onUpdate(report.id,'rejected')}>TOLAK LAPORAN</button>}{role==='admin'&&<button className="delete-button" onClick={()=>onDelete(report.id)}>HAPUS</button>}</div></section></div>
+  return <motion.div className="detail-backdrop" onMouseDown={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.24 }}><section className="detail-modal" onMouseDown={e=>e.stopPropagation()}><div className="detail-top"><div><div className="eyebrow">DETAIL LAPORAN / {report.branch}</div><h2>Laporan Aktivitas</h2></div><button onClick={onClose}>TUTUP</button></div><div className="detail-status"><StatusBadge status={report.status} /><span>{fmtDate(report.activity_date)}</span></div><div className="detail-grid"><DetailField label="Nama Discord" value={report.discord_name}/><DetailField label="Nama Roblox" value={'@'+report.roblox_name}/><DetailField label="Pangkat" value={report.rank}/><DetailField label="Jabatan" value={report.position}/><DetailField label="Matra" value={report.branch}/><DetailField label="Kategori" value={report.category}/></div><div className="detail-description"><span>DESKRIPSI AKTIVITAS</span><p>{report.description}</p></div><div className="detail-actions"><button className="outline-button" onClick={onClose}>TUTUP</button>{report.status!=='reviewed'&&<button className="primary-button" onClick={()=>onUpdate(report.id,'reviewed')}>OK TANDAI DITINJAU</button>}{report.status!=='rejected'&&<button className="reject-button" onClick={()=>onUpdate(report.id,'rejected')}>TOLAK LAPORAN</button>}{role==='admin'&&<button className="delete-button" onClick={()=>onDelete(report.id)}>HAPUS</button>}</div></section></motion.div>
 }
 
 function DetailField({label,value}) { return <div className="detail-field"><span>{label}</span><b>{value || '-'}</b></div> }
@@ -458,7 +458,7 @@ function EmptyState({title,text}) { return <div className="empty-state"><b>{titl
 function LoginModal({ onClose, onLogin }) {
   const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [busy,setBusy]=useState(false); const [error,setError]=useState('')
   async function submit(e) { e.preventDefault(); setBusy(true); setError(''); try { await onLogin(email,password) } catch(err) { setError(err.message) } finally { setBusy(false) } }
-  return <div className="modal-backdrop" onMouseDown={onClose}><form className="login-modal intelligence-login" onSubmit={submit} onMouseDown={e=>e.stopPropagation()}><div className="login-intel-visual"><span className="login-classification">TNI / INTELLIGENCE OPERATIONS</span><div className="login-emblem"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={170} height={170} radius={0} tiltMax={14} idle shadow /></div><b>PERSONNEL<br/>ACTIVITY SYSTEM</b><small>AUTHORIZED ACCESS ONLY / SYS.01</small></div><div className="login-access-panel"><button type="button" className="close-modal" onClick={onClose}>TUTUP</button><div className="eyebrow">RESTRICTED ACCESS / STAFF</div><h2>Masuk ke panel.</h2><p>Gunakan akun resmi Staff atau Administrator.</p><label>EMAIL<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email akun" /></label><label>KATA SANDI<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Kata sandi" /></label>{error&&<p className="form-error">{error}</p>}<button className="primary-button" disabled={busy}>{busy?'MEMERIKSA...':'MASUK KE PANEL'}</button></div></form></div>
+  return <motion.div className="modal-backdrop" onMouseDown={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.24 }}><form className="login-modal intelligence-login" onSubmit={submit} onMouseDown={e=>e.stopPropagation()}><div className="login-intel-visual"><span className="login-classification">TNI / INTELLIGENCE OPERATIONS</span><div className="login-emblem"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={170} height={170} radius={0} tiltMax={14} idle shadow /></div><b>PERSONNEL<br/>ACTIVITY SYSTEM</b><small>AUTHORIZED ACCESS ONLY / SYS.01</small></div><div className="login-access-panel"><button type="button" className="close-modal" onClick={onClose}>TUTUP</button><div className="eyebrow">RESTRICTED ACCESS / STAFF</div><h2>Masuk ke panel.</h2><p>Gunakan akun resmi Staff atau Administrator.</p><label>EMAIL<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email akun" /></label><label>KATA SANDI<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Kata sandi" /></label>{error&&<p className="form-error">{error}</p>}<button className="primary-button" disabled={busy}>{busy?'MEMERIKSA...':'MASUK KE PANEL'}</button></div></form></motion.div>
 }
 
 export default App
