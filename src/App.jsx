@@ -194,7 +194,26 @@ function App() {
 }
 
 function PublicHome({ onStart }) {
-  return <><section className="public-hero"><div className="hero-copy"><div className="eyebrow">SISTEM PENCATATAN AKTIVITAS HARIAN</div><div className="hero-kicker">TENTARA NASIONAL INDONESIA  2026</div><h1>Setiap aktivitas.<br /><em>Tercatat dengan baik.</em></h1><p>Portal pelaporan aktivitas harian personel. Terstruktur, terukur, dan terintegrasi dalam satu sistem.</p><button className="primary-button" onClick={onStart}>BUAT LAPORAN </button><div className="hero-footnote"><span>01 / 03</span><span>PELAPORAN AKTIVITAS PERSONEL</span></div></div><div className="hero-visual intelligence-visual"><div className="visual-grid" /><div className="intel-crosshair" /><div className="intel-coordinate coordinate-a">GRID REF / 06.12.26<br/>SECTOR / NUSANTARA</div><div className="intel-coordinate coordinate-b">NETWORK STATUS<br/><b>CONNECTED</b></div><div className="intel-radar"><div className="radar-ring ring-one"/><div className="radar-ring ring-two"/><div className="radar-ring ring-three"/><div className="radar-sweep"/><i className="radar-point point-one"/><i className="radar-point point-two"/><i className="radar-point point-three"/><b>TNI</b><small>ACTIVITY INTELLIGENCE</small></div><div className="intel-readout"><span>01 / PERSONNEL</span><span>02 / DAILY REPORT</span><span>03 / REVIEW</span></div><div className="visual-index">INTEL / NODE 001<br/>REPORTING GRID</div></div></section><section className="public-info"><div><span className="eyebrow">ALUR PELAPORAN</span><h2>Pelaporan yang<br />lebih terstruktur.</h2></div><p>Anggota cukup mengisi formulir aktivitas harian tanpa perlu membuat akun. Setiap laporan diteruskan ke Panel Staff untuk diperiksa dan dievaluasi.</p><button className="text-link" onClick={onStart}>MULAI PELAPORAN</button></section></>
+  return <main className="intel-home">
+    <section className="intel-home-main">
+      <div className="intel-home-rail"><span>01</span><i></i><span>03</span><small>PERSONNEL<br/>REPORTING</small></div>
+      <div className="intel-home-copy">
+        <div className="intel-home-overline"><span className="live-indicator"></span> TNI / PERSONNEL ACTIVITY NETWORK <b>SYS.01</b></div>
+        <div className="intel-home-kicker">DAILY FIELD RECORD / 2026</div>
+        <h1>RECORD<br/><em>THE</em> MISSION.</h1>
+        <p>Satu sistem pencatatan aktivitas personel. Kirim laporan harian secara terstruktur untuk mendukung pemantauan dan evaluasi kegiatan.</p>
+        <div className="intel-home-actions"><button className="intel-launch-button" onClick={onStart}><span>BUAT LAPORAN AKTIVITAS</span><b>OPEN FORM / 01</b></button><span className="intel-home-note">NO ACCOUNT REQUIRED<br/>SUBMISSION CHANNEL / OPEN</span></div>
+        <div className="intel-home-bottomline"><span>COMMAND / PERSONNEL</span><span>REPORTING SYSTEM - TNI</span><span>EST. 2026</span></div>
+      </div>
+      <aside className="intel-home-board">
+        <div className="board-head"><span>OPERATIONS BOARD</span><b>LIVE / 001</b></div>
+        <div className="board-map"><div className="board-map-grid"></div><div className="board-map-lines"></div><div className="board-map-label label-nw">SECTOR 01 / WEST</div><div className="board-map-label label-se">SECTOR 04 / EAST</div><div className="board-target target-a"><i></i><b>A</b></div><div className="board-target target-b"><i></i><b>B</b></div><div className="board-target target-c"><i></i><b>C</b></div><div className="board-map-center"><span>TNI</span><small>ACTIVITY GRID</small></div><div className="board-map-coord">06° 12' S<br/>106° 49' E</div></div>
+        <div className="board-metrics"><div><span>REPORT CHANNEL</span><b>ACTIVE</b></div><div><span>ACCESS MODE</span><b>PUBLIC</b></div><div><span>REVIEW UNIT</span><b>STAFF / ADMIN</b></div></div>
+        <div className="board-bottom"><span>NETWORK INTEGRITY</span><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>STABLE</b></div>
+      </aside>
+    </section>
+    <section className="intel-home-process"><div className="process-intro"><span>REPORTING PROTOCOL / 01-03</span><b>ALUR PELAPORAN</b></div><div className="process-step"><small>01</small><b>IDENTIFIKASI</b><span>Isi data personel dan matra.</span></div><div className="process-step"><small>02</small><b>PELAPORAN</b><span>Catat aktivitas harian.</span></div><div className="process-step"><small>03</small><b>VERIFIKASI</b><span>Staff memeriksa laporan.</span></div><button onClick={onStart}>MULAI SEKARANG</button></section>
+  </main>
 }
 
 function DailyForm({ onSuccess }) {
