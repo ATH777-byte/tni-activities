@@ -6191,3 +6191,478 @@ html body .staff-shell .intelligence-content .personnel-options-card .admin-erro
   background: #292929 !important;
   border-color: #666666 !important;
 }
+
+
+/* SITE-WIDE PALETTE — MATCH THE MILITARY LOADING SCREEN (BLACK / CHARCOAL / GREY) */
+:root{
+  --tni-loading-black:#080808;
+  --tni-loading-deep:#101010;
+  --tni-loading-charcoal:#1b1b1b;
+  --tni-loading-panel:#252525;
+  --tni-loading-raised:#333333;
+  --tni-loading-mid:#444444;
+  --tni-loading-line:#555555;
+  --tni-loading-muted:#999999;
+  --tni-loading-text:#eeeeee;
+}
+html,
+body,
+#root,
+body .portal{
+  min-height:100%;
+  background:radial-gradient(ellipse at 50% 43%,#333333 0%,#1b1b1b 42%,#080808 100%)!important;
+  background-color:#080808!important;
+  color:var(--tni-loading-text)!important;
+}
+body{color-scheme:dark}
+::selection{background:#777!important;color:#fff!important}
+
+/* Public navigation and landing surfaces */
+body .portal .top-strip,
+body .portal .intelligence-strip,
+body .portal .public-nav,
+body .portal .intelligence-nav,
+body .portal .public-footer{
+  background:linear-gradient(110deg,#171717 0%,#090909 100%)!important;
+  background-color:#101010!important;
+  border-color:#444!important;
+  color:#bdbdbd!important;
+}
+body .portal .brand,
+body .portal .brand strong,
+body .portal .intelligence-nav .brand,
+body .portal .intelligence-nav nav button{
+  color:#eeeeee!important;
+}
+body .portal .brand small,
+body .portal .intelligence-nav .brand small,
+body .portal .public-nav nav button,
+body .portal .public-footer span{
+  color:#999!important;
+}
+body .portal .brand-mark,
+body .portal .intelligence-nav .brand-mark{
+  background:linear-gradient(145deg,#555,#151515)!important;
+  border:1px solid #777!important;
+  color:#fff!important;
+}
+body .portal .public-nav nav button.active,
+body .portal .intelligence-nav nav button.active{
+  background:#333!important;
+  color:#fff!important;
+}
+body .portal .public-nav nav .nav-login,
+body .portal .intelligence-nav nav .nav-login{
+  background:linear-gradient(110deg,#555,#202020)!important;
+  border:1px solid #777!important;
+  color:#fff!important;
+}
+body .portal .public-hero,
+body .portal .hero-copy,
+body .portal .hero-visual,
+body .portal .intelligence-visual,
+body .portal .public-info{
+  background:radial-gradient(ellipse at 50% 43%,#333 0%,#1b1b1b 42%,#080808 100%)!important;
+  color:#eee!important;
+}
+body .portal .hero-copy h1,
+body .portal .public-info h2,
+body .portal .form-intro h1{
+  color:#f3f3f3!important;
+}
+body .portal .hero-copy h1 em,
+body .portal .form-intro h1 em,
+body .portal .eyebrow,
+body .portal .hero-kicker span{
+  color:#aaa!important;
+}
+body .portal .hero-copy>p,
+body .portal .public-info>p,
+body .portal .hero-kicker,
+body .portal .hero-footnote{
+  color:#aaa!important;
+}
+
+/* Main public homepage */
+body .portal .command-home,
+body .portal .report-workspace{
+  background:radial-gradient(ellipse at 50% 43%,#333 0%,#1b1b1b 42%,#080808 100%)!important;
+  background-color:#080808!important;
+  color:#eee!important;
+}
+body .portal .command-hero-main,
+body .portal .command-side,
+body .portal .command-protocol,
+body .portal .command-protocol-list article,
+body .portal .command-bottom{
+  background:linear-gradient(145deg,#303030 0%,#1b1b1b 54%,#101010 100%)!important;
+  border-color:#555!important;
+  box-shadow:0 14px 38px #0008!important;
+  color:#eee!important;
+}
+body .portal .command-breadcrumb,
+body .portal .command-hero,
+body .portal .command-hero-foot,
+body .portal .command-protocol-heading,
+body .portal .command-side-head{
+  border-color:#555!important;
+  color:#aaa!important;
+}
+body .portal .command-breadcrumb strong,
+body .portal .command-title-wrap h1,
+body .portal .command-side-title,
+body .portal .command-protocol-heading h2{
+  color:#f3f3f3!important;
+}
+body .portal .command-title-wrap h1 em,
+body .portal .command-overline,
+body .portal .command-index span,
+body .portal .command-side-head b,
+body .portal .command-protocol-heading>span{
+  color:#aaa!important;
+}
+body .portal .command-title-wrap>p,
+body .portal .command-side-desc,
+body .portal .command-protocol-heading p,
+body .portal .command-protocol-list p{
+  color:#b5b5b5!important;
+}
+body .portal .command-cta,
+body .portal .command-bottom button,
+body .portal .primary-button,
+body .portal .report-submit-row button,
+body .portal .loading-continue:not(.military-loading-screen *){
+  background:linear-gradient(110deg,#555 0%,#202020 100%)!important;
+  border:1px solid #888!important;
+  color:#fff!important;
+}
+body .portal .command-cta:hover,
+body .portal .command-bottom button:hover,
+body .portal .primary-button:hover{
+  background:linear-gradient(110deg,#777,#333)!important;
+  border-color:#bbb!important;
+}
+
+/* Activity report form */
+body .portal .report-layout{
+  background:linear-gradient(130deg,#242424,#101010)!important;
+  border:1px solid #555!important;
+}
+body .portal .report-rail{
+  background:radial-gradient(ellipse at 50% 0%,#333,#1b1b1b 55%,#101010)!important;
+  border-color:#555!important;
+  color:#eee!important;
+}
+body .portal .report-main,
+body .portal .report-form-new,
+body .portal .portal-form{
+  background:linear-gradient(145deg,#252525,#111)!important;
+  color:#eee!important;
+  border-color:#555!important;
+}
+body .portal .report-main-header,
+body .portal .report-section-head,
+body .portal .report-form-number,
+body .portal .identity-verified-panel,
+body .portal .identity-verified-item,
+body .portal .identity-message,
+body .portal .identity-message.success,
+body .portal .identity-message.error{
+  background:linear-gradient(145deg,#292929,#171717)!important;
+  border-color:#555!important;
+  color:#eee!important;
+}
+body .portal .report-breadcrumb,
+body .portal .report-rail-tag,
+body .portal .report-rail-foot,
+body .portal .report-step{
+  border-color:#555!important;
+  color:#aaa!important;
+}
+body .portal .report-rail-title,
+body .portal .report-main-header h1,
+body .portal .report-section-head b,
+body .portal .report-step.active b{
+  color:#f0f0f0!important;
+}
+body .portal .report-rail-title em,
+body .portal .report-rail>p,
+body .portal .report-main-header p,
+body .portal .report-step small{
+  color:#aaa!important;
+}
+body .portal .report-form-new label,
+body .portal .form-grid label,
+body .portal .login-modal label{
+  color:#c5c5c5!important;
+}
+body .portal .report-form-new input,
+body .portal .report-form-new select,
+body .portal .report-form-new textarea,
+body .portal .form-grid input,
+body .portal .form-grid select,
+body .portal .form-grid textarea,
+body .portal .login-modal input,
+body .portal .personnel-option-add input,
+body .portal .admin-form-grid input,
+body .portal .admin-form-grid select{
+  background:#101010!important;
+  border:1px solid #555!important;
+  color:#eee!important;
+  color-scheme:dark!important;
+}
+body .portal .report-form-new input::placeholder,
+body .portal .report-form-new textarea::placeholder,
+body .portal input::placeholder,
+body .portal textarea::placeholder{
+  color:#888!important;
+  opacity:1!important;
+}
+body .portal .report-form-new input:focus,
+body .portal .report-form-new select:focus,
+body .portal .report-form-new textarea:focus,
+body .portal .form-grid input:focus,
+body .portal .form-grid select:focus,
+body .portal .form-grid textarea:focus{
+  border-color:#aaa!important;
+  box-shadow:0 0 0 2px #ffffff12!important;
+}
+
+/* Staff and administrator workspaces */
+body .portal .staff-shell,
+body .portal .staff-main,
+body .portal .intelligence-main,
+body .portal .intelligence-content{
+  background:radial-gradient(ellipse at 50% 0%,#292929 0%,#151515 56%,#080808 100%)!important;
+  color:#eee!important;
+}
+body .portal .sidebar,
+body .portal .sidebar.intelligence-sidebar{
+  background:linear-gradient(180deg,#171717 0%,#090909 100%)!important;
+  border-color:#444!important;
+  color:#eee!important;
+}
+body .portal .staff-topbar,
+body .portal .staff-topbar.intelligence-topbar{
+  background:linear-gradient(110deg,#1c1c1c,#101010)!important;
+  border-color:#4b4b4b!important;
+  color:#ddd!important;
+}
+body .portal .staff-content,
+body .portal .intelligence-content{
+  color:#eee!important;
+}
+body .portal .staff-content h1,
+body .portal .staff-content h2,
+body .portal .staff-content h3,
+body .portal .intelligence-content h1,
+body .portal .intelligence-content h2,
+body .portal .intelligence-content h3,
+body .portal .page-title h1,
+body .portal .panel-heading h3,
+body .portal .settings-card h2,
+body .portal .settings-card h3{
+  color:#eee!important;
+}
+body .portal .staff-content p,
+body .portal .intelligence-content p,
+body .portal .page-title p,
+body .portal .breadcrumb,
+body .portal .system-status,
+body .portal .welcome-line span{
+  color:#aaa!important;
+}
+body .portal .side-brand,
+body .portal .intelligence-sidebar .side-brand,
+body .portal .profile-mini,
+body .portal .staff-footer,
+body .portal .side-caption,
+body .portal .sidebar-classification{
+  border-color:#444!important;
+  color:#aaa!important;
+}
+body .portal .side-link,
+body .portal .intelligence-sidebar .side-link,
+body .portal .logout-link{
+  background:transparent!important;
+  color:#bbb!important;
+}
+body .portal .side-link.selected,
+body .portal .intelligence-sidebar .side-link.selected{
+  background:linear-gradient(90deg,#444,#242424)!important;
+  box-shadow:inset 2px 0 #bbb!important;
+  color:#fff!important;
+}
+body .portal .side-icon,
+body .portal .intelligence-sidebar .side-icon,
+body .portal .sidebar-classification span,
+body .portal .system-status i,
+body .portal .online-dot{
+  color:#ccc!important;
+  background-color:#999!important;
+}
+body .portal .brand-mark,
+body .portal .avatar,
+body .portal .top-avatar,
+body .portal .table-avatar{
+  background:#303030!important;
+  border:1px solid #555!important;
+  color:#eee!important;
+}
+
+/* Dashboards, tables, filters, settings and admin cards */
+body .portal .stat-card,
+body .portal .panel-card,
+body .portal .settings-card,
+body .portal .personnel-options-card,
+body .portal .table-panel,
+body .portal .filter-panel,
+body .portal .list-toolbar,
+body .portal .admin-form-panel,
+body .portal .notification-panel,
+body .portal .detail-modal,
+body .portal .detail-description,
+body .portal .empty-state,
+body .portal .intel-dashboard-heading,
+body .portal .command-context,
+body .portal .welcome-line,
+body .portal .date-chip{
+  background:linear-gradient(145deg,#292929 0%,#161616 100%)!important;
+  border-color:#555!important;
+  color:#eee!important;
+  box-shadow:0 12px 32px #0006!important;
+}
+body .portal .stat-top,
+body .portal .stat-card>strong,
+body .portal .panel-heading h3,
+body .portal .detail-top h2,
+body .portal .detail-field b,
+body .portal .personnel-option-title b,
+body .portal .welcome-line b{
+  color:#eee!important;
+}
+body .portal .stat-top i,
+body .portal .notification-icon,
+body .portal .settings-avatar,
+body .portal .settings-action>span:first-child{
+  background:#3a3a3a!important;
+  color:#ddd!important;
+}
+body .portal .settings-action,
+body .portal .notification-item,
+body .portal .table-wrap th,
+body .portal table th{
+  background:#202020!important;
+  border-color:#4b4b4b!important;
+  color:#ccc!important;
+}
+body .portal table,
+body .portal tr,
+body .portal td,
+body .portal th,
+body .portal .settings-divider,
+body .portal .detail-status{
+  border-color:#444!important;
+  color:#ccc!important;
+}
+body .portal .table-wrap tbody tr:hover,
+body .portal .click-row:hover{
+  background:#292929!important;
+}
+body .portal .branch-tag,
+body .portal .status-badge,
+body .portal .status-badge.reviewed,
+body .portal .status-badge.rejected,
+body .portal .role-tag,
+body .portal .personnel-option-chip,
+body .portal .notice-banner,
+body .portal .global-notice,
+body .portal .admin-success,
+body .portal .admin-error{
+  background:#303030!important;
+  border-color:#555!important;
+  color:#ddd!important;
+}
+body .portal .status-badge i{background:#bbb!important}
+body .portal .outline-button,
+body .portal .filter-reset,
+body .portal .pagination button,
+body .portal .row-open,
+body .portal .reject-button,
+body .portal .delete-button,
+body .portal .close-modal,
+body .portal .detail-top>button,
+body .portal .settings-action{
+  background:#252525!important;
+  border-color:#666!important;
+  color:#eee!important;
+}
+body .portal .status-track,
+body .portal .bar-track,
+body .portal .loading-progress{
+  background:#444!important;
+}
+body .portal .status-track i,
+body .portal .bar-track i,
+body .portal .chart-legend i{
+  background:#aaa!important;
+}
+body .portal .search-box,
+body .portal .filter-panel select,
+body .portal .filter-panel>input,
+body .portal .search-box input,
+body .portal .pagination,
+body .portal .table-summary{
+  background:#151515!important;
+  border-color:#4b4b4b!important;
+  color:#ccc!important;
+}
+
+/* Login and detail overlays */
+body .portal .modal-backdrop,
+body .portal .detail-backdrop{
+  background:#000c!important;
+}
+body .portal .login-modal,
+body .portal .intelligence-login,
+body .portal .login-access-panel,
+body .portal .login-intel-visual{
+  background:linear-gradient(145deg,#292929 0%,#111 100%)!important;
+  border-color:#555!important;
+  color:#eee!important;
+}
+body .portal .login-modal h2,
+body .portal .login-access-panel h2,
+body .portal .login-access-panel p,
+body .portal .login-classification,
+body .portal .login-intel-visual b,
+body .portal .login-intel-visual small{
+  color:#eee!important;
+}
+body .portal .detail-description p,
+body .portal .detail-field span,
+body .portal .detail-description>span{
+  color:#aaa!important;
+}
+body .portal .detail-actions .outline-button{
+  background:#292929!important;
+}
+
+/* No legacy red, green, gold, or blue surface accents outside the loading screen */
+body .portal .signal-dot,
+body .portal .online-dot,
+body .portal .system-status i{
+  box-shadow:none!important;
+}
+body .portal .command-home *,
+body .portal .report-workspace *,
+body .portal .staff-shell *{
+  scrollbar-color:#555 #151515;
+}
+@media(max-width:720px){
+  body .portal .staff-shell,
+  body .portal .staff-main,
+  body .portal .intelligence-main{
+    background:radial-gradient(ellipse at 50% 0%,#292929,#101010 65%,#080808)!important;
+  }
+}
