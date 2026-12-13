@@ -2750,3 +2750,70 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
 .staff-shell .intelligence-content .empty-state p {color:#aaa!important}
 .staff-shell .intelligence-content .page-title .eyebrow {color:#aaa!important}
 .staff-shell .intelligence-content button:disabled {opacity:.45!important}
+
+
+/* STAFF SIDEBAR — KEEP ACCOUNT PROFILE IN FLOW, NEVER OVERLAY NAVIGATION */
+.staff-shell .sidebar.intelligence-sidebar{
+  position:sticky!important;
+  top:0!important;
+  height:100vh!important;
+  min-height:100vh!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  padding-bottom:18px!important;
+}
+.staff-shell .intelligence-sidebar .sidebar-bottom{
+  position:static!important;
+  inset:auto!important;
+  left:auto!important;
+  right:auto!important;
+  bottom:auto!important;
+  width:100%!important;
+  flex:0 0 auto!important;
+  display:block!important;
+  margin-top:auto!important;
+  padding-top:8px!important;
+}
+.staff-shell .intelligence-sidebar .profile-mini{
+  width:100%!important;
+  min-width:0!important;
+  padding:14px 8px!important;
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  border-top:1px solid #383838!important;
+}
+.staff-shell .intelligence-sidebar .profile-mini>span:nth-child(2){
+  min-width:0!important;
+  flex:1 1 auto!important;
+}
+.staff-shell .intelligence-sidebar .profile-mini b{
+  display:block!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+.staff-shell .intelligence-sidebar .logout-link{
+  display:block!important;
+  width:100%!important;
+  margin:0!important;
+  text-align:left!important;
+}
+@media(max-width:720px){
+  .staff-shell .sidebar.intelligence-sidebar{
+    position:relative!important;
+    top:auto!important;
+    height:auto!important;
+    min-height:0!important;
+    overflow:visible!important;
+  }
+  .staff-shell .intelligence-sidebar .sidebar-bottom{
+    position:static!important;
+    width:100%!important;
+    margin-top:12px!important;
+  }
+}
