@@ -4449,9 +4449,9 @@ button.side-brand { padding: 0!important; }
 .command-side .holo-card.is-hovered .holo-foil{opacity:.85}
 .command-side .holo-card.is-hovered .holo-glare{opacity:.5}
 .command-side .holo-card.is-hovered .holo-edge{opacity:.8}
-.command-side .holo-card.holo-idle:not(.is-hovered){animation:holoFloat 5s ease-in-out infinite}
+.command-side .holo-card.holo-idle:not(.is-hovered){animation:commandHoloFloat 5s ease-in-out infinite}
 .command-side .holo-card.holo-shadow{filter:drop-shadow(0 14px 24px rgba(0,0,0,.36))}
-@keyframes holoFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes commandHoloFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
 @media(prefers-reduced-motion:reduce){
   .command-side .holo-card,.command-side .holo-card *{animation:none!important;transition:none!important}
   .command-side .holo-card{transform:none!important}
