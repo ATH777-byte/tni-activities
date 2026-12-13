@@ -173,7 +173,6 @@ function App() {
       </div>
       <div className="loading-bottomline"><span>AUTHORIZED PERSONNEL REPORTING</span><span>EST. 2026</span><span>SYS / 001</span></div>
     </section>}
-    {!session || !['dashboard', 'members', 'activities', 'notifications', 'settings'].includes(page) ? <> initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, ease: "easeOut" }}>
     {!session || !['dashboard', 'members', 'activities', 'notifications', 'settings'].includes(page) ? <>
       <div className="top-strip intelligence-strip"><span>INTELLIGENCE OPERATIONS / TNI DAILY ACTIVITIES</span><span><i className="signal-dot" /> SECURE PERSONNEL REPORTING NETWORK <b>SYS.01</b></span></div>
       <header className="public-nav intelligence-nav">
