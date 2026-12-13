@@ -5288,3 +5288,20 @@ button:disabled {
   }
   .staff-shell .notification-item::after { display:none!important; }
 }
+
+
+/* Admin-only management surfaces in the existing monochrome command-center theme. */
+.admin-form-panel{margin-bottom:22px;padding:24px}
+.admin-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.admin-form-grid label,.review-note-label{display:flex;flex-direction:column;gap:8px;color:var(--muted,#a4a4a4);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.admin-form-grid input,.admin-form-grid select,.review-note-label textarea{width:100%;min-height:44px;border:1px solid rgba(220,225,220,.16);border-radius:4px;background:rgba(255,255,255,.035);color:inherit;padding:10px 12px;font:inherit;letter-spacing:normal}
+.admin-form-grid select option{background:#171717;color:#eee}
+.admin-form-grid .admin-check{flex-direction:row;align-items:center;gap:10px}
+.admin-form-grid .admin-check input{width:16px;min-height:16px;accent-color:#aaa}
+.admin-form-actions{display:flex;gap:10px;align-items:center;grid-column:1/-1}
+.admin-error,.admin-success{margin:14px 0 0;color:#d0d0d0;font-size:12px}
+.review-note-label{margin-top:20px}
+.review-note-label textarea{resize:vertical;text-transform:none}
+.status-badge.pending_division,.status-badge.pending_admin,.status-badge.approved,.status-badge.rejected{border-color:rgba(220,225,220,.2);color:#d2d2d2}
+.status-badge.pending_division i,.status-badge.pending_admin i,.status-badge.approved i,.status-badge.rejected i{background:#aaa}
+@media(max-width:720px){.admin-form-grid{grid-template-columns:1fr}.admin-form-actions{flex-wrap:wrap}}
