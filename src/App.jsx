@@ -54,6 +54,10 @@ function App() {
   }, [])
 
   useEffect(() => {
+    if (session?.user?.app_metadata?.role === 'operator' && page === 'home') setPage('recruitment-admin')
+  }, [session?.access_token])
+
+  useEffect(() => {
     if (session?.access_token) localStorage.setItem('tni_staff_session', JSON.stringify(session))
     else localStorage.removeItem('tni_staff_session')
   }, [session])
@@ -240,6 +244,7 @@ function App() {
 
   const openStaff = target => {
     if(!session){setLoginOpen(true);return}
+    if(role==='operator' && target==='dashboard'){setPage('recruitment-admin');return}
     if(['members','staff','audit'].includes(target)&&role!=='admin'){setNotice('Halaman ini hanya dapat diakses Admin.');return}
     setPage(target)
   }
@@ -274,7 +279,7 @@ function App() {
     </> : <div className={`staff-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
       <aside className="sidebar intelligence-sidebar"><div className="sidebar-classification"><span className="classification-full">OPERATIONS CENTER</span><span className="classification-status">{sidebarCollapsed ? "ON" : "ONLINE"}</span></div>
         <button className="sidebar-toggle" type="button" aria-label={sidebarCollapsed ? "Buka sidebar" : "Sembunyikan sidebar"} aria-expanded={!sidebarCollapsed} onClick={() => setSidebarCollapsed(value => !value)}><span className="sidebar-toggle-symbol">{sidebarCollapsed ? "+" : "−"}</span><span className="sidebar-toggle-label">{sidebarCollapsed ? "BUKA MENU" : "SEMBUNYIKAN MENU"}</span></button>
-        <button className="side-brand" onClick={() => setPage('dashboard')}><span className="brand-mark"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={44} height={44} radius={0} tiltMax={14} idle shadow /></span><span><b>TNI</b><small>ACTIVITY CENTER</small></span></button>
+        <button className="side-brand" onClick={() => setPage(role==='operator'?'recruitment-admin':'dashboard')}><span className="brand-mark"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={44} height={44} radius={0} tiltMax={14} idle shadow /></span><span><b>TNI</b><small>ACTIVITY CENTER</small></span></button>
         <div className="side-caption">WORKSPACE</div>
         {role!=='operator'&&<><SideLink icon="dashboard" label="Dashboard" active={page==='dashboard'} onClick={()=>setPage('dashboard')}/>
         <SideLink icon="activity" label="Daily Activities" active={page==='activities'} onClick={()=>setPage('activities')}/></>}
