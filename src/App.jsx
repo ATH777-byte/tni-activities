@@ -416,7 +416,7 @@ function DailyForm({ onSuccess }) {
         p_activity_date:form.activity_date,p_category:form.category,p_description:form.description.trim()
       }})
       if(result?.code==='MEMBER_NOT_REGISTERED')throw new Error('Data anggota tidak ditemukan. Pastikan nama Discord dan Roblox sesuai dengan data yang didaftarkan Admin.')
-      if(result?.code==='RATE_LIMITED')throw new Error('Laporan sudah diterima dalam 24 jam terakhir. Silakan kirim kembali setelah batas waktu berakhir.')
+      if(result?.code==='RATE_LIMITED')throw new Error('Laporan untuk periode ini sudah diterima. Pengiriman dibuka kembali setiap pukul 06.00 WIB.')
       if(result?.code!=='OK')throw new Error('Laporan belum dapat dikirim. Periksa kembali data yang diisi.')
       setForm({discord_name:'',roblox_name:'',activity_date:today(),category:'',description:''})
       setVerifiedMember(null)
@@ -443,7 +443,7 @@ function DailyForm({ onSuccess }) {
           <label className="report-description">DESKRIPSI KEGIATAN<textarea required rows="6" maxLength={2000} value={form.description} onChange={e=>set('description',e.target.value)} placeholder="Tuliskan rincian aktivitas, lokasi kegiatan, dan hasil yang dicapai..."/><small className="field-counter" aria-live="polite">{form.description.length}/2000 KARAKTER</small></label>
         </div>
         {error&&<p className="report-error" role="alert">{error}</p>}
-        <div className="report-submit-row"><div><b>BATAS PENGIRIMAN</b><small>Satu laporan per anggota setiap 24 jam. Laporan diverifikasi oleh sistem.</small></div><button disabled={busy||verifying||!verifiedMember||!form.category||!form.description.trim()}>{busy?'MENGIRIM LAPORAN...':'KIRIM LAPORAN'}<span>→</span></button></div>
+        <div className="report-submit-row"><div><b>BATAS PENGIRIMAN</b><small>Satu laporan per anggota untuk setiap periode 06.00–05.59 WIB. Reset otomatis pukul 06.00 WIB.</small></div><button disabled={busy||verifying||!verifiedMember||!form.category||!form.description.trim()}>{busy?'MENGIRIM LAPORAN...':'KIRIM LAPORAN'}<span>→</span></button></div>
       </form>
     </section></div></main>
 }
