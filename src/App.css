@@ -6086,3 +6086,43 @@ button[aria-disabled="true"] {
 .personnel-option-save{width:100%;min-height:36px;margin-top:10px;font-size:8px}
 .personnel-options-note{margin:16px 0 0;color:var(--cc-muted);font-size:9px;line-height:1.7}
 @media(max-width:720px){.personnel-options-grid{grid-template-columns:1fr}.personnel-options-card{padding:18px}}
+
+
+/* ADMIN PERSONNEL OPTIONS — DARK MONOCHROME CONTROLS */
+.staff-shell .personnel-options-card .personnel-option-group {
+  background:#191919!important;
+  border-color:#454545!important;
+}
+.staff-shell .personnel-option-title b {color:#eee!important}
+.staff-shell .personnel-option-title small,
+.staff-shell .personnel-options-note {color:#999!important}
+.staff-shell .personnel-option-chip {
+  background:#292929!important;
+  border-color:#505050!important;
+  color:#e5e5e5!important;
+}
+.staff-shell .personnel-option-chip button {
+  color:#bbb!important;
+}
+.staff-shell .personnel-option-add input {
+  background:#101010!important;
+  border-color:#505050!important;
+  color:#eee!important;
+}
+.staff-shell .personnel-option-add input::placeholder {color:#777!important}
+.staff-shell .personnel-option-add input:focus {
+  border-color:#aaa!important;
+  box-shadow:0 0 0 2px #ffffff10!important;
+}
+.staff-shell .personnel-option-add .outline-button,
+.staff-shell .personnel-option-save {
+  background:#252525!important;
+  border-color:#555!important;
+  color:#eee!important;
+}
+.staff-shell .personnel-option-add .outline-button:hover,
+.staff-shell .personnel-option-save:hover {
+  background:#353535!important;
+  border-color:#888!important;
+  color:#fff!important;
+}
