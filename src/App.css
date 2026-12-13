@@ -1857,3 +1857,78 @@ body{background:radial-gradient(ellipse at 50% 0%,#303030 0%,#171717 42%,#0b0b0b
 .report-error{padding:12px;border:1px solid #777;background:#292929;color:#eee;font-size:11px}
 @media(max-width:900px){.report-layout{grid-template-columns:230px minmax(0,1fr)}.report-rail{padding:24px 18px}.report-rail-title{font-size:36px}.report-main{padding:28px 22px}}
 @media(max-width:680px){.report-workspace{padding:16px 13px 35px}.report-breadcrumb{font-size:7px;gap:7px}.report-layout{grid-template-columns:1fr}.report-rail{border-right:0;border-bottom:1px solid #4b4b4b;padding:20px}.report-rail-title{font-size:34px;margin:24px 0 12px}.report-rail>p{max-width:330px}.report-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:25px}.report-step{gap:7px;padding:11px 4px}.report-step b{font-size:7px;line-height:1.4}.report-step small{font-size:8px}.report-rail-foot{display:none}.report-main{padding:22px 16px}.report-main-header h1{font-size:27px}.report-fields{grid-template-columns:1fr;gap:15px}.report-submit-row{align-items:stretch;flex-direction:column}.report-submit-row button{justify-content:space-between}.report-section-head>div small{font-size:9px}}
+
+
+/* RED / BLACK MILITARY GRADIENT THEME */
+:root{color-scheme:dark!important;accent-color:#b82020!important}
+html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%,#080808 100%)!important;color:#f1eeee}
+.portal{background:radial-gradient(ellipse at 18% 0%,#351010 0%,#160909 35%,#080808 78%)!important}
+.top-strip,.intelligence-strip{background:linear-gradient(90deg,#160707,#080808 72%)!important;border-color:#552020!important;color:#a98f8f!important}
+.public-nav,.intelligence-nav{background:linear-gradient(110deg,#1c0909,#0b0808 72%)!important;border-color:#542020!important}
+.brand-mark,.command-seal-ring,.report-form-number{background:linear-gradient(145deg,#641b1b,#190909)!important;border-color:#8e3434!important;color:#fff!important}
+.command-home,.report-workspace{color:#f0eaea}
+.command-hero-main{background:linear-gradient(125deg,#2a0d0d 0%,#170909 52%,#0b0808 100%)!important;border-color:#612323!important}
+.command-side{background:linear-gradient(155deg,#351010,#190909 55%,#0b0808)!important;border-color:#612323!important}
+.command-breadcrumb,.report-breadcrumb{border-color:#572222!important}
+.command-breadcrumb strong,.report-breadcrumb strong{color:#f0dede!important}
+.command-index span,.command-overline,.command-side-head,.command-protocol-heading>span{color:#c08b8b!important}
+.command-index i{background:linear-gradient(#c45a5a,#612323,transparent)!important}
+.command-title-wrap h1,.command-side-title,.command-protocol-heading h2{color:#fff!important}
+.command-title-wrap h1 em,.report-rail-title em{color:#d04b4b!important}
+.command-title-wrap>p,.command-side-desc,.command-protocol-heading p,.command-protocol-list p{color:#c0a6a6!important}
+.command-cta,.command-bottom button,.report-submit-row button{background:linear-gradient(110deg,#a82020,#4a1010 72%,#1b0808)!important;border:1px solid #b84a4a!important;color:#fff!important}
+.command-cta:hover,.command-bottom button:hover,.report-submit-row button:hover{background:linear-gradient(110deg,#c52b2b,#641313)!important}
+.command-side-head,.command-metrics,.command-metrics>div,.command-protocol,.command-protocol-list article,.command-bottom{border-color:#572323!important}
+.command-seal-ring{outline-color:#9a4444!important;box-shadow:0 16px 45px #000b!important}
+.command-seal-ring small{color:#e2bcbc!important}
+.command-metrics small,.command-hero-foot,.command-bottom{color:#b18484!important}
+.command-metrics strong,.command-protocol-list h3{color:#f0dddd!important}
+.command-protocol-list article>span,.command-protocol-list article>b{color:#d05a5a!important}
+.report-layout{background:linear-gradient(130deg,#250b0b,#0d0808)!important;border-color:#652727!important}
+.report-rail{background:linear-gradient(160deg,#3a1111,#1b0909 58%,#0b0808)!important;border-color:#652727!important}
+.report-rail-tag,.report-main-header,.report-section-head,.report-submit-row,.report-rail-foot{border-color:#612626!important}
+.report-rail-tag,.report-main-header>div:first-child>span,.report-section-head>i{color:#c28d8d!important}
+.report-rail-title,.report-main-header h1,.report-section-head>div b{color:#fff!important}
+.report-rail>p,.report-main-header p,.report-section-head>div small,.report-rail-foot span,.report-submit-row>div small{color:#c2a5a5!important}
+.report-step{border-color:#572323!important}
+.report-step>span,.report-step.active>span,.report-step.active b{color:#e25a5a!important}
+.report-step b,.report-rail-foot b,.report-submit-row>div b{color:#f0dada!important}
+.report-form-number{border-color:#9a4444!important}
+.report-form-number small,.report-form-number span{color:#e1aaaa!important}
+.report-section-head>span{border-color:#9a4545!important;color:#fff!important;background:linear-gradient(145deg,#581818,#1a0808)!important}
+.report-fields label{color:#d1aaaa!important}
+.report-fields input,.report-fields select,.report-fields textarea{background:linear-gradient(120deg,#1d0909,#0b0808)!important;border-color:#673030!important;color:#fff!important}
+.report-fields input::placeholder,.report-fields textarea::placeholder{color:#987575!important}
+.report-fields input:focus,.report-fields select:focus,.report-fields textarea:focus{border-color:#d04b4b!important;background:#260d0d!important;box-shadow:0 0 0 2px #c52b2b20!important}
+.report-submit-row{border-color:#612626!important}
+.report-error{border-color:#a34545!important;background:#351010!important;color:#fff!important}
+.military-loading-screen{background:radial-gradient(ellipse at 50% 43%,#3a1010 0%,#1b0808 42%,#070707 100%)!important}
+.loading-grid{background-image:linear-gradient(#a94a4a 1px,transparent 1px),linear-gradient(90deg,#a94a4a 1px,transparent 1px)!important}
+.loading-insignia{background:linear-gradient(145deg,#771d1d,#160707)!important;border-color:#a94a4a!important}
+.loading-insignia i{border-color:#a94a4a!important}
+.loading-center h1 span{color:#d04b4b!important}
+.loading-progress{background:#542020!important}
+.loading-progress i{background:linear-gradient(90deg,#641515,#e04b4b)!important}
+.loading-continue{background:linear-gradient(110deg,#a82020,#3a0b0b)!important;border-color:#b84a4a!important}
+.loading-continue:not(:disabled):hover{background:linear-gradient(110deg,#c52b2b,#641313)!important;border-color:#e36b6b!important}
+.staff-shell{background:linear-gradient(120deg,#190909,#090707)!important}
+.sidebar.intelligence-sidebar{background:linear-gradient(180deg,#240b0b,#0d0808)!important;border-color:#592020!important}
+.intelligence-sidebar .brand-mark,.intelligence-sidebar .avatar{background:linear-gradient(145deg,#721c1c,#250909)!important;border-color:#a34a4a!important;color:#fff!important}
+.sidebar-classification,.intelligence-sidebar .side-brand,.intelligence-sidebar .profile-mini{border-color:#572323!important}
+.sidebar-classification,.intelligence-sidebar .side-caption{color:#bd8585!important}
+.sidebar-classification span,.intelligence-sidebar .side-icon{color:#e05b5b!important}
+.intelligence-sidebar .side-link{color:#c9aaaa!important}
+.intelligence-sidebar .side-link.selected{background:linear-gradient(90deg,#541515,#230909)!important;box-shadow:inset 2px 0 #d33b3b!important;color:#fff!important}
+.intelligence-main,.staff-main{background:radial-gradient(ellipse at 15% 0%,#260b0b,#0c0808 65%)!important}
+.staff-topbar.intelligence-topbar{background:linear-gradient(90deg,#210909,#0d0808)!important;border-color:#542020!important}
+.intelligence-topbar .breadcrumb span{color:#b14b4b!important}
+.intelligence-topbar .system-status i,.online-dot{background:#c52b2b!important}
+.intelligence-content .status-badge,.global-notice,.notice-banner{background:#351010!important;border-color:#803333!important;color:#f1dada!important}
+.intel-report-form,.login-access-panel,.detail-modal,.intelligence-login{background:linear-gradient(145deg,#2c0d0d,#100808)!important;border-color:#692727!important;color:#eee!important}
+.intel-report-form input,.intel-report-form select,.intel-report-form textarea,.login-access-panel input{background:#100808!important;border-color:#673030!important;color:#fff!important}
+.intel-report-form label,.login-access-panel label{color:#d0aaaa!important}
+.intel-report-form .primary-button,.login-access-panel button,.intelligence-content .primary-button{background:linear-gradient(110deg,#a82020,#4a1010)!important;color:#fff!important;border:1px solid #b84a4a!important}
+.intelligence-content h1,.intelligence-content h2,.intelligence-content h3,.intelligence-content strong,.login-access-panel h1,.login-access-panel h2,.form-intro h1,.intel-dashboard-heading h1{color:#f4eaea!important}
+.intelligence-content p,.intelligence-content small,.intelligence-content th,.form-intro p,.form-intro small{color:#c0a6a6!important}
+.intelligence-content table,.intelligence-content tr,.intelligence-content td,.intelligence-content th{border-color:#542020!important}
+*{accent-color:#b82020!important}
