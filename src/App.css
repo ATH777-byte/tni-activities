@@ -3083,3 +3083,30 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
 .staff-shell.sidebar-collapsed .intelligence-sidebar .side-brand{justify-content:center!important;padding:8px 0 18px!important}
 .staff-shell.sidebar-collapsed .intelligence-sidebar .side-link{min-height:44px!important;height:44px!important}
 @media(max-width:720px){.staff-shell .sidebar.intelligence-sidebar{margin:10px!important;height:auto!important;min-height:0!important;border-radius:16px!important;padding:12px 14px!important}}
+
+
+/* FINAL SIDEBAR DETAIL FIXES */
+.staff-shell .intelligence-sidebar .side-brand .brand-mark,
+.staff-shell .intelligence-sidebar .side-brand .brand-mark img{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.staff-shell .intelligence-sidebar .side-brand .brand-mark{
+  overflow:visible!important;
+  flex:0 0 44px!important;
+}
+.staff-shell.sidebar-collapsed .intelligence-sidebar .sidebar-classification{
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  justify-content:center!important;
+  white-space:nowrap!important;
+}
+.staff-shell.sidebar-collapsed .intelligence-sidebar .sidebar-classification span{
+  display:none!important;
+}
