@@ -2895,3 +2895,66 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
   .command-cta{width:100%!important;max-width:360px!important}
   .command-hero-foot{bottom:20px!important}
 }
+
+ 
+/* TRANSPARENT LIQUID GLASS NAVBAR */
+.public-nav.intelligence-nav{
+  position:fixed!important;
+  z-index:1000!important;
+  top:46px!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+  width:min(1100px,calc(100% - 64px))!important;
+  height:70px!important;
+  padding:0 24px!important;
+  border:1px solid rgba(220,228,222,.2)!important;
+  border-radius:22px!important;
+  background:rgba(13,17,16,.48)!important;
+  background-image:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 48%,rgba(255,255,255,.045))!important;
+  -webkit-backdrop-filter:blur(24px) saturate(145%)!important;
+  backdrop-filter:blur(24px) saturate(145%)!important;
+  box-shadow:0 12px 36px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.intelligence-nav .brand-mark{
+  background:rgba(255,255,255,.045)!important;
+  border-color:rgba(220,228,222,.28)!important;
+}
+.intelligence-nav nav button{
+  border-radius:12px!important;
+  transition:background .22s ease,color .22s ease,border-color .22s ease!important;
+}
+.intelligence-nav nav button.active{
+  background:rgba(220,228,222,.12)!important;
+  color:#f0f2f0!important;
+}
+.intelligence-nav nav .nav-login{
+  border:1px solid rgba(220,228,222,.22)!important;
+  background:rgba(255,255,255,.09)!important;
+  color:#f0f2f0!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1)!important;
+}
+.command-home,.report-workspace{padding-top:112px!important}
+@media(max-width:720px){
+  .public-nav.intelligence-nav{
+    top:42px!important;
+    width:calc(100% - 24px)!important;
+    height:auto!important;
+    min-height:64px!important;
+    padding:10px 13px!important;
+    border-radius:18px!important;
+    gap:10px!important;
+  }
+  .intelligence-nav .brand{gap:8px!important;flex:0 0 auto!important}
+  .intelligence-nav .brand-mark{width:34px!important;height:34px!important}
+  .intelligence-nav .brand strong{font-size:17px!important}
+  .intelligence-nav .brand small{font-size:7px!important;letter-spacing:1px!important}
+  .intelligence-nav nav{gap:3px!important;justify-content:flex-end!important;min-width:0!important}
+  .intelligence-nav nav button{padding:10px 8px!important;font-size:8px!important;letter-spacing:.45px!important}
+  .command-home,.report-workspace{padding-top:100px!important}
+}
+@media(max-width:420px){
+  .public-nav.intelligence-nav{width:calc(100% - 16px)!important;padding:9px 10px!important}
+  .intelligence-nav .brand{gap:6px!important}
+  .intelligence-nav .brand small{display:none!important}
+  .intelligence-nav nav button{padding:9px 6px!important;font-size:7px!important}
+}
