@@ -2733,3 +2733,119 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
 @media(max-width:900px){
  .staff-shell .settings-grid{grid-template-columns:minmax(0,1fr)!important}
 }
+
+
+/* DEFINITIVE STAFF PANEL SURFACE + LAYOUT REPAIR */
+.staff-shell .staff-main,
+.staff-shell .staff-content.intelligence-content{
+  min-width:0!important;
+  width:100%!important;
+  overflow:visible!important;
+  background:#101010!important;
+  color:#ededed!important;
+}
+.staff-shell .intelligence-content .page-title,
+.staff-shell .intelligence-content .welcome-line,
+.staff-shell .intelligence-content .dashboard-grid,
+.staff-shell .intelligence-content .stats-grid,
+.staff-shell .intelligence-content .settings-grid{
+  min-width:0!important;
+  width:100%!important;
+  position:relative!important;
+  z-index:1!important;
+}
+.staff-shell .intelligence-content .settings-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:start!important;
+  gap:18px!important;
+}
+.staff-shell .intelligence-content .settings-card{
+  min-width:0!important;
+  min-height:0!important;
+  height:auto!important;
+  overflow:visible!important;
+  position:relative!important;
+  isolation:isolate!important;
+  background:#181818!important;
+  border:1px solid #484848!important;
+  color:#ededed!important;
+}
+.staff-shell .intelligence-content .settings-card *{
+  max-width:100%!important;
+  overflow-wrap:anywhere!important;
+}
+.staff-shell .intelligence-content .panel-card,
+.staff-shell .intelligence-content .stat-card,
+.staff-shell .intelligence-content .table-panel,
+.staff-shell .intelligence-content .list-toolbar,
+.staff-shell .intelligence-content .filter-panel,
+.staff-shell .intelligence-content .notification-item,
+.staff-shell .intelligence-content .empty-state,
+.staff-shell .intelligence-content .pagination,
+.staff-shell .intelligence-content .notice-banner,
+.staff-shell .intelligence-content .search-box,
+.staff-shell .intelligence-content .date-chip,
+.staff-shell .intelligence-content .outline-button,
+.staff-shell .intelligence-content .filter-reset,
+.staff-shell .intelligence-content .row-open,
+.staff-shell .intelligence-content .settings-action{
+  background-color:#1d1d1d!important;
+  background-image:none!important;
+  color:#ededed!important;
+  border-color:#484848!important;
+  box-shadow:none!important;
+}
+.staff-shell .intelligence-content .settings-avatar,
+.staff-shell .intelligence-content .settings-action>span:first-child,
+.staff-shell .intelligence-content .stat-top i,
+.staff-shell .intelligence-content .notification-icon{
+  background:#303030!important;
+  color:#f0f0f0!important;
+  border:1px solid #555!important;
+}
+.staff-shell .intelligence-content input,
+.staff-shell .intelligence-content select,
+.staff-shell .intelligence-content textarea,
+.staff-shell .intelligence-content .search-box input{
+  background:#111!important;
+  color:#f0f0f0!important;
+  border:1px solid #505050!important;
+  color-scheme:dark!important;
+}
+.staff-shell .intelligence-content input::placeholder,
+.staff-shell .intelligence-content textarea::placeholder{color:#999!important}
+.staff-shell .intelligence-content table,
+.staff-shell .intelligence-content tbody,
+.staff-shell .intelligence-content tr,
+.staff-shell .intelligence-content td{background:#181818!important}
+.staff-shell .intelligence-content th{background:#292929!important}
+.staff-shell .intelligence-content h1,
+.staff-shell .intelligence-content h2,
+.staff-shell .intelligence-content h3,
+.staff-shell .intelligence-content b,
+.staff-shell .intelligence-content strong,
+.staff-shell .intelligence-content label,
+.staff-shell .intelligence-content td,
+.staff-shell .intelligence-content th{color:#ededed!important}
+.staff-shell .intelligence-content p,
+.staff-shell .intelligence-content small,
+.staff-shell .intelligence-content .eyebrow,
+.staff-shell .intelligence-content .breadcrumb,
+.staff-shell .intelligence-content .command-context{color:#aaa!important}
+.staff-shell .intelligence-content .settings-action{
+  display:grid!important;
+  grid-template-columns:38px minmax(0,1fr)!important;
+  align-items:center!important;
+  min-height:76px!important;
+  height:auto!important;
+  white-space:normal!important;
+}
+.staff-shell .intelligence-content .settings-action>span:nth-child(2){
+  min-width:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  gap:5px!important;
+}
+@media(max-width:900px){
+  .staff-shell .intelligence-content .settings-grid{grid-template-columns:minmax(0,1fr)!important}
+}
