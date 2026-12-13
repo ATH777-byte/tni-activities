@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import './App.css'
 import Recruitment from './Recruitment'
+import './theme-red-white.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
