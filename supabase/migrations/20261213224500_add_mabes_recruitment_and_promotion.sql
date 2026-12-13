@@ -54,7 +54,7 @@ declare v_application_id uuid;
 begin
   if p_opening_id is null or p_roblox_username is null or char_length(btrim(p_roblox_username)) not between 3 and 32
     or p_discord_username is null or char_length(btrim(p_discord_username)) not between 2 and 64
-    or p_roblox_profile_url is null or p_roblox_profile_url !~* '^https?://(www\\.)?roblox\\.com/users/[0-9]+/profile/?$'
+    or p_roblox_profile_url is null or p_roblox_profile_url !~* '^https?://(www\.)?roblox\.com/users/[0-9]+/profile/?$'
     or p_real_age is null or p_real_age not between 1 and 99 then
     return jsonb_build_object('code','INVALID_INPUT');
   end if;
