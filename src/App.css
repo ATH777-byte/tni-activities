@@ -223,3 +223,46 @@ td{font-size:10px;border-color:#eee9e2}
  .public-info{padding:42px 8%;grid-template-columns:1fr}
  .hero-copy{padding-left:8%}
 }
+
+
+/* Restrained Command Center motion */
+@keyframes cc-enter{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes cc-fade{
+  from{opacity:0}
+  to{opacity:1}
+}
+@keyframes cc-bar{
+  from{transform:scaleY(.12);opacity:.45}
+  to{transform:scaleY(1);opacity:1}
+}
+@keyframes cc-pulse{
+  0%,100%{opacity:1}
+  50%{opacity:.45}
+}
+.staff-content{animation:cc-enter .48s cubic-bezier(.2,.7,.2,1) both}
+.public-hero .hero-copy{animation:cc-enter .65s cubic-bezier(.2,.7,.2,1) both}
+.hero-visual{animation:cc-fade .8s ease both}
+.stat-card,.panel-card,.portal-form,.list-toolbar,.filter-panel,.settings-card{
+  animation:cc-enter .48s cubic-bezier(.2,.7,.2,1) both;
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.stat-card:hover,.panel-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 26px #3a241214;
+  border-color:#d8c6b0;
+}
+.side-link,.primary-button,.outline-button,.row-open,.settings-action{
+  transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+}
+.primary-button:hover,.outline-button:hover{transform:translateY(-1px)}
+.side-link:hover{transform:translateX(2px)}
+.bar-track i{transform-origin:bottom;animation:cc-bar .85s cubic-bezier(.2,.7,.2,1) both}
+.system-status i,.online-dot{animation:cc-pulse 2.2s ease-in-out infinite}
+.detail-modal,.login-modal{animation:cc-enter .22s ease-out both}
+.global-notice,.notice-banner{animation:cc-fade .25s ease both}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
