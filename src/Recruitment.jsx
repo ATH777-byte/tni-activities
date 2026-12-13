@@ -144,10 +144,10 @@ export default function Recruitment({ mode = 'public', token }) {
 
   if (!isStaff) {
     return <main className="recruit-public">
-      <div className="recruit-kicker">MABES TNI / PERSONNEL DIVISION / 2026</div>
+      <div className="recruit-kicker">MABES TNI ROLEPLAY / INFORMASI PENDAFTARAN / 2026</div>
       <section className="recruit-hero">
         <div><span className="recruit-overline">PUSAT INFORMASI & PENDAFTARAN</span><h1>PENERIMAAN<br/><em>PERSONEL MABES</em></h1><p>Portal rekrutmen dan pengembangan karier untuk komunitas roleplay MABES TNI. Temukan gelombang yang tersedia, baca ketentuannya, lalu kirim data pendaftaran melalui formulir komunitas.</p></div>
-        <div className="recruit-hero-index"><b>01</b><span>OFFICIAL<br/>SELECTION PORTAL</span><i>SYS / MABES</i></div>
+        <div className="recruit-hero-index"><b>01</b><span>COMMUNITY<br/>SELECTION PORTAL</span><i>SYS / MABES</i></div>
       </section>
       {error && <div className="recruit-alert error">{error}</div>}
       {notice && <div className="recruit-alert">{notice}</div>}
