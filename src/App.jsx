@@ -92,37 +92,40 @@ function App() {
   }, [page])
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = gsap.context(() => {
       const targets = document.querySelectorAll(
-        '.public-info, .form-intro, .portal-form, .stat-card, .panel-card, .recent-panel, .table-panel, .settings-card, .notification-item, .command-breadcrumb, .command-index, .command-title-wrap > *, .command-hero-foot > *, .command-side-head, .command-side-title, .command-side-desc, .command-metrics > div, .command-protocol-heading > *, .command-protocol-list article, .command-bottom > *, .report-breadcrumb > *, .report-rail-tag, .report-rail-title, .report-rail > p, .report-steps > *, .report-rail-foot > *, .report-main-header > *, .report-section-head, .report-fields > label, .report-submit-row > *, .staff-topbar, .command-context > *, .page-title > *, .dashboard-heading > *, .table-toolbar > *, .settings-action, .staff-footer > *, .notice-banner, .side-link, .profile-mini, .logout-link'
+        '.top-strip, .public-nav, .command-breadcrumb, .command-index, .command-title-wrap > *, .command-hero-foot > *, .command-side-head, .command-side-title, .command-side-desc, .command-metrics > div, .command-protocol-heading > *, .command-protocol-list > article, .command-bottom > *, .report-breadcrumb > *, .report-rail > *, .report-main-header > *, .report-section-head, .report-fields > label, .report-submit-row > *, .report-error, .staff-shell .sidebar > *, .staff-topbar, .command-context > *, .notice-banner, .page-title > *, .intel-dashboard-heading > *, .welcome-line > *, .stats-grid > .stat-card, .dashboard-grid > .panel-card, .list-toolbar, .filter-panel > *, .table-summary > *, .table-panel, .table-wrap tbody > tr, .pagination > *, .notification-panel, .notification-item, .settings-grid > .settings-card, .settings-action, .staff-footer > *, .public-footer > *, .empty-state, .global-notice'
       )
-      targets.forEach(element => {
+      targets.forEach((element, index) => {
         gsap.fromTo(element,
-          { autoAlpha: 0, y: 26 },
+          { autoAlpha: 0, y: 22 },
           {
             autoAlpha: 1,
             y: 0,
-            duration: 0.72,
+            duration: 0.64,
+            delay: Math.min(index % 8, 7) * 0.035,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: element,
-              start: 'top 88%',
+              start: 'top 91%',
               once: true,
             },
           }
         )
       })
-      gsap.utils.toArray('.command-side .holo-card img, .parallax-image').forEach(image => {
-        gsap.fromTo(image, { yPercent: -5 }, {
-          yPercent: 5,
+      gsap.utils.toArray('.holo-card img, .parallax-image').forEach(image => {
+        gsap.fromTo(image, { yPercent: -4 }, {
+          yPercent: 4,
           ease: 'none',
-          scrollTrigger: { trigger: image.closest('.command-side, .parallax-frame') || image, start: 'top bottom', end: 'bottom top', scrub: 0.65 },
+          scrollTrigger: {
+            trigger: image.closest('.command-side, .parallax-frame, .holo-card') || image,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.7,
+          },
         })
       })
-      gsap.fromTo('.hero-copy > *',
-        { autoAlpha: 0, y: 22 },
-        { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' }
-      )
       ScrollTrigger.refresh()
     })
     return () => ctx.revert()
