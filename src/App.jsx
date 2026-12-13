@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { MotionConfig, motion } from 'motion/react'
+import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
@@ -112,6 +112,7 @@ function App() {
           }
         )
       })
+      gsap.to('.command-seal-image', { yPercent: -13, ease: 'none', scrollTrigger: { trigger: '.command-side', start: 'top bottom', end: 'bottom top', scrub: 0.7 } })
       gsap.fromTo('.hero-copy > *',
         { autoAlpha: 0, y: 22 },
         { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' }
@@ -198,10 +199,10 @@ function App() {
         <button className="brand" onClick={() => setPage('home')}><span className="brand-mark"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang TNI" /></span><span><strong>TNI</strong><small>DAILY ACTIVITIES</small></span></button>
         <nav><button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>BERANDA</button><button className={page === 'daily' ? 'active' : ''} onClick={() => setPage('daily')}>DAILY ACTIVITIES</button><button className="nav-login" onClick={() => openStaff('dashboard')}>LOGIN STAFF </button></nav>
       </header>
-      <motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 16, filter: 'blur(5px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}>
+      <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 22, filter: 'blur(7px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
         {page === 'home' && <PublicHome onStart={() => setPage('daily')} />}
         {page === 'daily' && <DailyForm onSuccess={message => { setNotice(message); setPage('home') }} />}
-      </motion.div>
+      </motion.div></AnimatePresence>
       <footer className="public-footer"><strong>TNI / DAILY ACTIVITIES</strong><span>2026 / SISTEM PENCATATAN AKTIVITAS HARIAN</span></footer>
     </> : <div className={`staff-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
       <aside className="sidebar intelligence-sidebar"><div className="sidebar-classification"><span className="classification-full">OPERATIONS CENTER</span><span className="classification-status">{sidebarCollapsed ? "ON" : "ONLINE"}</span></div>
@@ -220,14 +221,14 @@ function App() {
         <header className="staff-topbar intelligence-topbar"><div className="breadcrumb">TNI <span>/</span> {page === 'dashboard' ? 'Dashboard' : page === 'members' ? 'Anggota' : page === 'activities' ? 'Daily Activities' : page === 'notifications' ? 'Notifikasi' : 'Pengaturan'}</div><div className="topbar-right"><span className="system-status"><i /> SISTEM AKTIF</span><span className="top-avatar">{staffName.slice(0,1).toUpperCase()}</span></div></header>
         <div className="staff-content intelligence-content"><div className="command-context"><span>LIVE OPERATIONS FEED</span><span>CHANNEL / PERSONNEL ACTIVITY</span><span>ENCRYPTION / ACTIVE</span></div>
           {notice && <div className="notice-banner"><span>{notice}</span><button onClick={() => setNotice('')}>TUTUP</button></div>}
-          {loading && <div className="loading-line"><span /></div>}
-          <motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 16, filter: 'blur(5px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
+          {loading && <div className="data-skeleton" role="status" aria-label="Memuat data"><div className="skeleton-stat-row"><i/><i/><i/><i/></div><div className="skeleton-table"><i/><i/><i/><i/></div></div>}
+          <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }} transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}>
             {page === 'dashboard' && <Dashboard reports={reports} onNavigate={setPage} onOpen={setDetail} onRefresh={loadReports} />}
             {page === 'members' && <Members reports={reports} />}
             {page === 'activities' && <Activities reports={reports} onOpen={setDetail} onRefresh={loadReports} />}
             {page === 'notifications' && <Notifications reports={reports} onOpen={setDetail} />}
             {page === 'settings' && <Settings staffName={staffName} role={role} email={session?.user?.email} onRefresh={loadReports} onLogout={logout} />}
-          </motion.div>
+          </motion.div></AnimatePresence>
           <div className="staff-footer"><span>TNI DAILY ACTIVITIES MANAGEMENT SYSTEM</span><span>2026 MABES TNI</span></div>
         </div>
       </section>
