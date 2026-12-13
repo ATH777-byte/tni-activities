@@ -5790,6 +5790,7 @@ button:disabled {cursor:not-allowed!important;opacity:.45!important;filter:grays
 
 /* HOME HERO — RAPATKAN LABEL TAHAP LAPORAN */
 .command-hero-foot{
-  justify-content:flex-start!important;
+  justify-content:center!important;
   gap:8px 18px!important;
+  text-align:center!important;
 }
