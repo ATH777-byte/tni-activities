@@ -5045,3 +5045,246 @@ button:active,.settings-action:active,.notification-item:active {
     transition:none!important;
   }
 }
+
+
+/* TNI EXPERIENCE PASS — refined interaction states across public, form and staff views */
+:root {
+  --tni-ease-out: cubic-bezier(.16,1,.3,1);
+  --tni-border-soft: rgba(225,230,225,.12);
+  --tni-border-strong: rgba(235,240,235,.25);
+  --tni-surface-hover: rgba(235,240,235,.045);
+}
+.report-main,
+.report-rail,
+.panel-card,
+.staff-topbar,
+.staff-footer,
+.public-nav,
+.public-footer {
+  backface-visibility:hidden;
+}
+.report-section-head {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.report-section-head::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  left:0;
+  bottom:0;
+  width:100%;
+  height:1px;
+  background:linear-gradient(90deg,rgba(235,240,235,.42),rgba(235,240,235,.04) 68%,transparent);
+  transform:scaleX(.18);
+  transform-origin:left;
+  transition:transform .55s var(--tni-ease-out),opacity .35s ease;
+  opacity:.65;
+}
+.report-section-head:hover::after,
+.report-section-head:focus-within::after {
+  transform:scaleX(1);
+  opacity:1;
+}
+.report-fields > label {
+  position:relative;
+  transition:transform .28s var(--tni-ease-out),color .25s ease;
+}
+.report-fields > label:focus-within {
+  transform:translateY(-2px);
+}
+.report-fields input,
+.report-fields select,
+.report-fields textarea,
+.report-form-new input,
+.report-form-new select,
+.report-form-new textarea {
+  transition:background-color .25s ease,border-color .25s ease,
+    box-shadow .28s ease,transform .28s var(--tni-ease-out);
+}
+.report-fields input:hover,
+.report-fields select:hover,
+.report-fields textarea:hover {
+  border-color:var(--tni-border-strong);
+}
+.report-fields input:focus,
+.report-fields select:focus,
+.report-fields textarea:focus {
+  outline:none;
+  border-color:rgba(235,240,235,.5);
+  box-shadow:0 0 0 3px rgba(235,240,235,.07),0 8px 22px rgba(0,0,0,.12);
+}
+.field-counter {
+  display:block;
+  margin-top:7px;
+  color:rgba(220,225,220,.48);
+  font-size:9px;
+  letter-spacing:1.15px;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.report-error,
+.form-error {
+  animation:tnFeedbackIn .32s var(--tni-ease-out) both;
+}
+@keyframes tnFeedbackIn {
+  from { opacity:0; transform:translateY(7px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.report-submit-row {
+  position:relative;
+  overflow:hidden;
+  transition:border-color .3s ease,background-color .3s ease;
+}
+.report-submit-row button,
+.primary-button,
+.outline-button,
+.reject-button,
+.delete-button,
+.settings-action,
+.logout-link {
+  transition:transform .28s var(--tni-ease-out),box-shadow .28s ease,
+    background-color .25s ease,border-color .25s ease,color .25s ease;
+}
+.report-submit-row button:hover:not(:disabled),
+.primary-button:hover:not(:disabled),
+.settings-action:hover,
+.logout-link:hover {
+  transform:translateY(-2px);
+  box-shadow:0 12px 26px rgba(0,0,0,.2);
+}
+.report-submit-row button:active:not(:disabled),
+.primary-button:active:not(:disabled),
+.settings-action:active {
+  transform:translateY(0) scale(.985);
+}
+button:disabled {
+  cursor:wait;
+  opacity:.58;
+  filter:saturate(.2);
+}
+.report-steps .report-step {
+  position:relative;
+  transition:transform .32s var(--tni-ease-out),background-color .28s ease,
+    border-color .28s ease,opacity .28s ease;
+}
+.report-steps .report-step:hover {
+  transform:translateX(4px);
+}
+.staff-shell .side-link {
+  position:relative;
+  overflow:hidden;
+  transition:background-color .25s ease,color .25s ease,
+    transform .28s var(--tni-ease-out),padding .28s var(--tni-ease-out);
+}
+.staff-shell .side-link::before {
+  content:"";
+  position:absolute;
+  inset:20% auto 20% 0;
+  width:2px;
+  background:rgba(240,240,240,.82);
+  transform:scaleY(0);
+  transform-origin:center;
+  transition:transform .28s var(--tni-ease-out);
+}
+.staff-shell .side-link.selected::before,
+.staff-shell .side-link:hover::before {
+  transform:scaleY(1);
+}
+.staff-shell .side-link.selected {
+  background:rgba(235,240,235,.075);
+}
+.staff-shell .side-link .side-icon {
+  transition:transform .3s var(--tni-ease-out),opacity .25s ease;
+}
+.staff-shell .side-link:hover .side-icon {
+  transform:translateX(2px) scale(1.04);
+}
+.staff-shell .table-wrap tbody tr {
+  transition:background-color .22s ease,box-shadow .22s ease;
+}
+.staff-shell .table-wrap tbody tr:hover {
+  background:rgba(235,240,235,.045);
+  box-shadow:inset 2px 0 rgba(235,240,235,.36);
+}
+.staff-shell .notification-item {
+  position:relative;
+  overflow:hidden;
+}
+.staff-shell .notification-item::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(235,240,235,.055),transparent);
+  transform:translateX(-110%);
+  transition:transform .7s var(--tni-ease-out);
+}
+.staff-shell .notification-item:hover::after {
+  transform:translateX(110%);
+}
+.page-title {
+  position:relative;
+}
+.page-title h1 {
+  text-wrap:balance;
+}
+.page-title > div > p {
+  animation:tnFeedbackIn .5s .08s var(--tni-ease-out) both;
+}
+.modal-backdrop,
+.detail-backdrop {
+  -webkit-backdrop-filter:blur(8px);
+  backdrop-filter:blur(8px);
+}
+.login-modal,
+.detail-modal {
+  transform-origin:center;
+  box-shadow:0 28px 90px rgba(0,0,0,.42);
+}
+.login-modal :is(input,button),
+.detail-modal button {
+  transition:transform .25s var(--tni-ease-out),box-shadow .25s ease,
+    border-color .25s ease,background-color .25s ease;
+}
+.command-home .command-protocol-list article:focus-within,
+.command-home .command-metrics > div:focus-within {
+  outline:1px solid rgba(235,240,235,.34);
+  outline-offset:3px;
+}
+:where(button,a,input,select,textarea,[tabindex]):focus-visible {
+  outline:2px solid rgba(235,240,235,.72);
+  outline-offset:3px;
+}
+::selection {
+  background:rgba(225,230,225,.26);
+  color:#fff;
+}
+@media (hover:none) {
+  .report-fields > label:focus-within,
+  .report-steps .report-step:hover,
+  .staff-shell .side-link:hover .side-icon {
+    transform:none;
+  }
+  .staff-shell .notification-item::after { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .report-section-head::after,
+  .report-error,.form-error,.page-title > div > p {
+    animation:none!important;
+    transition:none!important;
+  }
+  .report-fields > label,
+  .report-fields input,.report-fields select,.report-fields textarea,
+  .report-submit-row,.report-submit-row button,.primary-button,
+  .outline-button,.reject-button,.delete-button,.settings-action,
+  .logout-link,.report-steps .report-step,.staff-shell .side-link,
+  .staff-shell .side-link .side-icon,.staff-shell .table-wrap tbody tr,
+  .staff-shell .notification-item::after,.login-modal :is(input,button),
+  .detail-modal button {
+    transition:none!important;
+    transform:none!important;
+  }
+  .staff-shell .notification-item::after { display:none!important; }
+}
