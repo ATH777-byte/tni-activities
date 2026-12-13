@@ -2153,3 +2153,28 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
 @media(max-width:600px){
  .login-emblem{width:88px!important;height:88px!important}
 }
+
+
+/* LOGO FINAL PASS — IMAGE ONLY, REMOVE ALL FRAMES */
+.brand-mark,.loading-insignia,.login-emblem,.command-seal-ring{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  background:transparent!important;border:0!important;outline:0!important;
+  box-shadow:none!important;border-radius:0!important;
+}
+.brand-mark img,.loading-insignia img,.login-emblem img,.command-seal-ring img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;padding:0!important;
+}
+.command-seal{padding:26px 0!important}
+.command-seal-ring{width:150px!important;height:150px!important;overflow:visible!important}
+.command-seal-ring span,.command-seal-ring small{display:none!important}
+.loading-insignia{width:104px!important;height:104px!important;overflow:visible!important}
+.loading-insignia img{
+  transform-origin:50% 50%!important;
+  animation:tni-insignia-spin 9s linear infinite!important;
+}
+@keyframes tni-insignia-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+ .loading-insignia img{animation:none!important}
+}
