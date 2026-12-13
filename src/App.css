@@ -266,3 +266,18 @@ td{font-size:10px;border-color:#eee9e2}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+
+/* GSAP + ScrollTrigger + Lenis motion system */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+.lenis.lenis-scrolling iframe{pointer-events:none}
+.portal{overflow:clip}
+.public-info,.form-intro,.portal-form,.stat-card,.panel-card,.recent-panel,.table-panel,.settings-card,.notification-item{will-change:transform,opacity}
+.hero-copy>*{will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){
+ html.lenis,html.lenis body{scroll-behavior:auto!important}
+ .public-info,.form-intro,.portal-form,.stat-card,.panel-card,.recent-panel,.table-panel,.settings-card,.notification-item,.hero-copy>*{will-change:auto}
+}
