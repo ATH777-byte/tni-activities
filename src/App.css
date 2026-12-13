@@ -1376,3 +1376,85 @@ td{border-color:#29392e;color:#aebcaf;font:9px 'IBM Plex Mono'}
 .intel-launch-button:hover{background:#9caf78}.intel-home-process>button:hover{background:#1d2c21}
 @media(max-width:1050px){.intel-home-main{grid-template-columns:32px 1fr;gap:25px}.intel-home-board{grid-column:2;max-width:650px;width:100%;justify-self:center}.intel-home-kicker{margin-top:55px}.intel-home-process{grid-template-columns:repeat(3,1fr)}.process-intro{grid-column:1/-1}.intel-home-process>button{grid-column:1/-1;justify-self:start}}
 @media(max-width:650px){.intel-home{padding:0 5% 30px}.intel-home-main{min-height:0;grid-template-columns:20px 1fr;gap:15px;padding-top:36px}.intel-home-copy{min-height:470px}.intel-home-kicker{margin-top:60px}.intel-home-copy h1{font-size:76px}.intel-home-copy>p{font-size:11px}.intel-home-actions{align-items:flex-start;flex-direction:column}.intel-home-bottomline{font-size:6px;flex-wrap:wrap}.intel-home-board{grid-column:1/-1;padding:10px}.board-map{height:310px}.board-metrics span{font-size:6px}.board-metrics b{font-size:7px}.intel-home-process{grid-template-columns:1fr;gap:16px}.process-intro,.intel-home-process>button{grid-column:auto}.process-step{min-height:0}.intel-home-process>button{justify-self:stretch}}
+
+
+/* RED / WHITE GRADIENT THEME */
+:root{
+ --red:#b5122b;--red-dark:#790d20;--red-bright:#e52b45;
+ --paper:#fff;--paper-soft:#f5f5f6;--ink:#171719;--muted:#73737a;
+ --line:#e5dadd;--accent-gradient:linear-gradient(115deg,#8f1025 0%,#d51f3c 48%,#fff 100%);
+}
+body{background:#f7f6f6;color:#1b1718}
+button{transition:background .2s ease,border-color .2s ease,color .2s ease}
+.intelligence-nav{background:linear-gradient(100deg,#850d22 0%,#c81735 58%,#f5e9eb 100%)!important;color:#fff!important;border-color:#9f152d!important}
+.intelligence-nav nav button,.intelligence-nav button{color:inherit}
+.intelligence-nav nav button:hover{background:#ffffff22}
+.intel-home{background:linear-gradient(135deg,#fff 0%,#f8f5f6 58%,#f0dfe3 100%);color:#21191b}
+.intel-home-rail{color:#8c5360}.intel-home-rail>span:first-child{color:#b5122b}
+.intel-home-rail i{background:linear-gradient(#c71939,#e8b8c1 80%,transparent)}
+.intel-home-rail small{color:#987c82}
+.intel-home-overline{color:#79515a}.intel-home-overline b{border-color:#d9a8b1;color:#a30f2a;background:#fff}
+.live-indicator{background:#d51f3c;box-shadow:0 0 10px #d51f3c}
+.intel-home-kicker{color:#b5122b}
+.intel-home-copy h1{color:#20191a}
+.intel-home-copy h1 em{background:linear-gradient(100deg,#8f1025,#e52b45 70%,#f2a7b3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intel-home-copy>p{color:#6f6265}
+.intel-launch-button{border:1px solid #a80f2b;background:linear-gradient(110deg,#8f1025 0%,#d51f3c 70%,#ed8b9b 100%);color:#fff;box-shadow:0 10px 26px #b5122b22}
+.intel-launch-button:hover{background:linear-gradient(110deg,#6f0b1c,#b5122b 70%,#e66b7e)}
+.intel-home-note,.intel-home-bottomline{color:#816f73}
+.intel-home-bottomline{border-color:#e3cbd0}
+.intel-home-board{border-color:#d9b6bd;background:linear-gradient(145deg,#fff,#f5e9ec);box-shadow:0 24px 70px #6d10201a}
+.board-head{color:#81515a}.board-head b{color:#b5122b}
+.board-map{border-color:#d8aab3;background:radial-gradient(ellipse at 48% 51%,#f5dce1 0,#f3e9eb 45%,#fff 100%)}
+.board-map-grid{background-image:linear-gradient(#a7193518 1px,transparent 1px),linear-gradient(90deg,#a7193518 1px,transparent 1px)}
+.board-map-lines{border-color:#b5122b55}
+.board-map-lines:before,.board-map-lines:after{border-color:#b5122b55}
+.board-map-label{color:#93616b}
+.board-target{color:#b5122b}.board-target i{border-color:#c51a37;box-shadow:0 0 12px #d51f3c55}
+.board-map-center{border-color:#bd1936;background:#fff9;box-shadow:0 0 0 14px #b5122b0c,0 0 0 30px #b5122b08}
+.board-map-center span{color:#a5112c}.board-map-center small{color:#89525d}
+.board-map-coord{color:#93616b}
+.board-metrics{border-color:#dfc4c9}.board-metrics>div{border-color:#dfc4c9}
+.board-metrics span{color:#8b7076}.board-metrics b{color:#a5112c}
+.board-bottom{color:#866e73}.board-bottom i{background:linear-gradient(90deg,#9e1028,#e65c70)}.board-bottom b{color:#b5122b}
+.intel-home-process{border-color:#e3cbd0}
+.process-intro span,.process-step span{color:#866e73}
+.process-intro b,.process-step b{color:#281d20}
+.process-step{border-color:#c51a37}.process-step small{color:#b5122b}
+.intel-home-process>button{border-color:#b5122b;background:linear-gradient(110deg,#8f1025,#d51f3c);color:#fff}
+.intel-home-process>button:hover{background:linear-gradient(110deg,#700b1c,#b5122b)}
+/* Shared report, login and staff surfaces */
+.intelligence-form-page{background:linear-gradient(135deg,#fff 0%,#f8f4f5 70%,#f0dfe3 100%)!important;color:#21191b}
+.form-intro h1,.intel-dashboard-heading h1{color:#21191b}
+.form-intro p,.form-intro small{color:#75666a}
+.portal-form.intel-report-form,.intel-report-form .form-heading,.login-access-panel,.detail-modal{
+ background:#fff!important;color:#21191b;border-color:#e5cbd0!important;box-shadow:0 18px 50px #76102412
+}
+.intel-report-form input,.intel-report-form select,.intel-report-form textarea,
+.login-access-panel input{background:#fff!important;color:#21191b!important;border-color:#dfc5ca!important}
+.intel-report-form label,.login-access-panel label{color:#6f555b}
+.intel-report-form button,.form-submit button,.login-access-panel button,.detail-modal button{
+ background:linear-gradient(110deg,#8f1025,#d51f3c 72%,#e97889)!important;color:#fff!important;border-color:#a80f2b!important
+}
+.intelligence-login{background:#fff!important;border-color:#e2c4ca!important;box-shadow:0 25px 80px #650d1c20}
+.login-intel-visual{background:linear-gradient(145deg,#780c20 0%,#c81937 58%,#f2cbd2 100%)!important;color:#fff}
+.login-intel-visual *{color:inherit}
+.login-access-panel h1,.login-access-panel h2{color:#21191b}
+.staff-shell{background:#f5f3f4!important;color:#21191b}
+.intelligence-sidebar{background:linear-gradient(180deg,#780c20 0%,#b5122b 65%,#d94b61 100%)!important;color:#fff;border-color:#8f1025}
+.intelligence-sidebar *{color:inherit}
+.intelligence-sidebar .side-link:hover,.intelligence-sidebar .side-link.active{background:#ffffff20!important}
+.staff-topbar.intelligence-topbar{background:linear-gradient(90deg,#fff,#f6e9ec)!important;color:#281d20;border-color:#e5cbd0}
+.intelligence-content{background:linear-gradient(135deg,#f8f7f7,#f2e8ea)!important;color:#21191b}
+.intelligence-content .card,.intelligence-content .panel,.intelligence-content .stat-card,
+.intelligence-content .dashboard-card,.intelligence-content table{background:#fff!important;color:#21191b;border-color:#e6d3d7!important}
+.intelligence-content h1,.intelligence-content h2,.intelligence-content h3,
+.intelligence-content strong{color:#291b1f}
+.intelligence-content p,.intelligence-content small,.intelligence-content th{color:#78676c}
+.intelligence-content button{border-color:#b5122b}
+.intelligence-content button.primary,.intelligence-content .primary-button,
+.intelligence-content .status-badge{background:linear-gradient(110deg,#8f1025,#d51f3c)!important;color:#fff!important}
+.intelligence-content a{color:#b5122b}
+.intel-dashboard-heading{background:linear-gradient(110deg,#fff 0%,#f8e9ec 100%);border-color:#e3c6cc}
+.stats-grid>*,.dashboard-grid>*{border-color:#e5cbd0}
+@media(max-width:650px){.intel-home{background:linear-gradient(160deg,#fff,#f4e3e7)}}
