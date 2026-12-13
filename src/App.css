@@ -4280,3 +4280,8 @@ button.side-brand { padding: 0!important; }
   flex: 0 0 17px !important;
   overflow: visible;
 }
+
+
+/* Center the Staff Panel settings gear within its navigation icon slot. */
+.staff-shell .intelligence-sidebar .side-link .settings-side-icon{display:grid!important;place-items:center!important;overflow:hidden!important;}
+.staff-shell .intelligence-sidebar .side-link .settings-side-icon svg{width:16px!important;height:16px!important;transform:translate(-1px,-1px)!important;overflow:hidden!important;}
