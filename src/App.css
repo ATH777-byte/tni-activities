@@ -4739,3 +4739,21 @@ button:active,.settings-action:active,.notification-item:active {
   .data-skeleton [class*="skeleton"]::after,.skeleton-line::after,
   .skeleton-block::after { animation:none!important; }
 }
+
+
+/* Preserve the parent Liquid Glass panel; only the emblem itself stays frameless. */
+.command-side {
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.055) 52%,rgba(255,255,255,.035))!important;
+  border:1px solid rgba(235,235,235,.15)!important;
+  border-radius:28px!important;
+  -webkit-backdrop-filter:blur(26px) saturate(110%)!important;
+  backdrop-filter:blur(26px) saturate(110%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 16px 44px rgba(0,0,0,.18)!important;
+}
+.command-side .command-seal,
+.command-side .command-seal > .holo-card {
+  background:transparent!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
