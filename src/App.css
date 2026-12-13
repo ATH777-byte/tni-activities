@@ -4210,3 +4210,35 @@ button.side-brand { padding: 0!important; }
 .loading-insignia { width:104px!important;height:104px!important; }
 .command-seal-ring { width:148px!important;height:148px!important; }
 .login-emblem { width:170px!important;height:170px!important; }
+
+
+/* EXACT FIX: the MABES TNI insignia inside the Liquid Glass overview must have no separate frame */
+.command-side .command-seal,
+.command-side .command-seal-ring,
+.command-side .command-seal-ring::before,
+.command-side .command-seal-ring::after,
+.command-side .command-seal-ring img {
+  border: 0 !important;
+  outline: 0 !important;
+  outline-offset: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+}
+.command-side .command-seal-ring {
+  width: 148px !important;
+  height: 148px !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  transform: none !important;
+}
+.command-side .command-seal-ring img {
+  display: block !important;
+  width: 148px !important;
+  height: 148px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+}
