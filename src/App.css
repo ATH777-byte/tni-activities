@@ -5868,3 +5868,134 @@ button:disabled {cursor:not-allowed!important;opacity:.45!important;filter:grays
     transform:none!important;
   }
 }
+
+
+/* FINAL DETAIL AUDIT — predictable motion, touch feedback and state transitions */
+:root {
+  --tni-detail-ease: cubic-bezier(.16,1,.3,1);
+  --tni-detail-duration: 260ms;
+}
+
+/* Keep asynchronous data refreshes from making the whole page replay its entrance. */
+.staff-shell .table-wrap tbody > tr > td {
+  animation: tni-table-cell-enter 360ms var(--tni-detail-ease) both;
+}
+.staff-shell .table-wrap tbody > tr:nth-child(2) > td { animation-delay: 24ms; }
+.staff-shell .table-wrap tbody > tr:nth-child(3) > td { animation-delay: 48ms; }
+.staff-shell .table-wrap tbody > tr:nth-child(4) > td { animation-delay: 72ms; }
+.staff-shell .table-wrap tbody > tr:nth-child(5) > td { animation-delay: 96ms; }
+.staff-shell .table-wrap tbody > tr:nth-child(6) > td { animation-delay: 120ms; }
+.staff-shell .table-wrap tbody > tr:nth-child(7) > td { animation-delay: 144ms; }
+.staff-shell .table-wrap tbody > tr:nth-child(8) > td { animation-delay: 168ms; }
+@keyframes tni-table-cell-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Form feedback should enter cleanly instead of appearing abruptly. */
+.identity-message,
+.identity-verified-panel,
+.admin-success,
+.admin-error,
+.admin-form-grid,
+.filter-panel,
+.table-summary,
+.empty-state {
+  animation: tni-detail-state-enter 380ms var(--tni-detail-ease) both;
+}
+@keyframes tni-detail-state-enter {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.detail-grid .detail-field {
+  animation: tni-detail-state-enter 360ms var(--tni-detail-ease) both;
+}
+.detail-grid .detail-field:nth-child(2) { animation-delay: 24ms; }
+.detail-grid .detail-field:nth-child(3) { animation-delay: 48ms; }
+.detail-grid .detail-field:nth-child(4) { animation-delay: 72ms; }
+.detail-grid .detail-field:nth-child(5) { animation-delay: 96ms; }
+.detail-grid .detail-field:nth-child(6) { animation-delay: 120ms; }
+.detail-grid .detail-field:nth-child(7) { animation-delay: 144ms; }
+
+/* Unified press feedback for every real control, including controls missed by the
+   earlier touch layer (verify, pagination, modal, logout and sidebar buttons). */
+:where(button,a,[role="button"],.click-row,.notification-item,.side-link,
+  .settings-action,.identity-verify-button,.pagination button,.filter-reset,
+  .row-open,.logout-link,.sidebar-toggle,.close-modal,.detail-top > button) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    transform var(--tni-detail-duration) var(--tni-detail-ease),
+    color var(--tni-detail-duration) ease,
+    background-color var(--tni-detail-duration) ease,
+    border-color var(--tni-detail-duration) ease,
+    box-shadow var(--tni-detail-duration) ease,
+    opacity var(--tni-detail-duration) ease,
+    filter var(--tni-detail-duration) ease;
+}
+:where(button,a,[role="button"],.notification-item,.side-link,
+  .settings-action,.identity-verify-button,.pagination button,.filter-reset,
+  .row-open,.logout-link,.sidebar-toggle,.close-modal,.detail-top > button):active:not(:disabled) {
+  transform: scale(.982);
+  filter: brightness(1.12);
+}
+.click-row:active > td {
+  background: rgba(235,240,235,.075) !important;
+}
+:where(button,a,[role="button"],input,select,textarea):focus-visible {
+  outline: 2px solid rgba(235,240,235,.82);
+  outline-offset: 3px;
+}
+:where(input,select,textarea) {
+  transition:
+    border-color var(--tni-detail-duration) ease,
+    background-color var(--tni-detail-duration) ease,
+    box-shadow var(--tni-detail-duration) ease;
+}
+:where(input,select,textarea):focus {
+  border-color: rgba(235,240,235,.58);
+}
+.admin-check input {
+  accent-color: #c5c5c5;
+}
+button:disabled,
+button[aria-disabled="true"] {
+  cursor: not-allowed !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(button,a,[role="button"],.identity-verify-button,.pagination button,
+    .filter-reset,.row-open,.logout-link,.sidebar-toggle):not(:disabled):hover {
+    filter: brightness(1.12);
+  }
+}
+@media (hover: none) {
+  :where(button,a,[role="button"],.identity-verify-button,.pagination button,
+    .filter-reset,.row-open,.logout-link,.sidebar-toggle):active:not(:disabled) {
+    transform: scale(.97);
+    box-shadow: 0 5px 16px rgba(0,0,0,.24);
+  }
+  .staff-shell .table-wrap tbody > tr > td {
+    animation-duration: 260ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .staff-shell .table-wrap tbody > tr > td,
+  .identity-message,.identity-verified-panel,.admin-success,.admin-error,
+  .admin-form-grid,.filter-panel,.table-summary,.empty-state,
+  .detail-grid .detail-field {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  :where(button,a,[role="button"],.click-row,.notification-item,.side-link,
+    .settings-action,.identity-verify-button,.pagination button,.filter-reset,
+    .row-open,.logout-link,.sidebar-toggle,.close-modal,.detail-top > button,
+    input,select,textarea) {
+    transition: none !important;
+  }
+  :where(button,a,[role="button"],.notification-item,.side-link,
+    .settings-action,.identity-verify-button,.pagination button,.filter-reset,
+    .row-open,.logout-link,.sidebar-toggle,.close-modal,.detail-top > button):active {
+    transform: none !important;
+  }
+}
