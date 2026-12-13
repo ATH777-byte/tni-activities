@@ -4460,3 +4460,89 @@ button.side-brand { padding: 0!important; }
   .command-side .holo-card .holo-foil{opacity:.18}
   .command-side .holo-card .holo-edge{opacity:.35}
 }
+
+
+/* GLOBAL MABES TNI HOLO EFFECT — applied to every insignia, without a card frame */
+.holo-card{
+  position:relative;
+  display:block;
+  flex:0 0 auto;
+  width:var(--holo-width,148px);
+  height:var(--holo-height,148px);
+  margin:0;
+  padding:0;
+  overflow:visible;
+  isolation:isolate;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:perspective(900px) rotateX(var(--holo-rx,0deg)) rotateY(var(--holo-ry,0deg)) scale(1);
+  transform-style:preserve-3d;
+  transition:transform .42s cubic-bezier(.2,.8,.2,1),filter .35s ease;
+  touch-action:pan-y;
+}
+.holo-card img{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:contain;
+  user-select:none;
+  pointer-events:none;
+  transform:translateZ(12px);
+  filter:drop-shadow(0 5px 9px rgba(0,0,0,.22));
+}
+.holo-card .holo-foil,
+.holo-card .holo-glare{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  pointer-events:none;
+  background-repeat:no-repeat;
+  -webkit-mask-image:var(--holo-mask);
+  mask-image:var(--holo-mask);
+  -webkit-mask-size:100% 100%;
+  mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;
+  mask-repeat:no-repeat;
+  -webkit-mask-position:center;
+  mask-position:center;
+}
+.holo-card .holo-foil{
+  opacity:0;
+  mix-blend-mode:screen;
+  background:
+    radial-gradient(circle at var(--holo-x,50%) var(--holo-y,50%),rgba(255,255,255,.48),transparent 34%),
+    linear-gradient(125deg,transparent 20%,rgba(225,230,236,.32) 42%,rgba(255,255,255,.08) 53%,transparent 72%);
+  transition:opacity .35s ease;
+}
+.holo-card .holo-glare{
+  z-index:3;
+  opacity:0;
+  background:linear-gradient(118deg,transparent 27%,rgba(255,255,255,.46) 48%,rgba(255,255,255,.08) 55%,transparent 72%);
+  background-size:220% 220%;
+  background-position:var(--holo-x,50%) var(--holo-y,50%);
+  mix-blend-mode:screen;
+  transition:opacity .35s ease,background-position .12s ease;
+}
+.holo-card.is-hovered{
+  transform:perspective(900px) rotateX(var(--holo-rx,0deg)) rotateY(var(--holo-ry,0deg)) scale(1.04);
+}
+.holo-card.is-hovered .holo-foil{opacity:var(--holo-intensity,.85)}
+.holo-card.is-hovered .holo-glare{opacity:.5}
+.holo-card.holo-idle:not(.is-hovered){animation:holoFloat 5s ease-in-out infinite}
+.holo-card.holo-shadow img{filter:drop-shadow(0 7px 12px rgba(0,0,0,.3))}
+@keyframes holoFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@media(prefers-reduced-motion:reduce){
+  .holo-card,.holo-card *{animation:none!important;transition:none!important}
+  .holo-card{transform:none!important}
+}
+@media(pointer:coarse){
+  .holo-card .holo-foil{opacity:.16}
+  .holo-card .holo-glare{opacity:.12}
+}
