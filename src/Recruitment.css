@@ -140,3 +140,42 @@
  .candidate-footer{align-items:stretch;flex-direction:column}
  .candidate-footer button{width:100%}
 }
+
+
+/* RECRUITMENT — match the shared transparent glass dashboard */
+.recruit-public,.recruit-staff{position:relative;isolation:isolate}
+.recruit-hero{position:relative}
+.recruit-opening-list,.recruit-form-panel,.recruit-admin-panel{
+  background:linear-gradient(145deg,rgba(36,39,46,.62),rgba(14,16,21,.52));
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 20px 58px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.1);
+  backdrop-filter:blur(28px) saturate(160%);
+  -webkit-backdrop-filter:blur(28px) saturate(160%);
+}
+.recruit-opening-card,.recruit-candidate,.recruit-managed-item{
+  background:rgba(10,12,16,.34);
+  border-color:rgba(255,255,255,.13);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),background .32s,border-color .32s,box-shadow .32s;
+}
+.recruit-opening-card:hover,.recruit-opening-card.active{
+  background:rgba(214,40,61,.11);
+  border-color:rgba(214,40,61,.46);
+  box-shadow:0 12px 32px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.07);
+}
+.recruit-form-panel{position:relative;top:auto}
+.recruit-form input,.recruit-form textarea,.recruit-form select,.recruit-create-form input,.recruit-create-form textarea,.recruit-create-form select,.candidate-review-grid input,.candidate-review-grid select,.candidate-note textarea,.recruit-filter select,.recruit-search{
+  background:rgba(7,9,13,.48);
+  border:1px solid rgba(255,255,255,.14);
+  color:#f1f2f4;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.recruit-alert,.recruit-empty,.recruit-selected-opening{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+@media(prefers-reduced-motion:no-preference){
+ .recruit-opening-card:hover,.recruit-managed-item:hover{transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .recruit-opening-card,.recruit-candidate,.recruit-managed-item{transition:none!important}
+}
