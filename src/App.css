@@ -4051,14 +4051,11 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
 }
 
 
-/* PUBLIC HOME REFINEMENT — MORE BREATHING ROOM + UNIFORM BACKDROP */
+/* PUBLIC HOME REFINEMENT — MORE BREATHING ROOM + SOLID BLACK BACKDROP */
 .command-home{
-  background-color:#111!important;
-  background-image:
-    radial-gradient(circle,rgba(255,255,255,.045) 1px,transparent 1.5px),
-    linear-gradient(145deg,#111 0%,#151515 48%,#111 100%)!important;
-  background-size:46px 46px,100% 100%!important;
-  background-position:0 0,0 0!important;
+  background:#000!important;
+  background-color:#000!important;
+  background-image:none!important;
 }
 .command-home::before,
 .command-home::after{
