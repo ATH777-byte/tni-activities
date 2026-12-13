@@ -4380,3 +4380,83 @@ button.side-brand { padding: 0!important; }
 @media(prefers-reduced-motion:reduce){
   .staff-shell .intelligence-content .route-transition{filter:none!important}
 }
+
+
+/* HOLOGRAPHIC EMBLEM — monochrome foil tilt inspired by the supplied HoloCard example */
+.command-side .command-seal{perspective:900px}
+.command-side .holo-card{
+  position:relative;
+  display:block;
+  width:min(var(--holo-width,148px),100%);
+  aspect-ratio:1;
+  margin:0 auto;
+  overflow:hidden;
+  isolation:isolate;
+  border-radius:var(--holo-radius,14px);
+  transform:perspective(900px) rotateX(var(--holo-rx,0deg)) rotateY(var(--holo-ry,0deg)) scale(1);
+  transform-style:preserve-3d;
+  transition:transform .42s cubic-bezier(.2,.8,.2,1),filter .35s ease;
+  filter:drop-shadow(0 12px 20px rgba(0,0,0,.3));
+  touch-action:pan-y;
+}
+.command-side .holo-card img{
+  position:relative;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  user-select:none;
+  pointer-events:none;
+  transform:translateZ(18px);
+}
+.command-side .holo-card .holo-foil,
+.command-side .holo-card .holo-glare,
+.command-side .holo-card .holo-edge{
+  position:absolute;
+  inset:0;
+  z-index:2;
+  border-radius:inherit;
+  pointer-events:none;
+}
+.command-side .holo-card .holo-foil{
+  opacity:0;
+  mix-blend-mode:screen;
+  background:
+    radial-gradient(circle at var(--holo-x,50%) var(--holo-y,50%),rgba(255,255,255,.42),transparent 34%),
+    linear-gradient(125deg,transparent 20%,rgba(225,230,236,.2) 42%,rgba(255,255,255,.06) 53%,transparent 72%);
+  transition:opacity .35s ease;
+}
+.command-side .holo-card .holo-glare{
+  z-index:3;
+  opacity:0;
+  background:linear-gradient(118deg,transparent 27%,rgba(255,255,255,.32) 48%,rgba(255,255,255,.06) 55%,transparent 72%);
+  background-size:220% 220%;
+  background-position:var(--holo-x,50%) var(--holo-y,50%);
+  mix-blend-mode:screen;
+  transition:opacity .35s ease,background-position .12s ease;
+}
+.command-side .holo-card .holo-edge{
+  z-index:4;
+  border:1px solid rgba(235,239,244,.48);
+  box-shadow:inset 0 0 15px rgba(230,235,242,.12),0 0 13px rgba(225,230,236,.18);
+  opacity:0;
+  transition:opacity .35s ease;
+}
+.command-side .holo-card.is-hovered{
+  transform:perspective(900px) rotateX(var(--holo-rx,0deg)) rotateY(var(--holo-ry,0deg)) scale(1.04);
+}
+.command-side .holo-card.is-hovered .holo-foil{opacity:.85}
+.command-side .holo-card.is-hovered .holo-glare{opacity:.5}
+.command-side .holo-card.is-hovered .holo-edge{opacity:.8}
+.command-side .holo-card.holo-idle:not(.is-hovered){animation:holoFloat 5s ease-in-out infinite}
+.command-side .holo-card.holo-shadow{filter:drop-shadow(0 14px 24px rgba(0,0,0,.36))}
+@keyframes holoFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@media(prefers-reduced-motion:reduce){
+  .command-side .holo-card,.command-side .holo-card *{animation:none!important;transition:none!important}
+  .command-side .holo-card{transform:none!important}
+}
+@media(pointer:coarse){
+  .command-side .holo-card .holo-foil{opacity:.18}
+  .command-side .holo-card .holo-edge{opacity:.35}
+}
