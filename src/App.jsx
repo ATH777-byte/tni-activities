@@ -215,32 +215,33 @@ function App() {
 }
 
 function PublicHome({ onStart }) {
-  return <main className="institution-home">
-    <section className="institution-hero">
-      <div className="institution-hero-copy">
-        <span className="institution-eyebrow">TNI / SISTEM AKTIVITAS HARIAN</span>
-        <h1>Pencatatan aktivitas<br/><span>personel TNI.</span></h1>
-        <p>Platform terpusat untuk menyampaikan, memantau, dan meninjau laporan aktivitas harian personel secara tertib.</p>
-        <button className="institution-primary" onClick={onStart}>Buat laporan <b>→</b></button>
-        <div className="institution-caption">PELAPORAN TERBUKA UNTUK PERSONEL TNI</div>
+  return <main className="command-home">
+    <div className="command-breadcrumb"><span>PERSONNEL SYSTEM</span><b>/</b><span>DAILY OPERATIONS</span><b>/</b><strong>REPORTING PORTAL</strong></div>
+    <section className="command-hero">
+      <div className="command-hero-main">
+        <div className="command-index"><span>01</span><i></i><small>REPORTING DIVISION</small></div>
+        <div className="command-title-wrap"><span className="command-overline">TNI DAILY ACTIVITIES / OFFICIAL PORTAL</span><h1>DISCIPLINE<br/><em>IN EVERY</em><br/>ACTIVITY.</h1><p>Sistem pencatatan aktivitas harian personel TNI. Sampaikan laporan kegiatan secara tertib untuk ditinjau oleh Staff dan Admin.</p>
+          <button className="command-cta" onClick={onStart}><span>BUAT LAPORAN AKTIVITAS</span><b>↗</b></button>
+        </div>
+        <div className="command-hero-foot"><span>01 — IDENTITAS PERSONEL</span><span>02 — RINCIAN KEGIATAN</span><span>03 — KIRIM LAPORAN</span></div>
       </div>
-      <aside className="institution-summary">
-        <div className="institution-summary-head"><span>INFORMASI SISTEM</span><b>01</b></div>
-        <div className="institution-summary-main"><span className="institution-summary-mark">TNI</span><div><strong>Daily Activities</strong><small>Sistem pelaporan aktivitas personel</small></div></div>
-        <div className="institution-summary-row"><span>AKSES PELAPORAN</span><b>TERBUKA</b></div>
-        <div className="institution-summary-row"><span>PEMERIKSAAN</span><b>STAFF / ADMIN</b></div>
-        <div className="institution-summary-row"><span>MATRA</span><b>AD · AL · AU</b></div>
+      <aside className="command-side">
+        <div className="command-side-head"><span>SYSTEM OVERVIEW</span><b>SYS / 001</b></div>
+        <div className="command-seal"><div className="command-seal-ring"><span>TNI</span><small>DAILY<br/>ACTIVITIES</small></div></div>
+        <div className="command-side-title">PERSONNEL<br/>ACTIVITY RECORD</div>
+        <div className="command-side-desc">Satu sistem untuk pelaporan aktivitas personel dari tiga matra.</div>
+        <div className="command-metrics"><div><small>MATRA</small><strong>AD / AL / AU</strong></div><div><small>REPORT ACCESS</small><strong>OPEN</strong></div><div><small>REVIEW UNIT</small><strong>STAFF / ADMIN</strong></div></div>
       </aside>
     </section>
-    <section className="institution-guide">
-      <div className="institution-guide-heading"><span>PANDUAN SINGKAT</span><h2>Alur pelaporan</h2><p>Ikuti tiga langkah sederhana untuk mengirimkan aktivitas harian.</p></div>
-      <div className="institution-guide-grid">
-        <article><small>01</small><h3>Lengkapi data</h3><p>Masukkan identitas personel, pangkat, jabatan, dan matra.</p></article>
-        <article><small>02</small><h3>Tulis aktivitas</h3><p>Catat kegiatan yang dilaksanakan beserta tanggal dan keterangannya.</p></article>
-        <article><small>03</small><h3>Kirim laporan</h3><p>Laporan diteruskan ke Staff atau Admin untuk ditinjau.</p></article>
+    <section className="command-protocol">
+      <div className="command-protocol-heading"><span>REPORTING PROCEDURE</span><h2>PROSEDUR PELAPORAN</h2><p>Pastikan informasi yang disampaikan lengkap dan sesuai kegiatan.</p></div>
+      <div className="command-protocol-list">
+        <article><span>01</span><div><h3>IDENTITAS</h3><p>Isi nama Discord, Roblox, pangkat, jabatan, dan matra.</p></div><b>→</b></article>
+        <article><span>02</span><div><h3>AKTIVITAS</h3><p>Tentukan tanggal, kategori, dan uraian kegiatan.</p></div><b>→</b></article>
+        <article><span>03</span><div><h3>VERIFIKASI</h3><p>Kirim laporan untuk diperiksa oleh Staff atau Admin.</p></div><b>→</b></article>
       </div>
     </section>
-    <section className="institution-bottom"><div><span>BUTUH MELAPORKAN KEGIATAN?</span><strong>Mulai dari formulir aktivitas harian.</strong></div><button onClick={onStart}>Isi formulir <b>→</b></button></section>
+    <div className="command-bottom"><span>TNI / DAILY ACTIVITIES</span><span>TERTIB · TERUKUR · TERDOKUMENTASI</span><button onClick={onStart}>MULAI PELAPORAN <b>↗</b></button></div>
   </main>
 }
 
