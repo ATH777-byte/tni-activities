@@ -184,7 +184,7 @@ function App() {
       <footer className="public-footer"><strong>TNI / DAILY ACTIVITIES</strong><span>2026 / SISTEM PENCATATAN AKTIVITAS HARIAN</span></footer>
     </> : <div className="staff-shell">
       <aside className="sidebar intelligence-sidebar"><div className="sidebar-classification">OPERATIONS CENTER <span>ONLINE</span></div>
-        <button className="side-brand" onClick={() => setPage('dashboard')}><span className="brand-mark">TNI</span><span><b>TNI</b><small>ACTIVITY CENTER</small></span></button>
+        <button className="side-brand" onClick={() => setPage('dashboard')}><span className="brand-mark"><img src="https://cdn.discordapp.com/attachments/1580014518820536340/1580019219305857254/Insignia_of_the_Indonesian_National_Armed_Forces.svg.png?ex=6b1f3911&is=6b1de791&hm=b8a73c002d45694c86bf0e9bb8cef3d5ef3eff7d7c20c371fcfb2418ed1fc86f&" alt="Lambang TNI" /></span><span><b>TNI</b><small>ACTIVITY CENTER</small></span></button>
         <div className="side-caption">WORKSPACE</div>
         <SideLink icon="DB" label="Dashboard" active={page === 'dashboard'} onClick={() => setPage('dashboard')} />
         <SideLink icon="AG" label="Anggota" active={page === 'members'} onClick={() => setPage('members')} />
@@ -227,7 +227,7 @@ function PublicHome({ onStart }) {
       </div>
       <aside className="command-side">
         <div className="command-side-head"><span>SYSTEM OVERVIEW</span><b>SYS / 001</b></div>
-        <div className="command-seal"><div className="command-seal-ring"><span>TNI</span><small>DAILY<br/>ACTIVITIES</small></div></div>
+        <div className="command-seal"><div className="command-seal-ring"><img src="https://cdn.discordapp.com/attachments/1580014518820536340/1580019219305857254/Insignia_of_the_Indonesian_National_Armed_Forces.svg.png?ex=6b1f3911&is=6b1de791&hm=b8a73c002d45694c86bf0e9bb8cef3d5ef3eff7d7c20c371fcfb2418ed1fc86f&" alt="Lambang TNI" /></div></div>
         <div className="command-side-title">PERSONNEL<br/>ACTIVITY RECORD</div>
         <div className="command-side-desc">Satu sistem untuk pelaporan aktivitas personel dari tiga matra.</div>
         <div className="command-metrics"><div><small>MATRA</small><strong>AD / AL / AU</strong></div><div><small>REPORT ACCESS</small><strong>OPEN</strong></div><div><small>REVIEW UNIT</small><strong>STAFF / ADMIN</strong></div></div>
