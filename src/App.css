@@ -3861,3 +3861,75 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
 @media(max-width:720px){
   .command-home{width:calc(100% - 32px)!important}
 }
+
+
+/* FINAL FIX: every TNI insignia is image-only, with no surrounding frame. */
+.brand-mark,
+.staff-shell .intelligence-sidebar .side-brand .brand-mark,
+.staff-shell .intelligence-sidebar .brand-mark,
+.intelligence-nav .brand-mark,
+.settings-avatar,
+.login-emblem,
+.loading-insignia,
+.command-seal-ring{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+.brand-mark img,
+.settings-avatar img,
+.login-emblem img,
+.loading-insignia img,
+.command-seal-ring img,
+.intelligence-sidebar .side-brand .brand-mark img{
+  display:block!important;
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+  object-fit:contain!important;
+}
+.settings-avatar{
+  width:76px!important;height:76px!important;min-width:76px!important;
+  padding:0!important;margin:0 0 20px!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+}
+.settings-avatar img{width:76px!important;height:76px!important;max-width:100%!important}
+.staff-shell .intelligence-sidebar .side-brand .brand-mark{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.staff-shell.sidebar-collapsed .intelligence-sidebar .sidebar-classification{
+  min-height:32px!important;
+  height:32px!important;
+  padding:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.staff-shell.sidebar-collapsed .intelligence-sidebar .classification-status{
+  min-height:23px!important;
+  height:23px!important;
+  line-height:21px!important;
+  padding:0 9px!important;
+  margin:0!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  vertical-align:middle!important;
+  transform:translateY(1px)!important;
+}
+.staff-shell.sidebar-collapsed .intelligence-sidebar .classification-status::before{
+  display:block!important;
+  align-self:center!important;
+  margin:0!important;
+  transform:none!important;
+}
