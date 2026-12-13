@@ -52,6 +52,32 @@ function App() {
     if (session?.access_token) localStorage.setItem('tni_staff_session', JSON.stringify(session))
     else localStorage.removeItem('tni_staff_session')
   }, [session])
+
+  // Refresh persisted sessions on startup so app_metadata role claims stay current.
+  useEffect(() => {
+    if (!session?.refresh_token) return
+    let cancelled = false
+    async function refreshPersistedSession() {
+      try {
+        const refreshed = await api('/auth/v1/token?grant_type=refresh_token', {
+          method: 'POST',
+          body: { refresh_token: session.refresh_token },
+        })
+        if (!cancelled) setSession(refreshed)
+      } catch {
+        if (!cancelled) {
+          setSession(null)
+          setReports([])
+          setPage('home')
+          setNotice('Sesi berakhir. Silakan masuk kembali ke Panel Staff.')
+        }
+      }
+    }
+    refreshPersistedSession()
+    return () => { cancelled = true }
+    // Run once for the session restored from local storage at application startup.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const lenis = new Lenis({
