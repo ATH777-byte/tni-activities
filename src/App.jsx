@@ -179,8 +179,7 @@ function App() {
             onClick={(e) => e.stopPropagation()}
             onSubmit={(e) => {
               e.preventDefault()
-              setShowLogin(false)
-              goTo('staff')
+              alert('Autentikasi Staff belum diaktifkan. Panel hanya dapat dibuka setelah sistem login dan hak akses terhubung.')
             }}
           >
             <button type="button" className="close-modal" onClick={() => setShowLogin(false)}>×</button>
