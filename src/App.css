@@ -3801,3 +3801,63 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
   .staff-shell.sidebar-collapsed .intelligence-sidebar .side-link{display:none!important}
   .staff-shell.sidebar-collapsed .intelligence-sidebar .sidebar-toggle{display:flex!important}
 }
+
+
+/* TNI logo and layout refinements */
+.settings-avatar{
+  width:76px!important;height:76px!important;min-width:76px!important;
+  margin:0 0 20px!important;padding:0!important;
+  display:grid!important;place-items:center!important;
+  border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.settings-avatar img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;
+}
+.brand .brand-mark,.side-brand .brand-mark{
+  width:48px!important;height:48px!important;flex:0 0 48px!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  outline:0!important;background:transparent!important;box-shadow:none!important;
+}
+.brand .brand-mark img,.side-brand .brand-mark img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;
+}
+.staff-shell .intelligence-sidebar .side-brand .brand-mark{
+  width:48px!important;height:48px!important;flex:0 0 48px!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.staff-shell.sidebar-collapsed .intelligence-sidebar .side-brand .brand-mark{
+  width:43px!important;height:43px!important;flex-basis:43px!important;
+}
+.command-seal-ring{
+  width:148px!important;height:148px!important;
+  padding:0!important;border:0!important;outline:0!important;
+  border-radius:0!important;transform:none!important;
+  background:transparent!important;box-shadow:none!important;
+  display:grid!important;place-items:center!important;
+}
+.command-seal-ring img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;transform:none!important;
+}
+.command-home{
+  width:calc(100% - 64px)!important;
+  max-width:1480px!important;
+  margin-left:auto!important;margin-right:auto!important;
+}
+.staff-shell .intelligence-sidebar .classification-status{
+  min-height:23px!important;padding:0 9px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  border:1px solid #444!important;border-radius:5px!important;
+  background:#252525!important;color:#e2e2e2!important;
+}
+.staff-shell .intelligence-sidebar .classification-status::before{
+  background:#c9c9c9!important;
+  box-shadow:0 0 0 2px #3b3b3b!important;
+}
+@media(max-width:720px){
+  .command-home{width:calc(100% - 32px)!important}
+}
