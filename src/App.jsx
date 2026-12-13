@@ -182,7 +182,7 @@ function App() {
     {showIntro && <section className="military-loading-screen" aria-label="TNI Daily Activities loading screen">
       <div className="loading-grid"></div><div className="loading-topline"><span>TNI / DAILY ACTIVITIES</span><span>SYSTEM INITIALIZATION / 01</span></div>
       <div className="loading-center">
-        <div className="loading-insignia"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang Tentara Nasional Indonesia" /></div>
+        <div className="loading-insignia"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={104} height={104} radius={0} tiltMax={14} idle shadow /></div>
         <div className="loading-kicker">PERSONNEL ACTIVITY MANAGEMENT SYSTEM</div>
         <h1>DAILY<br/><span>ACTIVITIES</span></h1>
         <p>PORTAL PENCATATAN AKTIVITAS PERSONEL</p>
@@ -196,7 +196,7 @@ function App() {
     {!session || !['dashboard', 'members', 'activities', 'notifications', 'settings'].includes(page) ? <>
       <div className="top-strip intelligence-strip"><span>INTELLIGENCE OPERATIONS / TNI DAILY ACTIVITIES</span><span><i className="signal-dot" /> SECURE PERSONNEL REPORTING NETWORK <b>SYS.01</b></span></div>
       <header className="public-nav intelligence-nav">
-        <button className="brand" onClick={() => setPage('home')}><span className="brand-mark"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang TNI" /></span><span><strong>TNI</strong><small>DAILY ACTIVITIES</small></span></button>
+        <button className="brand" onClick={() => setPage('home')}><span className="brand-mark"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={44} height={44} radius={0} tiltMax={14} idle shadow /></span><span><strong>TNI</strong><small>DAILY ACTIVITIES</small></span></button>
         <nav><button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>BERANDA</button><button className={page === 'daily' ? 'active' : ''} onClick={() => setPage('daily')}>DAILY ACTIVITIES</button><button className="nav-login" onClick={() => openStaff('dashboard')}>LOGIN STAFF </button></nav>
       </header>
       <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 22, filter: 'blur(7px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
@@ -252,7 +252,7 @@ function PublicHome({ onStart }) {
       </div>
       <aside className="command-side">
         <div className="command-side-head"><span>SYSTEM OVERVIEW</span><b>SYS / 001</b></div>
-        <div className="command-seal"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" preset="bursts" card="mabes-tni" foilColor="#d7dbe0" intensity={0.85} scale={1} edgeSparkle={0.8} frame={4} glare={0.5} tiltMax={14} hoverScale={1.04} radius={14} width={148} idle shadow /></div>
+        <div className="command-seal"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={148} height={148} radius={0} intensity={0.85} tiltMax={14} hoverScale={1.04} idle shadow /></div>
         <div className="command-side-title">PERSONNEL<br/>ACTIVITY RECORD</div>
         <div className="command-side-desc">Satu sistem untuk pelaporan aktivitas personel dari tiga matra.</div>
         <div className="command-metrics"><div><small>MATRA</small><strong>AD / AL / AU</strong></div><div><small>REPORT ACCESS</small><strong>OPEN</strong></div><div><small>REVIEW UNIT</small><strong>STAFF / ADMIN</strong></div></div>
@@ -271,7 +271,7 @@ function PublicHome({ onStart }) {
 }
 
 
-function HoloCard({ image, alt, intensity = 0.85, tiltMax = 14, hoverScale = 1.04, radius = 14, width = 148, idle = true, shadow = true }) {
+function HoloCard({ image, alt, intensity = 0.85, tiltMax = 14, hoverScale = 1.04, width = 148, height = width, idle = true, shadow = true }) {
   function handlePointerMove(event) {
     const element = event.currentTarget
     const rect = element.getBoundingClientRect()
@@ -292,14 +292,12 @@ function HoloCard({ image, alt, intensity = 0.85, tiltMax = 14, hoverScale = 1.0
     element.style.setProperty('--holo-y', '50%')
     element.classList.remove('is-hovered')
   }
-  return <div className={`holo-card${idle ? ' holo-idle' : ''}${shadow ? ' holo-shadow' : ''}`} style={{ '--holo-width': `${width}px`, '--holo-radius': `${radius}px` }} onPointerMove={handlePointerMove} onPointerLeave={resetPointer}>
+  return <div className={`holo-card${idle ? ' holo-idle' : ''}${shadow ? ' holo-shadow' : ''}`} style={{ '--holo-width': `${width}px`, '--holo-height': `${height}px`, '--holo-mask': `url("${image}")` }} onPointerMove={handlePointerMove} onPointerLeave={resetPointer}>
     <img src={image} alt={alt} draggable="false" />
     <span className="holo-foil" aria-hidden="true" />
     <span className="holo-glare" aria-hidden="true" />
-    <span className="holo-edge" aria-hidden="true" />
   </div>
 }
-
 function DailyForm({ onSuccess }) {
   const [form, setForm] = useState({ discord_name: '', roblox_name: '', rank: '', position: '', branch: '', activity_date: today(), category: '', description: '' })
   const [busy, setBusy] = useState(false); const [error, setError] = useState('')
@@ -438,7 +436,7 @@ function NotificationItem({ report, onClick }) {
 }
 
 function Settings({ staffName, role, email, onRefresh, onLogout }) {
-  return <><PageTitle eyebrow="PREFERENSI / AKUN" title="Pengaturan" description="Informasi akun dan sesi Panel Staff." /><div className="settings-grid"><motion.section className="panel-card settings-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} whileHover={{ y: -2 }} transition={{ duration: 0.38, ease: "easeOut" }}><div className="settings-avatar"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang Mabes TNI" /></div><div className="eyebrow">AKUN AKTIF</div><h2>{staffName}</h2><p>{email}</p><span className="role-tag">{role==='admin'?'ADMINISTRATOR':'STAFF'}</span><div className="settings-divider" /><div className="settings-info"><span>Hak akses</span><b>{role==='admin'?'Administrator':'Staff'}</b></div><div className="settings-info"><span>Status sesi</span><b className="active-text">Aktif</b></div></motion.section><motion.section className="panel-card settings-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} whileHover={{ y: -2 }} transition={{ delay: 0.1, duration: 0.38, ease: "easeOut" }}><div className="eyebrow">PREFERENSI SISTEM</div><h3>Pengelolaan panel</h3><p>Gunakan tindakan berikut untuk memperbarui data dan mengakhiri sesi dengan aman.</p><button className="settings-action" onClick={onRefresh}><span>SYNC</span><span><b>Sinkronkan data laporan</b><small>Ambil data terbaru dari database</small></span></button><button className="settings-action" onClick={onLogout}><span className="settings-action-icon">OUT</span><span><b>Keluar dari akun</b><small>Akhiri sesi Panel Staff saat ini</small></span></button></motion.section></div></>
+  return <><PageTitle eyebrow="PREFERENSI / AKUN" title="Pengaturan" description="Informasi akun dan sesi Panel Staff." /><div className="settings-grid"><motion.section className="panel-card settings-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} whileHover={{ y: -2 }} transition={{ duration: 0.38, ease: "easeOut" }}><div className="settings-avatar"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={76} height={76} radius={0} tiltMax={14} idle shadow /></div><div className="eyebrow">AKUN AKTIF</div><h2>{staffName}</h2><p>{email}</p><span className="role-tag">{role==='admin'?'ADMINISTRATOR':'STAFF'}</span><div className="settings-divider" /><div className="settings-info"><span>Hak akses</span><b>{role==='admin'?'Administrator':'Staff'}</b></div><div className="settings-info"><span>Status sesi</span><b className="active-text">Aktif</b></div></motion.section><motion.section className="panel-card settings-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} whileHover={{ y: -2 }} transition={{ delay: 0.1, duration: 0.38, ease: "easeOut" }}><div className="eyebrow">PREFERENSI SISTEM</div><h3>Pengelolaan panel</h3><p>Gunakan tindakan berikut untuk memperbarui data dan mengakhiri sesi dengan aman.</p><button className="settings-action" onClick={onRefresh}><span>SYNC</span><span><b>Sinkronkan data laporan</b><small>Ambil data terbaru dari database</small></span></button><button className="settings-action" onClick={onLogout}><span className="settings-action-icon">OUT</span><span><b>Keluar dari akun</b><small>Akhiri sesi Panel Staff saat ini</small></span></button></motion.section></div></>
 }
 
 function ReportDetail({ report, role, onClose, onUpdate, onDelete }) {
@@ -451,7 +449,7 @@ function EmptyState({title,text}) { return <div className="empty-state"><b>{titl
 function LoginModal({ onClose, onLogin }) {
   const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [busy,setBusy]=useState(false); const [error,setError]=useState('')
   async function submit(e) { e.preventDefault(); setBusy(true); setError(''); try { await onLogin(email,password) } catch(err) { setError(err.message) } finally { setBusy(false) } }
-  return <div className="modal-backdrop" onMouseDown={onClose}><form className="login-modal intelligence-login" onSubmit={submit} onMouseDown={e=>e.stopPropagation()}><div className="login-intel-visual"><span className="login-classification">TNI / INTELLIGENCE OPERATIONS</span><div className="login-emblem"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang TNI" /></div><b>PERSONNEL<br/>ACTIVITY SYSTEM</b><small>AUTHORIZED ACCESS ONLY / SYS.01</small></div><div className="login-access-panel"><button type="button" className="close-modal" onClick={onClose}>TUTUP</button><div className="eyebrow">RESTRICTED ACCESS / STAFF</div><h2>Masuk ke panel.</h2><p>Gunakan akun resmi Staff atau Administrator.</p><label>EMAIL<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email akun" /></label><label>KATA SANDI<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Kata sandi" /></label>{error&&<p className="form-error">{error}</p>}<button className="primary-button" disabled={busy}>{busy?'MEMERIKSA...':'MASUK KE PANEL'}</button></div></form></div>
+  return <div className="modal-backdrop" onMouseDown={onClose}><form className="login-modal intelligence-login" onSubmit={submit} onMouseDown={e=>e.stopPropagation()}><div className="login-intel-visual"><span className="login-classification">TNI / INTELLIGENCE OPERATIONS</span><div className="login-emblem"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={170} height={170} radius={0} tiltMax={14} idle shadow /></div><b>PERSONNEL<br/>ACTIVITY SYSTEM</b><small>AUTHORIZED ACCESS ONLY / SYS.01</small></div><div className="login-access-panel"><button type="button" className="close-modal" onClick={onClose}>TUTUP</button><div className="eyebrow">RESTRICTED ACCESS / STAFF</div><h2>Masuk ke panel.</h2><p>Gunakan akun resmi Staff atau Administrator.</p><label>EMAIL<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email akun" /></label><label>KATA SANDI<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Kata sandi" /></label>{error&&<p className="form-error">{error}</p>}<button className="primary-button" disabled={busy}>{busy?'MEMERIKSA...':'MASUK KE PANEL'}</button></div></form></div>
 }
 
 export default App
