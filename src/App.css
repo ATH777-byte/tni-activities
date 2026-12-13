@@ -4051,10 +4051,10 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
 }
 
 
-/* PUBLIC HOME REFINEMENT — MORE BREATHING ROOM + SOLID BLACK BACKDROP */
+/* PUBLIC HOME REFINEMENT — GREY BACKDROP BEHIND THE MAIN UI */
 .command-home{
-  background:#000!important;
-  background-color:#000!important;
+  background:#454545!important;
+  background-color:#454545!important;
   background-image:none!important;
 }
 .command-home::before,
@@ -6214,24 +6214,21 @@ html body .staff-shell .intelligence-content .personnel-options-card .admin-erro
 }
 
 
-/* PUBLIC HOMEPAGE — THE AREA BEHIND THE MAIN UI MUST BE GREY */
-html,
-body,
-#root,
-html body #root > .portal {
+/* PUBLIC HOMEPAGE — GREY BACKDROP ON BOTH PAGE AND CONTENT AREA */
+body:has(main.command-home),
+body:has(main.command-home) #root,
+body:has(main.command-home) #root > .portal,
+body:has(main.command-home) #root > .portal .route-transition,
+body:has(main.command-home) #root > .portal .route-transition > main.command-home {
   background: #454545 !important;
   background-color: #454545 !important;
+  background-image: none !important;
 }
-html body #root > .portal .route-transition > main.command-home {
+body:has(main.command-home) #root > .portal {
   min-height: 100vh !important;
-  background: #454545 !important;
-  background-color: #454545 !important;
-  background-image: none !important;
-  box-shadow: none !important;
 }
-html body #root > .portal .route-transition > main.command-home::before,
-html body #root > .portal .route-transition > main.command-home::after {
-  background: transparent !important;
-  background-image: none !important;
-  opacity: 0 !important;
+body:has(main.command-home) main.command-home::before,
+body:has(main.command-home) main.command-home::after {
+  content: none !important;
+  display: none !important;
 }
