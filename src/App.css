@@ -4051,11 +4051,16 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
 }
 
 
-/* PUBLIC HOME — MATCH THE ACTIVITY FORM PAGE BACKGROUND */
+/* PUBLIC HOME REFINEMENT — MORE BREATHING ROOM + SOLID BLACK BACKDROP */
 .command-home{
-  background:var(--fc-paper)!important;
+  background:#000!important;
+  background-color:#000!important;
   background-image:none!important;
-  background-color:var(--fc-paper)!important;
+}
+.command-home::before,
+.command-home::after{
+  content:none!important;
+  display:none!important;
 }
 .command-hero-main,
 .command-side{
@@ -6188,41 +6193,7 @@ html body .staff-shell .intelligence-content .personnel-options-card .admin-erro
 }
 
 
-/* PUBLIC HOME — REMOVE SOLID BLACK PANEL BACKGROUNDS */
-.command-home .command-hero-main,
-.command-home .command-side,
-.command-home .command-protocol,
-.command-home .command-protocol-list article,
-.command-home .command-bottom {
-  background: transparent !important;
-  background-image: none !important;
-  box-shadow: none !important;
-}
-.command-home .command-hero-main,
-.command-home .command-side,
-.command-home .command-protocol-list article {
-  border-color: #454545 !important;
-}
-.command-home .command-side {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
 
 
-/* PUBLIC HOMEPAGE — USE THE SAME PAPER BACKGROUND AS THE ACTIVITY FORM */
-body:has(main.command-home) {
-  background:var(--fc-paper)!important;
-  background-color:var(--fc-paper)!important;
-}
-body:has(main.command-home) #root,
-body:has(main.command-home) #root > .portal .route-transition {
-  background:transparent!important;
-  background-color:transparent!important;
-  background-image:none!important;
-}
-body:has(main.command-home) #root > .portal {
-  min-height:100vh!important;
-  background:var(--fc-paper)!important;
-  background-color:var(--fc-paper)!important;
-  background-image:none!important;
-}
+
+
