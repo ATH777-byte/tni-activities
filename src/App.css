@@ -6049,3 +6049,13 @@ button[aria-disabled="true"] {
 .staff-shell .intelligence-content .status-badge i {
   background: #bbb !important;
 }
+
+
+/* Verified personnel fields inside the activity form */
+.identity-verified-item input {
+  width:100%;min-width:0;padding:0;border:0;outline:0;
+  background:transparent;color:#eee;font:600 12px/1.45 'DM Sans',sans-serif;
+  overflow:hidden;text-overflow:ellipsis;cursor:default;
+  box-shadow:none;
+}
+.identity-verified-item input:focus {outline:0;box-shadow:none}
