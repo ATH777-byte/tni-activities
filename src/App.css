@@ -2610,3 +2610,126 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
    grid-template-columns:minmax(0,1fr)!important;
  }
 }
+
+
+
+/* STAFF PANEL — LAST PASS: FIX SETTINGS ACTION + REMOVE WHITE SURFACES */
+.staff-shell .intelligence-sidebar,
+.staff-shell .intelligence-main,
+.staff-shell .intelligence-topbar,
+.staff-shell .intelligence-content,
+.staff-shell .sidebar-bottom,
+.staff-shell .profile-mini{
+  background:#101010!important;color:#e8e8e8!important;
+}
+.staff-shell .intelligence-topbar{border-bottom:1px solid #383838!important}
+.staff-shell .side-brand,
+.staff-shell .side-brand .brand-mark,
+.staff-shell .avatar,
+.staff-shell .top-avatar,
+.staff-shell .profile-mini .avatar{
+  background:#242424!important;
+  color:#f0f0f0!important;
+  border:1px solid #505050!important;
+  box-shadow:none!important;
+}
+.staff-shell .side-brand .brand-mark img{background:transparent!important;mix-blend-mode:normal!important}
+.staff-shell .profile-mini{border-top:1px solid #3b3b3b!important}
+.staff-shell .profile-mini b,
+.staff-shell .profile-mini small,
+.staff-shell .breadcrumb,
+.staff-shell .system-status,
+.staff-shell .staff-footer,
+.staff-shell .command-context{color:#aaa!important}
+.staff-shell .settings-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;
+  align-items:stretch!important;
+  gap:18px!important;
+}
+.staff-shell .settings-card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  min-width:0!important;
+  padding:24px!important;
+  background:#171717!important;
+  border:1px solid #454545!important;
+  border-radius:4px!important;
+  overflow:hidden!important;
+}
+.staff-shell .settings-card .settings-action{
+  display:grid!important;
+  grid-template-columns:38px minmax(0,1fr)!important;
+  align-items:center!important;
+  gap:12px!important;
+  min-height:72px!important;
+  width:100%!important;
+  margin:10px 0 0!important;
+  padding:13px!important;
+  background:#222!important;
+  border:1px solid #484848!important;
+  border-radius:3px!important;
+  color:#eee!important;
+  text-align:left!important;
+}
+.staff-shell .settings-card .settings-action>span:first-child{
+  display:grid!important;
+  place-items:center!important;
+  width:36px!important;height:36px!important;
+  background:#303030!important;
+  border:1px solid #555!important;
+  border-radius:3px!important;
+  color:#eee!important;
+  font-size:9px!important;font-weight:700!important;
+}
+.staff-shell .settings-card .settings-action>span:nth-child(2){
+  display:flex!important;flex-direction:column!important;
+  min-width:0!important;gap:5px!important;
+  background:transparent!important;border:0!important;
+}
+.staff-shell .settings-card .settings-action b{
+  display:block!important;color:#f2f2f2!important;
+  font-size:11px!important;line-height:1.5!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+}
+.staff-shell .settings-card .settings-action small{
+  display:block!important;color:#aaa!important;
+  font-size:9px!important;line-height:1.5!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+}
+.staff-shell .settings-card .settings-action:hover{background:#2b2b2b!important;border-color:#777!important}
+.staff-shell .settings-card .settings-avatar{
+  background:#292929!important;border:1px solid #555!important;color:#eee!important;
+}
+.staff-shell .settings-card .role-tag,
+.staff-shell .settings-card .settings-info,
+.staff-shell .settings-card .settings-divider{
+  background:transparent!important;color:#ccc!important;border-color:#444!important;
+}
+.staff-shell .settings-card h2,
+.staff-shell .settings-card h3,
+.staff-shell .settings-card b{color:#eee!important}
+.staff-shell .settings-card p,
+.staff-shell .settings-card small,
+.staff-shell .settings-card .eyebrow{color:#aaa!important}
+.staff-shell .notice-banner,
+.staff-shell .empty-state,
+.staff-shell .list-toolbar,
+.staff-shell .filter-panel,
+.staff-shell .notification-item,
+.staff-shell .pagination,
+.staff-shell .table-panel,
+.staff-shell .panel-card{
+  background:#171717!important;border-color:#414141!important;color:#eee!important;
+}
+.staff-shell .intelligence-content input,
+.staff-shell .intelligence-content select,
+.staff-shell .intelligence-content textarea{
+  background:#111!important;border:1px solid #484848!important;color:#eee!important;
+}
+.staff-shell .intelligence-content th{background:#252525!important;color:#ddd!important}
+.staff-shell .intelligence-content td{background:#181818!important;color:#e5e5e5!important}
+@media(max-width:900px){
+ .staff-shell .settings-grid{grid-template-columns:minmax(0,1fr)!important}
+}
