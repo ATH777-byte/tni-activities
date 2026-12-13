@@ -2603,3 +2603,150 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
   .staff-shell .intelligence-content .pagination{align-items:flex-start}
   .staff-shell .detail-grid{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* STAFF PANEL — COMPLETE SURFACE PASS FOR EVERY STAFF PAGE */
+.staff-shell .intelligence-content .intel-dashboard-heading,
+.staff-shell .intelligence-content .welcome-line,
+.staff-shell .intelligence-content .list-toolbar,
+.staff-shell .intelligence-content .filter-panel,
+.staff-shell .intelligence-content .table-summary,
+.staff-shell .intelligence-content .notification-panel,
+.staff-shell .intelligence-content .chart-panel,
+.staff-shell .intelligence-content .status-panel,
+.staff-shell .intelligence-content .recent-panel,
+.staff-shell .intelligence-content .table-panel,
+.staff-shell .intelligence-content .settings-card,
+.staff-shell .intelligence-content .empty-state,
+.staff-shell .intelligence-content .empty-inline,
+.staff-shell .intelligence-content .pagination,
+.staff-shell .intelligence-content .notice-banner {
+  background:#191919!important;
+  background-image:none!important;
+  color:#ededed!important;
+  border-color:#414141!important;
+  box-shadow:none!important;
+}
+.staff-shell .intelligence-content .intel-dashboard-heading {
+  position:relative!important;
+  overflow:visible!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:16px!important;
+  padding:22px!important;
+  margin:0 0 18px!important;
+  border:1px solid #414141!important;
+}
+.staff-shell .intelligence-content .intel-dashboard-heading::after {
+  content:none!important;
+  display:none!important;
+}
+.staff-shell .intelligence-content .intel-dashboard-heading h1,
+.staff-shell .intelligence-content .intel-dashboard-heading strong,
+.staff-shell .intelligence-content .welcome-line b,
+.staff-shell .intelligence-content .table-summary b,
+.staff-shell .intelligence-content .status-total b,
+.staff-shell .intelligence-content .status-row b {
+  color:#ededed!important;
+}
+.staff-shell .intelligence-content .intel-dashboard-heading p,
+.staff-shell .intelligence-content .intel-dashboard-heading .eyebrow,
+.staff-shell .intelligence-content .intel-clock span,
+.staff-shell .intelligence-content .intel-clock small,
+.staff-shell .intelligence-content .welcome-line span,
+.staff-shell .intelligence-content .result-count,
+.staff-shell .intelligence-content .table-summary,
+.staff-shell .intelligence-content .empty-inline,
+.staff-shell .intelligence-content .chart-legend,
+.staff-shell .intelligence-content .bar-value,
+.staff-shell .intelligence-content .bar-column small,
+.staff-shell .intelligence-content .status-total span,
+.staff-shell .intelligence-content .status-row>div:first-child {
+  color:#a9a9a9!important;
+}
+.staff-shell .intelligence-content .intel-clock {
+  min-width:0!important;
+  border-color:#484848!important;
+}
+.staff-shell .intelligence-content .intel-clock b {color:#eee!important}
+.staff-shell .intelligence-content .welcome-line {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:10px!important;
+  min-width:0!important;
+  padding:13px 16px!important;
+  margin:0 0 18px!important;
+  border:1px solid #414141!important;
+  border-left:2px solid #888!important;
+}
+.staff-shell .intelligence-content .date-chip,
+.staff-shell .intelligence-content .table-avatar,
+.staff-shell .intelligence-content .branch-tag,
+.staff-shell .intelligence-content .status-badge,
+.staff-shell .intelligence-content .notification-icon,
+.staff-shell .intelligence-content .settings-avatar,
+.staff-shell .intelligence-content .role-tag {
+  background:#303030!important;
+  background-image:none!important;
+  color:#ededed!important;
+  border:1px solid #555!important;
+  box-shadow:none!important;
+}
+.staff-shell .intelligence-content .bar-track {
+  border-bottom:1px solid #555!important;
+  background:repeating-linear-gradient(to top,transparent 0,transparent 25px,#333 26px)!important;
+}
+.staff-shell .intelligence-content .bar-track i,
+.staff-shell .intelligence-content .chart-legend i,
+.staff-shell .intelligence-content .status-track i {
+  background:#aaa!important;
+}
+.staff-shell .intelligence-content .status-track {
+  background:#383838!important;
+}
+.staff-shell .intelligence-content .status-total,
+.staff-shell .intelligence-content .status-row,
+.staff-shell .intelligence-content .table-summary {
+  border-color:#414141!important;
+}
+.staff-shell .intelligence-content .list-toolbar,
+.staff-shell .intelligence-content .filter-panel {
+  padding:13px!important;
+  border:1px solid #414141!important;
+}
+.staff-shell .intelligence-content .search-box,
+.staff-shell .intelligence-content .filter-panel select,
+.staff-shell .intelligence-content .filter-panel input,
+.staff-shell .intelligence-content .search-box input {
+  background:#111!important;
+  color:#eee!important;
+  border-color:#505050!important;
+}
+.staff-shell .intelligence-content .search-box input {border:0!important}
+.staff-shell .intelligence-content .notification-item {
+  background:#202020!important;
+  background-image:none!important;
+  color:#eee!important;
+  border:1px solid #484848!important;
+}
+.staff-shell .intelligence-content .notification-item b,
+.staff-shell .intelligence-content .notification-item .status-badge {color:#eee!important}
+.staff-shell .intelligence-content .table-wrap table,
+.staff-shell .intelligence-content .table-wrap tbody,
+.staff-shell .intelligence-content .table-wrap tr,
+.staff-shell .intelligence-content .table-wrap td {
+  background:#191919!important;
+  color:#eee!important;
+}
+.staff-shell .intelligence-content .table-wrap th {
+  background:#292929!important;
+  color:#ccc!important;
+}
+.staff-shell .intelligence-content .table-wrap tr:hover td {background:#242424!important}
+.staff-shell .intelligence-content .empty-state b {color:#eee!important}
+.staff-shell .intelligence-content .empty-state p {color:#aaa!important}
+.staff-shell .intelligence-content .page-title .eyebrow {color:#aaa!important}
+.staff-shell .intelligence-content button:disabled {opacity:.45!important}
