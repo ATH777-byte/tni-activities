@@ -6212,3 +6212,19 @@ html body .staff-shell .intelligence-content .personnel-options-card .admin-erro
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
+
+
+/* PUBLIC HOMEPAGE — REMOVE THE OUTERMOST BLACK BACKDROP */
+html, body, #root, body:has(.command-home) {
+  background: #171717 !important;
+}
+body:has(.command-home) .portal,
+body:has(.command-home) #root,
+body:has(.command-home) main:has(> .top-strip),
+body:has(.command-home) .route-transition,
+body:has(.command-home) .command-home {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
