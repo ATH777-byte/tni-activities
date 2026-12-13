@@ -3935,39 +3935,117 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
 }
 
 
-/* COMMAND HOME EDGE DETAILS — frame the content beneath Liquid Glass nav */
+/* PUBLIC HOME — EVENLY DISTRIBUTED MONOCHROME DETAILS + CURVED LIQUID GLASS */
 .command-home{
   position:relative!important;
   isolation:isolate!important;
+  width:calc(100% - 64px)!important;
+  max-width:1480px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  overflow:hidden!important;
+  border-radius:34px!important;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(255,255,255,.075) 0 1px,transparent 2px),
+    radial-gradient(circle at 76% 28%,rgba(255,255,255,.09) 0 1.2px,transparent 2.4px),
+    radial-gradient(circle at 42% 62%,rgba(255,255,255,.07) 0 1px,transparent 2px),
+    radial-gradient(circle at 88% 78%,rgba(255,255,255,.08) 0 1px,transparent 2px),
+    radial-gradient(ellipse at 18% 12%,rgba(255,255,255,.07),transparent 34%),
+    radial-gradient(ellipse at 82% 54%,rgba(190,190,190,.07),transparent 38%),
+    #101010!important;
+  background-size:37px 37px,53px 53px,61px 61px,47px 47px,auto,auto,auto!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08)!important;
 }
-.command-home::before,
+.command-home::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:-1!important;
+  inset:0!important;
+  pointer-events:none!important;
+  background:
+    radial-gradient(ellipse at 8% 38%,rgba(255,255,255,.065),transparent 28%),
+    radial-gradient(ellipse at 94% 14%,rgba(255,255,255,.055),transparent 25%),
+    radial-gradient(ellipse at 56% 94%,rgba(255,255,255,.045),transparent 32%)!important;
+  filter:blur(18px)!important;
+}
 .command-home::after{
   content:""!important;
   position:absolute!important;
-  top:24px!important;
-  bottom:38px!important;
-  width:1px!important;
+  z-index:-1!important;
+  width:420px!important;height:420px!important;
+  top:180px!important;right:-230px!important;
   pointer-events:none!important;
-  background:linear-gradient(180deg,transparent 0%,#555 9%,#777 48%,#555 91%,transparent 100%)!important;
-  opacity:.72!important;
+  border:1px solid rgba(255,255,255,.075)!important;
+  border-radius:48% 52% 63% 37% / 42% 44% 56% 58%!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.008) 60%,rgba(255,255,255,.035))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 80px rgba(255,255,255,.025)!important;
+  transform:rotate(-22deg)!important;
+  backdrop-filter:blur(12px)!important;
 }
-.command-home::before{left:10px!important}
-.command-home::after{right:10px!important}
 .command-breadcrumb{
   position:relative!important;
+  border-bottom:1px solid rgba(255,255,255,.13)!important;
 }
-.command-breadcrumb::before,
-.command-breadcrumb::after{
+.command-breadcrumb::before,.command-breadcrumb::after{content:none!important;display:none!important}
+.command-hero{
+  gap:16px!important;
+  padding:16px 0 0!important;
+  border:0!important;
+}
+.command-hero-main,.command-side{
+  position:relative!important;
+  overflow:hidden!important;
+  border:1px solid rgba(235,235,235,.15)!important;
+  border-radius:28px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035) 48%,rgba(255,255,255,.018))!important;
+  -webkit-backdrop-filter:blur(22px) saturate(125%)!important;
+  backdrop-filter:blur(22px) saturate(125%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 18px 48px rgba(0,0,0,.22)!important;
+}
+.command-hero-main::before,.command-side::before{
   content:""!important;
   position:absolute!important;
-  bottom:-1px!important;
-  width:34px!important;
-  height:2px!important;
-  background:#888!important;
+  inset:0!important;
+  pointer-events:none!important;
+  border-radius:inherit!important;
+  background:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.09),transparent 48%)!important;
 }
-.command-breadcrumb::before{left:0!important}
-.command-breadcrumb::after{right:0!important}
+.command-hero-main{border-right:1px solid rgba(235,235,235,.15)!important}
+.command-side{border-top:1px solid rgba(235,235,235,.15)!important}
+.command-protocol{
+  position:relative!important;
+  margin-top:16px!important;
+  padding:36px clamp(20px,4vw,48px)!important;
+  gap:clamp(24px,5vw,65px)!important;
+  border:1px solid rgba(235,235,235,.14)!important;
+  border-radius:28px!important;
+  background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 62%,rgba(255,255,255,.045))!important;
+  -webkit-backdrop-filter:blur(20px) saturate(120%)!important;
+  backdrop-filter:blur(20px) saturate(120%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 16px 42px rgba(0,0,0,.16)!important;
+}
+.command-protocol-list article,.command-protocol-list article:first-child{
+  border-color:rgba(255,255,255,.16)!important;
+}
+.command-bottom{
+  position:relative!important;
+  margin-top:16px!important;
+  padding:20px 24px!important;
+  border:1px solid rgba(235,235,235,.14)!important;
+  border-radius:24px!important;
+  background:linear-gradient(120deg,rgba(255,255,255,.075),rgba(255,255,255,.02))!important;
+  -webkit-backdrop-filter:blur(18px)!important;
+  backdrop-filter:blur(18px)!important;
+}
+@media(max-width:850px){
+  .command-home{width:calc(100% - 32px)!important;border-radius:25px!important}
+  .command-hero{gap:12px!important}
+  .command-hero-main,.command-side,.command-protocol{border-radius:22px!important}
+}
 @media(max-width:600px){
-  .command-home::before{left:4px!important}
-  .command-home::after{right:4px!important}
+  .command-home{width:calc(100% - 20px)!important;border-radius:20px!important}
+  .command-hero{padding-top:12px!important}
+  .command-protocol{padding:25px 18px!important;margin-top:12px!important}
+  .command-bottom{padding:17px!important;border-radius:18px!important}
+  .command-home::after{width:260px!important;height:260px!important;right:-170px!important;top:300px!important}
 }
