@@ -1,5 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
+import { MotionConfig, motion } from 'motion/react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import Lenis from 'lenis'
 import './App.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const SUPABASE_URL = 'https://ruxnqwkcjfxokzsdocns.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_7a6US-HslHxNxCp7c1hblQ_jswMgWUZ'
@@ -39,6 +45,56 @@ function App() {
     if (session?.access_token) localStorage.setItem('tni_staff_session', JSON.stringify(session))
     else localStorage.removeItem('tni_staff_session')
   }, [session])
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.05,
+      smoothWheel: true,
+      wheelMultiplier: 0.9,
+      touchMultiplier: 1.15,
+    })
+    lenis.on('scroll', ScrollTrigger.update)
+    const tick = time => lenis.raf(time * 1000)
+    gsap.ticker.add(tick)
+    gsap.ticker.lagSmoothing(0)
+    const refresh = () => ScrollTrigger.refresh()
+    requestAnimationFrame(refresh)
+    return () => {
+      gsap.ticker.remove(tick)
+      lenis.destroy()
+      ScrollTrigger.getAll().forEach(trigger => trigger.kill())
+    }
+  }, [])
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const targets = document.querySelectorAll(
+        '.public-info, .form-intro, .portal-form, .stat-card, .panel-card, .recent-panel, .table-panel, .settings-card, .notification-item'
+      )
+      targets.forEach(element => {
+        gsap.fromTo(element,
+          { autoAlpha: 0, y: 26 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.72,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: element,
+              start: 'top 88%',
+              once: true,
+            },
+          }
+        )
+      })
+      gsap.fromTo('.hero-copy > *',
+        { autoAlpha: 0, y: 22 },
+        { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' }
+      )
+      ScrollTrigger.refresh()
+    })
+    return () => ctx.revert()
+  }, [page, session?.access_token, reports.length])
+
 
   useEffect(() => {
     if (session?.access_token && ['dashboard', 'members', 'activities', 'notifications'].includes(page)) loadReports()
@@ -95,27 +151,27 @@ function App() {
     setPage(target)
   }
 
-  return <main className="portal">
+  return <MotionConfig reducedMotion="user"><motion.main className="portal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, ease: "easeOut" }}>
     {!session || !['dashboard', 'members', 'activities', 'notifications', 'settings'].includes(page) ? <>
-      <div className="top-strip"><span>MARKAS BESAR TENTARA NASIONAL INDONESIA</span><span>TERPADU · TERTIB · TERUKUR</span></div>
+      <div className="top-strip"><span>MARKAS BESAR TENTARA NASIONAL INDONESIA</span><span>TERPADU / TERTIB / TERUKUR</span></div>
       <header className="public-nav">
         <button className="brand" onClick={() => setPage('home')}><span className="brand-mark">TNI</span><span><strong>TNI</strong><small>DAILY ACTIVITIES</small></span></button>
         <nav><button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>BERANDA</button><button className={page === 'daily' ? 'active' : ''} onClick={() => setPage('daily')}>DAILY ACTIVITIES</button><button className="nav-login" onClick={() => openStaff('dashboard')}>LOGIN STAFF </button></nav>
       </header>
       {page === 'home' && <PublicHome onStart={() => setPage('daily')} />}
       {page === 'daily' && <DailyForm onSuccess={message => { setNotice(message); setPage('home') }} />}
-      <footer className="public-footer"><strong>TNI / DAILY ACTIVITIES</strong><span>© 2026 · SISTEM PENCATATAN AKTIVITAS HARIAN</span></footer>
+      <footer className="public-footer"><strong>TNI / DAILY ACTIVITIES</strong><span>2026 / SISTEM PENCATATAN AKTIVITAS HARIAN</span></footer>
     </> : <div className="staff-shell">
       <aside className="sidebar">
         <button className="side-brand" onClick={() => setPage('dashboard')}><span className="brand-mark">TNI</span><span><b>TNI</b><small>ACTIVITY CENTER</small></span></button>
         <div className="side-caption">WORKSPACE</div>
-        <SideLink icon="▦" label="Dashboard" active={page === 'dashboard'} onClick={() => setPage('dashboard')} />
+        <SideLink icon="DB" label="Dashboard" active={page === 'dashboard'} onClick={() => setPage('dashboard')} />
         <SideLink icon="AG" label="Anggota" active={page === 'members'} onClick={() => setPage('members')} />
-        <SideLink icon="▤" label="Daily Activities" active={page === 'activities'} onClick={() => setPage('activities')} />
+        <SideLink icon="DA" label="Daily Activities" active={page === 'activities'} onClick={() => setPage('activities')} />
         <SideLink icon="NT" label="Notifikasi" active={page === 'notifications'} count={reports.filter(x => x.status === 'pending').length} onClick={() => setPage('notifications')} />
         <div className="side-caption side-caption-bottom">PREFERENSI</div>
         <SideLink icon="ST" label="Pengaturan" active={page === 'settings'} onClick={() => setPage('settings')} />
-        <div className="sidebar-bottom"><div className="profile-mini"><span className="avatar">{staffName.slice(0,1).toUpperCase()}</span><span><b>{staffName}</b><small>{role === 'admin' ? 'Administrator' : 'Staff'}</small></span><span className="online-dot" /></div><button className="logout-link" onClick={logout}>↪ Keluar dari panel</button></div>
+        <div className="sidebar-bottom"><div className="profile-mini"><span className="avatar">{staffName.slice(0,1).toUpperCase()}</span><span><b>{staffName}</b><small>{role === 'admin' ? 'Administrator' : 'Staff'}</small></span><span className="online-dot" /></div><button className="logout-link" onClick={logout}>Keluar dari panel</button></div>
       </aside>
       <section className="staff-main">
         <header className="staff-topbar"><div className="breadcrumb">TNI <span>/</span> {page === 'dashboard' ? 'Dashboard' : page === 'members' ? 'Anggota' : page === 'activities' ? 'Daily Activities' : page === 'notifications' ? 'Notifikasi' : 'Pengaturan'}</div><div className="topbar-right"><span className="system-status"><i /> SISTEM AKTIF</span><span className="top-avatar">{staffName.slice(0,1).toUpperCase()}</span></div></header>
@@ -134,7 +190,7 @@ function App() {
     </div>}
     {notice && !session && <div className="global-notice">{notice}<button onClick={() => setNotice('')}>TUTUP</button></div>}
     {loginOpen && <LoginModal onClose={() => setLoginOpen(false)} onLogin={signIn} />}
-  </main>
+  </motion.main></MotionConfig>
 }
 
 function PublicHome({ onStart }) {
