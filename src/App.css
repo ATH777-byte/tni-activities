@@ -4104,3 +4104,45 @@ button,.outline-button,.command-cta,.side-link,.settings-action,.notification-it
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
   .route-transition{filter:none!important}
 }
+
+
+/* FINAL LOGO OVERRIDE: lambang TNI tampil langsung tanpa bingkai di semua halaman */
+.brand-mark,
+.intelligence-nav .brand-mark,
+.staff-shell .side-brand .brand-mark,
+.loading-insignia,
+.command-seal-ring,
+.login-emblem {
+  width: auto!important;
+  height: auto!important;
+  min-width: 0!important;
+  min-height: 0!important;
+  padding: 0!important;
+  border: 0!important;
+  outline: 0!important;
+  border-radius: 0!important;
+  background: transparent!important;
+  box-shadow: none!important;
+  filter: none!important;
+  overflow: visible!important;
+}
+.brand-mark img,
+.loading-insignia img,
+.command-seal-ring img,
+.login-emblem img {
+  display: block!important;
+  width: 100%!important;
+  height: 100%!important;
+  padding: 0!important;
+  border: 0!important;
+  outline: 0!important;
+  border-radius: 0!important;
+  background: transparent!important;
+  box-shadow: none!important;
+  filter: none!important;
+  object-fit: contain!important;
+}
+.intelligence-nav .brand-mark { width: 44px!important; height: 44px!important; flex: 0 0 44px!important; }
+.staff-shell .side-brand .brand-mark { width: 44px!important; height: 44px!important; flex: 0 0 44px!important; }
+.loading-insignia { width: 104px!important; height: 104px!important; margin: 0 auto 25px!important; }
+.command-seal-ring { width: 148px!important; height: 148px!important; }
