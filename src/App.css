@@ -4270,3 +4270,13 @@ button.side-brand { padding: 0!important; }
   box-shadow: none !important;
   filter: none !important;
 }
+
+
+/* Keep staff sidebar navigation SVGs constrained to their icon boxes. */
+.intelligence-sidebar .side-icon svg {
+  display: block !important;
+  width: 17px !important;
+  height: 17px !important;
+  flex: 0 0 17px !important;
+  overflow: visible;
+}
