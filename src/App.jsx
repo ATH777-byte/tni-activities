@@ -184,7 +184,7 @@ function App() {
       {page === 'daily' && <DailyForm onSuccess={message => { setNotice(message); setPage('home') }} />}
       <footer className="public-footer"><strong>TNI / DAILY ACTIVITIES</strong><span>2026 / SISTEM PENCATATAN AKTIVITAS HARIAN</span></footer>
     </> : <div className={`staff-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
-      <aside className="sidebar intelligence-sidebar"><div className="sidebar-classification">OPERATIONS CENTER <span>ONLINE</span></div>
+      <aside className="sidebar intelligence-sidebar"><div className="sidebar-classification"><span className="classification-full">OPERATIONS CENTER</span><span className="classification-status">{sidebarCollapsed ? "ON" : "ONLINE"}</span></div>
         <button className="sidebar-toggle" type="button" aria-label={sidebarCollapsed ? "Buka sidebar" : "Tutup sidebar"} aria-expanded={!sidebarCollapsed} onClick={() => setSidebarCollapsed(value => !value)}><span className="sidebar-toggle-symbol">{sidebarCollapsed ? "+" : "−"}</span><span className="sidebar-toggle-label">{sidebarCollapsed ? "BUKA MENU" : "TUTUP MENU"}</span></button>
         <button className="side-brand" onClick={() => setPage('dashboard')}><span className="brand-mark"><img src="https://cdn.discordapp.com/attachments/1580014518820536340/1580019219305857254/Insignia_of_the_Indonesian_National_Armed_Forces.svg.png?ex=6b1f3911&is=6b1de791&hm=b8a73c002d45694c86bf0e9bb8cef3d5ef3eff7d7c20c371fcfb2418ed1fc86f&" alt="Lambang TNI" /></span><span><b>TNI</b><small>ACTIVITY CENTER</small></span></button>
         <div className="side-caption">WORKSPACE</div>
