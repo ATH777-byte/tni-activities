@@ -2817,3 +2817,11 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
     margin-top:12px!important;
   }
 }
+
+
+/* STAFF SIDEBAR — TIGHTEN PREFERENCES GROUP SPACING */
+.staff-shell .intelligence-sidebar .side-caption-bottom{
+  margin-top:8px!important;
+  padding-top:12px!important;
+  padding-bottom:6px!important;
+}
