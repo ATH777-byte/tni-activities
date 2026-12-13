@@ -378,3 +378,90 @@
  .sidebar .side-link{padding:8px 9px;font-size:10px}
  .sidebar-bottom{margin-left:0}
 }
+
+
+/* UNIFIED GLASS INTERFACE — shared visual language across every public and staff page */
+.portal{position:relative;isolation:isolate;background:#101114;overflow-x:clip}
+.portal:before{
+  content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 14% 18%,rgba(158,24,43,.19),transparent 34%),
+    radial-gradient(ellipse at 82% 24%,rgba(118,124,133,.12),transparent 31%),
+    radial-gradient(ellipse at 52% 92%,rgba(158,24,43,.11),transparent 38%);
+  filter:blur(34px);opacity:.9;transform:translate3d(0,0,0);
+}
+.portal :is(.top-strip,.public-nav,.sidebar,.staff-topbar,.command-context,.panel-card,.stat-card,.settings-card,.settings-action,.admin-form-panel,.notification-panel,.detail-modal,.login-modal,.report-rail,.report-main,.report-step,.report-form-number,.command-hero-main,.command-side,.command-protocol-list article,.recruit-opening-list,.recruit-form-panel,.recruit-admin-panel,.recruit-candidate,.recruit-managed-item){
+  border-color:rgba(226,230,237,.14);
+}
+.portal :is(.sidebar,.staff-topbar,.command-context,.panel-card,.stat-card,.settings-card,.settings-action,.admin-form-panel,.notification-panel,.detail-modal,.login-modal,.report-rail,.report-main,.report-step,.command-hero-main,.command-side,.command-protocol-list article,.recruit-opening-list,.recruit-form-panel,.recruit-admin-panel,.recruit-candidate,.recruit-managed-item){
+  background-color:rgba(18,20,25,.52);
+  backdrop-filter:blur(24px) saturate(155%);
+  -webkit-backdrop-filter:blur(24px) saturate(155%);
+  box-shadow:0 18px 52px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.075);
+}
+.portal .public-nav{
+  background:linear-gradient(115deg,rgba(34,36,42,.68),rgba(12,14,18,.48));
+  border-color:rgba(255,255,255,.2);
+  backdrop-filter:blur(30px) saturate(165%);
+  -webkit-backdrop-filter:blur(30px) saturate(165%);
+  box-shadow:0 18px 58px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.16);
+}
+.portal .sidebar{
+  background:linear-gradient(180deg,rgba(30,32,38,.72),rgba(13,15,19,.62));
+  border-right-color:rgba(255,255,255,.12);
+}
+.portal .staff-topbar{
+  background:rgba(17,19,24,.62);
+  border-bottom-color:rgba(255,255,255,.12);
+  backdrop-filter:blur(28px) saturate(160%);
+  -webkit-backdrop-filter:blur(28px) saturate(160%);
+}
+.portal .command-context{background:rgba(255,255,255,.035)}
+.portal :is(.panel-card,.stat-card,.settings-card,.admin-form-panel,.notification-panel,.report-rail,.report-main,.command-hero-main,.command-side,.recruit-opening-list,.recruit-form-panel,.recruit-admin-panel){
+  border-radius:18px;
+}
+.portal :is(.stat-card,.panel-card,.settings-card,.settings-action,.report-rail,.report-main,.command-hero-main,.command-side,.recruit-opening-list,.recruit-form-panel,.recruit-admin-panel,.recruit-candidate,.recruit-managed-item){
+  position:relative;isolation:isolate;overflow:hidden;
+}
+.portal :is(.stat-card,.panel-card,.settings-card,.report-rail,.report-main,.command-hero-main,.command-side,.recruit-opening-list,.recruit-form-panel,.recruit-admin-panel):after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(125deg,rgba(255,255,255,.085),transparent 30%,transparent 72%,rgba(255,255,255,.025));
+}
+.portal :is(input,select,textarea){
+  background:rgba(9,11,15,.48);
+  border-color:rgba(255,255,255,.15);
+  color:#f1f2f4;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.portal :is(input,select,textarea):focus{
+  border-color:rgba(214,40,61,.72);
+  box-shadow:0 0 0 3px rgba(214,40,61,.13),0 8px 28px rgba(0,0,0,.16);
+}
+.portal :is(.side-link,.public-nav nav button,.outline-button,.command-cta,.primary-button,.text-link,.logout-link,.recruit-refresh,.recruit-submit){
+  transition:background .28s ease,border-color .28s ease,color .28s ease,transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease;
+}
+.portal :is(.side-link,.public-nav nav button):hover{
+  background:rgba(214,40,61,.13);
+  border-color:rgba(255,255,255,.14);
+}
+.portal .side-link.selected{background:linear-gradient(110deg,rgba(214,40,61,.24),rgba(255,255,255,.045));box-shadow:inset 3px 0 #D6283D,0 10px 28px rgba(0,0,0,.18)}
+.portal .route-transition{width:100%;min-width:0;transform-origin:50% 12%;will-change:opacity,transform,filter}
+.portal .route-transition>*{min-width:0}
+.portal .public-footer,.portal .staff-footer{border-color:rgba(255,255,255,.12)}
+.portal .detail-backdrop,.portal .modal-backdrop{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.portal .detail-modal,.portal .login-modal{background:rgba(20,22,28,.76);border-color:rgba(255,255,255,.17);backdrop-filter:blur(32px) saturate(165%);-webkit-backdrop-filter:blur(32px) saturate(165%)}
+.portal .notice-banner,.portal .global-notice{background:rgba(25,27,33,.72);border-color:rgba(255,255,255,.16);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+@media(prefers-reduced-motion:no-preference){
+ .portal:before{animation:glassAtmosphere 24s ease-in-out infinite alternate}
+ .portal .route-transition{animation:routeGlassFocus .5s cubic-bezier(.22,1,.36,1) both}
+ .portal :is(.panel-card,.stat-card,.settings-card,.recruit-admin-panel,.recruit-form-panel,.recruit-opening-list){transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+ .portal :is(.panel-card,.stat-card,.settings-card,.recruit-admin-panel,.recruit-form-panel,.recruit-opening-list):hover{border-color:rgba(255,255,255,.23);box-shadow:0 24px 62px rgba(0,0,0,.3),0 0 28px rgba(214,40,61,.055),inset 0 1px rgba(255,255,255,.12)}
+}
+@keyframes glassAtmosphere{from{transform:translate3d(-1.2%,-.6%,0) scale(1)}to{transform:translate3d(1.2%,.8%,0) scale(1.035)}}
+@keyframes routeGlassFocus{from{filter:blur(9px);opacity:0}to{filter:blur(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .portal:before{animation:none!important}
+ .portal .route-transition{animation:none!important;will-change:auto}
+ .portal :is(.panel-card,.stat-card,.settings-card,.recruit-admin-panel,.recruit-form-panel,.recruit-opening-list){transition:none!important}
+}
