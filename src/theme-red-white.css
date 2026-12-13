@@ -1596,3 +1596,91 @@ html body .portal .staff-shell .intelligence-content .notification-item:hover,
 html body .portal .staff-shell .intelligence-content .table-wrap tbody tr:hover{
   background:#171717!important;color:#fff!important;
 }
+
+
+/* Final component-level audit: recruitment details, charts, status indicators and focus states. */
+html body .portal .recruit-hero,
+html body .portal .recruit-steps,
+html body .portal .recruit-steps>div,
+html body .portal .recruit-steps article,
+html body .portal .recruit-public-grid,
+html body .portal .recruit-admin-grid,
+html body .portal .recruit-candidates-panel,
+html body .portal .recruit-candidate-list,
+html body .portal .recruit-managed-list{
+  border-color:#d52b47!important;
+}
+html body .portal .recruit-opening-card,
+html body .portal .recruit-opening-card:hover,
+html body .portal .recruit-opening-card.active,
+html body .portal .recruit-managed-item,
+html body .portal .recruit-candidate,
+html body .portal .recruit-selected-opening,
+html body .portal .recruit-empty,
+html body .portal .recruit-alert,
+html body .portal .candidate-scores span{
+  background:#b10e2b!important;
+  background-image:none!important;
+  border-color:#d52b47!important;
+  color:#fff!important;
+}
+html body .portal .recruit-kicker,
+html body .portal .recruit-overline,
+html body .portal .recruit-section-heading>div>span,
+html body .portal .recruit-steps>span,
+html body .portal .recruit-hero h1 em,
+html body .portal .recruit-hero-index,
+html body .portal .recruit-hero-index b,
+html body .portal .recruit-hero-index i,
+html body .portal .opening-type,
+html body .portal .opening-select,
+html body .portal .candidate-head a,
+html body .portal .candidate-scores span,
+html body .portal .candidate-footer small{
+  color:#fff!important;
+}
+html body .portal .recruit-form label,
+html body .portal .recruit-create-form label,
+html body .portal .recruit-filter,
+html body .portal .candidate-review-grid label,
+html body .portal .candidate-note,
+html body .portal .recruit-privacy,
+html body .portal .recruit-staff-heading p,
+html body .portal .recruit-section-heading>small,
+html body .portal .recruit-managed-item small,
+html body .portal .recruit-opening-card p,
+html body .portal .recruit-opening-card>small,
+html body .portal .recruit-selected-opening span,
+html body .portal .candidate-head small{
+  color:#f5dce1!important;
+}
+html body .portal .status-track,
+html body .portal .bar-track,
+html body .portal .loading-progress{
+  background:#090909!important;border:1px solid #333!important;
+}
+html body .portal .status-track i,
+html body .portal .bar-track i,
+html body .portal .chart-legend i,
+html body .portal .loading-progress i,
+html body .portal .status-badge i{
+  background:#c8102e!important;
+}
+html body .portal .branch-tag,
+html body .portal .status-badge,
+html body .portal .role-tag,
+html body .portal .personnel-option-chip,
+html body .portal .candidate-result,
+html body .portal .candidate-result.passed,
+html body .portal .candidate-result.failed{
+  background:#85091d!important;border:1px solid #e23b55!important;color:#fff!important;
+}
+html body .portal :is(button,a,input,select,textarea):focus-visible{
+  outline:2px solid #fff!important;outline-offset:3px;
+}
+html body .portal .report-step,
+html body .portal .report-step.active,
+html body .portal .report-form-number,
+html body .portal .report-section-head>span{
+  border-color:#e23b55!important;
+}
