@@ -2405,3 +2405,208 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
  .intelligence-content .pagination{align-items:flex-start!important}
  .detail-grid{grid-template-columns:minmax(0,1fr)!important}
 }
+
+
+
+/* FINAL STAFF MONOCHROME OVERRIDE — SETTINGS CARDS + ALL PANEL SURFACES */
+.staff-shell,
+.staff-shell .sidebar,
+.staff-shell .staff-main,
+.staff-shell .staff-topbar,
+.staff-shell .staff-content,
+.staff-shell .intelligence-content{
+  background-color:#101010!important;
+  color:#e8e8e8!important;
+}
+.staff-shell .intelligence-sidebar{background-color:#090909!important}
+.staff-shell .intelligence-topbar{background-color:#141414!important;border-color:#383838!important}
+.staff-shell .intelligence-content .panel-card,
+.staff-shell .intelligence-content .settings-card,
+.staff-shell .intelligence-content .stat-card,
+.staff-shell .intelligence-content .table-panel,
+.staff-shell .intelligence-content .recent-panel,
+.staff-shell .intelligence-content .chart-panel,
+.staff-shell .intelligence-content .status-panel{
+  background:#171717!important;
+  color:#ededed!important;
+  border:1px solid #414141!important;
+  box-shadow:0 8px 22px #0005!important;
+}
+.staff-shell .intelligence-content .settings-grid{
+  align-items:stretch!important;
+  grid-template-columns:minmax(260px,.9fr) minmax(320px,1.1fr)!important;
+  gap:18px!important;
+  margin-top:18px!important;
+}
+.staff-shell .intelligence-content .settings-card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  min-width:0!important;
+  min-height:100%!important;
+  padding:26px!important;
+  overflow:visible!important;
+  border-radius:5px!important;
+}
+.staff-shell .intelligence-content .settings-card .eyebrow{
+  color:#a9a9a9!important;
+  letter-spacing:1.4px!important;
+}
+.staff-shell .intelligence-content .settings-avatar{
+  display:grid!important;
+  place-items:center!important;
+  width:58px!important;height:58px!important;
+  margin:0 0 20px!important;
+  border:1px solid #666!important;
+  border-radius:4px!important;
+  background:#292929!important;
+  color:#f2f2f2!important;
+}
+.staff-shell .intelligence-content .settings-card h2,
+.staff-shell .intelligence-content .settings-card h3,
+.staff-shell .intelligence-content .settings-card strong,
+.staff-shell .intelligence-content .settings-card b{
+  color:#f0f0f0!important;
+}
+.staff-shell .intelligence-content .settings-card p,
+.staff-shell .intelligence-content .settings-card small,
+.staff-shell .intelligence-content .settings-card>p{
+  color:#aaa!important;
+  line-height:1.65!important;
+  overflow-wrap:anywhere!important;
+}
+.staff-shell .intelligence-content .role-tag{
+  align-self:flex-start!important;
+  background:#292929!important;
+  color:#dedede!important;
+  border:1px solid #505050!important;
+  border-radius:2px!important;
+}
+.staff-shell .intelligence-content .settings-divider{
+  width:100%!important;
+  margin:22px 0 12px!important;
+  border:0!important;
+  border-top:1px solid #414141!important;
+  background:transparent!important;
+}
+.staff-shell .intelligence-content .settings-info{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:14px!important;
+  padding:13px 0!important;
+  border-bottom:1px solid #333!important;
+  background:transparent!important;
+  color:#aaa!important;
+}
+.staff-shell .intelligence-content .settings-info b,
+.staff-shell .intelligence-content .settings-info .active-text{
+  color:#ededed!important;
+  text-align:right!important;
+}
+.staff-shell .intelligence-content .settings-action{
+  display:flex!important;
+  align-items:center!important;
+  gap:14px!important;
+  width:100%!important;
+  min-height:76px!important;
+  margin-top:12px!important;
+  padding:15px!important;
+  border:1px solid #414141!important;
+  border-radius:3px!important;
+  background:#222!important;
+  color:#eee!important;
+  text-align:left!important;
+  transition:background .18s ease,border-color .18s ease!important;
+}
+.staff-shell .intelligence-content .settings-action:hover{
+  background:#2b2b2b!important;
+  border-color:#777!important;
+}
+.staff-shell .intelligence-content .settings-action>span:first-child{
+  display:grid!important;
+  place-items:center!important;
+  flex:0 0 36px!important;
+  width:36px!important;height:36px!important;
+  border:1px solid #555!important;
+  border-radius:3px!important;
+  background:#303030!important;
+  color:#f0f0f0!important;
+}
+.staff-shell .intelligence-content .settings-action>span:nth-child(2){
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  gap:5px!important;
+}
+.staff-shell .intelligence-content .settings-action b{
+  color:#f0f0f0!important;
+  font-size:11px!important;
+  line-height:1.45!important;
+  white-space:normal!important;
+}
+.staff-shell .intelligence-content .settings-action small{
+  color:#aaa!important;
+  font-size:9px!important;
+  line-height:1.5!important;
+  white-space:normal!important;
+}
+.staff-shell .intelligence-content .settings-action,
+.staff-shell .intelligence-content .settings-action *{
+  box-shadow:none!important;
+}
+.staff-shell .intelligence-content input,
+.staff-shell .intelligence-content select,
+.staff-shell .intelligence-content textarea,
+.staff-shell .intelligence-content .search-box,
+.staff-shell .intelligence-content .filter-panel,
+.staff-shell .intelligence-content .list-toolbar,
+.staff-shell .intelligence-content .pagination,
+.staff-shell .intelligence-content .notification-item,
+.staff-shell .intelligence-content .empty-state,
+.staff-shell .intelligence-content .detail-description{
+  background-color:#202020!important;
+  color:#ededed!important;
+  border-color:#484848!important;
+}
+.staff-shell .intelligence-content input,
+.staff-shell .intelligence-content select,
+.staff-shell .intelligence-content textarea{
+  background-color:#111!important;
+}
+.staff-shell .intelligence-content th{background:#252525!important;color:#ddd!important}
+.staff-shell .intelligence-content td{background:#181818!important;color:#e5e5e5!important}
+.staff-shell .intelligence-content .branch-tag,
+.staff-shell .intelligence-content .status-badge,
+.staff-shell .intelligence-content .notification-icon{
+  background:#303030!important;
+  color:#eee!important;
+  border:1px solid #555!important;
+}
+.staff-shell .intelligence-content button:not(.settings-action),
+.staff-shell .detail-modal button{
+  color:#eee!important;
+}
+.staff-shell .intelligence-content .primary-button,
+.staff-shell .intelligence-content .outline-button,
+.staff-shell .intelligence-content .filter-reset,
+.staff-shell .intelligence-content .pagination button{
+  background:#292929!important;
+  border:1px solid #555!important;
+  color:#eee!important;
+}
+.staff-shell .intelligence-content h1,
+.staff-shell .intelligence-content h2,
+.staff-shell .intelligence-content h3,
+.staff-shell .intelligence-content label,
+.staff-shell .intelligence-content td,
+.staff-shell .intelligence-content th{color:#ededed!important}
+.staff-shell .intelligence-content p,
+.staff-shell .intelligence-content small,
+.staff-shell .intelligence-content .eyebrow{color:#aaa!important}
+@media(max-width:900px){
+ .staff-shell .intelligence-content .settings-grid{
+   grid-template-columns:minmax(0,1fr)!important;
+ }
+}
