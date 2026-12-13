@@ -4,6 +4,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import './App.css'
+import Recruitment from './Recruitment'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -205,7 +206,7 @@ function App() {
 
   async function signIn(email, password) {
     const data = await api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } })
-    if (!['admin', 'staff', 'head_of_division'].includes(data?.user?.app_metadata?.role)) {
+    if (!['admin', 'staff', 'head_of_division', 'operator'].includes(data?.user?.app_metadata?.role)) {
       await fetch(SUPABASE_URL + '/auth/v1/logout', { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + data.access_token } })
       throw new Error('Akun ini belum memiliki akses Panel Staff.')
     }
@@ -258,15 +259,16 @@ function App() {
       </div>
       <div className="loading-bottomline"><span>AUTHORIZED PERSONNEL REPORTING</span><span>EST. 2026</span><span>SYS / 001</span></div>
     </motion.section>}</AnimatePresence>
-    {!session || !['dashboard','members','activities','notifications','settings','staff','audit'].includes(page) ? <>
+    {!session || !['dashboard','members','activities','notifications','settings','staff','audit','recruitment-admin'].includes(page) ? <>
       <div className="top-strip intelligence-strip"><span>INTELLIGENCE OPERATIONS / TNI DAILY ACTIVITIES</span><span><i className="signal-dot" /> SECURE PERSONNEL REPORTING NETWORK <b>SYS.01</b></span></div>
       <header className="public-nav intelligence-nav">
         <button className="brand" onClick={() => setPage('home')}><span className="brand-mark"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={44} height={44} radius={0} tiltMax={14} idle shadow /></span><span><strong>TNI</strong><small>DAILY ACTIVITIES</small></span></button>
-        <nav><button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>BERANDA</button><button className={page === 'daily' ? 'active' : ''} onClick={() => setPage('daily')}>DAILY ACTIVITIES</button><button className="nav-login" onClick={() => openStaff('dashboard')}>LOGIN STAFF </button></nav>
+        <nav><button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>BERANDA</button><button className={page === 'daily' ? 'active' : ''} onClick={() => setPage('daily')}>DAILY ACTIVITIES</button><button className={page === 'recruitment' ? 'active' : ''} onClick={() => setPage('recruitment')}>REKRUTMEN</button><button className="nav-login" onClick={() => openStaff('dashboard')}>LOGIN STAFF </button></nav>
       </header>
       <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 22, filter: 'blur(7px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -12, filter: 'blur(4px)' }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
         {page === 'home' && <PublicHome onStart={() => setPage('daily')} />}
         {page === 'daily' && <DailyForm onSuccess={message => { setNotice(message); setPage('home') }} />}
+        {page === 'recruitment' && <Recruitment mode="public" />}
       </motion.div></AnimatePresence>
       <footer className="public-footer"><strong>TNI / DAILY ACTIVITIES</strong><span>2026 / SISTEM PENCATATAN AKTIVITAS HARIAN</span></footer>
     </> : <div className={`staff-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
@@ -276,13 +278,14 @@ function App() {
         <div className="side-caption">WORKSPACE</div>
         <SideLink icon="dashboard" label="Dashboard" active={page==='dashboard'} onClick={()=>setPage('dashboard')}/>
         <SideLink icon="activity" label="Daily Activities" active={page==='activities'} onClick={()=>setPage('activities')}/>
+        {(role==='admin'||role==='operator')&&<SideLink icon="staff" label="Rekrutmen Mabes TNI" active={page==='recruitment-admin'} onClick={()=>setPage('recruitment-admin')}/> }
         <SideLink icon="bell" label="Notifikasi" active={page==='notifications'} count={reports.filter(x=>role==='head_of_division'?x.status==='pending_division':role==='admin'?['pending_division','pending_admin'].includes(x.status):false).length} onClick={()=>setPage('notifications')}/>
         {role==='admin'&&<><div className="side-caption">ADMINISTRASI</div><SideLink icon="users" label="Database Anggota" active={page==='members'} onClick={()=>setPage('members')}/><SideLink icon="staff" label="Kelola Staff" active={page==='staff'} onClick={()=>setPage('staff')}/><SideLink icon="audit" label="Audit Log" active={page==='audit'} onClick={()=>setPage('audit')}/></>}
         <div className="side-caption side-caption-bottom">PREFERENSI</div><SideLink icon="settings" label="Pengaturan" active={page==='settings'} onClick={()=>setPage('settings')}/>
-        <div className="sidebar-bottom"><div className="profile-mini"><span className="avatar">{staffName.slice(0,1).toUpperCase()}</span><span className="profile-identity"><b title={staffName}>{staffName}</b><small>{role==='admin'?'Administrator':role==='head_of_division'?'Kepala Divisi':'Staff'}</small></span><span className="online-dot" aria-label="Status online" /></div><button className="logout-link" onClick={logout}><span className="logout-full-label">Keluar dari panel</span><span className="logout-short-label">KELUAR</span></button></div>
+        <div className="sidebar-bottom"><div className="profile-mini"><span className="avatar">{staffName.slice(0,1).toUpperCase()}</span><span className="profile-identity"><b title={staffName}>{staffName}</b><small>{role==='admin'?'Administrator':role==='operator'?'Operator Rekrutmen':role==='head_of_division'?'Kepala Divisi':'Staff'}</small></span><span className="online-dot" aria-label="Status online" /></div><button className="logout-link" onClick={logout}><span className="logout-full-label">Keluar dari panel</span><span className="logout-short-label">KELUAR</span></button></div>
       </aside>
       <section className="staff-main intelligence-main">
-        <header className="staff-topbar intelligence-topbar"><div className="breadcrumb">TNI <span>/</span> {page==='dashboard'?'Dashboard':page==='members'?'Database Anggota':page==='activities'?'Daily Activities':page==='notifications'?'Notifikasi':page==='staff'?'Kelola Staff':page==='audit'?'Audit Log':'Pengaturan'}</div><div className="topbar-right"><span className="system-status"><i /> SISTEM AKTIF</span><span className="top-avatar">{staffName.slice(0,1).toUpperCase()}</span></div></header>
+        <header className="staff-topbar intelligence-topbar"><div className="breadcrumb">TNI <span>/</span> {page==='dashboard'?'Dashboard':page==='members'?'Database Anggota':page==='activities'?'Daily Activities':page==='notifications'?'Notifikasi':page==='staff'?'Kelola Staff':page==='audit'?'Audit Log':page==='recruitment-admin'?'Rekrutmen Mabes TNI':'Pengaturan'}</div><div className="topbar-right"><span className="system-status"><i /> SISTEM AKTIF</span><span className="top-avatar">{staffName.slice(0,1).toUpperCase()}</span></div></header>
         <div className="staff-content intelligence-content"><div className="command-context"><span>LIVE OPERATIONS FEED</span><span>CHANNEL / PERSONNEL ACTIVITY</span><span>ENCRYPTION / ACTIVE</span></div>
           {notice && <div className="notice-banner" role="status" aria-live="polite"><span>{notice}</span><button onClick={() => setNotice('')} aria-label="Tutup">×</button></div>}
           {loading && <div className="data-skeleton" role="status" aria-label="Memuat data"><div className="skeleton-stat-row"><i/><i/><i/><i/></div><div className="skeleton-table"><i/><i/><i/><i/></div></div>}
@@ -291,6 +294,7 @@ function App() {
             {page==='members'&&role==='admin'&&<Members members={members} fieldOptions={fieldOptions} onSave={saveMember} onDelete={removeMember} onRefresh={loadMembers}/>}
             {page==='staff'&&role==='admin'&&<StaffManagement accounts={staffAccounts} onCreate={payload=>manageStaff({action:'create',...payload})} onRemove={user_id=>manageStaff({action:'remove',user_id})} onRefresh={loadStaffAccounts}/>}
             {page==='audit'&&role==='admin'&&<AuditLogs logs={auditLogs} onRefresh={loadAuditLogs}/>}
+            {page==='recruitment-admin'&&(role==='admin'||role==='operator')&&<Recruitment mode="staff" token={session.access_token}/> }
             {page==='activities'&&<Activities reports={reports} onOpen={setDetail} onRefresh={loadReports}/>}
             {page==='notifications'&&<Notifications reports={reports} onOpen={setDetail} role={role}/>}
             {page==='settings'&&<Settings staffName={staffName} role={role} email={session?.user?.email} fieldOptions={fieldOptions} onSaveFieldOptions={saveFieldOptions} onRefresh={loadReports} onLogout={logout}/>}
@@ -555,7 +559,7 @@ function StaffManagement({ accounts, onCreate, onRemove, onRefresh }) {
   async function submit(e){e.preventDefault();setBusy(true);setMessage('');setError('');try{await onCreate(form);setMessage('Undangan akun berhasil dikirim. Minta penerima memeriksa emailnya.');setForm({email:'',full_name:'',role:'staff',branch:'TNI AD'})}catch(e){setError(e.message)}finally{setBusy(false)}}
   return <><PageTitle eyebrow="ADMINISTRASI / AKUN" title="Kelola Staff" description="Admin dapat mengundang Staff dan Kepala Divisi. Hak akses ditetapkan melalui server." action={<button className="outline-button" onClick={onRefresh}>MUAT ULANG</button>}/>
     <section className="panel-card admin-form-panel"><div className="panel-heading"><div><h3>Tambah akun petugas</h3><p>Undangan masuk akan dikirim ke alamat email yang didaftarkan.</p></div></div><form className="admin-form-grid" onSubmit={submit}>
-      <label>Nama lengkap<input required maxLength={100} value={form.full_name} onChange={e=>setForm(v=>({...v,full_name:e.target.value}))}/></label><label>Email<input required type="email" value={form.email} onChange={e=>setForm(v=>({...v,email:e.target.value}))}/></label><label>Role<select value={form.role} onChange={e=>setForm(v=>({...v,role:e.target.value}))}><option value="staff">Staff</option><option value="head_of_division">Kepala Divisi</option></select></label>{form.role==='head_of_division'&&<label>Divisi / Matra<select value={form.branch} onChange={e=>setForm(v=>({...v,branch:e.target.value}))}><option>TNI AD</option><option>TNI AL</option><option>TNI AU</option></select></label>}
+      <label>Nama lengkap<input required maxLength={100} value={form.full_name} onChange={e=>setForm(v=>({...v,full_name:e.target.value}))}/></label><label>Email<input required type="email" value={form.email} onChange={e=>setForm(v=>({...v,email:e.target.value}))}/></label><label>Role<select value={form.role} onChange={e=>setForm(v=>({...v,role:e.target.value}))}><option value="staff">Staff</option><option value="operator">Operator Rekrutmen</option><option value="head_of_division">Kepala Divisi</option></select></label>{form.role==='head_of_division'&&<label>Divisi / Matra<select value={form.branch} onChange={e=>setForm(v=>({...v,branch:e.target.value}))}><option>TNI AD</option><option>TNI AL</option><option>TNI AU</option></select></label>}
       <div className="admin-form-actions"><button className="primary-button" disabled={busy}>{busy?'MENGIRIM UNDANGAN...':'KIRIM UNDANGAN'}</button></div></form>{message&&<p className="admin-success">{message}</p>}{error&&<p className="admin-error">{error}</p>}</section>
     <section className="panel-card table-panel"><div className="table-wrap"><table><thead><tr><th>NAMA</th><th>ROLE</th><th>DIVISI</th><th>USER ID</th><th>AKSI</th></tr></thead><tbody>{accounts.map(a=><tr key={a.id}><td><b>{a.staff_name}</b></td><td>{a.role==='head_of_division'?'Kepala Divisi':'Staff'}</td><td>{a.branch||'-'}</td><td><small>{a.user_id}</small></td><td><button className="row-open" onClick={()=>onRemove(a.user_id)}>CABUT AKSES</button></td></tr>)}</tbody></table>{!accounts.length&&<EmptyState title="Belum ada akun Staff" text="Akun yang diundang Admin akan muncul di sini."/>}</div></section>
   </>
