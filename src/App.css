@@ -4546,3 +4546,26 @@ button.side-brand { padding: 0!important; }
   .holo-card .holo-foil{opacity:.16}
   .holo-card .holo-glare{opacity:.12}
 }
+
+
+/* FINAL HOLOCARD OVERRIDE — no frame, border, square plate, or clipping */
+.holo-card,
+.command-side .holo-card{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+.holo-card .holo-foil,
+.holo-card .holo-glare{
+  border:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+.command-side .holo-card .holo-foil{opacity:0}
+.command-side .holo-card.is-hovered .holo-foil{opacity:var(--holo-intensity,.85)}
+.command-side .holo-card .holo-glare{opacity:0}
+.command-side .holo-card.is-hovered .holo-glare{opacity:.5}
