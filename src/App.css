@@ -16,3 +16,96 @@
 @media(max-width:780px){.top-strip{display:none}.public-nav{top:8px;width:calc(100% - 20px);height:auto;min-height:68px;margin:8px auto -76px;padding:12px 15px;gap:10px;flex-direction:column;align-items:stretch;border-radius:14px}.brand{align-self:flex-start}.public-nav nav{width:100%;overflow:auto;justify-content:flex-start}.public-nav nav button{white-space:nowrap;padding:10px 12px}.public-nav nav .nav-login{margin-left:auto}.command-home{padding-top:104px}.command-hero-main{min-height:500px}.command-side{padding:65px 25px 28px}.command-protocol-list{grid-template-columns:1fr}.report-workspace{padding-top:105px}.report-layout{grid-template-columns:1fr}.report-rail{min-height:auto}.report-rail-title{margin:25px 0 12px}.report-steps{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}.report-step{padding:10px 5px}.report-step small{display:none}.report-rail-foot{display:none}.report-fields,.report-identity-fields{grid-template-columns:1fr}.identity-verified-grid{grid-template-columns:repeat(2,1fr)}.staff-shell,.staff-shell.sidebar-collapsed{grid-template-columns:1fr}.sidebar{position:relative;height:auto;min-height:0;padding:12px 16px;display:grid;grid-template-columns:1fr auto;align-items:center}.sidebar-classification,.sidebar-toggle,.side-caption,.side-brand{display:none!important}.sidebar .side-link{display:none}.sidebar-bottom{margin:0}.profile-mini{border:0;padding:0}.logout-link{width:auto;margin:0;padding:9px 12px}.staff-topbar{height:60px}.staff-content{padding:18px}.intel-dashboard-heading{align-items:flex-start;flex-wrap:wrap}.intel-clock{margin-left:auto}.settings-grid{grid-template-columns:1fr}.personnel-options-card{grid-column:auto}.command-bottom,.public-footer{flex-wrap:wrap}.login-modal{max-width:500px;grid-template-columns:1fr}.login-intel-visual{min-height:220px;padding:20px}.login-emblem{margin:15px 0}.login-emblem img{max-height:80px}.login-intel-visual>b{font-size:25px}.login-access-panel{padding:30px 25px}.command-context{gap:10px}.page-title{align-items:flex-start;flex-direction:column}.admin-form-grid,.personnel-options-grid{grid-template-columns:1fr}.personnel-options-card{grid-column:auto}.detail-grid{grid-template-columns:1fr}.skeleton-stat-row{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.command-title-wrap h1{font-size:62px}.command-hero-main{padding:28px 22px}.command-hero-foot{gap:10px;flex-direction:column}.report-main{padding:20px 15px}.report-main-header{gap:10px}.report-form-number{width:56px;height:68px}.report-main-header h1{font-size:34px}.report-submit-row{flex-direction:column;align-items:stretch}.report-submit-row button{width:100%}.stats-grid{grid-template-columns:1fr 1fr;gap:8px}.stat-card{padding:14px}.stat-card strong{font-size:29px}.staff-topbar{padding-inline:14px}.system-status{display:none}.command-context{font-size:7px}.public-footer{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* LIQUID GLASS SYSTEM — translucent, animated surfaces */
+.portal{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(214,40,61,.13),transparent 34%),
+    radial-gradient(ellipse at 88% 72%,rgba(125,137,155,.10),transparent 38%),
+    #101114;
+}
+.staff-shell{
+  background:
+    radial-gradient(ellipse at 76% 12%,rgba(214,40,61,.11),transparent 34%),
+    radial-gradient(ellipse at 22% 88%,rgba(130,145,165,.075),transparent 38%),
+    transparent;
+  position:relative;
+  isolation:isolate;
+}
+.staff-shell:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.45;
+  background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.025) 48%,transparent 76%);
+  background-size:220% 100%;animation:liquidLightSweep 18s ease-in-out infinite;
+}
+@keyframes liquidLightSweep{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.sidebar{
+  background:linear-gradient(160deg,rgba(34,37,44,.72),rgba(13,15,19,.66));
+  border-right:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(30px) saturate(155%);-webkit-backdrop-filter:blur(30px) saturate(155%);
+  box-shadow:12px 0 50px rgba(0,0,0,.22),inset -1px 0 rgba(255,255,255,.035);
+}
+.staff-topbar{
+  background:rgba(18,20,25,.54);
+  border-bottom:1px solid rgba(255,255,255,.13);
+  backdrop-filter:blur(28px) saturate(165%);-webkit-backdrop-filter:blur(28px) saturate(165%);
+}
+.command-context,.welcome-line,.date-chip,.intel-clock{
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);
+  backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);
+}
+.glass-card,.panel-card,.panel-card.glass-card,.stat-card{
+  background:linear-gradient(135deg,rgba(43,46,54,.56),rgba(17,19,24,.48) 55%,rgba(30,32,39,.42));
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 18px 48px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.025);
+  backdrop-filter:blur(26px) saturate(155%);-webkit-backdrop-filter:blur(26px) saturate(155%);
+  position:relative;isolation:isolate;
+}
+.stat-card{overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s,background .35s}
+.stat-card:before,.panel-card:before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;border-radius:inherit;
+  background:linear-gradient(118deg,rgba(255,255,255,.12),transparent 28%,transparent 68%,rgba(255,255,255,.045));
+  opacity:.72;
+}
+.stat-card:after{
+  content:"";position:absolute;width:180px;height:180px;right:-90px;top:-110px;border-radius:50%;
+  background:radial-gradient(circle,rgba(214,40,61,.2),transparent 70%);
+  filter:blur(5px);pointer-events:none;transition:transform .5s,opacity .5s;opacity:.55;
+}
+.stat-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(255,255,255,.27);
+  box-shadow:0 24px 58px rgba(0,0,0,.32),0 0 28px rgba(214,40,61,.075),inset 0 1px rgba(255,255,255,.17);
+}
+.stat-card:hover:after{transform:translate(-28px,24px) scale(1.35);opacity:.9}
+.stat-top i{
+  width:40px;height:40px;display:grid;place-items:center;border-radius:13px;
+  background:linear-gradient(145deg,rgba(214,40,61,.22),rgba(255,255,255,.055));
+  border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px rgba(255,255,255,.13),0 8px 22px rgba(0,0,0,.16);
+}
+.stat-top svg{width:19px;height:19px}
+.stat-card strong{font-size:40px;letter-spacing:.015em;text-shadow:0 3px 18px rgba(255,255,255,.08)}
+.stat-card-accent-line{height:2px;background:linear-gradient(90deg,#D6283D,rgba(214,40,61,.18),transparent)}
+.chart-panel,.status-panel,.recent-panel,.table-panel,.notification-panel,.admin-form-panel,.settings-card,.personnel-options-card{
+  background:linear-gradient(135deg,rgba(37,40,47,.54),rgba(16,18,23,.52));
+  border-color:rgba(255,255,255,.14);
+  backdrop-filter:blur(25px) saturate(150%);-webkit-backdrop-filter:blur(25px) saturate(150%);
+}
+.panel-heading{background:linear-gradient(90deg,rgba(255,255,255,.035),transparent);border-bottom-color:rgba(255,255,255,.1)}
+.table-wrap th{background:rgba(255,255,255,.055);backdrop-filter:blur(16px)}
+.table-wrap td{background:rgba(10,12,16,.12)}
+.side-link:hover,.side-link.active{
+  background:linear-gradient(100deg,rgba(214,40,61,.2),rgba(255,255,255,.045));
+  border-color:rgba(255,255,255,.13);box-shadow:inset 0 1px rgba(255,255,255,.07),0 8px 24px rgba(0,0,0,.12);
+}
+.notice-banner,.login-modal,.report-detail-modal{
+  background:rgba(24,26,32,.78);border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(30px) saturate(155%);-webkit-backdrop-filter:blur(30px) saturate(155%);
+}
+@media(prefers-reduced-motion:no-preference){
+  .stat-card{animation:glassCardEnter .65s both}
+  .panel-card{animation:glassPanelEnter .7s both}
+}
+@keyframes glassCardEnter{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes glassPanelEnter{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.staff-shell:before{animation:none}.stat-card,.panel-card{animation:none}}
