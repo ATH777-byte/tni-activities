@@ -35,8 +35,11 @@ function App() {
   const [session, setSession] = useState(() => {
     try { return JSON.parse(localStorage.getItem('tni_staff_session') || 'null') } catch { return null }
   })
-  const [reports, setReports] = useState([])
-  const [loading, setLoading] = useState(false)
+  const [reports,setReports]=useState([])
+  const [members,setMembers]=useState([])
+  const [staffAccounts,setStaffAccounts]=useState([])
+  const [auditLogs,setAuditLogs]=useState([])
+  const [loading,setLoading]=useState(false)
   const [notice, setNotice] = useState('')
   const [detail, setDetail] = useState(null)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
@@ -170,23 +173,34 @@ function App() {
   }, [page, session?.access_token, reports.length])
 
 
-  useEffect(() => {
-    if (session?.access_token && ['dashboard', 'members', 'activities', 'notifications'].includes(page)) loadReports()
-  }, [page, session?.access_token])
+  useEffect(()=>{
+    if(!session?.access_token)return
+    if(['dashboard','activities','notifications'].includes(page))loadReports()
+    if(role==='admin'&&page==='members')loadMembers()
+    if(role==='admin'&&page==='staff')loadStaffAccounts()
+    if(role==='admin'&&page==='audit')loadAuditLogs()
+  },[page,session?.access_token,role])
 
   async function loadReports() {
     setLoading(true)
     setNotice('')
     try {
-      const rows = await api('/rest/v1/daily_activities?select=id,discord_name,roblox_name,rank,position,branch,activity_date,category,description,status,created_at&order=created_at.desc', { token: session.access_token })
+      const rows = await api('/rest/v1/daily_activities?select=id,member_id,discord_name,roblox_name,rank,position,branch,activity_date,category,description,status,created_at,division_reviewed_by,division_reviewed_at,division_note,admin_reviewed_by,admin_reviewed_at,admin_note&order=created_at.desc', { token: session.access_token })
       setReports(rows || [])
     } catch (error) { setNotice(error.message) }
     finally { setLoading(false) }
   }
 
+  async function loadMembers(){try{setMembers(await api('/rest/v1/members?select=*&order=created_at.desc',{token:session.access_token})||[])}catch(e){setNotice(e.message)}}
+  async function loadStaffAccounts(){try{setStaffAccounts(await api('/rest/v1/staff_accounts?select=id,user_id,staff_name,role,branch,created_at&order=created_at.desc',{token:session.access_token})||[])}catch(e){setNotice(e.message)}}
+  async function loadAuditLogs(){try{setAuditLogs(await api('/rest/v1/audit_logs?select=*&order=created_at.desc&limit=150',{token:session.access_token})||[])}catch(e){setNotice(e.message)}}
+  async function saveMember(member,id){await api(id?'/rest/v1/members?id=eq.'+id:'/rest/v1/members',{method:id?'PATCH':'POST',token:session.access_token,body:member});await loadMembers();setNotice(id?'Data anggota diperbarui.':'Anggota berhasil ditambahkan.')}
+  async function removeMember(id){if(!window.confirm('Hapus data anggota ini?'))return;try{await api('/rest/v1/members?id=eq.'+id,{method:'DELETE',token:session.access_token});await loadMembers();setNotice('Data anggota dihapus.')}catch(e){setNotice(e.message)}}
+  async function manageStaff(payload){const response=await fetch(SUPABASE_URL+'/functions/v1/manage-staff',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json().catch(()=>null);if(!response.ok)throw new Error(data?.error||'Pengelolaan akun Staff gagal.');await loadStaffAccounts();await loadAuditLogs();return data}
+
   async function signIn(email, password) {
     const data = await api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } })
-    if (!['admin', 'staff'].includes(data?.user?.app_metadata?.role)) {
+    if (!['admin', 'staff', 'head_of_division'].includes(data?.user?.app_metadata?.role)) {
       await fetch(SUPABASE_URL + '/auth/v1/logout', { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + data.access_token } })
       throw new Error('Akun ini belum memiliki akses Staff atau Admin.')
     }
@@ -196,13 +210,11 @@ function App() {
     setNotice('Login berhasil. Selamat bertugas.')
   }
 
-  async function updateStatus(id, status) {
-    try {
-      await api('/rest/v1/daily_activities?id=eq.' + id, { method: 'PATCH', token: session.access_token, body: { status } })
-      setReports(items => items.map(item => item.id === id ? { ...item, status } : item))
-      setDetail(current => current?.id === id ? { ...current, status } : current)
-      setNotice(status === 'reviewed' ? 'Laporan ditandai telah ditinjau.' : 'Laporan ditolak.')
-    } catch (error) { setNotice(error.message) }
+  async function reviewReport(id,decision,note){
+    try{const result=await api('/rest/v1/rpc/review_daily_activity',{method:'POST',token:session.access_token,body:{p_report_id:id,p_decision:decision,p_note:note||null}})
+      if(result?.code!=='OK')throw new Error(result?.code==='FORBIDDEN'?'Akun ini tidak memiliki izin untuk memproses laporan tersebut.':'Pemeriksaan laporan gagal.')
+      setDetail(null);await loadReports();setNotice(decision==='forward'?'Laporan diteruskan ke Admin.':decision==='approve'?'Laporan disetujui Admin.':'Laporan ditolak.')
+    }catch(e){setNotice(e.message)}
   }
 
   async function deleteReport(id) {
@@ -221,7 +233,8 @@ function App() {
   }
 
   const openStaff = target => {
-    if (!session) { setLoginOpen(true); return }
+    if(!session){setLoginOpen(true);return}
+    if(['members','staff','audit'].includes(target)&&role!=='admin'){setNotice('Halaman ini hanya dapat diakses Admin.');return}
     setPage(target)
   }
 
@@ -240,7 +253,7 @@ function App() {
       </div>
       <div className="loading-bottomline"><span>AUTHORIZED PERSONNEL REPORTING</span><span>EST. 2026</span><span>SYS / 001</span></div>
     </motion.section>}</AnimatePresence>
-    {!session || !['dashboard', 'members', 'activities', 'notifications', 'settings'].includes(page) ? <>
+    {!session || !['dashboard','members','activities','notifications','settings','staff','audit'].includes(page) ? <>
       <div className="top-strip intelligence-strip"><span>INTELLIGENCE OPERATIONS / TNI DAILY ACTIVITIES</span><span><i className="signal-dot" /> SECURE PERSONNEL REPORTING NETWORK <b>SYS.01</b></span></div>
       <header className="public-nav intelligence-nav">
         <button className="brand" onClick={() => setPage('home')}><span className="brand-mark"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={44} height={44} radius={0} tiltMax={14} idle shadow /></span><span><strong>TNI</strong><small>DAILY ACTIVITIES</small></span></button>
@@ -256,30 +269,31 @@ function App() {
         <button className="sidebar-toggle" type="button" aria-label={sidebarCollapsed ? "Buka sidebar" : "Tutup sidebar"} aria-expanded={!sidebarCollapsed} onClick={() => setSidebarCollapsed(value => !value)}><span className="sidebar-toggle-symbol">{sidebarCollapsed ? "+" : "−"}</span><span className="sidebar-toggle-label">{sidebarCollapsed ? "BUKA MENU" : "TUTUP MENU"}</span></button>
         <button className="side-brand" onClick={() => setPage('dashboard')}><span className="brand-mark"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={44} height={44} radius={0} tiltMax={14} idle shadow /></span><span><b>TNI</b><small>ACTIVITY CENTER</small></span></button>
         <div className="side-caption">WORKSPACE</div>
-        <SideLink icon="dashboard" label="Dashboard" active={page === 'dashboard'} onClick={() => setPage('dashboard')} />
-        <SideLink icon="users" label="Anggota" active={page === 'members'} onClick={() => setPage('members')} />
-        <SideLink icon="activity" label="Daily Activities" active={page === 'activities'} onClick={() => setPage('activities')} />
-        <SideLink icon="bell" label="Notifikasi" active={page === 'notifications'} count={reports.filter(x => x.status === 'pending').length} onClick={() => setPage('notifications')} />
-        <div className="side-caption side-caption-bottom">PREFERENSI</div>
-        <SideLink icon="settings" label="Pengaturan" active={page === 'settings'} onClick={() => setPage('settings')} />
-        <div className="sidebar-bottom"><div className="profile-mini"><span className="avatar">{staffName.slice(0,1).toUpperCase()}</span><span className="profile-identity"><b title={staffName}>{staffName}</b><small>{role === 'admin' ? 'Administrator' : 'Staff'}</small></span><span className="online-dot" aria-label="Status online" /></div><button className="logout-link" onClick={logout}><span className="logout-full-label">Keluar dari panel</span><span className="logout-short-label">KELUAR</span></button></div>
+        <SideLink icon="dashboard" label="Dashboard" active={page==='dashboard'} onClick={()=>setPage('dashboard')}/>
+        <SideLink icon="activity" label="Daily Activities" active={page==='activities'} onClick={()=>setPage('activities')}/>
+        <SideLink icon="bell" label="Notifikasi" active={page==='notifications'} count={reports.filter(x=>role==='head_of_division'?x.status==='pending_division':role==='admin'?x.status==='pending_admin':false).length} onClick={()=>setPage('notifications')}/>
+        {role==='admin'&&<><div className="side-caption">ADMINISTRASI</div><SideLink icon="users" label="Database Anggota" active={page==='members'} onClick={()=>setPage('members')}/><SideLink icon="staff" label="Kelola Staff" active={page==='staff'} onClick={()=>setPage('staff')}/><SideLink icon="audit" label="Audit Log" active={page==='audit'} onClick={()=>setPage('audit')}/></>}
+        <div className="side-caption side-caption-bottom">PREFERENSI</div><SideLink icon="settings" label="Pengaturan" active={page==='settings'} onClick={()=>setPage('settings')}/>
+        <div className="sidebar-bottom"><div className="profile-mini"><span className="avatar">{staffName.slice(0,1).toUpperCase()}</span><span className="profile-identity"><b title={staffName}>{staffName}</b><small>{role==='admin'?'Administrator':role==='head_of_division'?'Kepala Divisi':'Staff'}</small></span><span className="online-dot" aria-label="Status online" /></div><button className="logout-link" onClick={logout}><span className="logout-full-label">Keluar dari panel</span><span className="logout-short-label">KELUAR</span></button></div>
       </aside>
       <section className="staff-main intelligence-main">
-        <header className="staff-topbar intelligence-topbar"><div className="breadcrumb">TNI <span>/</span> {page === 'dashboard' ? 'Dashboard' : page === 'members' ? 'Anggota' : page === 'activities' ? 'Daily Activities' : page === 'notifications' ? 'Notifikasi' : 'Pengaturan'}</div><div className="topbar-right"><span className="system-status"><i /> SISTEM AKTIF</span><span className="top-avatar">{staffName.slice(0,1).toUpperCase()}</span></div></header>
+        <header className="staff-topbar intelligence-topbar"><div className="breadcrumb">TNI <span>/</span> {page==='dashboard'?'Dashboard':page==='members'?'Database Anggota':page==='activities'?'Daily Activities':page==='notifications'?'Notifikasi':page==='staff'?'Kelola Staff':page==='audit'?'Audit Log':'Pengaturan'}</div><div className="topbar-right"><span className="system-status"><i /> SISTEM AKTIF</span><span className="top-avatar">{staffName.slice(0,1).toUpperCase()}</span></div></header>
         <div className="staff-content intelligence-content"><div className="command-context"><span>LIVE OPERATIONS FEED</span><span>CHANNEL / PERSONNEL ACTIVITY</span><span>ENCRYPTION / ACTIVE</span></div>
           {notice && <div className="notice-banner"><span>{notice}</span><button onClick={() => setNotice('')}>TUTUP</button></div>}
           {loading && <div className="data-skeleton" role="status" aria-label="Memuat data"><div className="skeleton-stat-row"><i/><i/><i/><i/></div><div className="skeleton-table"><i/><i/><i/><i/></div></div>}
           <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }} transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}>
             {page === 'dashboard' && <Dashboard reports={reports} onNavigate={setPage} onOpen={setDetail} onRefresh={loadReports} />}
-            {page === 'members' && <Members reports={reports} />}
-            {page === 'activities' && <Activities reports={reports} onOpen={setDetail} onRefresh={loadReports} />}
-            {page === 'notifications' && <Notifications reports={reports} onOpen={setDetail} />}
-            {page === 'settings' && <Settings staffName={staffName} role={role} email={session?.user?.email} onRefresh={loadReports} onLogout={logout} />}
+            {page==='members'&&role==='admin'&&<Members members={members} onSave={saveMember} onDelete={removeMember} onRefresh={loadMembers}/>}
+            {page==='staff'&&role==='admin'&&<StaffManagement accounts={staffAccounts} onCreate={payload=>manageStaff({action:'create',...payload})} onRemove={user_id=>manageStaff({action:'remove',user_id})} onRefresh={loadStaffAccounts}/>}
+            {page==='audit'&&role==='admin'&&<AuditLogs logs={auditLogs} onRefresh={loadAuditLogs}/>}
+            {page==='activities'&&<Activities reports={reports} onOpen={setDetail} onRefresh={loadReports}/>}
+            {page==='notifications'&&<Notifications reports={reports} onOpen={setDetail} role={role}/>}
+            {page==='settings'&&<Settings staffName={staffName} role={role} email={session?.user?.email} onRefresh={loadReports} onLogout={logout}/ >}
           </motion.div></AnimatePresence>
           <div className="staff-footer"><span>TNI DAILY ACTIVITIES MANAGEMENT SYSTEM</span><span>2026 MABES TNI</span></div>
         </div>
       </section>
-      <AnimatePresence>{detail && <ReportDetail report={detail} role={role} onClose={() => setDetail(null)} onUpdate={updateStatus} onDelete={deleteReport} />}</AnimatePresence>
+      <AnimatePresence>{detail&&<ReportDetail report={detail} role={role} onClose={()=>setDetail(null)} onReview={reviewReport} onDelete={deleteReport}/>}</AnimatePresence>
     </div>}
     {notice && !session && <div className="global-notice">{notice}<button onClick={() => setNotice('')}>TUTUP</button></div>}
     <AnimatePresence>{loginOpen && <LoginModal onClose={() => setLoginOpen(false)} onLogin={signIn} />}</AnimatePresence>
@@ -358,54 +372,32 @@ function HoloCard({ image, alt, intensity = 0.85, tiltMax = 14, hoverScale = 1.0
   </div>
 }
 function DailyForm({ onSuccess }) {
-  const [form, setForm] = useState({ discord_name: '', roblox_name: '', rank: '', position: '', branch: '', activity_date: today(), category: '', description: '' })
-  const [busy, setBusy] = useState(false); const [error, setError] = useState('')
-  const set = (key, value) => setForm(old => ({ ...old, [key]: value }))
-  async function submit(event) {
-    event.preventDefault(); setBusy(true); setError('')
-    try {
-      await api('/rest/v1/daily_activities', { method: 'POST', body: Object.fromEntries(Object.entries(form).map(([key, value]) => [key, typeof value === 'string' ? value.trim() : value])) })
-      setForm({ discord_name: '', roblox_name: '', rank: '', position: '', branch: '', activity_date: today(), category: '', description: '' })
-      onSuccess('Laporan berhasil dikirim. Terima kasih telah mengisi Daily Activities.')
-    } catch (e) { setError(e.message) } finally { setBusy(false) }
+  const [form,setForm]=useState({discord_name:'',roblox_name:'',activity_date:today(),category:'',description:''})
+  const [busy,setBusy]=useState(false),[error,setError]=useState('')
+  const set=(key,value)=>setForm(old=>({...old,[key]:value}))
+  async function submit(event){
+    event.preventDefault();setBusy(true);setError('')
+    try{
+      const result=await api('/rest/v1/rpc/submit_daily_activity',{method:'POST',body:{
+        p_discord_name:form.discord_name.trim(),p_roblox_name:form.roblox_name.trim(),
+        p_activity_date:form.activity_date,p_category:form.category,p_description:form.description.trim()
+      }})
+      if(result?.code==='MEMBER_NOT_REGISTERED')throw new Error('Data anggota tidak ditemukan. Pastikan nama Discord dan Roblox sesuai dengan data yang didaftarkan Admin.')
+      if(result?.code==='RATE_LIMITED')throw new Error('Laporan sudah diterima dalam 24 jam terakhir. Silakan kirim kembali setelah batas waktu berakhir.')
+      if(result?.code!=='OK')throw new Error('Laporan belum dapat dikirim. Periksa kembali data yang diisi.')
+      setForm({discord_name:'',roblox_name:'',activity_date:today(),category:'',description:''})
+      onSuccess('Laporan berhasil dikirim dan menunggu pemeriksaan Kepala Divisi.')
+    }catch(e){setError(e.message)}finally{setBusy(false)}
   }
-  return <main className="report-workspace">
-    <div className="report-breadcrumb"><span>TNI</span><b>/</b><span>DAILY ACTIVITIES</span><b>/</b><strong>FORMULIR LAPORAN</strong></div>
-    <div className="report-layout">
-      <aside className="report-rail">
-        <div className="report-rail-tag">REPORTING UNIT <span>01-A</span></div>
-        <div className="report-rail-title">DAILY<br/>ACTIVITY<br/><em>REPORT.</em></div>
-        <p>Formulir resmi pencatatan aktivitas harian personel TNI.</p>
-        <div className="report-steps">
-          <div className="report-step active"><span>01</span><div><b>DATA PERSONEL</b><small>Identitas pelapor</small></div></div>
-          <div className="report-step active"><span>02</span><div><b>DETAIL AKTIVITAS</b><small>Informasi kegiatan</small></div></div>
-          <div className="report-step"><span>03</span><div><b>PENGIRIMAN</b><small>Review Staff / Admin</small></div></div>
-        </div>
-        <div className="report-rail-foot"><span>DOCUMENT TYPE</span><b>PERSONNEL ACTIVITY</b><span>ACCESS LEVEL</span><b>PUBLIC SUBMISSION</b></div>
-      </aside>
-      <section className="report-main">
-        <header className="report-main-header"><div><span>PERSONNEL MANAGEMENT SYSTEM</span><h1>Formulir aktivitas</h1><p>Isi seluruh kolom dengan informasi yang benar sebelum mengirim laporan.</p></div><div className="report-form-number"><small>FORM</small><b>01</b><span>DAILY</span></div></header>
-        <form className="report-form-new" onSubmit={submit}>
-          <div className="report-section-head"><span>01</span><div><b>IDENTITAS PERSONEL</b><small>Informasi dasar anggota yang melaporkan</small></div><i>REQUIRED</i></div>
-          <div className="report-fields">
-            <label>NAMA DISCORD<input required maxLength={64} autoComplete="nickname" value={form.discord_name} onChange={e => set('discord_name', e.target.value)} placeholder="Masukkan nama Discord" /></label>
-            <label>NAMA ROBLOX<input required maxLength={32} value={form.roblox_name} onChange={e => set('roblox_name', e.target.value)} placeholder="Masukkan username Roblox" /></label>
-            <label>PANGKAT<input required maxLength={80} value={form.rank} onChange={e => set('rank', e.target.value)} placeholder="Masukkan pangkat" /></label>
-            <label>JABATAN<input required maxLength={100} value={form.position} onChange={e => set('position', e.target.value)} placeholder="Masukkan jabatan" /></label>
-            <label>MATRA<select required value={form.branch} onChange={e => set('branch', e.target.value)}><option value="">Pilih matra</option><option>TNI AD</option><option>TNI AL</option><option>TNI AU</option></select></label>
-            <label>TANGGAL AKTIVITAS<input required type="date" max={today()} value={form.activity_date} onChange={e => set('activity_date', e.target.value)} /></label>
-          </div>
-          <div className="report-section-head report-section-second"><span>02</span><div><b>RINCIAN AKTIVITAS</b><small>Jelaskan kegiatan yang telah dilaksanakan</small></div><i>REQUIRED</i></div>
-          <div className="report-fields report-fields-detail">
-            <label>KATEGORI AKTIVITAS<select required value={form.category} onChange={e => set('category', e.target.value)}><option value="">Pilih kategori aktivitas</option><option>Latihan</option><option>Operasional</option><option>Administrasi</option><option>Apel / Upacara</option><option>Kegiatan Satuan</option><option>Lainnya</option></select></label>
-            <label className="report-description">DESKRIPSI KEGIATAN<textarea required rows="6" maxLength={2000} value={form.description} onChange={e => set('description', e.target.value)} placeholder="Tuliskan rincian aktivitas, lokasi kegiatan, dan hasil yang dicapai..." /><small className="field-counter" aria-live="polite">{form.description.length}/2000 KARAKTER</small></label>
-          </div>
-          {error && <p className="report-error">{error}</p>}
-          <div className="report-submit-row"><div><b>PERIKSA KEMBALI DATA ANDA</b><small>Laporan akan diteruskan ke Staff / Admin untuk ditinjau.</small></div><button disabled={busy}>{busy ? 'MENGIRIM LAPORAN...' : 'KIRIM LAPORAN'}</button></div>
-        </form>
-      </section>
-    </div>
-  </main>
+  return <main className="report-workspace"><div className="report-breadcrumb"><span>TNI</span><b>/</b><span>DAILY ACTIVITIES</span><b>/</b><strong>FORMULIR LAPORAN</strong></div><div className="report-layout">
+    <aside className="report-rail"><div className="report-rail-tag">REPORTING UNIT <span>01-A</span></div><div className="report-rail-title">DAILY<br/>ACTIVITY<br/><em>REPORT.</em></div><p>Formulir resmi pencatatan aktivitas harian personel TNI.</p><div className="report-steps"><div className="report-step active"><span>01</span><div><b>VERIFIKASI PERSONEL</b><small>Identitas terdaftar</small></div></div><div className="report-step active"><span>02</span><div><b>DETAIL AKTIVITAS</b><small>Informasi kegiatan</small></div></div><div className="report-step"><span>03</span><div><b>PEMERIKSAAN</b><small>Kepala Divisi / Admin</small></div></div></div><div className="report-rail-foot"><span>DOCUMENT TYPE</span><b>PERSONNEL ACTIVITY</b><span>ACCESS LEVEL</span><b>REGISTERED PERSONNEL</b></div></aside>
+    <section className="report-main"><header className="report-main-header"><div><span>PERSONNEL MANAGEMENT SYSTEM</span><h1>Formulir aktivitas</h1><p>Gunakan pasangan nama Discord dan Roblox yang sudah didaftarkan Admin.</p></div><div className="report-form-number"><small>FORM</small><b>01</b><span>DAILY</span></div></header>
+      <form className="report-form-new" onSubmit={submit}><div className="report-section-head"><span>01</span><div><b>VERIFIKASI IDENTITAS</b><small>Nama harus sesuai database anggota</small></div><i>REQUIRED</i></div>
+        <div className="report-fields"><label>NAMA DISCORD<input required maxLength={64} autoComplete="nickname" value={form.discord_name} onChange={e=>set('discord_name',e.target.value)} placeholder="Masukkan nama Discord terdaftar"/></label><label>NAMA ROBLOX<input required maxLength={32} value={form.roblox_name} onChange={e=>set('roblox_name',e.target.value)} placeholder="Masukkan username Roblox terdaftar"/></label><label>TANGGAL AKTIVITAS<input required type="date" max={today()} value={form.activity_date} onChange={e=>set('activity_date',e.target.value)}/></label></div>
+        <div className="report-section-head report-section-second"><span>02</span><div><b>RINCIAN AKTIVITAS</b><small>Jelaskan kegiatan yang telah dilaksanakan</small></div><i>REQUIRED</i></div>
+        <div className="report-fields report-fields-detail"><label>KATEGORI AKTIVITAS<select required value={form.category} onChange={e=>set('category',e.target.value)}><option value="">Pilih kategori aktivitas</option><option>Latihan</option><option>Operasional</option><option>Administrasi</option><option>Apel / Upacara</option><option>Kegiatan Satuan</option><option>Lainnya</option></select></label><label className="report-description">DESKRIPSI KEGIATAN<textarea required rows="6" maxLength={2000} value={form.description} onChange={e=>set('description',e.target.value)} placeholder="Tuliskan rincian aktivitas, lokasi kegiatan, dan hasil yang dicapai..."/><small className="field-counter" aria-live="polite">{form.description.length}/2000 KARAKTER</small></label></div>
+        {error&&<p className="report-error">{error}</p>}<div className="report-submit-row"><div><b>BATAS PENGIRIMAN</b><small>Satu laporan per anggota setiap 24 jam. Laporan diverifikasi oleh sistem.</small></div><button disabled={busy}>{busy?'MENGIRIM LAPORAN...':'KIRIM LAPORAN'}</button></div>
+      </form></section></div></main>
 }
 
 function SideLink({ icon, label, active, count, onClick }) {
@@ -414,6 +406,8 @@ function SideLink({ icon, label, active, count, onClick }) {
     users: <><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20" /><circle cx="9.5" cy="7" r="3.5" /><path d="M17 11a3.5 3.5 0 0 0 0-7M21 20v-1.5a4 4 0 0 0-3-3.87" /></>,
     activity: <><path d="M3 12h4l3-8 4 16 3-8h4" /></>,
     bell: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></>,
+    staff: <><circle cx="12" cy="8" r="3.2"/><path d="M5 21v-1.5a7 7 0 0 1 14 0V21"/></>,
+    audit: <><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="10" cy="19" r="1"/></>,
     settings: <><circle cx="13" cy="13" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.09-.03a1.7 1.7 0 0 0-1.83.34 1.7 1.7 0 0 0-.58 1.3V22h-3.4v-.1a1.7 1.7 0 0 0-1.13-1.6 1.7 1.7 0 0 0-1.83.34l-.08.06-2.95-1.7.04-.1a1.7 1.7 0 0 0-.34-1.82 1.7 1.7 0 0 0-1.3-.58H4.5v-3.4h.1a1.7 1.7 0 0 0 1.6-1.13 1.7 1.7 0 0 0-.34-1.83l-.06-.08 1.7-2.95.1.04a1.7 1.7 0 0 0 1.82-.34 1.7 1.7 0 0 0 .58-1.3V5.5h3.4v.1a1.7 1.7 0 0 0 1.13 1.6 1.7 1.7 0 0 0 1.83-.34l.08-.06 2.95 1.7-.04.1a1.7 1.7 0 0 0 .34 1.82 1.7 1.7 0 0 0 1.3.58h.1v3.4h-.1a1.7 1.7 0 0 0-1.6 1.13Z" /></>
   }
   return <motion.button whileHover={{ x: 3 }} whileTap={{ scale: 0.985 }} transition={{ type: "spring", stiffness: 360, damping: 26 }} className={'side-link ' + (active ? 'selected' : '')} onClick={onClick} aria-current={active ? 'page' : undefined}><span className={"side-icon " + (icon === "settings" ? "settings-side-icon" : "")} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{paths[icon]}</svg></span><span>{label}</span>{count > 0 && <small>{count > 99 ? '99+' : count}</small>}</motion.button>
@@ -424,8 +418,8 @@ function PageTitle({ eyebrow, title, description, action }) {
 }
 
 function Dashboard({ reports, onNavigate, onOpen, onRefresh }) {
-  const pending = reports.filter(x => x.status === 'pending').length
-  const reviewed = reports.filter(x => x.status === 'reviewed').length
+  const pending = reports.filter(x => ['pending_division','pending_admin'].includes(x.status)).length
+  const reviewed = reports.filter(x => x.status === 'approved').length
   const rejected = reports.filter(x => x.status === 'rejected').length
   const todayCount = reports.filter(x => x.activity_date === today()).length
   const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); const key = d.toLocaleDateString('en-CA'); return { key, label: d.toLocaleDateString('id-ID', { weekday: 'short' }), value: reports.filter(r => r.activity_date === key).length } })
@@ -447,15 +441,19 @@ function StatusRow({ label, value, total, color }) {
   return <div className="status-row"><div><span>{label}</span><b>{value}</b></div><div className="status-track"><i className={color} style={{ width: (total ? value / total * 100 : 0) + '%' }} /></div></div>
 }
 
-function Members({ reports }) {
-  const [query, setQuery] = useState('')
-  const members = useMemo(() => {
-    const map = new Map()
-    reports.forEach(r => { const key = (r.roblox_name || '').toLowerCase(); const old = map.get(key); if (!old) map.set(key, { ...r, total: 1, lastDate: r.activity_date }); else { old.total += 1; if (r.activity_date > old.lastDate) old.lastDate = r.activity_date } })
-    return [...map.values()].sort((a,b) => a.roblox_name.localeCompare(b.roblox_name))
-  }, [reports])
-  const filtered = members.filter(m => [m.discord_name,m.roblox_name,m.rank,m.position,m.branch].join(' ').toLowerCase().includes(query.toLowerCase()))
-  return <><PageTitle eyebrow="DATABASE / PERSONEL" title="Anggota" description="Daftar personel berdasarkan identitas pada laporan aktivitas." /><div className="list-toolbar"><div className="search-box"><span className="search-label">CARI</span><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Cari nama, pangkat, jabatan..." /></div><span className="result-count">{filtered.length} personel tercatat</span></div><section className="panel-card table-panel"><div className="table-wrap"><table><thead><tr><th>PERSONEL</th><th>PANGKAT / JABATAN</th><th>MATRA</th><th>JUMLAH LAPORAN</th><th>AKTIVITAS TERAKHIR</th></tr></thead><tbody>{filtered.map((m,i)=><tr key={m.roblox_name}><td><div className="person-cell"><span className="table-avatar">{m.discord_name?.slice(0,1).toUpperCase() || 'A'}</span><span><b>{m.discord_name}</b><small>@{m.roblox_name}</small></span></div></td><td><b>{m.rank}</b><small className="cell-sub">{m.position}</small></td><td><span className="branch-tag">{m.branch}</span></td><td>{m.total} laporan</td><td>{fmtDate(m.lastDate)}</td></tr>)}</tbody></table>{filtered.length === 0 && <EmptyState title="Data anggota belum tersedia" text="Personel akan muncul setelah mengirim laporan aktivitas." />}</div></section></>
+function Members({ members, onSave, onDelete, onRefresh }) {
+  const empty={discord_name:'',roblox_name:'',rank:'',position:'',branch:'TNI AD',active:true}
+  const [form,setForm]=useState(empty),[editing,setEditing]=useState(null),[query,setQuery]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false)
+  const filtered=members.filter(m=>[m.discord_name,m.roblox_name,m.rank,m.position,m.branch].join(' ').toLowerCase().includes(query.toLowerCase()))
+  async function submit(e){e.preventDefault();setBusy(true);setError('');try{await onSave(form,editing);setForm(empty);setEditing(null)}catch(e){setError(e.message)}finally{setBusy(false)}}
+  function edit(m){setEditing(m.id);setForm({discord_name:m.discord_name,roblox_name:m.roblox_name,rank:m.rank,position:m.position,branch:m.branch,active:m.active})}
+  return <><PageTitle eyebrow="DATABASE / PERSONEL" title="Database Anggota" description="Kelola data personel terdaftar. Halaman ini hanya tersedia untuk Admin." action={<button className="outline-button" onClick={onRefresh}>MUAT ULANG</button>}/>
+    <section className="panel-card admin-form-panel"><div className="panel-heading"><div><h3>{editing?'Ubah data anggota':'Tambah anggota'}</h3><p>Pasangan nama Discord dan Roblox digunakan untuk verifikasi laporan.</p></div></div><form className="admin-form-grid" onSubmit={submit}>
+      <label>Nama Discord<input required maxLength={64} value={form.discord_name} onChange={e=>setForm(v=>({...v,discord_name:e.target.value}))}/></label><label>Nama Roblox<input required maxLength={32} value={form.roblox_name} onChange={e=>setForm(v=>({...v,roblox_name:e.target.value}))}/></label><label>Pangkat<input required maxLength={80} value={form.rank} onChange={e=>setForm(v=>({...v,rank:e.target.value}))}/></label><label>Jabatan<input required maxLength={100} value={form.position} onChange={e=>setForm(v=>({...v,position:e.target.value}))}/></label><label>Matra<select value={form.branch} onChange={e=>setForm(v=>({...v,branch:e.target.value}))}><option>TNI AD</option><option>TNI AL</option><option>TNI AU</option></select></label><label className="admin-check"><input type="checkbox" checked={form.active} onChange={e=>setForm(v=>({...v,active:e.target.checked}))}/> Status aktif</label>
+      <div className="admin-form-actions"><button className="primary-button" disabled={busy}>{busy?'MENYIMPAN...':editing?'SIMPAN PERUBAHAN':'TAMBAH ANGGOTA'}</button>{editing&&<button type="button" className="outline-button" onClick={()=>{setEditing(null);setForm(empty)}}>BATAL</button>}</div></form>{error&&<p className="admin-error">{error}</p>}</section>
+    <div className="list-toolbar"><div className="search-box"><span className="search-label">CARI</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Cari nama, pangkat, jabatan..."/></div><span className="result-count">{filtered.length} anggota terdaftar</span></div>
+    <section className="panel-card table-panel"><div className="table-wrap"><table><thead><tr><th>PERSONEL</th><th>PANGKAT / JABATAN</th><th>MATRA</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>{filtered.map(m=><tr key={m.id}><td><div className="person-cell"><span className="table-avatar">{m.discord_name.slice(0,1).toUpperCase()}</span><span><b>{m.discord_name}</b><small>@{m.roblox_name}</small></span></div></td><td><b>{m.rank}</b><small className="cell-sub">{m.position}</small></td><td><span className="branch-tag">{m.branch}</span></td><td>{m.active?'AKTIF':'NONAKTIF'}</td><td><button className="row-open" onClick={()=>edit(m)}>UBAH</button> <button className="row-open" onClick={()=>onDelete(m.id)}>HAPUS</button></td></tr>)}</tbody></table>{!filtered.length&&<EmptyState title="Belum ada anggota" text="Tambahkan data anggota melalui formulir di atas."/>}</div></section>
+  </>
 }
 
 function Activities({ reports, onOpen, onRefresh }) {
@@ -471,7 +469,7 @@ function Activities({ reports, onOpen, onRefresh }) {
     const csv = rows.map(row => row.map(v => '"' + String(v ?? '').replace(/"/g,'""') + '"').join(';')).join('\n')
     const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'laporan-daily-activities.csv'; a.click(); URL.revokeObjectURL(url)
   }
-  return <><PageTitle eyebrow="PELAPORAN / DATABASE" title="Daily Activities" description="Kelola, tinjau, dan evaluasi seluruh laporan aktivitas." action={<button className="outline-button" onClick={exportCsv}>EKSPOR CSV</button>} /><div className="filter-panel"><div className="search-box"><span className="search-label">CARI</span><input value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} placeholder="Cari nama atau deskripsi aktivitas..." /></div><select value={status} onChange={e=>{setStatus(e.target.value);setPage(1)}}><option value="all">Semua status</option><option value="pending">Menunggu</option><option value="reviewed">Ditinjau</option><option value="rejected">Ditolak</option></select><select value={branch} onChange={e=>{setBranch(e.target.value);setPage(1)}}><option value="all">Semua matra</option><option>TNI AD</option><option>TNI AL</option><option>TNI AU</option></select><input aria-label="Filter bulan" type="month" value={month === 'all' ? '' : month} onChange={e=>{setMonth(e.target.value || 'all');setPage(1)}} /><button className="filter-reset" onClick={()=>{setQuery('');setStatus('all');setBranch('all');setMonth('all');setPage(1)}}>RESET</button></div><div className="table-summary"><span>Menampilkan <b>{visible.length}</b> dari <b>{filtered.length}</b> laporan</span><button className="text-link" onClick={onRefresh}>MUAT ULANG</button></div><section className="panel-card table-panel"><ReportTable reports={visible} onOpen={onOpen} /><div className="pagination"><span>Halaman {page} dari {pages}</span><div><button disabled={page===1} onClick={()=>setPage(p=>p-1)}>SEBELUMNYA</button><button disabled={page===pages} onClick={()=>setPage(p=>p+1)}>BERIKUTNYA</button></div></div></section></>
+  return <><PageTitle eyebrow="PELAPORAN / DATABASE" title="Daily Activities" description="Kelola, tinjau, dan evaluasi seluruh laporan aktivitas." action={<button className="outline-button" onClick={exportCsv}>EKSPOR CSV</button>} /><div className="filter-panel"><div className="search-box"><span className="search-label">CARI</span><input value={query} onChange={e=>{setQuery(e.target.value);setPage(1)}} placeholder="Cari nama atau deskripsi aktivitas..." /></div><select value={status} onChange={e=>{setStatus(e.target.value);setPage(1)}}><option value="all">Semua status</option><option value="pending_division">Menunggu Kepala Divisi</option><option value="pending_admin">Menunggu Admin</option><option value="approved">Disetujui</option><option value="rejected">Ditolak</option></select><select value={branch} onChange={e=>{setBranch(e.target.value);setPage(1)}}><option value="all">Semua matra</option><option>TNI AD</option><option>TNI AL</option><option>TNI AU</option></select><input aria-label="Filter bulan" type="month" value={month === 'all' ? '' : month} onChange={e=>{setMonth(e.target.value || 'all');setPage(1)}} /><button className="filter-reset" onClick={()=>{setQuery('');setStatus('all');setBranch('all');setMonth('all');setPage(1)}}>RESET</button></div><div className="table-summary"><span>Menampilkan <b>{visible.length}</b> dari <b>{filtered.length}</b> laporan</span><button className="text-link" onClick={onRefresh}>MUAT ULANG</button></div><section className="panel-card table-panel"><ReportTable reports={visible} onOpen={onOpen} /><div className="pagination"><span>Halaman {page} dari {pages}</span><div><button disabled={page===1} onClick={()=>setPage(p=>p-1)}>SEBELUMNYA</button><button disabled={page===pages} onClick={()=>setPage(p=>p+1)}>BERIKUTNYA</button></div></div></section></>
 }
 
 function ReportTable({ reports, onOpen, compact }) {
@@ -480,26 +478,46 @@ function ReportTable({ reports, onOpen, compact }) {
 }
 
 function StatusBadge({ status }) {
-  const label = status === 'reviewed' ? 'Ditinjau' : status === 'rejected' ? 'Ditolak' : 'Menunggu'
-  return <span className={'status-badge ' + (status || 'pending')}><i />{label}</span>
+  const labels={pending_division:'Menunggu Kepala Divisi',pending_admin:'Menunggu Admin',approved:'Disetujui',rejected:'Ditolak'}
+  return <span className={'status-badge '+(status||'pending_division')}><i/>{labels[status]||'Menunggu'}</span>
 }
 
-function Notifications({ reports, onOpen }) {
-  const pending = reports.filter(r=>r.status==='pending')
-  const completed = reports.filter(r=>r.status!=='pending').slice(0,8)
-  return <><PageTitle eyebrow="PEMBERITAHUAN / AKTIVITAS" title="Notifikasi" description="Pantau laporan baru dan perubahan status pemeriksaan." /><section className="panel-card notification-panel"><div className="panel-heading"><div><h3>Perlu ditindaklanjuti</h3><p>{pending.length} laporan menunggu pemeriksaan</p></div></div>{pending.length ? pending.map(r=><NotificationItem key={r.id} report={r} onClick={()=>onOpen(r)} />) : <EmptyState title="Tidak ada laporan tertunda" text="Semua laporan sudah ditinjau." />}</section><section className="panel-card notification-panel"><div className="panel-heading"><div><h3>Pembaruan terakhir</h3><p>Laporan yang telah diproses</p></div></div>{completed.length ? completed.map(r=><NotificationItem key={r.id} report={r} onClick={()=>onOpen(r)} />) : <p className="empty-inline">Belum ada pembaruan.</p>}</section></>
+function Notifications({ reports, onOpen, role }) {
+  const pending=reports.filter(r=>role==='head_of_division'?r.status==='pending_division':role==='admin'?r.status==='pending_admin':false)
+  const completed=reports.filter(r=>!pending.includes(r)).slice(0,8)
+  const heading=role==='head_of_division'?'Laporan menunggu Kepala Divisi':'Laporan menunggu Admin'
+  return <><PageTitle eyebrow="PEMBERITAHUAN / AKTIVITAS" title="Notifikasi" description="Pantau laporan sesuai tahapan pemeriksaan dan hak akses akun."/><section className="panel-card notification-panel"><div className="panel-heading"><div><h3>{heading}</h3><p>{pending.length} laporan menunggu pemeriksaan</p></div></div>{pending.length?pending.map(r=><NotificationItem key={r.id} report={r} onClick={()=>onOpen(r)}/>):<EmptyState title="Tidak ada laporan tertunda" text="Tidak ada laporan yang menunggu tindakan pada tahap ini."/>}</section><section className="panel-card notification-panel"><div className="panel-heading"><div><h3>Pembaruan terakhir</h3><p>Laporan lainnya</p></div></div>{completed.length?completed.map(r=><NotificationItem key={r.id} report={r} onClick={()=>onOpen(r)}/>):<p className="empty-inline">Belum ada pembaruan.</p>}</section></>
 }
 
 function NotificationItem({ report, onClick }) {
   return <motion.button className="notification-item" onClick={onClick} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} whileHover={{ x: 4, backgroundColor: "rgba(255,255,255,0.045)" }} whileTap={{ scale: 0.995 }} transition={{ duration: 0.24, ease: "easeOut" }}><span className="notification-icon">{report.status==='pending'?'...':'OK'}</span><span><b>{report.discord_name}</b><small>Mengirim laporan {report.category} / {fmtDate(report.activity_date)}</small></span><StatusBadge status={report.status} /></motion.button>
 }
 
+function AuditLogs({ logs, onRefresh }) {
+  return <><PageTitle eyebrow="KEAMANAN / AUDIT TRAIL" title="Audit Log" description="Riwayat perubahan data, laporan, dan aktivitas pengelolaan akun." action={<button className="outline-button" onClick={onRefresh}>MUAT ULANG</button>}/><section className="panel-card table-panel"><div className="table-wrap"><table><thead><tr><th>WAKTU</th><th>AKSI</th><th>OBJEK</th><th>ID TARGET</th><th>DETAIL</th></tr></thead><tbody>{logs.map(log=><tr key={log.id}><td>{new Date(log.created_at).toLocaleString('id-ID')}</td><td><b>{String(log.action).toUpperCase()}</b></td><td>{log.target_type}</td><td><small>{log.target_id||'-'}</small></td><td><small>{log.details?.new?.discord_name||log.details?.old?.discord_name||log.details?.new?.staff_name||log.details?.old?.staff_name||log.details?.new?.status||log.details?.old?.status||'-'}</small></td></tr>)}</tbody></table>{!logs.length&&<EmptyState title="Belum ada aktivitas" text="Aktivitas administrasi akan tercatat di sini."/>}</div></section></>
+}
+function StaffManagement({ accounts, onCreate, onRemove, onRefresh }) {
+  const [form,setForm]=useState({email:'',full_name:'',role:'staff',branch:'TNI AD'}),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('')
+  async function submit(e){e.preventDefault();setBusy(true);setMessage('');setError('');try{await onCreate(form);setMessage('Undangan akun berhasil dikirim. Minta penerima memeriksa emailnya.');setForm({email:'',full_name:'',role:'staff',branch:'TNI AD'})}catch(e){setError(e.message)}finally{setBusy(false)}}
+  return <><PageTitle eyebrow="ADMINISTRASI / AKUN" title="Kelola Staff" description="Admin dapat mengundang Staff dan Kepala Divisi. Hak akses ditetapkan melalui server." action={<button className="outline-button" onClick={onRefresh}>MUAT ULANG</button>}/>
+    <section className="panel-card admin-form-panel"><div className="panel-heading"><div><h3>Tambah akun petugas</h3><p>Undangan masuk akan dikirim ke alamat email yang didaftarkan.</p></div></div><form className="admin-form-grid" onSubmit={submit}>
+      <label>Nama lengkap<input required maxLength={100} value={form.full_name} onChange={e=>setForm(v=>({...v,full_name:e.target.value}))}/></label><label>Email<input required type="email" value={form.email} onChange={e=>setForm(v=>({...v,email:e.target.value}))}/></label><label>Role<select value={form.role} onChange={e=>setForm(v=>({...v,role:e.target.value}))}><option value="staff">Staff</option><option value="head_of_division">Kepala Divisi</option></select></label>{form.role==='head_of_division'&&<label>Divisi / Matra<select value={form.branch} onChange={e=>setForm(v=>({...v,branch:e.target.value}))}><option>TNI AD</option><option>TNI AL</option><option>TNI AU</option></select></label>}
+      <div className="admin-form-actions"><button className="primary-button" disabled={busy}>{busy?'MENGIRIM UNDANGAN...':'KIRIM UNDANGAN'}</button></div></form>{message&&<p className="admin-success">{message}</p>}{error&&<p className="admin-error">{error}</p>}</section>
+    <section className="panel-card table-panel"><div className="table-wrap"><table><thead><tr><th>NAMA</th><th>ROLE</th><th>DIVISI</th><th>USER ID</th><th>AKSI</th></tr></thead><tbody>{accounts.map(a=><tr key={a.id}><td><b>{a.staff_name}</b></td><td>{a.role==='head_of_division'?'Kepala Divisi':'Staff'}</td><td>{a.branch||'-'}</td><td><small>{a.user_id}</small></td><td><button className="row-open" onClick={()=>onRemove(a.user_id)}>CABUT AKSES</button></td></tr>)}</tbody></table>{!accounts.length&&<EmptyState title="Belum ada akun Staff" text="Akun yang diundang Admin akan muncul di sini."/>}</div></section>
+  </>
+}
 function Settings({ staffName, role, email, onRefresh, onLogout }) {
   return <><PageTitle eyebrow="PREFERENSI / AKUN" title="Pengaturan" description="Informasi akun dan sesi Panel Staff." /><div className="settings-grid"><motion.section className="panel-card settings-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} whileHover={{ y: -2 }} transition={{ duration: 0.38, ease: "easeOut" }}><div className="settings-avatar"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={76} height={76} radius={0} tiltMax={14} idle shadow /></div><div className="eyebrow">AKUN AKTIF</div><h2>{staffName}</h2><p>{email}</p><span className="role-tag">{role==='admin'?'ADMINISTRATOR':'STAFF'}</span><div className="settings-divider" /><div className="settings-info"><span>Hak akses</span><b>{role==='admin'?'Administrator':'Staff'}</b></div><div className="settings-info"><span>Status sesi</span><b className="active-text">Aktif</b></div></motion.section><motion.section className="panel-card settings-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} whileHover={{ y: -2 }} transition={{ delay: 0.1, duration: 0.38, ease: "easeOut" }}><div className="eyebrow">PREFERENSI SISTEM</div><h3>Pengelolaan panel</h3><p>Gunakan tindakan berikut untuk memperbarui data dan mengakhiri sesi dengan aman.</p><button className="settings-action" onClick={onRefresh}><span>SYNC</span><span><b>Sinkronkan data laporan</b><small>Ambil data terbaru dari database</small></span></button><button className="settings-action" onClick={onLogout}><span className="settings-action-icon">OUT</span><span><b>Keluar dari akun</b><small>Akhiri sesi Panel Staff saat ini</small></span></button></motion.section></div></>
 }
 
-function ReportDetail({ report, role, onClose, onUpdate, onDelete }) {
-  return <motion.div className="detail-backdrop" onMouseDown={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.24 }}><section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="report-detail-title" onMouseDown={e=>e.stopPropagation()}><div className="detail-top"><div><div className="eyebrow">DETAIL LAPORAN / {report.branch}</div><h2 id="report-detail-title">Laporan Aktivitas</h2></div><button onClick={onClose}>TUTUP</button></div><div className="detail-status"><StatusBadge status={report.status} /><span>{fmtDate(report.activity_date)}</span></div><div className="detail-grid"><DetailField label="Nama Discord" value={report.discord_name}/><DetailField label="Nama Roblox" value={'@'+report.roblox_name}/><DetailField label="Pangkat" value={report.rank}/><DetailField label="Jabatan" value={report.position}/><DetailField label="Matra" value={report.branch}/><DetailField label="Kategori" value={report.category}/></div><div className="detail-description"><span>DESKRIPSI AKTIVITAS</span><p>{report.description}</p></div><div className="detail-actions"><button className="outline-button" onClick={onClose}>TUTUP</button>{report.status!=='reviewed'&&<button className="primary-button" onClick={()=>onUpdate(report.id,'reviewed')}>OK TANDAI DITINJAU</button>}{report.status!=='rejected'&&<button className="reject-button" onClick={()=>onUpdate(report.id,'rejected')}>TOLAK LAPORAN</button>}{role==='admin'&&<button className="delete-button" onClick={()=>onDelete(report.id)}>HAPUS</button>}</div></section></motion.div>
+function ReportDetail({ report, role, onClose, onReview, onDelete }) {
+  const [note,setNote]=useState('')
+  const canHeadReview=role==='head_of_division'&&report.status==='pending_division'
+  const canAdminReview=role==='admin'&&report.status==='pending_admin'
+  return <motion.div className="detail-backdrop" onMouseDown={onClose} initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} transition={{duration:.24}}><section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="report-detail-title" onMouseDown={e=>e.stopPropagation()}><div className="detail-top"><div><div className="eyebrow">DETAIL LAPORAN / {report.branch}</div><h2 id="report-detail-title">Laporan Aktivitas</h2></div><button onClick={onClose}>TUTUP</button></div><div className="detail-status"><StatusBadge status={report.status}/><span>{fmtDate(report.activity_date)}</span></div><div className="detail-grid"><DetailField label="Nama Discord" value={report.discord_name}/><DetailField label="Nama Roblox" value={'@'+report.roblox_name}/><DetailField label="Pangkat" value={report.rank}/><DetailField label="Jabatan" value={report.position}/><DetailField label="Matra" value={report.branch}/><DetailField label="Kategori" value={report.category}/></div><div className="detail-description"><span>DESKRIPSI AKTIVITAS</span><p>{report.description}</p></div>
+    {(canHeadReview||canAdminReview)&&<label className="review-note-label">CATATAN PEMERIKSAAN<textarea rows="3" maxLength="500" value={note} onChange={e=>setNote(e.target.value)} placeholder="Tambahkan catatan (opsional)"/></label>}
+    <div className="detail-actions"><button className="outline-button" onClick={onClose}>TUTUP</button>{canHeadReview&&<><button className="primary-button" onClick={()=>onReview(report.id,'forward',note)}>TERUSKAN KE ADMIN</button><button className="reject-button" onClick={()=>onReview(report.id,'reject',note)}>TOLAK LAPORAN</button></>}{canAdminReview&&<><button className="primary-button" onClick={()=>onReview(report.id,'approve',note)}>SETUJUI LAPORAN</button><button className="reject-button" onClick={()=>onReview(report.id,'reject',note)}>TOLAK LAPORAN</button></>}{role==='admin'&&<button className="delete-button" onClick={()=>onDelete(report.id)}>HAPUS</button>}</div>
+  </section></motion.div>
 }
 
 function DetailField({label,value}) { return <div className="detail-field"><span>{label}</span><b>{value || '-'}</b></div> }
