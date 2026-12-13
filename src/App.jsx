@@ -373,10 +373,43 @@ function HoloCard({ image, alt, intensity = 0.85, tiltMax = 14, hoverScale = 1.0
 }
 function DailyForm({ onSuccess }) {
   const [form,setForm]=useState({discord_name:'',roblox_name:'',activity_date:today(),category:'',description:''})
-  const [busy,setBusy]=useState(false),[error,setError]=useState('')
+  const [verifiedMember,setVerifiedMember]=useState(null)
+  const [verifying,setVerifying]=useState(false)
+  const [busy,setBusy]=useState(false)
+  const [error,setError]=useState('')
+  const [identityMessage,setIdentityMessage]=useState('')
   const set=(key,value)=>setForm(old=>({...old,[key]:value}))
+  const setIdentity=(key,value)=>{
+    set(key,value)
+    setVerifiedMember(null)
+    setIdentityMessage('')
+    setError('')
+  }
+  async function verifyIdentity(){
+    if(!form.discord_name.trim()||!form.roblox_name.trim()){
+      setIdentityMessage('Isi nama Discord dan Roblox terlebih dahulu.')
+      return
+    }
+    setVerifying(true)
+    setVerifiedMember(null)
+    setIdentityMessage('')
+    setError('')
+    try{
+      const result=await api('/rest/v1/rpc/verify_daily_activity_member',{
+        method:'POST',
+        body:{p_discord_name:form.discord_name.trim(),p_roblox_name:form.roblox_name.trim()}
+      })
+      if(result?.code==='MEMBER_NOT_REGISTERED')throw new Error('Pasangan nama tidak ditemukan atau akun anggota sedang nonaktif. Periksa kembali ejaan atau hubungi Admin.')
+      if(result?.code!=='OK'||!result?.member)throw new Error('Verifikasi belum berhasil. Silakan coba kembali.')
+      setVerifiedMember(result.member)
+      setIdentityMessage('Identitas terverifikasi. Matra dan jabatan diambil dari Database Anggota.')
+    }catch(e){setIdentityMessage(e.message)}
+    finally{setVerifying(false)}
+  }
   async function submit(event){
-    event.preventDefault();setBusy(true);setError('')
+    event.preventDefault()
+    if(!verifiedMember){setError('Verifikasi identitas personel terlebih dahulu sebelum mengirim laporan.');return}
+    setBusy(true);setError('')
     try{
       const result=await api('/rest/v1/rpc/submit_daily_activity',{method:'POST',body:{
         p_discord_name:form.discord_name.trim(),p_roblox_name:form.roblox_name.trim(),
@@ -386,18 +419,33 @@ function DailyForm({ onSuccess }) {
       if(result?.code==='RATE_LIMITED')throw new Error('Laporan sudah diterima dalam 24 jam terakhir. Silakan kirim kembali setelah batas waktu berakhir.')
       if(result?.code!=='OK')throw new Error('Laporan belum dapat dikirim. Periksa kembali data yang diisi.')
       setForm({discord_name:'',roblox_name:'',activity_date:today(),category:'',description:''})
+      setVerifiedMember(null)
+      setIdentityMessage('')
       onSuccess('Laporan berhasil dikirim dan menunggu pemeriksaan Kepala Divisi.')
     }catch(e){setError(e.message)}finally{setBusy(false)}
   }
   return <main className="report-workspace"><div className="report-breadcrumb"><span>TNI</span><b>/</b><span>DAILY ACTIVITIES</span><b>/</b><strong>FORMULIR LAPORAN</strong></div><div className="report-layout">
-    <aside className="report-rail"><div className="report-rail-tag">REPORTING UNIT <span>01-A</span></div><div className="report-rail-title">DAILY<br/>ACTIVITY<br/><em>REPORT.</em></div><p>Formulir resmi pencatatan aktivitas harian personel TNI.</p><div className="report-steps"><div className="report-step active"><span>01</span><div><b>VERIFIKASI PERSONEL</b><small>Identitas terdaftar</small></div></div><div className="report-step active"><span>02</span><div><b>DETAIL AKTIVITAS</b><small>Informasi kegiatan</small></div></div><div className="report-step"><span>03</span><div><b>PEMERIKSAAN</b><small>Kepala Divisi / Admin</small></div></div></div><div className="report-rail-foot"><span>DOCUMENT TYPE</span><b>PERSONNEL ACTIVITY</b><span>ACCESS LEVEL</span><b>REGISTERED PERSONNEL</b></div></aside>
-    <section className="report-main"><header className="report-main-header"><div><span>PERSONNEL MANAGEMENT SYSTEM</span><h1>Formulir aktivitas</h1><p>Gunakan pasangan nama Discord dan Roblox yang sudah didaftarkan Admin.</p></div><div className="report-form-number"><small>FORM</small><b>01</b><span>DAILY</span></div></header>
-      <form className="report-form-new" onSubmit={submit}><div className="report-section-head"><span>01</span><div><b>VERIFIKASI IDENTITAS</b><small>Nama harus sesuai database anggota</small></div><i>REQUIRED</i></div>
-        <div className="report-fields"><label>NAMA DISCORD<input required maxLength={64} autoComplete="nickname" value={form.discord_name} onChange={e=>set('discord_name',e.target.value)} placeholder="Masukkan nama Discord terdaftar"/></label><label>NAMA ROBLOX<input required maxLength={32} value={form.roblox_name} onChange={e=>set('roblox_name',e.target.value)} placeholder="Masukkan username Roblox terdaftar"/></label><label>TANGGAL AKTIVITAS<input required type="date" max={today()} value={form.activity_date} onChange={e=>set('activity_date',e.target.value)}/></label></div>
-        <div className="report-section-head report-section-second"><span>02</span><div><b>RINCIAN AKTIVITAS</b><small>Jelaskan kegiatan yang telah dilaksanakan</small></div><i>REQUIRED</i></div>
-        <div className="report-fields report-fields-detail"><label>KATEGORI AKTIVITAS<select required value={form.category} onChange={e=>set('category',e.target.value)}><option value="">Pilih kategori aktivitas</option><option>Latihan</option><option>Operasional</option><option>Administrasi</option><option>Apel / Upacara</option><option>Kegiatan Satuan</option><option>Lainnya</option></select></label><label className="report-description">DESKRIPSI KEGIATAN<textarea required rows="6" maxLength={2000} value={form.description} onChange={e=>set('description',e.target.value)} placeholder="Tuliskan rincian aktivitas, lokasi kegiatan, dan hasil yang dicapai..."/><small className="field-counter" aria-live="polite">{form.description.length}/2000 KARAKTER</small></label></div>
-        {error&&<p className="report-error">{error}</p>}<div className="report-submit-row"><div><b>BATAS PENGIRIMAN</b><small>Satu laporan per anggota setiap 24 jam. Laporan diverifikasi oleh sistem.</small></div><button disabled={busy}>{busy?'MENGIRIM LAPORAN...':'KIRIM LAPORAN'}</button></div>
-      </form></section></div></main>
+    <aside className="report-rail"><div className="report-rail-tag"><span>REPORTING UNIT</span><span>01-A</span></div><div className="report-rail-title">DAILY<br/>ACTIVITY<br/><em>REPORT.</em></div><p>Formulir resmi pencatatan aktivitas harian personel TNI.</p><div className="report-steps"><div className="report-step active"><span>01</span><div><b>VERIFIKASI PERSONEL</b><small>Identitas dan data satuan</small></div></div><div className="report-step active"><span>02</span><div><b>DETAIL AKTIVITAS</b><small>Tanggal dan uraian kegiatan</small></div></div><div className="report-step"><span>03</span><div><b>PEMERIKSAAN</b><small>Kepala Divisi / Admin</small></div></div></div><div className="report-rail-foot"><span>DOCUMENT TYPE</span><b>PERSONNEL ACTIVITY</b><span>ACCESS LEVEL</span><b>REGISTERED PERSONNEL</b></div></aside>
+    <section className="report-main"><header className="report-main-header"><div><span>PERSONNEL MANAGEMENT SYSTEM</span><h1>Formulir aktivitas</h1><p>Verifikasi identitas terlebih dahulu. Matra, pangkat, dan jabatan mengikuti Database Anggota.</p></div><div className="report-form-number"><small>FORM</small><b>01</b><span>DAILY</span></div></header>
+      <form className="report-form-new" onSubmit={submit} noValidate>
+        <div className="report-section-head"><span>01</span><div><b>VERIFIKASI IDENTITAS</b><small>Gunakan pasangan nama yang terdaftar di sistem</small></div><i>REQUIRED</i></div>
+        <div className="report-fields report-identity-fields">
+          <label>NAMA DISCORD<input required maxLength={64} autoComplete="nickname" value={form.discord_name} onChange={e=>setIdentity('discord_name',e.target.value)} placeholder="Nama Discord terdaftar"/></label>
+          <label>NAMA ROBLOX<input required maxLength={32} value={form.roblox_name} onChange={e=>setIdentity('roblox_name',e.target.value)} placeholder="Username Roblox terdaftar"/></label>
+          <div className="identity-verify-row"><button type="button" className="identity-verify-button" onClick={verifyIdentity} disabled={verifying||!form.discord_name.trim()||!form.roblox_name.trim()}>{verifying?'MEMERIKSA IDENTITAS...':'VERIFIKASI IDENTITAS PERSONEL'}<span>→</span></button><span className="identity-verify-hint">Data satuan akan ditampilkan setelah pasangan nama cocok.</span></div>
+        </div>
+        {identityMessage&&<p className={'identity-message'+(verifiedMember?' is-verified':'')} role="status" aria-live="polite"><i>{verifiedMember?'✓':'!'}</i>{identityMessage}</p>}
+        {verifiedMember&&<section className="identity-verified-panel" aria-label="Data personel terverifikasi"><div className="identity-verified-heading"><span>DATA PERSONEL TERVERIFIKASI</span><b><i/> VERIFIED</b></div><div className="identity-verified-grid"><div className="identity-verified-item"><small>MATRA</small><b>{verifiedMember.branch||'-'}</b></div><div className="identity-verified-item"><small>PANGKAT</small><b>{verifiedMember.rank||'-'}</b></div><div className="identity-verified-item"><small>JABATAN / PEJABAT</small><b>{verifiedMember.position||'-'}</b></div></div><p>Informasi ini bersumber dari Database Anggota dan tidak dapat diubah melalui formulir laporan.</p></section>}
+        <div className="report-section-head report-section-second"><span>02</span><div><b>DETAIL AKTIVITAS</b><small>Isi tanggal pelaksanaan dan rincian kegiatan</small></div><i>REQUIRED</i></div>
+        <div className="report-fields report-fields-detail">
+          <label className="identity-date-field">TANGGAL PELAKSANAAN AKTIVITAS<input required type="date" max={today()} value={form.activity_date} onChange={e=>set('activity_date',e.target.value)} /><small>Tanggal kegiatan benar-benar dilaksanakan.</small></label>
+          <label>KATEGORI AKTIVITAS<select required value={form.category} onChange={e=>set('category',e.target.value)}><option value="">Pilih kategori aktivitas</option><option>Latihan</option><option>Operasional</option><option>Administrasi</option><option>Apel / Upacara</option><option>Kegiatan Satuan</option><option>Lainnya</option></select></label>
+          <label className="report-description">DESKRIPSI KEGIATAN<textarea required rows="6" maxLength={2000} value={form.description} onChange={e=>set('description',e.target.value)} placeholder="Tuliskan rincian aktivitas, lokasi kegiatan, dan hasil yang dicapai..."/><small className="field-counter" aria-live="polite">{form.description.length}/2000 KARAKTER</small></label>
+        </div>
+        {error&&<p className="report-error" role="alert">{error}</p>}
+        <div className="report-submit-row"><div><b>BATAS PENGIRIMAN</b><small>Satu laporan per anggota setiap 24 jam. Laporan diverifikasi oleh sistem.</small></div><button disabled={busy||verifying||!verifiedMember||!form.category||!form.description.trim()}>{busy?'MENGIRIM LAPORAN...':'KIRIM LAPORAN'}<span>→</span></button></div>
+      </form>
+    </section></div></main>
 }
 
 function SideLink({ icon, label, active, count, onClick }) {
