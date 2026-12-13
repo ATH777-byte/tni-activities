@@ -4652,3 +4652,90 @@ button.side-brand { padding: 0!important; }
   outline: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* CONSISTENT MOTION COVERAGE — shared behavior across public, form, staff and modal UI */
+:root { --motion-ease: cubic-bezier(.22,1,.36,1); }
+.panel-card,.stat-card,.table-panel,.recent-panel,.settings-card,
+.command-protocol-list article,.notification-item,.settings-action,
+.command-hero-main,.command-side,.report-rail,.report-main,
+.report-main-header,.detail-modal,.login-modal,.notice-banner {
+  transform-origin:center;
+  transition:transform .34s var(--motion-ease),box-shadow .34s ease,border-color .28s ease,background-color .28s ease;
+}
+.panel-card:hover,.stat-card:hover,.table-panel:hover,.recent-panel:hover,
+.settings-card:hover,.command-protocol-list article:hover,
+.settings-action:hover,.report-main-header:hover {
+  transform:translate3d(0,-4px,0);
+  box-shadow:0 16px 38px rgba(0,0,0,.24);
+}
+.notification-item:hover,.side-link:hover,.command-bottom button:hover,
+.report-submit-row button:hover,.loading-continue:hover {
+  transform:translate3d(0,-2px,0);
+}
+button:active,.settings-action:active,.notification-item:active {
+  transform:scale(.985);
+}
+.command-title-wrap h1,.report-rail-title,.page-title h1,
+.report-main-header h1,.panel-heading h3,.settings-card h2,
+.command-protocol-heading h2,.detail-modal h2,.login-modal h2,
+.intel-dashboard-heading h1 {
+  animation:tnUniversalMask .82s var(--motion-ease) both;
+}
+@keyframes tnUniversalMask {
+  from { clip-path:inset(0 0 100% 0); opacity:.15; transform:translateY(12px); }
+  to { clip-path:inset(0 0 0 0); opacity:1; transform:translateY(0); }
+}
+.report-main-header p,.page-title p,.command-side-desc,
+.command-protocol-heading p { animation:tnUniversalText .72s .08s var(--motion-ease) both; }
+@keyframes tnUniversalText {
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
+}
+.parallax-frame { overflow:hidden; }
+.parallax-image { will-change:transform; transform:translateZ(0) scale(1.06); }
+.login-modal,.detail-modal {
+  animation:tnModalEnter .42s var(--motion-ease) both;
+}
+@keyframes tnModalEnter {
+  from { opacity:0; transform:translateY(18px) scale(.985); filter:blur(5px); }
+  to { opacity:1; transform:translateY(0) scale(1); filter:blur(0); }
+}
+.skeleton-stat-row i,.skeleton-table i,.data-skeleton [class*="skeleton"],
+.skeleton-line,.skeleton-block {
+  position:relative;
+  overflow:hidden;
+}
+.skeleton-stat-row i::after,.skeleton-table i::after,
+.data-skeleton [class*="skeleton"]::after,
+.skeleton-line::after,.skeleton-block::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  transform:translateX(-110%);
+  background:linear-gradient(100deg,transparent 15%,rgba(220,225,220,.16) 48%,transparent 82%);
+  animation:tnShimmer 1.5s ease-in-out infinite;
+  pointer-events:none;
+}
+.staff-shell .skeleton-stat-row i,.staff-shell .skeleton-table,
+.staff-shell .skeleton-table i {
+  border-color:#343a36!important;
+  background:#171c19!important;
+}
+.staff-shell .skeleton-table i { background:#252b27!important; }
+@media(prefers-reduced-motion:reduce) {
+  .panel-card,.stat-card,.table-panel,.recent-panel,.settings-card,
+  .command-protocol-list article,.notification-item,.settings-action,
+  .command-hero-main,.command-side,.report-rail,.report-main,
+  .report-main-header,.detail-modal,.login-modal,.notice-banner {
+    transition:none!important;
+  }
+  .command-title-wrap h1,.report-rail-title,.page-title h1,
+  .report-main-header h1,.panel-heading h3,.settings-card h2,
+  .command-protocol-heading h2,.detail-modal h2,.login-modal h2,
+  .intel-dashboard-heading h1,.report-main-header p,.page-title p,
+  .command-side-desc,.command-protocol-heading p { animation:none!important; clip-path:none!important; }
+  .skeleton-stat-row i::after,.skeleton-table i::after,
+  .data-skeleton [class*="skeleton"]::after,.skeleton-line::after,
+  .skeleton-block::after { animation:none!important; }
+}
