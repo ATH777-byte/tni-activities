@@ -4610,3 +4610,45 @@ button.side-brand { padding: 0!important; }
   outline: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* Logo MABES TNI pada Liquid Glass: hanya efek holografik, tanpa kartu/panel */
+.command-side {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.command-side .command-side-head {
+  background: transparent !important;
+}
+.command-side .command-seal,
+.command-side .command-seal > .holo-card,
+.command-side .command-seal > .holo-card::before,
+.command-side .command-seal > .holo-card::after {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.command-side .command-seal > .holo-card {
+  padding: 0 !important;
+  overflow: visible !important;
+}
+.command-side .command-seal > .holo-card img {
+  display: block !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.command-side .command-seal > .holo-card .holo-shadow,
+.command-side .command-seal > .holo-card .holo-foil,
+.command-side .command-seal > .holo-card .holo-glare {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
