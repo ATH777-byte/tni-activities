@@ -4595,7 +4595,7 @@ button.side-brand { padding: 0!important; }
   height: 148px !important;
   padding: 0 !important;
   filter: none !important;
-  transform: none !important;
+  /* Keep the HoloCard transform active so hover tilt and float remain functional. */
 }
 .command-side .command-seal > .holo-card img {
   filter: none !important;
