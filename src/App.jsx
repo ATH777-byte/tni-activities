@@ -279,7 +279,7 @@ function App() {
       <section className="staff-main intelligence-main">
         <header className="staff-topbar intelligence-topbar"><div className="breadcrumb">TNI <span>/</span> {page==='dashboard'?'Dashboard':page==='members'?'Database Anggota':page==='activities'?'Daily Activities':page==='notifications'?'Notifikasi':page==='staff'?'Kelola Staff':page==='audit'?'Audit Log':'Pengaturan'}</div><div className="topbar-right"><span className="system-status"><i /> SISTEM AKTIF</span><span className="top-avatar">{staffName.slice(0,1).toUpperCase()}</span></div></header>
         <div className="staff-content intelligence-content"><div className="command-context"><span>LIVE OPERATIONS FEED</span><span>CHANNEL / PERSONNEL ACTIVITY</span><span>ENCRYPTION / ACTIVE</span></div>
-          {notice && <div className="notice-banner"><span>{notice}</span><button onClick={() => setNotice('')} aria-label="Tutup">×</button></div>}
+          {notice && <div className="notice-banner" role="status" aria-live="polite"><span>{notice}</span><button onClick={() => setNotice('')} aria-label="Tutup">×</button></div>}
           {loading && <div className="data-skeleton" role="status" aria-label="Memuat data"><div className="skeleton-stat-row"><i/><i/><i/><i/></div><div className="skeleton-table"><i/><i/><i/><i/></div></div>}
           <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 18, filter: 'blur(6px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }} transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}>
             {page === 'dashboard' && <Dashboard reports={reports} onNavigate={setPage} onOpen={setDetail} onRefresh={loadReports} />}
@@ -295,7 +295,7 @@ function App() {
       </section>
       <AnimatePresence>{detail&&<ReportDetail report={detail} role={role} onClose={()=>setDetail(null)} onReview={reviewReport} onDelete={deleteReport}/>}</AnimatePresence>
     </div>}
-    {notice && !session && <div className="global-notice">{notice}<button onClick={() => setNotice('')} aria-label="Tutup">×</button></div>}
+    {notice && !session && <div className="global-notice" role="status" aria-live="polite">{notice}<button onClick={() => setNotice('')} aria-label="Tutup">×</button></div>}
     <AnimatePresence>{loginOpen && <LoginModal onClose={() => setLoginOpen(false)} onLogin={signIn} />}</AnimatePresence>
   </motion.main></MotionConfig>
 }
