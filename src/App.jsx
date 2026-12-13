@@ -136,7 +136,7 @@ function App() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = gsap.context(() => {
       const targets = document.querySelectorAll(
-        '.top-strip, .public-nav, .public-nav .brand, .public-nav nav button, .public-footer > *, .command-breadcrumb, .command-index, .command-title-wrap > *, .command-hero-foot > *, .command-side-head, .command-side-title, .command-side-desc, .command-metrics > div, .command-protocol-heading > *, .command-protocol-list > article, .command-bottom > *, .report-breadcrumb > *, .report-rail > *, .report-main-header > *, .report-section-head, .report-fields > label, .report-submit-row > *, .report-error, .staff-shell .sidebar > *, .staff-topbar, .command-context > *, .notice-banner, .page-title > *, .intel-dashboard-heading > *, .welcome-line > *, .stats-grid > .stat-card, .dashboard-grid > .panel-card, .list-toolbar, .filter-panel > *, .table-summary > *, .table-panel, .table-wrap tbody > tr, .pagination > *, .notification-panel, .notification-item, .settings-grid > .settings-card, .settings-action, .staff-footer > *, .public-footer > *, .empty-state, .global-notice'
+        '.top-strip, .public-nav, .public-nav .brand, .public-nav nav button, .public-footer > *, .command-breadcrumb, .command-index, .command-title-wrap > *, .command-hero-foot > *, .command-side-head, .command-side-title, .command-side-desc, .command-metrics > div, .command-protocol-heading > *, .command-protocol-list > article, .command-bottom > *, .report-breadcrumb > *, .report-rail > *, .report-main-header > *, .report-section-head, .report-fields > label, .report-submit-row > *, .report-error, .staff-shell .sidebar > *, .staff-topbar, .command-context > *, .notice-banner, .page-title > *, .intel-dashboard-heading > *, .welcome-line > *, .stats-grid > .stat-card, .dashboard-grid > .panel-card, .list-toolbar, .filter-panel > *, .table-summary > *, .table-panel, .pagination > *, .notification-panel, .notification-item, .settings-grid > .settings-card, .settings-action, .staff-footer > *, .public-footer > *, .empty-state, .global-notice'
       )
       targets.forEach((element, index) => {
         gsap.fromTo(element,
@@ -170,7 +170,7 @@ function App() {
       ScrollTrigger.refresh()
     })
     return () => ctx.revert()
-  }, [page, session?.access_token, reports.length])
+  }, [page, session?.access_token])
 
 
   useEffect(()=>{
@@ -346,6 +346,7 @@ function PublicHome({ onStart }) {
 
 function HoloCard({ image, alt, intensity = 0.85, tiltMax = 14, hoverScale = 1.04, width = 148, height = width, idle = true, shadow = true }) {
   function handlePointerMove(event) {
+    if (event.pointerType === 'touch' || window.matchMedia('(pointer: coarse)').matches) return
     const element = event.currentTarget
     const rect = element.getBoundingClientRect()
     const px = (event.clientX - rect.left) / rect.width
