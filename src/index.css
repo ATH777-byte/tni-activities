@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
   font-family: 'DM Sans', sans-serif;
@@ -43,6 +44,6 @@ button {
 }
 
 ::selection {
-  background: #dce1e4;
-  color: #101214;
+  background: #d9c8a6;
+  color: #172a32;
 }
