@@ -95,7 +95,7 @@ function App() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = gsap.context(() => {
       const targets = document.querySelectorAll(
-        '.top-strip, .public-nav, .command-breadcrumb, .command-index, .command-title-wrap > *, .command-hero-foot > *, .command-side-head, .command-side-title, .command-side-desc, .command-metrics > div, .command-protocol-heading > *, .command-protocol-list > article, .command-bottom > *, .report-breadcrumb > *, .report-rail > *, .report-main-header > *, .report-section-head, .report-fields > label, .report-submit-row > *, .report-error, .staff-shell .sidebar > *, .staff-topbar, .command-context > *, .notice-banner, .page-title > *, .intel-dashboard-heading > *, .welcome-line > *, .stats-grid > .stat-card, .dashboard-grid > .panel-card, .list-toolbar, .filter-panel > *, .table-summary > *, .table-panel, .table-wrap tbody > tr, .pagination > *, .notification-panel, .notification-item, .settings-grid > .settings-card, .settings-action, .staff-footer > *, .public-footer > *, .empty-state, .global-notice'
+        '.top-strip, .public-nav, .public-nav .brand, .public-nav nav button, .public-footer > *, .command-breadcrumb, .command-index, .command-title-wrap > *, .command-hero-foot > *, .command-side-head, .command-side-title, .command-side-desc, .command-metrics > div, .command-protocol-heading > *, .command-protocol-list > article, .command-bottom > *, .report-breadcrumb > *, .report-rail > *, .report-main-header > *, .report-section-head, .report-fields > label, .report-submit-row > *, .report-error, .staff-shell .sidebar > *, .staff-topbar, .command-context > *, .notice-banner, .page-title > *, .intel-dashboard-heading > *, .welcome-line > *, .stats-grid > .stat-card, .dashboard-grid > .panel-card, .list-toolbar, .filter-panel > *, .table-summary > *, .table-panel, .table-wrap tbody > tr, .pagination > *, .notification-panel, .notification-item, .settings-grid > .settings-card, .settings-action, .staff-footer > *, .public-footer > *, .empty-state, .global-notice'
       )
       targets.forEach((element, index) => {
         gsap.fromTo(element,
@@ -249,7 +249,19 @@ function App() {
 }
 
 function PublicHome({ onStart }) {
-  return <main className="command-home">
+  const trackHomePointer = event => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(pointer: coarse)').matches) return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2
+    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2
+    event.currentTarget.style.setProperty('--home-pointer-x', x.toFixed(3))
+    event.currentTarget.style.setProperty('--home-pointer-y', y.toFixed(3))
+  }
+  const resetHomePointer = event => {
+    event.currentTarget.style.setProperty('--home-pointer-x', '0')
+    event.currentTarget.style.setProperty('--home-pointer-y', '0')
+  }
+  return <main className="command-home" onPointerMove={trackHomePointer} onPointerLeave={resetHomePointer}>
     <div className="command-breadcrumb"><span>PERSONNEL SYSTEM</span><b>/</b><span>DAILY OPERATIONS</span><b>/</b><strong>REPORTING PORTAL</strong></div>
     <section className="command-hero">
       <div className="command-hero-main">
