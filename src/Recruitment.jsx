@@ -146,39 +146,39 @@ export default function Recruitment({ mode = 'public', token }) {
     return <main className="recruit-public">
       <div className="recruit-kicker">MABES TNI / PERSONNEL DIVISION / 2026</div>
       <section className="recruit-hero">
-        <div><span className="recruit-overline">PUSAT PENERIMAAN PERSONEL</span><h1>REKRUTMEN<br/><em>& KENAIKAN PANGKAT</em></h1><p>Portal pendaftaran satuan di lingkungan Markas Besar Tentara Nasional Indonesia dan pengajuan kenaikan pangkat dalam sistem roleplay.</p></div>
+        <div><span className="recruit-overline">PUSAT INFORMASI & PENDAFTARAN</span><h1>PENERIMAAN<br/><em>PERSONEL MABES</em></h1><p>Portal rekrutmen dan pengembangan karier untuk komunitas roleplay MABES TNI. Temukan gelombang yang tersedia, baca ketentuannya, lalu kirim data pendaftaran melalui formulir komunitas.</p></div>
         <div className="recruit-hero-index"><b>01</b><span>OFFICIAL<br/>SELECTION PORTAL</span><i>SYS / MABES</i></div>
       </section>
       {error && <div className="recruit-alert error">{error}</div>}
       {notice && <div className="recruit-alert">{notice}</div>}
       <section className="recruit-public-grid">
         <div className="recruit-opening-list">
-          <div className="recruit-section-heading"><div><span>OPEN CALL / 01</span><h2>Daftar Pendaftaran</h2></div><small>{openings.length} GELOMBANG AKTIF</small></div>
-          {!openings.length ? <div className="recruit-empty">Belum ada pendaftaran yang dibuka oleh panitia.</div> : openings.map(item => <button type="button" key={item.id} className={'recruit-opening-card ' + (formOpening === item.id ? 'active' : '')} onClick={() => setFormOpening(item.id)}>
+          <div className="recruit-section-heading"><div><span>OPEN CALL / 01</span><h2>Pendaftaran Tersedia</h2></div><small>{openings.length} PENDAFTARAN DIBUKA</small></div>
+          {!openings.length ? <div className="recruit-empty">Saat ini belum ada gelombang pendaftaran yang dibuka. Silakan periksa kembali nanti.</div> : openings.map(item => <button type="button" key={item.id} className={'recruit-opening-card ' + (formOpening === item.id ? 'active' : '')} onClick={() => setFormOpening(item.id)}>
             <span className="opening-type">{item.opening_type === 'promotion' ? 'KENAIKAN PANGKAT' : 'REKRUTMEN SATUAN'}</span><b>{item.title}</b><small>{item.unit_name}{item.target_rank ? ' / ' + item.target_rank : ''}</small><p>{item.description}</p><span className="opening-select">{formOpening === item.id ? 'DIPILIH' : 'PILIH PENDAFTARAN'} <i>→</i></span>
           </button>)}
         </div>
         <section className="recruit-form-panel">
-          <div className="recruit-section-heading"><div><span>APPLICATION / 02</span><h2>Formulir Peserta</h2></div><small>DATA WAJIB</small></div>
-          {!formOpening ? <div className="recruit-empty">Pilih salah satu gelombang pendaftaran untuk mengisi formulir.</div> : <>
-            <div className="recruit-selected-opening"><span>PENDAFTARAN DIPILIH</span><b>{selected?.title}</b><small>{selected?.unit_name}</small></div>
+          <div className="recruit-section-heading"><div><span>APPLICATION / 02</span><h2>Formulir Pendaftaran</h2></div><small>DATA WAJIB</small></div>
+          {!formOpening ? <div className="recruit-empty">Pilih gelombang yang tersedia untuk melihat detail dan melanjutkan pendaftaran.</div> : <>
+            <div className="recruit-selected-opening"><span>DETAIL PENDAFTARAN</span><b>{selected?.title}</b><small>{selected?.unit_name}</small></div>
             <form className="recruit-form" onSubmit={submitApplication}>
               <label>USERNAME ROBLOX<input required minLength="3" maxLength="32" value={form.roblox_username} onChange={e=>setForm(v=>({...v,roblox_username:e.target.value}))} placeholder="Masukkan username Roblox"/></label>
               <label>USERNAME DISCORD<input required minLength="2" maxLength="64" value={form.discord_username} onChange={e=>setForm(v=>({...v,discord_username:e.target.value}))} placeholder="Nama pengguna Discord"/></label>
-              <label>LINK PROFILE ROBLOX<input required type="url" value={form.roblox_profile_url} onChange={e=>setForm(v=>({...v,roblox_profile_url:e.target.value}))} placeholder="https://www.roblox.com/users/123456/profile"/></label>
-              <label>UMUR (TAHUN)<input required type="number" min="1" max="99" value={form.real_age} onChange={e=>setForm(v=>({...v,real_age:e.target.value}))} placeholder="Umur saat ini"/></label>
+              <label>TAUTAN PROFIL ROBLOX<input required type="url" value={form.roblox_profile_url} onChange={e=>setForm(v=>({...v,roblox_profile_url:e.target.value}))} placeholder="https://www.roblox.com/users/123456/profile"/></label>
+              <label>USIA (TAHUN)<input required type="number" min="1" max="99" value={form.real_age} onChange={e=>setForm(v=>({...v,real_age:e.target.value}))} placeholder="Umur saat ini"/></label>
               <button className="recruit-submit" disabled={busy}>{busy ? 'MENGIRIM PENDAFTARAN...' : 'KIRIM PENDAFTARAN'} <span>→</span></button>
-              <p className="recruit-privacy">Data digunakan panitia untuk kebutuhan seleksi internal roleplay Mabes TNI.</p>
+              <p className="recruit-privacy">Data digunakan panitia komunitas untuk proses seleksi roleplay MABES TNI. Pastikan seluruh informasi yang dikirim benar.</p>
             </form>
           </>}
         </section>
       </section>
-      <section className="recruit-steps"><span>SELECTION PROCESS</span><h2>TAHAPAN SELEKSI</h2><div>{STAGES.map((stage,index)=><article key={stage.value}><b>0{index+1}</b><span>{stage.label.toUpperCase()}</span></article>)}</div></section>
+      <section className="recruit-steps"><span>ALUR SELEKSI</span><h2>PROSES SELEKSI</h2><div>{STAGES.map((stage,index)=><article key={stage.value}><b>0{index+1}</b><span>{stage.label.toUpperCase()}</span></article>)}</div></section>
     </main>
   }
 
   return <main className="recruit-staff">
-    <div className="recruit-staff-heading"><div><span className="recruit-overline">MABES TNI / OPERATOR DESK</span><h1>Manajemen Rekrutmen</h1><p>Kelola gelombang pendaftaran, peserta, nilai setiap tahapan, dan keputusan akhir.</p></div><button className="recruit-refresh" onClick={()=>{loadOpenings().then(()=>loadApplications()).catch(e=>setError(e.message))}}>MUAT ULANG DATA</button></div>
+    <div className="recruit-staff-heading"><div><span className="recruit-overline">MABES TNI / OPERATOR DESK</span><h1>Manajemen Rekrutmen</h1><p>Kelola pembukaan pendaftaran, verifikasi data peserta, penilaian setiap tahap, serta hasil akhir seleksi.</p></div><button className="recruit-refresh" onClick={()=>{loadOpenings().then(()=>loadApplications()).catch(e=>setError(e.message))}}>MUAT ULANG DATA</button></div>
     {error && <div className="recruit-alert error">{error}</div>}
     {notice && <div className="recruit-alert">{notice}</div>}
     <section className="recruit-admin-grid">
