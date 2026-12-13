@@ -3933,3 +3933,41 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
   margin:0!important;
   transform:none!important;
 }
+
+
+/* COMMAND HOME EDGE DETAILS — frame the content beneath Liquid Glass nav */
+.command-home{
+  position:relative!important;
+  isolation:isolate!important;
+}
+.command-home::before,
+.command-home::after{
+  content:""!important;
+  position:absolute!important;
+  top:24px!important;
+  bottom:38px!important;
+  width:1px!important;
+  pointer-events:none!important;
+  background:linear-gradient(180deg,transparent 0%,#555 9%,#777 48%,#555 91%,transparent 100%)!important;
+  opacity:.72!important;
+}
+.command-home::before{left:10px!important}
+.command-home::after{right:10px!important}
+.command-breadcrumb{
+  position:relative!important;
+}
+.command-breadcrumb::before,
+.command-breadcrumb::after{
+  content:""!important;
+  position:absolute!important;
+  bottom:-1px!important;
+  width:34px!important;
+  height:2px!important;
+  background:#888!important;
+}
+.command-breadcrumb::before{left:0!important}
+.command-breadcrumb::after{right:0!important}
+@media(max-width:600px){
+  .command-home::before{left:4px!important}
+  .command-home::after{right:4px!important}
+}
