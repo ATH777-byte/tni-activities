@@ -2408,444 +2408,198 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
 
 
 
-/* FINAL STAFF MONOCHROME OVERRIDE — SETTINGS CARDS + ALL PANEL SURFACES */
+
+/* STAFF PANEL — CONSOLIDATED MONOCHROME SURFACES + SAFE LAYOUT */
 .staff-shell,
-.staff-shell .sidebar,
-.staff-shell .staff-main,
-.staff-shell .staff-topbar,
-.staff-shell .staff-content,
-.staff-shell .intelligence-content{
-  background-color:#101010!important;
-  color:#e8e8e8!important;
-}
-.staff-shell .intelligence-sidebar{background-color:#090909!important}
-.staff-shell .intelligence-topbar{background-color:#141414!important;border-color:#383838!important}
-.staff-shell .intelligence-content .panel-card,
-.staff-shell .intelligence-content .settings-card,
-.staff-shell .intelligence-content .stat-card,
-.staff-shell .intelligence-content .table-panel,
-.staff-shell .intelligence-content .recent-panel,
-.staff-shell .intelligence-content .chart-panel,
-.staff-shell .intelligence-content .status-panel{
-  background:#171717!important;
-  color:#ededed!important;
-  border:1px solid #414141!important;
-  box-shadow:0 8px 22px #0005!important;
-}
-.staff-shell .intelligence-content .settings-grid{
-  align-items:stretch!important;
-  grid-template-columns:minmax(260px,.9fr) minmax(320px,1.1fr)!important;
-  gap:18px!important;
-  margin-top:18px!important;
-}
-.staff-shell .intelligence-content .settings-card{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
-  min-width:0!important;
-  min-height:100%!important;
-  padding:26px!important;
-  overflow:visible!important;
-  border-radius:5px!important;
-}
-.staff-shell .intelligence-content .settings-card .eyebrow{
-  color:#a9a9a9!important;
-  letter-spacing:1.4px!important;
-}
-.staff-shell .intelligence-content .settings-avatar{
-  display:grid!important;
-  place-items:center!important;
-  width:58px!important;height:58px!important;
-  margin:0 0 20px!important;
-  border:1px solid #666!important;
-  border-radius:4px!important;
-  background:#292929!important;
-  color:#f2f2f2!important;
-}
-.staff-shell .intelligence-content .settings-card h2,
-.staff-shell .intelligence-content .settings-card h3,
-.staff-shell .intelligence-content .settings-card strong,
-.staff-shell .intelligence-content .settings-card b{
-  color:#f0f0f0!important;
-}
-.staff-shell .intelligence-content .settings-card p,
-.staff-shell .intelligence-content .settings-card small,
-.staff-shell .intelligence-content .settings-card>p{
-  color:#aaa!important;
-  line-height:1.65!important;
-  overflow-wrap:anywhere!important;
-}
-.staff-shell .intelligence-content .role-tag{
-  align-self:flex-start!important;
-  background:#292929!important;
-  color:#dedede!important;
-  border:1px solid #505050!important;
-  border-radius:2px!important;
-}
-.staff-shell .intelligence-content .settings-divider{
-  width:100%!important;
-  margin:22px 0 12px!important;
-  border:0!important;
-  border-top:1px solid #414141!important;
-  background:transparent!important;
-}
-.staff-shell .intelligence-content .settings-info{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:space-between!important;
-  gap:14px!important;
-  padding:13px 0!important;
-  border-bottom:1px solid #333!important;
-  background:transparent!important;
-  color:#aaa!important;
-}
-.staff-shell .intelligence-content .settings-info b,
-.staff-shell .intelligence-content .settings-info .active-text{
-  color:#ededed!important;
-  text-align:right!important;
-}
-.staff-shell .intelligence-content .settings-action{
-  display:flex!important;
-  align-items:center!important;
-  gap:14px!important;
-  width:100%!important;
-  min-height:76px!important;
-  margin-top:12px!important;
-  padding:15px!important;
-  border:1px solid #414141!important;
-  border-radius:3px!important;
-  background:#222!important;
-  color:#eee!important;
-  text-align:left!important;
-  transition:background .18s ease,border-color .18s ease!important;
-}
-.staff-shell .intelligence-content .settings-action:hover{
-  background:#2b2b2b!important;
-  border-color:#777!important;
-}
-.staff-shell .intelligence-content .settings-action>span:first-child{
-  display:grid!important;
-  place-items:center!important;
-  flex:0 0 36px!important;
-  width:36px!important;height:36px!important;
-  border:1px solid #555!important;
-  border-radius:3px!important;
-  background:#303030!important;
-  color:#f0f0f0!important;
-}
-.staff-shell .intelligence-content .settings-action>span:nth-child(2){
-  display:flex!important;
-  flex:1 1 auto!important;
-  flex-direction:column!important;
-  min-width:0!important;
-  gap:5px!important;
-}
-.staff-shell .intelligence-content .settings-action b{
-  color:#f0f0f0!important;
-  font-size:11px!important;
-  line-height:1.45!important;
-  white-space:normal!important;
-}
-.staff-shell .intelligence-content .settings-action small{
-  color:#aaa!important;
-  font-size:9px!important;
-  line-height:1.5!important;
-  white-space:normal!important;
-}
-.staff-shell .intelligence-content .settings-action,
-.staff-shell .intelligence-content .settings-action *{
-  box-shadow:none!important;
-}
-.staff-shell .intelligence-content input,
-.staff-shell .intelligence-content select,
-.staff-shell .intelligence-content textarea,
-.staff-shell .intelligence-content .search-box,
-.staff-shell .intelligence-content .filter-panel,
-.staff-shell .intelligence-content .list-toolbar,
-.staff-shell .intelligence-content .pagination,
-.staff-shell .intelligence-content .notification-item,
-.staff-shell .intelligence-content .empty-state,
-.staff-shell .intelligence-content .detail-description{
-  background-color:#202020!important;
-  color:#ededed!important;
-  border-color:#484848!important;
-}
-.staff-shell .intelligence-content input,
-.staff-shell .intelligence-content select,
-.staff-shell .intelligence-content textarea{
-  background-color:#111!important;
-}
-.staff-shell .intelligence-content th{background:#252525!important;color:#ddd!important}
-.staff-shell .intelligence-content td{background:#181818!important;color:#e5e5e5!important}
-.staff-shell .intelligence-content .branch-tag,
-.staff-shell .intelligence-content .status-badge,
-.staff-shell .intelligence-content .notification-icon{
-  background:#303030!important;
-  color:#eee!important;
-  border:1px solid #555!important;
-}
-.staff-shell .intelligence-content button:not(.settings-action),
-.staff-shell .detail-modal button{
-  color:#eee!important;
-}
-.staff-shell .intelligence-content .primary-button,
-.staff-shell .intelligence-content .outline-button,
-.staff-shell .intelligence-content .filter-reset,
-.staff-shell .intelligence-content .pagination button{
-  background:#292929!important;
-  border:1px solid #555!important;
-  color:#eee!important;
-}
-.staff-shell .intelligence-content h1,
-.staff-shell .intelligence-content h2,
-.staff-shell .intelligence-content h3,
-.staff-shell .intelligence-content label,
-.staff-shell .intelligence-content td,
-.staff-shell .intelligence-content th{color:#ededed!important}
-.staff-shell .intelligence-content p,
-.staff-shell .intelligence-content small,
-.staff-shell .intelligence-content .eyebrow{color:#aaa!important}
-@media(max-width:900px){
- .staff-shell .intelligence-content .settings-grid{
-   grid-template-columns:minmax(0,1fr)!important;
- }
-}
-
-
-
-/* STAFF PANEL — LAST PASS: FIX SETTINGS ACTION + REMOVE WHITE SURFACES */
 .staff-shell .intelligence-sidebar,
 .staff-shell .intelligence-main,
 .staff-shell .intelligence-topbar,
 .staff-shell .intelligence-content,
 .staff-shell .sidebar-bottom,
 .staff-shell .profile-mini{
-  background:#101010!important;color:#e8e8e8!important;
-}
-.staff-shell .intelligence-topbar{border-bottom:1px solid #383838!important}
-.staff-shell .side-brand,
-.staff-shell .side-brand .brand-mark,
-.staff-shell .avatar,
-.staff-shell .top-avatar,
-.staff-shell .profile-mini .avatar{
-  background:#242424!important;
-  color:#f0f0f0!important;
-  border:1px solid #505050!important;
-  box-shadow:none!important;
-}
-.staff-shell .side-brand .brand-mark img{background:transparent!important;mix-blend-mode:normal!important}
-.staff-shell .profile-mini{border-top:1px solid #3b3b3b!important}
-.staff-shell .profile-mini b,
-.staff-shell .profile-mini small,
-.staff-shell .breadcrumb,
-.staff-shell .system-status,
-.staff-shell .staff-footer,
-.staff-shell .command-context{color:#aaa!important}
-.staff-shell .settings-grid{
-  display:grid!important;
-  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)!important;
-  align-items:stretch!important;
-  gap:18px!important;
-}
-.staff-shell .settings-card{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
-  min-width:0!important;
-  padding:24px!important;
-  background:#171717!important;
-  border:1px solid #454545!important;
-  border-radius:4px!important;
-  overflow:hidden!important;
-}
-.staff-shell .settings-card .settings-action{
-  display:grid!important;
-  grid-template-columns:38px minmax(0,1fr)!important;
-  align-items:center!important;
-  gap:12px!important;
-  min-height:72px!important;
-  width:100%!important;
-  margin:10px 0 0!important;
-  padding:13px!important;
-  background:#222!important;
-  border:1px solid #484848!important;
-  border-radius:3px!important;
-  color:#eee!important;
-  text-align:left!important;
-}
-.staff-shell .settings-card .settings-action>span:first-child{
-  display:grid!important;
-  place-items:center!important;
-  width:36px!important;height:36px!important;
-  background:#303030!important;
-  border:1px solid #555!important;
-  border-radius:3px!important;
-  color:#eee!important;
-  font-size:9px!important;font-weight:700!important;
-}
-.staff-shell .settings-card .settings-action>span:nth-child(2){
-  display:flex!important;flex-direction:column!important;
-  min-width:0!important;gap:5px!important;
-  background:transparent!important;border:0!important;
-}
-.staff-shell .settings-card .settings-action b{
-  display:block!important;color:#f2f2f2!important;
-  font-size:11px!important;line-height:1.5!important;
-  white-space:normal!important;overflow-wrap:anywhere!important;
-}
-.staff-shell .settings-card .settings-action small{
-  display:block!important;color:#aaa!important;
-  font-size:9px!important;line-height:1.5!important;
-  white-space:normal!important;overflow-wrap:anywhere!important;
-}
-.staff-shell .settings-card .settings-action:hover{background:#2b2b2b!important;border-color:#777!important}
-.staff-shell .settings-card .settings-avatar{
-  background:#292929!important;border:1px solid #555!important;color:#eee!important;
-}
-.staff-shell .settings-card .role-tag,
-.staff-shell .settings-card .settings-info,
-.staff-shell .settings-card .settings-divider{
-  background:transparent!important;color:#ccc!important;border-color:#444!important;
-}
-.staff-shell .settings-card h2,
-.staff-shell .settings-card h3,
-.staff-shell .settings-card b{color:#eee!important}
-.staff-shell .settings-card p,
-.staff-shell .settings-card small,
-.staff-shell .settings-card .eyebrow{color:#aaa!important}
-.staff-shell .notice-banner,
-.staff-shell .empty-state,
-.staff-shell .list-toolbar,
-.staff-shell .filter-panel,
-.staff-shell .notification-item,
-.staff-shell .pagination,
-.staff-shell .table-panel,
-.staff-shell .panel-card{
-  background:#171717!important;border-color:#414141!important;color:#eee!important;
-}
-.staff-shell .intelligence-content input,
-.staff-shell .intelligence-content select,
-.staff-shell .intelligence-content textarea{
-  background:#111!important;border:1px solid #484848!important;color:#eee!important;
-}
-.staff-shell .intelligence-content th{background:#252525!important;color:#ddd!important}
-.staff-shell .intelligence-content td{background:#181818!important;color:#e5e5e5!important}
-@media(max-width:900px){
- .staff-shell .settings-grid{grid-template-columns:minmax(0,1fr)!important}
-}
-
-
-/* DEFINITIVE STAFF PANEL SURFACE + LAYOUT REPAIR */
-.staff-shell .staff-main,
-.staff-shell .staff-content.intelligence-content{
-  min-width:0!important;
-  width:100%!important;
-  overflow:visible!important;
   background:#101010!important;
   color:#ededed!important;
 }
+.staff-shell{min-width:0;grid-template-columns:245px minmax(0,1fr);overflow-x:hidden}
+.staff-shell .intelligence-sidebar{background:#090909!important;border-right:1px solid #383838!important}
+.staff-shell .intelligence-topbar{background:#111!important;border-bottom:1px solid #383838!important}
+.staff-shell .intelligence-content{min-width:0;width:100%;max-width:1500px;padding:30px clamp(18px,3.2vw,48px) 0;overflow-x:hidden}
+.staff-shell .breadcrumb,
+.staff-shell .system-status,
+.staff-shell .staff-footer,
+.staff-shell .command-context,
+.staff-shell .profile-mini small,
+.staff-shell .profile-mini b,
+.staff-shell .side-caption,
+.staff-shell .sidebar-classification{color:#aaa!important}
+.staff-shell .side-brand,
+.staff-shell .side-brand .brand-mark,
+.staff-shell .avatar,
+.staff-shell .top-avatar{background:#242424!important;color:#eee!important;border:1px solid #505050!important;box-shadow:none!important}
+.staff-shell .side-brand .brand-mark img{background:transparent!important;mix-blend-mode:normal!important}
+.staff-shell .profile-mini{border-top:1px solid #383838!important}
+.staff-shell .side-link{color:#bbb!important}
+.staff-shell .side-link.selected{background:#292929!important;color:#fff!important;box-shadow:inset 2px 0 #aaa!important}
+.staff-shell .side-icon,.staff-shell .sidebar-classification span{color:#ddd!important}
+.staff-shell .online-dot,.staff-shell .system-status i{background:#aaa!important}
+
 .staff-shell .intelligence-content .page-title,
 .staff-shell .intelligence-content .welcome-line,
 .staff-shell .intelligence-content .dashboard-grid,
 .staff-shell .intelligence-content .stats-grid,
 .staff-shell .intelligence-content .settings-grid{
-  min-width:0!important;
-  width:100%!important;
-  position:relative!important;
-  z-index:1!important;
+  min-width:0!important;width:100%!important;
 }
-.staff-shell .intelligence-content .settings-grid{
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  align-items:start!important;
-  gap:18px!important;
-}
-.staff-shell .intelligence-content .settings-card{
-  min-width:0!important;
-  min-height:0!important;
-  height:auto!important;
-  overflow:visible!important;
-  position:relative!important;
-  isolation:isolate!important;
-  background:#181818!important;
-  border:1px solid #484848!important;
-  color:#ededed!important;
-}
-.staff-shell .intelligence-content .settings-card *{
-  max-width:100%!important;
-  overflow-wrap:anywhere!important;
-}
-.staff-shell .intelligence-content .panel-card,
-.staff-shell .intelligence-content .stat-card,
-.staff-shell .intelligence-content .table-panel,
-.staff-shell .intelligence-content .list-toolbar,
-.staff-shell .intelligence-content .filter-panel,
-.staff-shell .intelligence-content .notification-item,
-.staff-shell .intelligence-content .empty-state,
-.staff-shell .intelligence-content .pagination,
-.staff-shell .intelligence-content .notice-banner,
-.staff-shell .intelligence-content .search-box,
-.staff-shell .intelligence-content .date-chip,
-.staff-shell .intelligence-content .outline-button,
-.staff-shell .intelligence-content .filter-reset,
-.staff-shell .intelligence-content .row-open,
-.staff-shell .intelligence-content .settings-action{
-  background-color:#1d1d1d!important;
-  background-image:none!important;
-  color:#ededed!important;
-  border-color:#484848!important;
-  box-shadow:none!important;
-}
-.staff-shell .intelligence-content .settings-avatar,
-.staff-shell .intelligence-content .settings-action>span:first-child,
-.staff-shell .intelligence-content .stat-top i,
-.staff-shell .intelligence-content .notification-icon{
-  background:#303030!important;
-  color:#f0f0f0!important;
-  border:1px solid #555!important;
-}
-.staff-shell .intelligence-content input,
-.staff-shell .intelligence-content select,
-.staff-shell .intelligence-content textarea,
-.staff-shell .intelligence-content .search-box input{
-  background:#111!important;
-  color:#f0f0f0!important;
-  border:1px solid #505050!important;
-  color-scheme:dark!important;
-}
-.staff-shell .intelligence-content input::placeholder,
-.staff-shell .intelligence-content textarea::placeholder{color:#999!important}
-.staff-shell .intelligence-content table,
-.staff-shell .intelligence-content tbody,
-.staff-shell .intelligence-content tr,
-.staff-shell .intelligence-content td{background:#181818!important}
-.staff-shell .intelligence-content th{background:#292929!important}
+.staff-shell .intelligence-content .page-title{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}
+.staff-shell .intelligence-content .page-title>div{min-width:0;flex:1 1 260px}
+.staff-shell .intelligence-content .page-title h1{color:#eee!important;line-height:1.2;overflow-wrap:anywhere}
+.staff-shell .intelligence-content .page-title p,
+.staff-shell .intelligence-content p,
+.staff-shell .intelligence-content small,
+.staff-shell .intelligence-content .eyebrow{color:#aaa!important;line-height:1.6}
 .staff-shell .intelligence-content h1,
 .staff-shell .intelligence-content h2,
 .staff-shell .intelligence-content h3,
 .staff-shell .intelligence-content b,
 .staff-shell .intelligence-content strong,
-.staff-shell .intelligence-content label,
-.staff-shell .intelligence-content td,
-.staff-shell .intelligence-content th{color:#ededed!important}
-.staff-shell .intelligence-content p,
-.staff-shell .intelligence-content small,
-.staff-shell .intelligence-content .eyebrow,
-.staff-shell .intelligence-content .breadcrumb,
-.staff-shell .intelligence-content .command-context{color:#aaa!important}
-.staff-shell .intelligence-content .settings-action{
-  display:grid!important;
-  grid-template-columns:38px minmax(0,1fr)!important;
-  align-items:center!important;
-  min-height:76px!important;
-  height:auto!important;
-  white-space:normal!important;
+.staff-shell .intelligence-content label{color:#eee!important}
+
+.staff-shell .intelligence-content .stats-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.staff-shell .intelligence-content .dashboard-grid{grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:14px}
+.staff-shell .intelligence-content .settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+.staff-shell .intelligence-content .panel-card,
+.staff-shell .intelligence-content .stat-card,
+.staff-shell .intelligence-content .settings-card,
+.staff-shell .intelligence-content .table-panel,
+.staff-shell .intelligence-content .list-toolbar,
+.staff-shell .intelligence-content .filter-panel,
+.staff-shell .intelligence-content .notification-panel,
+.staff-shell .intelligence-content .empty-state,
+.staff-shell .intelligence-content .pagination,
+.staff-shell .intelligence-content .notice-banner,
+.staff-shell .intelligence-content .notification-item{
+  min-width:0;background:#191919!important;color:#eee!important;border:1px solid #414141!important;box-shadow:none!important;
 }
-.staff-shell .intelligence-content .settings-action>span:nth-child(2){
-  min-width:0!important;
-  display:flex!important;
-  flex-direction:column!important;
-  gap:5px!important;
+.staff-shell .intelligence-content .settings-card{
+  height:auto!important;min-height:0!important;overflow:visible!important;
+  position:relative!important;isolation:isolate;padding:24px!important;
+}
+.staff-shell .intelligence-content .settings-card *{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.staff-shell .intelligence-content .settings-avatar,
+.staff-shell .intelligence-content .settings-action>span:first-child,
+.staff-shell .intelligence-content .stat-top i,
+.staff-shell .intelligence-content .notification-icon,
+.staff-shell .intelligence-content .branch-tag,
+.staff-shell .intelligence-content .status-badge{
+  background:#303030!important;color:#eee!important;border:1px solid #555!important;box-shadow:none!important;
+}
+.staff-shell .intelligence-content .settings-info,
+.staff-shell .intelligence-content .settings-divider,
+.staff-shell .intelligence-content .role-tag{background:transparent!important;color:#ccc!important;border-color:#444!important}
+.staff-shell .intelligence-content .settings-action{
+  display:grid!important;grid-template-columns:38px minmax(0,1fr)!important;align-items:center!important;
+  gap:12px!important;width:100%!important;min-height:72px!important;height:auto!important;
+  margin:10px 0 0!important;padding:13px!important;white-space:normal!important;text-align:left!important;
+  background:#222!important;color:#eee!important;border:1px solid #484848!important;border-radius:3px!important;
+}
+.staff-shell .intelligence-content .settings-action>span:nth-child(2){display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important;background:transparent!important;border:0!important}
+.staff-shell .intelligence-content .settings-action b,
+.staff-shell .intelligence-content .settings-action small{display:block!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.5!important}
+.staff-shell .intelligence-content .settings-action b{color:#f2f2f2!important}
+.staff-shell .intelligence-content .settings-action small{color:#aaa!important}
+.staff-shell .intelligence-content .settings-action:hover{background:#2b2b2b!important;border-color:#777!important}
+
+.staff-shell .intelligence-content input,
+.staff-shell .intelligence-content select,
+.staff-shell .intelligence-content textarea,
+.staff-shell .intelligence-content .search-box,
+.staff-shell .intelligence-content .date-chip,
+.staff-shell .intelligence-content .outline-button,
+.staff-shell .intelligence-content .filter-reset,
+.staff-shell .intelligence-content .row-open,
+.staff-shell .intelligence-content .pagination button{
+  background:#111!important;color:#eee!important;border:1px solid #505050!important;color-scheme:dark;
+}
+.staff-shell .intelligence-content input::placeholder,
+.staff-shell .intelligence-content textarea::placeholder{color:#999!important}
+.staff-shell .intelligence-content .search-box input{background:transparent!important;border:0!important}
+.staff-shell .intelligence-content .notice-banner,
+.staff-shell .intelligence-content .empty-state,
+.staff-shell .intelligence-content .list-toolbar,
+.staff-shell .intelligence-content .filter-panel,
+.staff-shell .intelligence-content .notification-item,
+.staff-shell .intelligence-content .pagination,
+.staff-shell .intelligence-content .table-panel,
+.staff-shell .intelligence-content .panel-card,
+.staff-shell .intelligence-content .stat-card,
+.staff-shell .intelligence-content .date-chip,
+.staff-shell .intelligence-content .outline-button,
+.staff-shell .intelligence-content .filter-reset,
+.staff-shell .intelligence-content .row-open,
+.staff-shell .intelligence-content .settings-action{
+  background-color:#1d1d1d!important;background-image:none!important;color:#eee!important;border-color:#484848!important;box-shadow:none!important;
+}
+.staff-shell .intelligence-content table,
+.staff-shell .intelligence-content tbody,
+.staff-shell .intelligence-content tr,
+.staff-shell .intelligence-content td{background:#181818!important}
+.staff-shell .intelligence-content th{background:#292929!important;color:#ddd!important}
+.staff-shell .intelligence-content td{color:#eee!important}
+.staff-shell .intelligence-content .table-wrap{width:100%;max-width:100%;overflow-x:auto}
+.staff-shell .intelligence-content .table-wrap table{min-width:680px}
+.staff-shell .intelligence-content .filter-panel{display:flex;flex-wrap:wrap;gap:10px}
+.staff-shell .intelligence-content .filter-panel .search-box{flex:1 1 230px;min-width:180px}
+.staff-shell .intelligence-content .filter-panel select,
+.staff-shell .intelligence-content .filter-panel>input{min-width:0;flex:0 1 160px}
+.staff-shell .intelligence-content button,
+.staff-shell .detail-modal button{max-width:100%;white-space:normal;line-height:1.4}
+.staff-shell .intelligence-content button.primary-button,
+.staff-shell .intelligence-content .outline-button,
+.staff-shell .intelligence-content .filter-reset,
+.staff-shell .intelligence-content .pagination button{background:#292929!important;color:#eee!important;border:1px solid #555!important}
+.staff-shell .intelligence-content .pagination{gap:12px;flex-wrap:wrap}
+.staff-shell .intelligence-content .pagination>div{display:flex;flex-wrap:wrap;gap:6px}
+
+.staff-shell .detail-backdrop{background:#000d!important}
+.staff-shell .detail-modal{background:#191919!important;border:1px solid #4a4a4a!important;color:#eee!important}
+.staff-shell .detail-modal h2,
+.staff-shell .detail-modal h3,
+.staff-shell .detail-modal b,
+.staff-shell .detail-modal .detail-field b{color:#eee!important}
+.staff-shell .detail-modal p,
+.staff-shell .detail-modal span,
+.staff-shell .detail-modal .detail-field span{color:#bbb!important}
+.staff-shell .detail-modal .detail-description{background:#242424!important;border:1px solid #444!important}
+.staff-shell .detail-modal .detail-top>button,
+.staff-shell .detail-modal .outline-button,
+.staff-shell .detail-modal .reject-button,
+.staff-shell .detail-modal .delete-button{background:#292929!important;border:1px solid #555!important;color:#eee!important}
+.staff-shell .detail-modal .detail-actions{display:flex;flex-wrap:wrap;gap:8px}
+
+@media(max-width:1050px){
+  .staff-shell{grid-template-columns:210px minmax(0,1fr)}
+  .staff-shell .intelligence-content{padding-left:22px;padding-right:22px}
+  .staff-shell .intelligence-content .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .staff-shell .intelligence-content .dashboard-grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:900px){
-  .staff-shell .intelligence-content .settings-grid{grid-template-columns:minmax(0,1fr)!important}
+  .staff-shell .intelligence-content .settings-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:720px){
+  .staff-shell{display:block}
+  .staff-shell .sidebar.intelligence-sidebar{width:100%}
+  .staff-shell .intelligence-content{padding:18px 14px 0}
+  .staff-shell .intelligence-content .page-title{align-items:flex-start}
+  .staff-shell .intelligence-content .filter-panel .search-box{flex-basis:100%}
+  .staff-shell .intelligence-content .filter-panel select,
+  .staff-shell .intelligence-content .filter-panel>input{flex:1 1 130px}
+  .staff-shell .intelligence-content .notification-item{align-items:flex-start}
+  .staff-shell .detail-modal{width:min(100%,650px);padding:18px}
+}
+@media(max-width:420px){
+  .staff-shell .intelligence-content{padding-left:10px;padding-right:10px}
+  .staff-shell .intelligence-content .stats-grid{grid-template-columns:minmax(0,1fr)}
+  .staff-shell .intelligence-content .stat-card{min-height:0}
+  .staff-shell .intelligence-content .pagination{align-items:flex-start}
+  .staff-shell .detail-grid{grid-template-columns:minmax(0,1fr)}
 }
