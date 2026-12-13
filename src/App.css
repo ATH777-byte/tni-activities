@@ -4821,3 +4821,227 @@ button:active,.settings-action:active,.notification-item:active {
       .intel-dashboard-heading h1,.modal-backdrop,.detail-backdrop,
       .login-modal,.detail-modal) { animation:none!important; }
 }
+
+
+/* PUBLIC HOME MOTION DETAIL PASS — balanced entrance, depth, hover and focus */
+.command-home {
+  --home-pointer-x: 0;
+  --home-pointer-y: 0;
+  --home-motion-ease: cubic-bezier(.22,1,.36,1);
+}
+.intelligence-strip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.intelligence-strip::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -35%;
+  width: 28%;
+  pointer-events: none;
+  background: linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);
+  transform: skewX(-18deg);
+  animation: tnHomeStripSweep 7s 1.2s ease-in-out infinite;
+}
+@keyframes tnHomeStripSweep {
+  0%,58%,100% { left:-35%; opacity:0; }
+  64% { opacity:1; }
+  82% { left:110%; opacity:0; }
+}
+.intelligence-nav {
+  position: relative;
+  z-index: 5;
+}
+.intelligence-nav .brand,
+.intelligence-nav nav button {
+  transition: color .25s ease,background-color .25s ease,transform .32s var(--home-motion-ease),letter-spacing .32s ease,box-shadow .32s ease;
+}
+.intelligence-nav .brand:hover { transform:translateY(-2px); }
+.intelligence-nav nav button { position:relative; overflow:hidden; }
+.intelligence-nav nav button:not(.nav-login)::after {
+  content:"";
+  position:absolute;
+  left:17px;
+  right:17px;
+  bottom:7px;
+  height:1px;
+  background:currentColor;
+  transform:scaleX(0);
+  transform-origin:left;
+  transition:transform .3s var(--home-motion-ease);
+}
+.intelligence-nav nav button:not(.nav-login):hover::after,
+.intelligence-nav nav button:not(.nav-login).active::after { transform:scaleX(1); }
+.intelligence-nav nav .nav-login {
+  box-shadow:0 7px 20px rgba(0,0,0,.16);
+  transition:transform .3s var(--home-motion-ease),box-shadow .3s ease,background-color .3s ease;
+}
+.intelligence-nav nav .nav-login:hover {
+  transform:translateY(-3px);
+  box-shadow:0 13px 28px rgba(0,0,0,.24);
+}
+.command-home .command-breadcrumb {
+  transition:letter-spacing .35s ease,color .35s ease;
+}
+.command-home .command-breadcrumb strong { transition:opacity .3s ease; }
+.command-home .command-index i {
+  transform-origin:left center;
+  animation:tnHomeIndexLine 2.8s .6s var(--home-motion-ease) both;
+}
+@keyframes tnHomeIndexLine {
+  from { transform:scaleX(.12); opacity:.25; }
+  to { transform:scaleX(1); opacity:1; }
+}
+.command-home .command-title-wrap h1 {
+  text-wrap:balance;
+  text-shadow:0 12px 34px rgba(0,0,0,.12);
+}
+.command-home .command-title-wrap em {
+  display:inline-block;
+  transition:transform .45s var(--home-motion-ease),opacity .35s ease;
+}
+.command-home .command-title-wrap h1:hover em { transform:translateX(5px); }
+.command-home .command-title-wrap p,
+.command-home .command-side-desc,
+.command-home .command-protocol-heading p {
+  transition:opacity .3s ease,transform .35s var(--home-motion-ease);
+}
+.command-home .command-cta,
+.command-home .command-bottom button {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  transition:transform .32s var(--home-motion-ease),box-shadow .32s ease,border-color .28s ease,background-color .28s ease,color .28s ease;
+}
+.command-home .command-cta::before,
+.command-home .command-bottom button::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  transform:translateX(-102%);
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.15),transparent);
+  transition:transform .62s var(--home-motion-ease);
+}
+.command-home .command-cta:hover::before,
+.command-home .command-bottom button:hover::before { transform:translateX(102%); }
+.command-home .command-cta:hover,
+.command-home .command-bottom button:hover {
+  transform:translateY(-3px);
+  box-shadow:0 13px 30px rgba(0,0,0,.22);
+}
+.command-home .command-cta:active,
+.command-home .command-bottom button:active { transform:translateY(-1px) scale(.99); }
+.command-home .command-side {
+  transform:translate3d(calc(var(--home-pointer-x) * -3px),calc(var(--home-pointer-y) * -3px),0);
+  transition:transform .55s var(--home-motion-ease),box-shadow .4s ease,border-color .35s ease;
+  will-change:transform;
+}
+.command-home .command-side:hover {
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 24px 58px rgba(0,0,0,.24)!important;
+}
+.command-home .command-side-head {
+  transition:opacity .3s ease,letter-spacing .3s ease;
+}
+.command-home .command-metrics > div {
+  position:relative;
+  overflow:hidden;
+  transition:transform .32s var(--home-motion-ease),background-color .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.command-home .command-metrics > div::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:1px;
+  transform:scaleX(0);
+  transform-origin:left;
+  background:currentColor;
+  opacity:.55;
+  transition:transform .35s var(--home-motion-ease);
+}
+.command-home .command-metrics > div:hover {
+  transform:translateY(-3px);
+  box-shadow:0 9px 22px rgba(0,0,0,.13);
+}
+.command-home .command-metrics > div:hover::after { transform:scaleX(1); }
+.command-home .command-seal .holo-card { transition:transform .5s var(--home-motion-ease),filter .4s ease; }
+.command-home .command-protocol {
+  position:relative;
+}
+.command-home .command-protocol-heading > * {
+  transition:transform .35s var(--home-motion-ease),opacity .3s ease;
+}
+.command-home .command-protocol-list article {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  transition:transform .36s var(--home-motion-ease),box-shadow .36s ease,border-color .3s ease,background-color .3s ease;
+}
+.command-home .command-protocol-list article::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  opacity:0;
+  background:linear-gradient(105deg,rgba(255,255,255,.055),transparent 55%);
+  transition:opacity .35s ease;
+}
+.command-home .command-protocol-list article:hover {
+  transform:translate3d(5px,-2px,0);
+  box-shadow:0 14px 30px rgba(0,0,0,.16);
+}
+.command-home .command-protocol-list article:hover::before { opacity:1; }
+.command-home .command-protocol-list article > span,
+.command-home .command-protocol-list article h3,
+.command-home .command-protocol-list article p,
+.command-home .command-protocol-list article > b {
+  transition:transform .35s var(--home-motion-ease),opacity .3s ease;
+}
+.command-home .command-protocol-list article:hover > span { transform:translateX(3px); }
+.command-home .command-protocol-list article:hover > b { transform:translateX(5px); }
+.command-home .command-bottom {
+  transition:border-color .3s ease,background-color .3s ease;
+}
+.command-home .command-bottom > span { transition:letter-spacing .3s ease,opacity .3s ease; }
+.command-home .command-bottom > span:hover { letter-spacing:1.8px; }
+.public-footer {
+  position:relative;
+  overflow:hidden;
+}
+.public-footer::before {
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:2px;
+  transform:scaleY(0);
+  transform-origin:top;
+  background:rgba(255,255,255,.7);
+  animation:tnHomeFooterLine .9s .45s var(--home-motion-ease) forwards;
+}
+@keyframes tnHomeFooterLine { to { transform:scaleY(1); } }
+.public-footer > * {
+  transition:opacity .3s ease,transform .35s var(--home-motion-ease),letter-spacing .3s ease;
+}
+.public-footer > *:hover { transform:translateY(-2px); }
+.command-home :is(button,a,[tabindex]):focus-visible,
+.intelligence-nav :is(button,a):focus-visible {
+  outline:2px solid currentColor;
+  outline-offset:4px;
+}
+@media (hover:none) {
+  .command-home .command-side { transform:none; }
+  .command-home .command-protocol-list article:hover,
+  .command-home .command-metrics > div:hover { transform:none; box-shadow:inherit; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .intelligence-strip::after,.command-home .command-index i,.public-footer::before { animation:none!important; }
+  .command-home .command-side { transform:none!important; will-change:auto; }
+  .intelligence-nav .brand,.intelligence-nav nav button,
+  .command-home .command-title-wrap em,.command-home .command-cta,
+  .command-home .command-bottom button,.command-home .command-side,
+  .command-home .command-metrics > div,.command-home .command-protocol-list article,
+  .command-home .command-bottom > span,.public-footer > * {
+    transition:none!important;
+  }
+}
