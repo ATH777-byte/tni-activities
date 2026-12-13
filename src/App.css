@@ -4242,3 +4242,31 @@ button.side-brand { padding: 0!important; }
   padding: 0 !important;
   object-fit: contain !important;
 }
+
+
+/* Liquid Glass: render the insignia directly, without the old framed ring wrapper */
+.command-side .command-seal {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 26px 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.command-side .command-seal-image {
+  display: block !important;
+  width: 148px !important;
+  height: 148px !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
