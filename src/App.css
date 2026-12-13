@@ -2825,3 +2825,73 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
   padding-top:12px!important;
   padding-bottom:6px!important;
 }
+
+
+/* PUBLIC HOME — CLEAN ACTION AREA AND PREVENT CTA TEXT COLLISIONS */
+.command-hero-main{
+  min-width:0!important;
+  padding-bottom:88px!important;
+}
+.command-title-wrap{
+  min-width:0!important;
+  width:100%!important;
+}
+.command-title-wrap h1{
+  max-width:100%!important;
+  overflow-wrap:normal!important;
+  line-height:.94!important;
+}
+.command-title-wrap>p{
+  max-width:480px!important;
+  line-height:1.75!important;
+}
+.command-cta{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:min(100%,360px)!important;
+  min-width:0!important;
+  min-height:54px!important;
+  padding:15px 20px!important;
+  gap:12px!important;
+  white-space:normal!important;
+  text-align:center!important;
+  line-height:1.45!important;
+  overflow-wrap:anywhere!important;
+}
+.command-cta span{
+  display:block!important;
+  min-width:0!important;
+  white-space:normal!important;
+  line-height:1.45!important;
+}
+.command-hero-foot{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:8px 18px!important;
+  line-height:1.6!important;
+}
+.command-bottom{
+  flex-wrap:wrap!important;
+  row-gap:14px!important;
+}
+.command-bottom>span{
+  line-height:1.6!important;
+}
+.command-bottom button{
+  min-width:0!important;
+  max-width:100%!important;
+  white-space:normal!important;
+  line-height:1.5!important;
+}
+@media(max-width:850px){
+  .command-hero-main{min-height:0!important;padding-bottom:92px!important}
+  .command-title-wrap{padding-bottom:8px!important}
+}
+@media(max-width:560px){
+  .command-hero-main{min-height:0!important;padding-bottom:100px!important}
+  .command-title-wrap h1{font-size:clamp(42px,12vw,64px)!important;line-height:.98!important}
+  .command-cta{width:100%!important;max-width:360px!important}
+  .command-hero-foot{bottom:20px!important}
+}
