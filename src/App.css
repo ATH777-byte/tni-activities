@@ -3059,3 +3059,27 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
 @media(prefers-reduced-motion:reduce){
   .staff-shell,.staff-shell .intelligence-sidebar,.sidebar-toggle,.intelligence-sidebar .side-link{transition:none!important}
 }
+
+
+/* REFINED GLASS NAV — KEEP THE PUBLIC PAGE CLEAR OF THE FIXED BAR */
+.public-nav.intelligence-nav{top:52px!important;width:min(1040px,calc(100% - 80px))!important;height:66px!important;padding:0 26px!important;border-radius:999px!important;background:rgba(16,18,18,.64)!important;border-color:rgba(235,238,235,.16)!important;box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.09)!important;-webkit-backdrop-filter:blur(18px) saturate(125%)!important;backdrop-filter:blur(18px) saturate(125%)!important}
+.command-home,.report-workspace{padding-top:150px!important}
+.intelligence-nav .brand-mark{width:40px!important;height:40px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.intelligence-nav .brand-mark img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;filter:drop-shadow(0 1px 4px rgba(0,0,0,.22))!important}
+@media(max-width:720px){.public-nav.intelligence-nav{top:38px!important;width:calc(100% - 24px)!important;min-height:62px!important;border-radius:22px!important}.command-home,.report-workspace{padding-top:142px!important}}
+@media(max-width:420px){.command-home,.report-workspace{padding-top:136px!important}}
+
+/* GLASS SIDEBAR — CLEAN ICONS, SOFTER SHAPE, NO LOGO FRAME */
+.staff-shell .sidebar.intelligence-sidebar{top:12px!important;height:calc(100vh - 24px)!important;min-height:calc(100vh - 24px)!important;margin:12px 0 12px 12px!important;padding:20px 14px 16px!important;border:1px solid rgba(255,255,255,.12)!important;border-right:1px solid rgba(255,255,255,.12)!important;border-radius:18px!important;background:rgba(24,24,24,.78)!important;box-shadow:0 12px 36px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.055)!important;-webkit-backdrop-filter:blur(22px) saturate(115%)!important;backdrop-filter:blur(22px) saturate(115%)!important;gap:3px!important}
+.staff-shell .intelligence-sidebar .brand-mark{width:44px!important;height:44px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+.staff-shell .intelligence-sidebar .brand-mark img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;filter:drop-shadow(0 1px 4px rgba(0,0,0,.22))!important}
+.staff-shell .intelligence-sidebar .side-brand{padding:8px 8px 20px!important;margin-bottom:8px!important;border-bottom:1px solid rgba(255,255,255,.09)!important;gap:13px!important}
+.staff-shell .intelligence-sidebar .side-caption{padding:17px 12px 8px!important;letter-spacing:1.35px!important}
+.staff-shell .intelligence-sidebar .side-link{min-height:45px!important;height:45px!important;padding:0 13px!important;gap:13px!important;border-radius:11px!important;font-size:12px!important;letter-spacing:.1px!important;color:#bdbdbd!important;transform:none!important}
+.staff-shell .intelligence-sidebar .side-link:hover{transform:translateX(2px)!important}
+.staff-shell .intelligence-sidebar .side-link.selected{background:rgba(255,255,255,.105)!important;border-color:rgba(255,255,255,.11)!important;box-shadow:inset 2px 0 #dedede!important;color:#fff!important}
+.staff-shell .intelligence-sidebar .side-icon{width:19px!important;height:19px!important;flex:0 0 19px!important;display:grid!important;place-items:center!important;color:#c8c8c8!important;font-size:0!important}
+.staff-shell .intelligence-sidebar .side-icon svg{display:block!important;width:18px!important;height:18px!important}
+.staff-shell.sidebar-collapsed .intelligence-sidebar .side-brand{justify-content:center!important;padding:8px 0 18px!important}
+.staff-shell.sidebar-collapsed .intelligence-sidebar .side-link{min-height:44px!important;height:44px!important}
+@media(max-width:720px){.staff-shell .sidebar.intelligence-sidebar{margin:10px!important;height:auto!important;min-height:0!important;border-radius:16px!important;padding:12px 14px!important}}
