@@ -4049,3 +4049,41 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
   .command-bottom{padding:17px!important;border-radius:18px!important}
   .command-home::after{width:260px!important;height:260px!important;right:-170px!important;top:300px!important}
 }
+
+
+/* PUBLIC HOME REFINEMENT — MORE BREATHING ROOM + UNIFORM BACKDROP */
+.command-home{
+  background-color:#111!important;
+  background-image:
+    radial-gradient(circle,rgba(255,255,255,.045) 1px,transparent 1.5px),
+    linear-gradient(145deg,#111 0%,#151515 48%,#111 100%)!important;
+  background-size:46px 46px,100% 100%!important;
+  background-position:0 0,0 0!important;
+}
+.command-home::before,
+.command-home::after{
+  content:none!important;
+  display:none!important;
+}
+.command-hero-main,
+.command-side{
+  padding:clamp(30px,4vw,58px)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.055) 52%,rgba(255,255,255,.035))!important;
+  -webkit-backdrop-filter:blur(26px) saturate(110%)!important;
+  backdrop-filter:blur(26px) saturate(110%)!important;
+}
+.command-protocol{
+  padding:clamp(38px,4.5vw,58px) clamp(28px,4vw,52px)!important;
+}
+.command-bottom{
+  padding:26px clamp(28px,3vw,38px)!important;
+}
+@media(max-width:850px){
+  .command-hero-main,.command-side{padding:28px!important}
+  .command-protocol{padding:30px 24px!important}
+}
+@media(max-width:600px){
+  .command-hero-main,.command-side{padding:23px!important}
+  .command-protocol{padding:26px 19px!important}
+  .command-bottom{padding:20px!important}
+}
