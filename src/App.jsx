@@ -110,11 +110,11 @@ function App() {
         <button className="side-brand" onClick={() => setPage('dashboard')}><span className="brand-mark">TNI</span><span><b>TNI</b><small>ACTIVITY CENTER</small></span></button>
         <div className="side-caption">WORKSPACE</div>
         <SideLink icon="▦" label="Dashboard" active={page === 'dashboard'} onClick={() => setPage('dashboard')} />
-        <SideLink icon="♙" label="Anggota" active={page === 'members'} onClick={() => setPage('members')} />
+        <SideLink icon="AG" label="Anggota" active={page === 'members'} onClick={() => setPage('members')} />
         <SideLink icon="▤" label="Daily Activities" active={page === 'activities'} onClick={() => setPage('activities')} />
-        <SideLink icon="♧" label="Notifikasi" active={page === 'notifications'} count={reports.filter(x => x.status === 'pending').length} onClick={() => setPage('notifications')} />
+        <SideLink icon="NT" label="Notifikasi" active={page === 'notifications'} count={reports.filter(x => x.status === 'pending').length} onClick={() => setPage('notifications')} />
         <div className="side-caption side-caption-bottom">PREFERENSI</div>
-        <SideLink icon="⚙" label="Pengaturan" active={page === 'settings'} onClick={() => setPage('settings')} />
+        <SideLink icon="ST" label="Pengaturan" active={page === 'settings'} onClick={() => setPage('settings')} />
         <div className="sidebar-bottom"><div className="profile-mini"><span className="avatar">{staffName.slice(0,1).toUpperCase()}</span><span><b>{staffName}</b><small>{role === 'admin' ? 'Administrator' : 'Staff'}</small></span><span className="online-dot" /></div><button className="logout-link" onClick={logout}>↪ Keluar dari panel</button></div>
       </aside>
       <section className="staff-main">
@@ -239,7 +239,7 @@ function Notifications({ reports, onOpen }) {
 }
 
 function NotificationItem({ report, onClick }) {
-  return <button className="notification-item" onClick={onClick}><span className="notification-icon">{report.status==='pending'?'◷':'✓'}</span><span><b>{report.discord_name}</b><small>Mengirim laporan {report.category} · {fmtDate(report.activity_date)}</small></span><StatusBadge status={report.status} /><i>↗</i></button>
+  return <button className="notification-item" onClick={onClick}><span className="notification-icon">{report.status==='pending'?'...':'OK'}</span><span><b>{report.discord_name}</b><small>Mengirim laporan {report.category} · {fmtDate(report.activity_date)}</small></span><StatusBadge status={report.status} /><i>↗</i></button>
 }
 
 function Settings({ staffName, role, email, onRefresh, onLogout }) {
@@ -247,7 +247,7 @@ function Settings({ staffName, role, email, onRefresh, onLogout }) {
 }
 
 function ReportDetail({ report, role, onClose, onUpdate, onDelete }) {
-  return <div className="detail-backdrop" onMouseDown={onClose}><section className="detail-modal" onMouseDown={e=>e.stopPropagation()}><div className="detail-top"><div><div className="eyebrow">DETAIL LAPORAN / {report.branch}</div><h2>Laporan Aktivitas</h2></div><button onClick={onClose}>×</button></div><div className="detail-status"><StatusBadge status={report.status} /><span>{fmtDate(report.activity_date)}</span></div><div className="detail-grid"><DetailField label="Nama Discord" value={report.discord_name}/><DetailField label="Nama Roblox" value={'@'+report.roblox_name}/><DetailField label="Pangkat" value={report.rank}/><DetailField label="Jabatan" value={report.position}/><DetailField label="Matra" value={report.branch}/><DetailField label="Kategori" value={report.category}/></div><div className="detail-description"><span>DESKRIPSI AKTIVITAS</span><p>{report.description}</p></div><div className="detail-actions"><button className="outline-button" onClick={onClose}>TUTUP</button>{report.status!=='reviewed'&&<button className="primary-button" onClick={()=>onUpdate(report.id,'reviewed')}>✓ TANDAI DITINJAU</button>}{report.status!=='rejected'&&<button className="reject-button" onClick={()=>onUpdate(report.id,'rejected')}>TOLAK LAPORAN</button>}{role==='admin'&&<button className="delete-button" onClick={()=>onDelete(report.id)}>HAPUS</button>}</div></section></div>
+  return <div className="detail-backdrop" onMouseDown={onClose}><section className="detail-modal" onMouseDown={e=>e.stopPropagation()}><div className="detail-top"><div><div className="eyebrow">DETAIL LAPORAN / {report.branch}</div><h2>Laporan Aktivitas</h2></div><button onClick={onClose}>×</button></div><div className="detail-status"><StatusBadge status={report.status} /><span>{fmtDate(report.activity_date)}</span></div><div className="detail-grid"><DetailField label="Nama Discord" value={report.discord_name}/><DetailField label="Nama Roblox" value={'@'+report.roblox_name}/><DetailField label="Pangkat" value={report.rank}/><DetailField label="Jabatan" value={report.position}/><DetailField label="Matra" value={report.branch}/><DetailField label="Kategori" value={report.category}/></div><div className="detail-description"><span>DESKRIPSI AKTIVITAS</span><p>{report.description}</p></div><div className="detail-actions"><button className="outline-button" onClick={onClose}>TUTUP</button>{report.status!=='reviewed'&&<button className="primary-button" onClick={()=>onUpdate(report.id,'reviewed')}>OK TANDAI DITINJAU</button>}{report.status!=='rejected'&&<button className="reject-button" onClick={()=>onUpdate(report.id,'rejected')}>TOLAK LAPORAN</button>}{role==='admin'&&<button className="delete-button" onClick={()=>onDelete(report.id)}>HAPUS</button>}</div></section></div>
 }
 
 function DetailField({label,value}) { return <div className="detail-field"><span>{label}</span><b>{value || '—'}</b></div> }
