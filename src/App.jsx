@@ -74,6 +74,24 @@ function App() {
   }, [])
 
   useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduceMotion || window.matchMedia('(pointer: coarse)').matches) return
+    const surfaces = gsap.utils.toArray('.command-hero-main, .command-side, .report-rail, .report-main, .stat-card, .panel-card, .settings-card')
+    const onPointerMove = event => {
+      const x = (event.clientX / window.innerWidth - 0.5) * 2
+      const y = (event.clientY / window.innerHeight - 0.5) * 2
+      surfaces.forEach((element, index) => {
+        const depth = index % 2 === 0 ? 1 : -0.65
+        gsap.to(element, { rotateY: x * 1.15 * depth, rotateX: y * -0.8 * depth, transformPerspective: 900, duration: 0.7, ease: 'power2.out', overwrite: 'auto' })
+      })
+    }
+    const reset = () => surfaces.forEach(element => gsap.to(element, { rotateX: 0, rotateY: 0, duration: 0.8, ease: 'power2.out' }))
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    document.documentElement.addEventListener('pointerleave', reset)
+    return () => { window.removeEventListener('pointermove', onPointerMove); document.documentElement.removeEventListener('pointerleave', reset); gsap.killTweensOf(surfaces) }
+  }, [page])
+
+  useEffect(() => {
     const ctx = gsap.context(() => {
       const targets = document.querySelectorAll(
         '.public-info, .form-intro, .portal-form, .stat-card, .panel-card, .recent-panel, .table-panel, .settings-card, .notification-item'
@@ -180,8 +198,10 @@ function App() {
         <button className="brand" onClick={() => setPage('home')}><span className="brand-mark"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang TNI" /></span><span><strong>TNI</strong><small>DAILY ACTIVITIES</small></span></button>
         <nav><button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>BERANDA</button><button className={page === 'daily' ? 'active' : ''} onClick={() => setPage('daily')}>DAILY ACTIVITIES</button><button className="nav-login" onClick={() => openStaff('dashboard')}>LOGIN STAFF </button></nav>
       </header>
-      {page === 'home' && <PublicHome onStart={() => setPage('daily')} />}
-      {page === 'daily' && <DailyForm onSuccess={message => { setNotice(message); setPage('home') }} />}
+      <motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 16, filter: 'blur(5px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}>
+        {page === 'home' && <PublicHome onStart={() => setPage('daily')} />}
+        {page === 'daily' && <DailyForm onSuccess={message => { setNotice(message); setPage('home') }} />}
+      </motion.div>
       <footer className="public-footer"><strong>TNI / DAILY ACTIVITIES</strong><span>2026 / SISTEM PENCATATAN AKTIVITAS HARIAN</span></footer>
     </> : <div className={`staff-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
       <aside className="sidebar intelligence-sidebar"><div className="sidebar-classification"><span className="classification-full">OPERATIONS CENTER</span><span className="classification-status">{sidebarCollapsed ? "ON" : "ONLINE"}</span></div>
@@ -201,11 +221,13 @@ function App() {
         <div className="staff-content intelligence-content"><div className="command-context"><span>LIVE OPERATIONS FEED</span><span>CHANNEL / PERSONNEL ACTIVITY</span><span>ENCRYPTION / ACTIVE</span></div>
           {notice && <div className="notice-banner"><span>{notice}</span><button onClick={() => setNotice('')}>TUTUP</button></div>}
           {loading && <div className="loading-line"><span /></div>}
-          {page === 'dashboard' && <Dashboard reports={reports} onNavigate={setPage} onOpen={setDetail} onRefresh={loadReports} />}
-          {page === 'members' && <Members reports={reports} />}
-          {page === 'activities' && <Activities reports={reports} onOpen={setDetail} onRefresh={loadReports} />}
-          {page === 'notifications' && <Notifications reports={reports} onOpen={setDetail} />}
-          {page === 'settings' && <Settings staffName={staffName} role={role} email={session?.user?.email} onRefresh={loadReports} onLogout={logout} />}
+          <motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 16, filter: 'blur(5px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}>
+            {page === 'dashboard' && <Dashboard reports={reports} onNavigate={setPage} onOpen={setDetail} onRefresh={loadReports} />}
+            {page === 'members' && <Members reports={reports} />}
+            {page === 'activities' && <Activities reports={reports} onOpen={setDetail} onRefresh={loadReports} />}
+            {page === 'notifications' && <Notifications reports={reports} onOpen={setDetail} />}
+            {page === 'settings' && <Settings staffName={staffName} role={role} email={session?.user?.email} onRefresh={loadReports} onLogout={logout} />}
+          </motion.div>
           <div className="staff-footer"><span>TNI DAILY ACTIVITIES MANAGEMENT SYSTEM</span><span>2026 MABES TNI</span></div>
         </div>
       </section>
@@ -291,7 +313,7 @@ function DailyForm({ onSuccess }) {
             <label className="report-description">DESKRIPSI KEGIATAN<textarea required rows="6" value={form.description} onChange={e => set('description', e.target.value)} placeholder="Tuliskan rincian aktivitas, lokasi kegiatan, dan hasil yang dicapai..." /></label>
           </div>
           {error && <p className="report-error">{error}</p>}
-          <div className="report-submit-row"><div><b>PERIKSA KEMBALI DATA ANDA</b><small>Laporan akan diteruskan ke Staff / Admin untuk ditinjau.</small></div><button disabled={busy}>{busy ? 'MENGIRIM LAPORAN...' : 'KIRIM LAPORAN'} <span>↗</span></button></div>
+          <div className="report-submit-row"><div><b>PERIKSA KEMBALI DATA ANDA</b><small>Laporan akan diteruskan ke Staff / Admin untuk ditinjau.</small></div><button disabled={busy}>{busy ? 'MENGIRIM LAPORAN...' : 'KIRIM LAPORAN'}</button></div>
         </form>
       </section>
     </div>
