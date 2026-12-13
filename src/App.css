@@ -1614,3 +1614,11 @@ body{background:linear-gradient(135deg,#fff 0%,#f0f0f0 100%)!important}
 }
 .public-nav.intelligence-nav .brand strong,
 .public-nav.intelligence-nav .brand small{color:#222!important}
+
+
+/* GLOBAL HARD ENFORCEMENT: BLACK / GREY / WHITE ONLY, EVERY SCREEN */
+html{filter:grayscale(1)!important}
+:root{color-scheme:light!important;accent-color:#555!important}
+*{accent-color:#555!important}
+button,input,select,textarea,progress,meter{accent-color:#555!important}
+::selection{background:#bdbdbd!important;color:#111!important}
