@@ -212,7 +212,7 @@ function App() {
     }
     setSession(data)
     setLoginOpen(false)
-    setPage('dashboard')
+    setPage(data?.user?.app_metadata?.role === 'operator' ? 'recruitment-admin' : 'dashboard')
     setNotice('Login berhasil. Selamat bertugas.')
   }
 
@@ -276,10 +276,10 @@ function App() {
         <button className="sidebar-toggle" type="button" aria-label={sidebarCollapsed ? "Buka sidebar" : "Sembunyikan sidebar"} aria-expanded={!sidebarCollapsed} onClick={() => setSidebarCollapsed(value => !value)}><span className="sidebar-toggle-symbol">{sidebarCollapsed ? "+" : "−"}</span><span className="sidebar-toggle-label">{sidebarCollapsed ? "BUKA MENU" : "SEMBUNYIKAN MENU"}</span></button>
         <button className="side-brand" onClick={() => setPage('dashboard')}><span className="brand-mark"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={44} height={44} radius={0} tiltMax={14} idle shadow /></span><span><b>TNI</b><small>ACTIVITY CENTER</small></span></button>
         <div className="side-caption">WORKSPACE</div>
-        <SideLink icon="dashboard" label="Dashboard" active={page==='dashboard'} onClick={()=>setPage('dashboard')}/>
-        <SideLink icon="activity" label="Daily Activities" active={page==='activities'} onClick={()=>setPage('activities')}/>
+        {role!=='operator'&&<><SideLink icon="dashboard" label="Dashboard" active={page==='dashboard'} onClick={()=>setPage('dashboard')}/>
+        <SideLink icon="activity" label="Daily Activities" active={page==='activities'} onClick={()=>setPage('activities')}/></>}
         {(role==='admin'||role==='operator')&&<SideLink icon="staff" label="Rekrutmen Mabes TNI" active={page==='recruitment-admin'} onClick={()=>setPage('recruitment-admin')}/> }
-        <SideLink icon="bell" label="Notifikasi" active={page==='notifications'} count={reports.filter(x=>role==='head_of_division'?x.status==='pending_division':role==='admin'?['pending_division','pending_admin'].includes(x.status):false).length} onClick={()=>setPage('notifications')}/>
+        {role!=='operator'&&<SideLink icon="bell" label="Notifikasi" active={page==='notifications'} count={reports.filter(x=>role==='head_of_division'?x.status==='pending_division':role==='admin'?['pending_division','pending_admin'].includes(x.status):false).length} onClick={()=>setPage('notifications')}/>}
         {role==='admin'&&<><div className="side-caption">ADMINISTRASI</div><SideLink icon="users" label="Database Anggota" active={page==='members'} onClick={()=>setPage('members')}/><SideLink icon="staff" label="Kelola Staff" active={page==='staff'} onClick={()=>setPage('staff')}/><SideLink icon="audit" label="Audit Log" active={page==='audit'} onClick={()=>setPage('audit')}/></>}
         <div className="side-caption side-caption-bottom">PREFERENSI</div><SideLink icon="settings" label="Pengaturan" active={page==='settings'} onClick={()=>setPage('settings')}/>
         <div className="sidebar-bottom"><div className="profile-mini"><span className="avatar">{staffName.slice(0,1).toUpperCase()}</span><span className="profile-identity"><b title={staffName}>{staffName}</b><small>{role==='admin'?'Administrator':role==='operator'?'Operator Rekrutmen':role==='head_of_division'?'Kepala Divisi':'Staff'}</small></span><span className="online-dot" aria-label="Status online" /></div><button className="logout-link" onClick={logout}><span className="logout-full-label">Keluar dari panel</span><span className="logout-short-label">KELUAR</span></button></div>
