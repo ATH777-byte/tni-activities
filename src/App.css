@@ -4333,3 +4333,50 @@ button.side-brand { padding: 0!important; }
   .skeleton-stat-row i::after,.skeleton-table i::after{animation:none}
   .command-seal-image{transform:none!important}
 }
+
+/* STAFF TAB SWITCH FIX — keep loading placeholders inside the monochrome dark panel */
+.staff-shell .intelligence-content .data-skeleton{
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  min-width:0;
+  padding:0;
+  margin:0 0 18px;
+  background:transparent!important;
+}
+.staff-shell .intelligence-content .skeleton-stat-row i,
+.staff-shell .intelligence-content .skeleton-table,
+.staff-shell .intelligence-content .skeleton-table i{
+  border-color:#303632!important;
+  background:#151a17!important;
+  box-shadow:none!important;
+}
+.staff-shell .intelligence-content .skeleton-stat-row i{
+  min-width:0;
+  border-radius:3px!important;
+}
+.staff-shell .intelligence-content .skeleton-table{
+  gap:13px;
+  border-radius:3px!important;
+}
+.staff-shell .intelligence-content .skeleton-table i{
+  background:#252c27!important;
+}
+.staff-shell .intelligence-content .skeleton-stat-row i::after,
+.staff-shell .intelligence-content .skeleton-table i::after{
+  background:linear-gradient(100deg,transparent 15%,rgba(190,198,190,.13) 48%,transparent 80%)!important;
+}
+.staff-shell .intelligence-content .route-transition{
+  min-width:0;
+  width:100%;
+  background:transparent!important;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+.staff-shell .intelligence-main,
+.staff-shell .intelligence-content{
+  background-color:#0b110f!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .staff-shell .intelligence-content .route-transition{filter:none!important}
+}
