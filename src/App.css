@@ -6059,3 +6059,12 @@ button[aria-disabled="true"] {
   box-shadow:none;
 }
 .identity-verified-item input:focus {outline:0;box-shadow:none}
+
+
+/* Always-visible personnel summary in the start-report form */
+.identity-verified-panel:not(.is-loaded) .identity-verified-item input::placeholder {
+  color:#777;opacity:1;font-weight:400;font-size:11px;
+}
+.identity-verified-panel:not(.is-loaded) .identity-verified-heading b {color:#999}
+.identity-verified-panel:not(.is-loaded) .identity-verified-heading b i {background:#777;box-shadow:0 0 0 3px rgba(180,180,180,.07)}
+.identity-verified-panel.is-loaded .identity-verified-heading b {color:#eee}
