@@ -983,3 +983,161 @@ td{padding:14px!important;border-bottom:1px solid #e3e8eb!important;color:#61717
  .dashboard-grid{grid-template-columns:1fr!important}
  .page-title h1{font-size:30px!important}
 }
+
+
+/* MILITARY OPERATIONS CENTER - VISUAL IDENTITY */
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+:root{
+ --sf-black:#101512;--sf-charcoal:#1b241e;--sf-olive:#354735;--sf-olive2:#526447;
+ --sf-khaki:#b7a77d;--sf-sand:#d7cfb7;--sf-paper:#e8e7dc;--sf-line:#c5c6b8;
+ --sf-red:#a74736;color:#172017;background:#e8e7dc;
+ font-family:'IBM Plex Mono','DM Sans',monospace!important
+}
+body,.portal,.staff-main,.staff-shell{background:#e8e7dc!important}
+.top-strip{height:32px!important;background:#0d120f!important;color:#b7c0ad!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important;letter-spacing:2px!important;border-bottom:2px solid #64724e}
+.public-nav{height:82px!important;background:#202a22!important;border-bottom:1px solid #59644c!important}
+.brand strong{color:#f1f0e6!important;font-family:'Barlow Condensed',sans-serif!important;font-size:21px!important;font-weight:800!important;letter-spacing:2.5px!important}
+.brand small{color:#aab39b!important;font-family:'IBM Plex Mono',monospace!important;font-size:7px!important;letter-spacing:1.8px!important}
+.brand-mark{border:2px solid #a9a17e!important;background:#394735!important;color:#f1edda!important;font-family:'Barlow Condensed',sans-serif!important;font-size:15px!important;font-weight:900!important}
+.public-nav nav button{color:#c0c7b8!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important;font-weight:700!important;letter-spacing:1.4px!important}
+.public-nav nav button.active{color:#fff!important;border-bottom:2px solid #b7a77d!important}
+.public-nav nav .nav-login{background:#a74736!important;border:1px solid #c16b55!important;color:#fff!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important;letter-spacing:1.4px!important}
+.public-hero{min-height:660px!important;padding:0!important;grid-template-columns:1.05fr .95fr!important;gap:0!important;background:#18221b!important}
+.hero-copy{min-height:660px!important;padding:85px 10% 85px 12%!important;background:linear-gradient(135deg,#1c281f 0%,#2d3a2b 100%)!important}
+.hero-copy:before{top:0!important;left:12%!important;width:95px!important;height:5px!important;background:#b7a77d!important}
+.hero-copy .eyebrow,.form-intro .eyebrow{color:#c3b68e!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important;font-weight:700!important;letter-spacing:2.5px!important}
+.hero-kicker{margin:45px 0 20px!important;color:#aeb89f!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important;letter-spacing:2.2px!important}
+.hero-copy h1,.form-intro h1{font-family:'Barlow Condensed',sans-serif!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:-1px!important}
+.hero-copy h1{max-width:610px!important;color:#f4f2e8!important;font-size:clamp(58px,6.8vw,92px)!important;line-height:.9!important}
+.hero-copy h1 em{color:#c2b58e!important}
+.hero-copy>p{max-width:430px!important;color:#c0c7b8!important;font-family:'IBM Plex Mono',monospace!important;font-size:11px!important;line-height:2!important}
+.primary-button{min-height:50px!important;padding:0 25px!important;border:1px solid #d2c49b!important;border-radius:0!important;background:#a74736!important;color:#fff!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important;font-weight:700!important;letter-spacing:1.7px!important}
+.primary-button:hover{background:#843b30!important;color:#fff!important;box-shadow:0 8px 25px #0004!important}
+.hero-footnote{color:#a4af98!important;font-family:'IBM Plex Mono',monospace!important;font-size:7px!important;letter-spacing:1.7px!important}
+.hero-visual{min-height:660px!important;position:relative!important;display:grid!important;place-items:center!important;overflow:hidden!important;padding:50px!important;background:radial-gradient(ellipse at 50% 45%,#65704d 0%,#3d4b36 42%,#1b271f 100%)!important}
+.hero-visual:before{content:"";position:absolute!important;inset:0!important;background:repeating-linear-gradient(0deg,transparent 0 39px,#d8ddc014 40px),repeating-linear-gradient(90deg,transparent 0 39px,#d8ddc014 40px)!important;opacity:1!important}
+.hero-visual:after{content:"OPS / TNI / DAILY REPORT";position:absolute!important;top:35px!important;left:40px!important;right:auto!important;bottom:auto!important;width:auto!important;height:auto!important;inset:35px auto auto 40px!important;border:0!important;box-shadow:none!important;transform:none!important;color:#e0dfc6!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important;font-weight:700!important;letter-spacing:2px!important}
+.visual-grid{inset:9%!important;border:1px solid #c4cba65c!important;background:linear-gradient(90deg,transparent 49.8%,#dce1c51c 50%,transparent 50.2%),linear-gradient(transparent 49.8%,#dce1c51c 50%,transparent 50.2%)!important;background-size:100% 100%!important;opacity:1!important}
+.visual-seal{z-index:2!important;width:min(100%,390px)!important;height:320px!important;min-height:0!important;padding:32px!important;align-items:flex-start!important;justify-content:center!important;border:1px solid #c8c19a!important;border-radius:0!important;background:#17231ddd!important;color:#f0edda!important;box-shadow:0 20px 65px #0006,0 0 0 10px #d8d6b20c!important}
+.visual-seal:before{display:block!important;inset:12px!important;border:1px solid #c8c19a66!important;border-radius:0!important}
+.visual-seal:after{display:block!important;inset:-18px!important;border:1px dashed #c8c19a66!important;border-radius:0!important}
+.visual-seal span,.visual-seal i{position:relative!important;z-index:1!important;color:#c8c19a!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important;letter-spacing:2px!important}
+.visual-seal b{position:relative!important;z-index:1!important;margin:20px 0!important;color:#f5f2df!important;font-family:'Barlow Condensed',sans-serif!important;font-size:100px!important;font-weight:900!important;letter-spacing:2px!important}
+.visual-index{color:#d2d2b5!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important;letter-spacing:2px!important}
+.public-info{background:#d9d8ca!important;border-top:1px solid #aeb19f!important;border-bottom:1px solid #aeb19f!important}
+.public-info h2{color:#263326!important;font-family:'Barlow Condensed',sans-serif!important;font-size:42px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:-.5px!important}
+.public-info>p{color:#58624f!important;font-family:'IBM Plex Mono',monospace!important;font-size:10px!important;line-height:2!important}
+.public-footer{background:#101712!important;border-top:3px solid #66724f!important;color:#aeb8a3!important}
+.public-footer strong{color:#e7e6d8!important;font-family:'Barlow Condensed',sans-serif!important;font-size:17px!important;letter-spacing:2px!important}
+.form-page{max-width:none!important;padding:70px 7vw 90px!important;background:#e8e7dc!important}
+.form-intro h1{color:#253326!important;font-size:clamp(56px,5.7vw,78px)!important;line-height:.92!important}
+.form-intro h1 em{color:#7b815f!important}
+.form-intro>p{color:#58634f!important;font-family:'IBM Plex Mono',monospace!important;font-size:11px!important;line-height:2!important}
+.form-aside{border-left:4px solid #a74736!important;color:#6d745c!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important}
+.portal-form{border:1px solid #aeb39f!important;border-top:5px solid #354735!important;border-radius:0!important;background:#f4f2e8!important;box-shadow:7px 7px 0 #c6c5b6!important}
+.form-heading{border-color:#c9cbbd!important;color:#354735!important;font-family:'IBM Plex Mono',monospace!important;font-size:9px!important;letter-spacing:1.8px!important}
+.form-heading small{color:#7e876e!important}
+.form-grid label,.login-modal label{color:#56624e!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important;font-weight:700!important;letter-spacing:1.1px!important}
+.form-grid input,.form-grid select,.form-grid textarea,.login-modal input{border:1px solid #c1c6b5!important;border-radius:0!important;background:#e9eadf!important;color:#273527!important;font-family:'IBM Plex Mono',monospace!important;font-size:11px!important}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{border-color:#526546!important;box-shadow:0 0 0 2px #52654622!important}
+.form-submit{border-color:#c9cbbd!important}
+.staff-shell{grid-template-columns:252px minmax(0,1fr)!important;background:#e5e5d9!important}
+.sidebar{position:sticky!important;top:0!important;height:100vh!important;padding:25px 17px 18px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;background:#1a251d!important;border-right:4px solid #65714e!important}
+.side-brand{width:100%!important;padding:0 8px 25px!important;border:0!important;border-bottom:1px solid #647052!important}
+.side-brand .brand-mark{border:1px solid #c1b58c!important;border-radius:0!important;background:#354735!important;color:#f1edd9!important}
+.side-brand b{color:#f2f0e5!important;font-family:'Barlow Condensed',sans-serif!important;font-size:20px!important;font-weight:800!important;letter-spacing:2px!important}
+.side-brand small{color:#aeb99d!important;font-family:'IBM Plex Mono',monospace!important;font-size:7px!important;letter-spacing:1.4px!important}
+.side-caption{display:block!important;padding:27px 12px 10px!important;color:#a4ad8f!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important;letter-spacing:2px!important}
+.sidebar>.side-link{width:100%!important;height:44px!important;margin:2px 0!important;padding:0 12px!important;display:flex!important;justify-content:flex-start!important;gap:12px!important;border-radius:0!important;border-left:3px solid transparent!important;background:transparent!important;color:#c1c9b6!important;font-family:'IBM Plex Mono',monospace!important;font-size:9px!important;font-weight:600!important;letter-spacing:.5px!important}
+.sidebar>.side-link:hover{background:#ffffff0c!important;color:#fff!important}
+.sidebar>.side-link.selected{border-left-color:#c5b78c!important;background:#354735!important;color:#fff!important;box-shadow:none!important}
+.side-icon{width:20px!important;height:20px!important;display:grid!important;place-items:center!important;border:1px solid #718064!important;border-radius:0!important;color:#d4d7bd!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important}
+.side-link.selected .side-icon{border-color:#d1c59e!important;background:#c1b58c!important;color:#1c281f!important}
+.side-link small{border-radius:0!important;background:#a74736!important;color:white!important}
+.sidebar-bottom{margin-top:auto!important;display:block!important}
+.profile-mini{padding:15px 6px!important;border-top:1px solid #647052!important}
+.avatar{border-radius:0!important;background:#526447!important;color:#fff!important}
+.profile-mini b{color:#f0f0e4!important}.profile-mini small{color:#aab49a!important}
+.online-dot{border-radius:0!important;background:#8ca37b!important}
+.logout-link{width:100%!important;padding:11px!important;border:1px solid #67745a!important;border-radius:0!important;color:#d2d8c5!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important;letter-spacing:1px!important}
+.staff-main{background:#e5e5d9!important}
+.staff-topbar{height:60px!important;background:#f3f2e8!important;border-bottom:1px solid #c4c8b7!important}
+.breadcrumb{color:#5b684f!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important;letter-spacing:1.2px!important}
+.system-status{color:#627052!important;font-family:'IBM Plex Mono',monospace!important;font-size:7px!important;letter-spacing:1.4px!important}
+.system-status i{border-radius:0!important;background:#7b9869!important}
+.top-avatar{border-radius:0!important;background:#d8d9c9!important;color:#354735!important}
+.staff-content{padding:36px 4.5% 0!important}
+.page-title{padding-bottom:20px!important;border-bottom:2px solid #b7bcaa!important}
+.page-title h1{color:#253326!important;font-family:'Barlow Condensed',sans-serif!important;font-size:42px!important;font-weight:800!important;letter-spacing:.2px!important;text-transform:uppercase!important}
+.page-title p{color:#64705a!important;font-family:'IBM Plex Mono',monospace!important;font-size:9px!important}
+.outline-button{border:1px solid #667453!important;border-radius:0!important;background:#354735!important;color:#f2f0e4!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important;letter-spacing:1.1px!important}
+.welcome-line{padding:17px 20px!important;border:1px solid #b8bdab!important;border-left:4px solid #a74736!important;border-radius:0!important;background:#f2f1e7!important}
+.welcome-line b{color:#344431!important;font-family:'Barlow Condensed',sans-serif!important;font-size:20px!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.5px!important}
+.welcome-line span{color:#69735d!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important}
+.date-chip{border:1px solid #c2c6b5!important;border-radius:0!important;background:#e5e5d9!important;color:#58644e!important;font-family:'IBM Plex Mono',monospace!important}
+.stats-grid{gap:11px!important}
+.stat-card{min-height:140px!important;padding:19px!important;border:1px solid #bfc4b4!important;border-top:4px solid #65734e!important;border-radius:0!important;background:#f5f4eb!important;box-shadow:4px 4px 0 #d0d0c2!important}
+.stat-accent{border-color:#354735!important;border-top-color:#b7a77d!important;background:#253326!important}
+.stat-card:after{display:none!important}
+.stat-top{color:#65715a!important;font-family:'IBM Plex Mono',monospace!important;font-size:7px!important;font-weight:700!important;letter-spacing:1.3px!important}
+.stat-top i{border:1px solid #c4c8b7!important;border-radius:0!important;background:#e5e6da!important;color:#43513b!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important}
+.stat-card>strong{color:#2d3b2b!important;font-family:'Barlow Condensed',sans-serif!important;font-size:43px!important;font-weight:800!important}
+.stat-card>small{color:#7b846e!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important}
+.stat-accent .stat-top,.stat-accent>small{color:#c0c6ad!important}.stat-accent .stat-top i{border-color:#6b7856!important;background:#3b4b36!important;color:#f0eddb!important}.stat-accent>strong{color:#f5f1df!important}
+.dashboard-grid{gap:12px!important;margin-top:15px!important}
+.panel-card{padding:20px!important;border:1px solid #bdc3b2!important;border-radius:0!important;background:#f5f4eb!important;box-shadow:4px 4px 0 #d0d0c2!important}
+.panel-heading h3{color:#344431!important;font-family:'Barlow Condensed',sans-serif!important;font-size:20px!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.4px!important}
+.panel-heading p{color:#78816d!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important}
+.chart-panel,.status-panel{min-height:275px!important}
+.bar-track{border-bottom:1px solid #c4c8b7!important;background:repeating-linear-gradient(to top,transparent 0,transparent 32px,#dfe1d4 33px)!important}
+.bar-track i{border-radius:0!important;background:#586b48!important}
+.bar-value,.chart-legend{color:#59674d!important;font-family:'IBM Plex Mono',monospace!important}
+.chart-legend i{border-radius:0!important;background:#a74736!important}
+.status-total{border-color:#d1d2c4!important}.status-total b{color:#344431!important;font-family:'Barlow Condensed',sans-serif!important;font-size:39px!important}.status-total span{color:#78816d!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important}
+.status-row>div:first-child{color:#5f6b54!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important}
+.status-track{height:6px!important;border-radius:0!important;background:#dedfd2!important}.status-track i{border-radius:0!important}
+.status-track .amber{background:#b59c62!important}.status-track .green{background:#708b62!important}.status-track .red{background:#a74736!important}
+.table-panel{border:1px solid #bdc3b2!important;border-radius:0!important;background:#f5f4eb!important;box-shadow:4px 4px 0 #d0d0c2!important}
+th{background:#dfe1d4!important;color:#4e5d45!important;font-family:'IBM Plex Mono',monospace!important;font-size:7px!important;letter-spacing:1.4px!important}
+td{border-bottom:1px solid #e0e1d5!important;color:#59664f!important;font-family:'IBM Plex Mono',monospace!important;font-size:8px!important}
+.person-cell b{color:#344431!important;font-size:9px!important}.person-cell small,.cell-sub{color:#7d866f!important}
+.table-avatar{border-radius:0!important;background:#dfe1d4!important;color:#43513b!important}
+.branch-tag{border-radius:0!important;background:#e1e4d7!important;color:#4b5d41!important;font-family:'IBM Plex Mono',monospace!important;font-size:7px!important}
+.status-badge{border-radius:0!important;font-family:'IBM Plex Mono',monospace!important;font-size:7px!important;font-weight:700!important}
+.status-badge.pending{background:#eee6d1!important;color:#80652d!important}.status-badge.reviewed{background:#e1e9dc!important;color:#4f7047!important}.status-badge.rejected{background:#f0dfd9!important;color:#943f31!important}
+.row-open{border:1px solid #aeb7a2!important;border-radius:0!important;background:transparent!important;color:#45563c!important}
+.list-toolbar,.filter-panel{border:1px solid #bdc3b2!important;border-radius:0!important;background:#f5f4eb!important;box-shadow:4px 4px 0 #d0d0c2!important}
+.search-box,.filter-panel select,.filter-panel>input{border:1px solid #c1c7b6!important;border-radius:0!important;background:#e9eadf!important;color:#344431!important}
+.filter-reset{border-radius:0!important;background:#354735!important;color:#fff!important}
+.notification-item,.settings-card{border:1px solid #bdc3b2!important;border-radius:0!important;background:#f5f4eb!important}
+.notification-icon,.settings-action>span:first-child{border-radius:0!important;background:#e0e3d5!important;color:#536647!important}
+.settings-avatar{border-radius:0!important;background:#354735!important;color:#f4f0df!important}
+.role-tag{border-radius:0!important;background:#dfe3d5!important;color:#43543b!important}
+.detail-modal,.login-modal{border:1px solid #b9c0ae!important;border-top:5px solid #354735!important;border-radius:0!important;background:#f4f2e8!important}
+.detail-top h2,.login-modal h2{color:#344431!important;font-family:'Barlow Condensed',sans-serif!important;font-size:30px!important;font-weight:800!important;text-transform:uppercase!important}
+.detail-description{border-radius:0!important;background:#e4e5d8!important}
+.notice-banner,.global-notice{border:1px solid #c8c9b9!important;border-left:4px solid #a74736!important;border-radius:0!important;background:#eee9dc!important;color:#6d493b!important}
+.staff-footer{border-top:1px solid #bdc3b2!important;color:#78816d!important;font-family:'IBM Plex Mono',monospace!important;font-size:7px!important;letter-spacing:1.5px!important}
+@media(max-width:900px){
+ .staff-shell{grid-template-columns:1fr!important}
+ .sidebar{position:relative!important;height:auto!important;display:flex!important;padding:18px!important}
+ .side-brand{border-bottom:1px solid #647052!important;padding-bottom:15px!important}
+ .sidebar>.side-link{display:flex!important}
+ .sidebar-bottom{margin-top:15px!important}
+ .public-hero{grid-template-columns:1fr!important}
+ .hero-copy,.hero-visual{min-height:480px!important}
+}
+@media(max-width:600px){
+ .hero-copy{padding:65px 8% 85px!important}
+ .hero-copy h1{font-size:58px!important}
+ .hero-visual{padding:28px!important;min-height:390px!important}
+ .visual-seal{height:260px!important}
+ .visual-seal b{font-size:78px!important}
+ .public-info{grid-template-columns:1fr!important;padding:42px 8%!important}
+ .form-page{grid-template-columns:1fr!important;padding:40px 5vw!important}
+ .portal-form{padding:22px!important}
+ .staff-content{padding:25px 4vw 0!important}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .dashboard-grid{grid-template-columns:1fr!important}
+ .page-title h1{font-size:34px!important}
+}
