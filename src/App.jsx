@@ -19,7 +19,6 @@ async function api(path, { method = 'GET', body, token } = {}) {
       apikey: SUPABASE_KEY,
       Authorization: 'Bearer ' + (token || SUPABASE_KEY),
       'Content-Type': 'application/json',
-      ...(method === 'POST' || method === 'PATCH' ? { Prefer: 'return=representation' } : {}),
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
   })
@@ -326,7 +325,7 @@ function DailyForm({ onSuccess }) {
   async function submit(event) {
     event.preventDefault(); setBusy(true); setError('')
     try {
-      await api('/rest/v1/daily_activities', { method: 'POST', body: { ...form, status: 'pending' } })
+      await api('/rest/v1/daily_activities', { method: 'POST', body: Object.fromEntries(Object.entries(form).map(([key, value]) => [key, typeof value === 'string' ? value.trim() : value])) })
       setForm({ discord_name: '', roblox_name: '', rank: '', position: '', branch: '', activity_date: today(), category: '', description: '' })
       onSuccess('Laporan berhasil dikirim. Terima kasih telah mengisi Daily Activities.')
     } catch (e) { setError(e.message) } finally { setBusy(false) }
@@ -350,17 +349,17 @@ function DailyForm({ onSuccess }) {
         <form className="report-form-new" onSubmit={submit}>
           <div className="report-section-head"><span>01</span><div><b>IDENTITAS PERSONEL</b><small>Informasi dasar anggota yang melaporkan</small></div><i>REQUIRED</i></div>
           <div className="report-fields">
-            <label>NAMA DISCORD<input required value={form.discord_name} onChange={e => set('discord_name', e.target.value)} placeholder="Masukkan nama Discord" /></label>
-            <label>NAMA ROBLOX<input required value={form.roblox_name} onChange={e => set('roblox_name', e.target.value)} placeholder="Masukkan username Roblox" /></label>
-            <label>PANGKAT<input required value={form.rank} onChange={e => set('rank', e.target.value)} placeholder="Masukkan pangkat" /></label>
-            <label>JABATAN<input required value={form.position} onChange={e => set('position', e.target.value)} placeholder="Masukkan jabatan" /></label>
+            <label>NAMA DISCORD<input required maxLength={64} autoComplete="nickname" value={form.discord_name} onChange={e => set('discord_name', e.target.value)} placeholder="Masukkan nama Discord" /></label>
+            <label>NAMA ROBLOX<input required maxLength={32} value={form.roblox_name} onChange={e => set('roblox_name', e.target.value)} placeholder="Masukkan username Roblox" /></label>
+            <label>PANGKAT<input required maxLength={80} value={form.rank} onChange={e => set('rank', e.target.value)} placeholder="Masukkan pangkat" /></label>
+            <label>JABATAN<input required maxLength={100} value={form.position} onChange={e => set('position', e.target.value)} placeholder="Masukkan jabatan" /></label>
             <label>MATRA<select required value={form.branch} onChange={e => set('branch', e.target.value)}><option value="">Pilih matra</option><option>TNI AD</option><option>TNI AL</option><option>TNI AU</option></select></label>
             <label>TANGGAL AKTIVITAS<input required type="date" value={form.activity_date} onChange={e => set('activity_date', e.target.value)} /></label>
           </div>
           <div className="report-section-head report-section-second"><span>02</span><div><b>RINCIAN AKTIVITAS</b><small>Jelaskan kegiatan yang telah dilaksanakan</small></div><i>REQUIRED</i></div>
           <div className="report-fields report-fields-detail">
             <label>KATEGORI AKTIVITAS<select required value={form.category} onChange={e => set('category', e.target.value)}><option value="">Pilih kategori aktivitas</option><option>Latihan</option><option>Operasional</option><option>Administrasi</option><option>Apel / Upacara</option><option>Kegiatan Satuan</option><option>Lainnya</option></select></label>
-            <label className="report-description">DESKRIPSI KEGIATAN<textarea required rows="6" value={form.description} onChange={e => set('description', e.target.value)} placeholder="Tuliskan rincian aktivitas, lokasi kegiatan, dan hasil yang dicapai..." /></label>
+            <label className="report-description">DESKRIPSI KEGIATAN<textarea required rows="6" maxLength={2000} value={form.description} onChange={e => set('description', e.target.value)} placeholder="Tuliskan rincian aktivitas, lokasi kegiatan, dan hasil yang dicapai..." /></label>
           </div>
           {error && <p className="report-error">{error}</p>}
           <div className="report-submit-row"><div><b>PERIKSA KEMBALI DATA ANDA</b><small>Laporan akan diteruskan ke Staff / Admin untuk ditinjau.</small></div><button disabled={busy}>{busy ? 'MENGIRIM LAPORAN...' : 'KIRIM LAPORAN'}</button></div>
@@ -470,7 +469,7 @@ function EmptyState({title,text}) { return <div className="empty-state"><b>{titl
 function LoginModal({ onClose, onLogin }) {
   const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [busy,setBusy]=useState(false); const [error,setError]=useState('')
   async function submit(e) { e.preventDefault(); setBusy(true); setError(''); try { await onLogin(email,password) } catch(err) { setError(err.message) } finally { setBusy(false) } }
-  return <motion.div className="modal-backdrop" onMouseDown={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.24 }}><form className="login-modal intelligence-login" onSubmit={submit} onMouseDown={e=>e.stopPropagation()}><div className="login-intel-visual"><span className="login-classification">TNI / INTELLIGENCE OPERATIONS</span><div className="login-emblem"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={170} height={170} radius={0} tiltMax={14} idle shadow /></div><b>PERSONNEL<br/>ACTIVITY SYSTEM</b><small>AUTHORIZED ACCESS ONLY / SYS.01</small></div><div className="login-access-panel"><button type="button" className="close-modal" onClick={onClose}>TUTUP</button><div className="eyebrow">RESTRICTED ACCESS / STAFF</div><h2>Masuk ke panel.</h2><p>Gunakan akun resmi Staff atau Administrator.</p><label>EMAIL<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email akun" /></label><label>KATA SANDI<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Kata sandi" /></label>{error&&<p className="form-error">{error}</p>}<button className="primary-button" disabled={busy}>{busy?'MEMERIKSA...':'MASUK KE PANEL'}</button></div></form></motion.div>
+  return <motion.div className="modal-backdrop" onMouseDown={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.24 }}><form className="login-modal intelligence-login" onSubmit={submit} onMouseDown={e=>e.stopPropagation()}><div className="login-intel-visual"><span className="login-classification">TNI / INTELLIGENCE OPERATIONS</span><div className="login-emblem"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={170} height={170} radius={0} tiltMax={14} idle shadow /></div><b>PERSONNEL<br/>ACTIVITY SYSTEM</b><small>AUTHORIZED ACCESS ONLY / SYS.01</small></div><div className="login-access-panel"><button type="button" className="close-modal" onClick={onClose}>TUTUP</button><div className="eyebrow">RESTRICTED ACCESS / STAFF</div><h2>Masuk ke panel.</h2><p>Gunakan akun resmi Staff atau Administrator.</p><label>EMAIL<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email akun" /></label><label>KATA SANDI<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Kata sandi" /></label>{error&&<p className="form-error" role="alert">{error}</p>}<button className="primary-button" disabled={busy}>{busy?'MEMERIKSA...':'MASUK KE PANEL'}</button></div></form></motion.div>
 }
 
 export default App
