@@ -7,3 +7,80 @@
 @media(max-width:1050px){.staff-shell{grid-template-columns:210px 1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}.filter-panel{flex-wrap:wrap}.filter-panel .search-box{max-width:none;flex-basis:100%}.form-page{gap:4%}.hero-copy{padding-left:9%}.hero-footnote{left:9%}}
 @media(max-width:720px){.top-strip{padding:0 4%;font-size:7px}.public-nav{height:70px;padding:0 5%}.public-nav nav{gap:12px}.public-nav nav button{font-size:8px}.public-nav nav button:first-child{display:none}.public-hero{grid-template-columns:1fr}.hero-copy{min-height:490px;padding:65px 8% 65px}.hero-copy h1{font-size:48px}.hero-footnote{left:8%;right:8%}.hero-visual{min-height:320px}.visual-seal{width:210px;height:210px}.public-info{padding:42px 8%;grid-template-columns:1fr;gap:10px}.public-info h2 br{display:none}.public-info>p{margin:0}.public-info .text-link{justify-self:start}.form-page{padding:45px 5%;grid-template-columns:1fr;gap:30px}.form-intro{padding-bottom:10px}.form-intro h1{font-size:43px}.form-aside{display:none}.portal-form{padding:22px}.staff-shell{grid-template-columns:1fr}.sidebar{position:relative;height:auto;padding:13px;display:grid;grid-template-columns:1fr 1fr;gap:4px}.side-brand{grid-column:1/-1;padding:3px 8px 13px}.side-caption{display:none}.side-link{height:36px;padding:0 8px;font-size:9px}.side-link .side-icon{font-size:12px}.sidebar-bottom{grid-column:1/-1;margin-top:7px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff18}.profile-mini{padding:9px 5px;border:0}.logout-link{width:auto;padding:10px}.staff-topbar{height:53px;padding:0 5%}.staff-content{padding:25px 4% 0}.page-title h1{font-size:26px}.page-title{align-items:flex-start}.page-title>.outline-button{padding:0 9px;font-size:7px}.dashboard-grid{grid-template-columns:1fr}.stats-grid{gap:8px}.stat-card{min-height:110px;padding:13px}.stat-card>strong{font-size:25px}.stat-top{font-size:7px}.welcome-line{align-items:flex-start;gap:10px}.date-chip{max-width:130px;text-align:right;line-height:1.5}.staff-footer{font-size:7px}.settings-grid{grid-template-columns:1fr}.list-toolbar{flex-wrap:wrap}.result-count{width:100%}.filter-panel>select,.filter-panel>input{flex:1;min-width:115px}.detail-modal{padding:20px}.public-footer{gap:12px;flex-direction:column;align-items:flex-start}.system-status{font-size:7px}}
 @media(max-width:430px){.public-nav nav{gap:7px}.public-nav nav .nav-login{padding:12px 10px}.brand strong{font-size:14px}.brand small{font-size:7px}.form-grid{grid-template-columns:1fr}.wide-label{grid-column:auto}.form-submit{align-items:flex-start;flex-direction:column}.form-submit .primary-button{width:100%}.stats-grid{grid-template-columns:1fr 1fr}.stat-top{letter-spacing:.3px}.page-title{flex-direction:column}.detail-grid{grid-template-columns:1fr 1fr}.notification-item{gap:7px}.notification-item .status-badge{font-size:7px}.sidebar{grid-template-columns:1fr 1fr}}
+
+
+/* TNI red / tan / white palette */
+:root{color:#302a27;background:#f7f5f1}
+.top-strip,.public-footer{background:#5d191e;color:#eadfd3}
+.public-nav{background:#fff;border-color:#eee7de}
+.brand-mark{border-color:#b68f62;color:#8c282d}
+.public-nav nav button.active,.text-link{color:#8c282d}
+.public-nav nav .nav-login{background:#8b252b;color:#fff}
+.nav-login span{color:#ddc39d}
+.public-hero{background:#792127;color:#fff}
+.hero-copy h1 em,.form-intro h1 em{color:#d7bc94}
+.hero-kicker{color:#eadfd3}
+.hero-kicker span{color:#d7bc94}
+.hero-copy>p{color:#eadfdb}
+.primary-button{background:#8d252b;color:#fff}
+.primary-button:hover{background:#6f1d22}
+.visual-seal{border-color:#c5a77b;color:#e4d0ad;box-shadow:0 0 0 12px #c5a77b12,0 0 0 34px #c5a77b08}
+.visual-seal:before,.visual-seal:after{border-color:#c5a77b66}
+.public-info{background:#f7f5f1}
+.public-info h2{color:#382d2b}
+.public-info>p{color:#786e67}
+.public-footer{color:#dfd0c0}
+.public-footer strong{color:#fff}
+.sidebar{background:#651b20;color:#f5ece6}
+.side-brand .brand-mark{border-color:#d0b38a;color:#e4cba5}
+.side-brand small,.side-caption{color:#c19e83}
+.side-link{color:#e0d0c8}
+.side-link:hover{background:#ffffff12;color:#fff}
+.side-link.selected{background:#81282d;color:#fff;box-shadow:inset 2px 0 #d8bb91}
+.side-icon{color:#e0c49a}
+.side-link small{background:#c8a77b;color:#4c2523}
+.avatar{background:#8d4140;color:#f6e6cd}
+.profile-mini b{color:#fff}
+.profile-mini small{color:#d1b9aa}
+.online-dot{background:#d7bd96}
+.logout-link{color:#e0d0c8}
+.logout-link:hover{color:#fff}
+.brand strong,.side-brand b{color:#302a27}
+.eyebrow{color:#9a6b43}
+.page-title h1,.panel-heading h3{color:#382d2b}
+.stat-top i{background:#f4eee6;color:#8d252b}
+.stat-accent{border-top:2px solid #a52b31}
+.stat-accent .stat-top i{background:#f3e9e3;color:#8d252b}
+.stat-card>strong{color:#382d2b}
+.bar-track i{background:#9b292f}
+.bar-value{color:#8b282d}
+.chart-legend i{background:#9b292f}
+.status-track .amber{background:#c6a77c}
+.status-track .green{background:#c6a77c}
+.status-track .red{background:#8d252b}
+.status-badge{background:#f3ebdf;color:#8a6037}
+.status-badge.pending{background:#f3ebdf;color:#8a6037}
+.status-badge.reviewed{background:#efe5d6;color:#82613e}
+.status-badge.rejected{background:#f6e9e7;color:#9a3035}
+.table-avatar{background:#f1e8dd;color:#8d252b}
+.branch-tag{background:#f2ece4;color:#80674d}
+.outline-button{border-color:#e4d9cb;color:#744c40}
+.outline-button:hover{border-color:#b78d62;color:#8d252b}
+.text-link{color:#8d252b}
+.welcome-line b,.person-cell b{color:#453633}
+.system-status i{background:#bd9c70}
+.top-avatar{background:#efe5d7;color:#81252a}
+.notice-banner{background:#f2eadf;border-left-color:#b89467;color:#76583c}
+.loading-line span{background:#9b292f}
+.filter-reset{color:#8d252b}
+.notification-icon{background:#f1e8dc;color:#8d252b}
+.settings-avatar{background:#f0e6d8;color:#8d252b}
+.role-tag{background:#f2e9dc;color:#835e3d}
+.settings-info .active-text{color:#8b603b}
+.settings-action>span:first-child{background:#f2e9dc;color:#8d252b}
+.detail-description{background:#f7f3ed}
+.login-modal>.brand-mark{border-color:#b68f62;color:#8d252b}
+.form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus,.login-modal input:focus{border-color:#b68f62}
+.global-notice{background:#f2eadf;border-left-color:#b89467;color:#76583c}
+.reject-button,.delete-button{border-color:#ead8d4;color:#9a3035}
+.delete-button{border-color:#d8aaa4;color:#8d252b}
