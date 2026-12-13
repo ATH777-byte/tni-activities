@@ -6191,3 +6191,24 @@ html body .staff-shell .intelligence-content .personnel-options-card .admin-erro
   background: #292929 !important;
   border-color: #666666 !important;
 }
+
+
+/* PUBLIC HOME — REMOVE SOLID BLACK PANEL BACKGROUNDS */
+.command-home .command-hero-main,
+.command-home .command-side,
+.command-home .command-protocol,
+.command-home .command-protocol-list article,
+.command-home .command-bottom {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.command-home .command-hero-main,
+.command-home .command-side,
+.command-home .command-protocol-list article {
+  border-color: #454545 !important;
+}
+.command-home .command-side {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
