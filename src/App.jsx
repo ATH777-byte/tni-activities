@@ -94,7 +94,7 @@ function App() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       const targets = document.querySelectorAll(
-        '.public-info, .form-intro, .portal-form, .stat-card, .panel-card, .recent-panel, .table-panel, .settings-card, .notification-item'
+        '.public-info, .form-intro, .portal-form, .stat-card, .panel-card, .recent-panel, .table-panel, .settings-card, .notification-item, .command-breadcrumb, .command-index, .command-title-wrap > *, .command-hero-foot > *, .command-side-head, .command-side-title, .command-side-desc, .command-metrics > div, .command-protocol-heading > *, .command-protocol-list article, .command-bottom > *, .report-breadcrumb > *, .report-rail-tag, .report-rail-title, .report-rail > p, .report-steps > *, .report-rail-foot > *, .report-main-header > *, .report-section-head, .report-fields > label, .report-submit-row > *, .staff-topbar, .command-context > *, .page-title > *, .dashboard-heading > *, .table-toolbar > *, .settings-action, .staff-footer > *, .notice-banner, .side-link, .profile-mini, .logout-link'
       )
       targets.forEach(element => {
         gsap.fromTo(element,
@@ -112,7 +112,13 @@ function App() {
           }
         )
       })
-      gsap.to('.command-seal-image', { yPercent: -13, ease: 'none', scrollTrigger: { trigger: '.command-side', start: 'top bottom', end: 'bottom top', scrub: 0.7 } })
+      gsap.utils.toArray('.command-side .holo-card img, .parallax-image').forEach(image => {
+        gsap.fromTo(image, { yPercent: -5 }, {
+          yPercent: 5,
+          ease: 'none',
+          scrollTrigger: { trigger: image.closest('.command-side, .parallax-frame') || image, start: 'top bottom', end: 'bottom top', scrub: 0.65 },
+        })
+      })
       gsap.fromTo('.hero-copy > *',
         { autoAlpha: 0, y: 22 },
         { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' }
