@@ -4569,3 +4569,44 @@ button.side-brand { padding: 0!important; }
 .command-side .holo-card.is-hovered .holo-foil{opacity:var(--holo-intensity,.85)}
 .command-side .holo-card .holo-glare{opacity:0}
 .command-side .holo-card.is-hovered .holo-glare{opacity:.5}
+
+
+/* MENU UTAMA: hapus bingkai/lapisan tepat di belakang logo MABES TNI */
+.command-side .command-seal,
+.command-side .command-seal::before,
+.command-side .command-seal::after,
+.command-side .command-seal > .holo-card,
+.command-side .command-seal > .holo-card::before,
+.command-side .command-seal > .holo-card::after {
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.command-side .command-seal {
+  overflow: visible !important;
+  isolation: auto !important;
+}
+.command-side .command-seal > .holo-card {
+  width: 148px !important;
+  height: 148px !important;
+  padding: 0 !important;
+  filter: none !important;
+  transform: none !important;
+}
+.command-side .command-seal > .holo-card img {
+  filter: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+.command-side .command-seal > .holo-card .holo-foil,
+.command-side .command-seal > .holo-card .holo-glare {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
