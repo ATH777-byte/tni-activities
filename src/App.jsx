@@ -194,25 +194,32 @@ function App() {
 }
 
 function PublicHome({ onStart }) {
-  return <main className="intel-home">
-    <section className="intel-home-main">
-      <div className="intel-home-rail"><span>01</span><i></i><span>03</span><small>PERSONNEL<br/>REPORTING</small></div>
-      <div className="intel-home-copy">
-        <div className="intel-home-overline"><span className="live-indicator"></span> TNI / PERSONNEL ACTIVITY NETWORK <b>SYS.01</b></div>
-        <div className="intel-home-kicker">DAILY FIELD RECORD / 2026</div>
-        <h1>RECORD<br/><em>THE</em> MISSION.</h1>
-        <p>Satu sistem pencatatan aktivitas personel. Kirim laporan harian secara terstruktur untuk mendukung pemantauan dan evaluasi kegiatan.</p>
-        <div className="intel-home-actions"><button className="intel-launch-button" onClick={onStart}><span>BUAT LAPORAN AKTIVITAS</span><b>OPEN FORM / 01</b></button><span className="intel-home-note">NO ACCOUNT REQUIRED<br/>SUBMISSION CHANNEL / OPEN</span></div>
-        <div className="intel-home-bottomline"><span>COMMAND / PERSONNEL</span><span>REPORTING SYSTEM - TNI</span><span>EST. 2026</span></div>
+  return <main className="institution-home">
+    <section className="institution-hero">
+      <div className="institution-hero-copy">
+        <span className="institution-eyebrow">TNI / SISTEM AKTIVITAS HARIAN</span>
+        <h1>Pencatatan aktivitas<br/><span>personel TNI.</span></h1>
+        <p>Platform terpusat untuk menyampaikan, memantau, dan meninjau laporan aktivitas harian personel secara tertib.</p>
+        <button className="institution-primary" onClick={onStart}>Buat laporan <b>→</b></button>
+        <div className="institution-caption">PELAPORAN TERBUKA UNTUK PERSONEL TNI</div>
       </div>
-      <aside className="intel-home-board">
-        <div className="board-head"><span>OPERATIONS BOARD</span><b>LIVE / 001</b></div>
-        <div className="board-map"><div className="board-map-grid"></div><div className="board-map-lines"></div><div className="board-map-label label-nw">SECTOR 01 / WEST</div><div className="board-map-label label-se">SECTOR 04 / EAST</div><div className="board-target target-a"><i></i><b>A</b></div><div className="board-target target-b"><i></i><b>B</b></div><div className="board-target target-c"><i></i><b>C</b></div><div className="board-map-center"><span>TNI</span><small>ACTIVITY GRID</small></div><div className="board-map-coord">06° 12' S<br/>106° 49' E</div></div>
-        <div className="board-metrics"><div><span>REPORT CHANNEL</span><b>ACTIVE</b></div><div><span>ACCESS MODE</span><b>PUBLIC</b></div><div><span>REVIEW UNIT</span><b>STAFF / ADMIN</b></div></div>
-        <div className="board-bottom"><span>NETWORK INTEGRITY</span><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>STABLE</b></div>
+      <aside className="institution-summary">
+        <div className="institution-summary-head"><span>INFORMASI SISTEM</span><b>01</b></div>
+        <div className="institution-summary-main"><span className="institution-summary-mark">TNI</span><div><strong>Daily Activities</strong><small>Sistem pelaporan aktivitas personel</small></div></div>
+        <div className="institution-summary-row"><span>AKSES PELAPORAN</span><b>TERBUKA</b></div>
+        <div className="institution-summary-row"><span>PEMERIKSAAN</span><b>STAFF / ADMIN</b></div>
+        <div className="institution-summary-row"><span>MATRA</span><b>AD · AL · AU</b></div>
       </aside>
     </section>
-    <section className="intel-home-process"><div className="process-intro"><span>REPORTING PROTOCOL / 01-03</span><b>ALUR PELAPORAN</b></div><div className="process-step"><small>01</small><b>IDENTIFIKASI</b><span>Isi data personel dan matra.</span></div><div className="process-step"><small>02</small><b>PELAPORAN</b><span>Catat aktivitas harian.</span></div><div className="process-step"><small>03</small><b>VERIFIKASI</b><span>Staff memeriksa laporan.</span></div><button onClick={onStart}>MULAI SEKARANG</button></section>
+    <section className="institution-guide">
+      <div className="institution-guide-heading"><span>PANDUAN SINGKAT</span><h2>Alur pelaporan</h2><p>Ikuti tiga langkah sederhana untuk mengirimkan aktivitas harian.</p></div>
+      <div className="institution-guide-grid">
+        <article><small>01</small><h3>Lengkapi data</h3><p>Masukkan identitas personel, pangkat, jabatan, dan matra.</p></article>
+        <article><small>02</small><h3>Tulis aktivitas</h3><p>Catat kegiatan yang dilaksanakan beserta tanggal dan keterangannya.</p></article>
+        <article><small>03</small><h3>Kirim laporan</h3><p>Laporan diteruskan ke Staff atau Admin untuk ditinjau.</p></article>
+      </div>
+    </section>
+    <section className="institution-bottom"><div><span>BUTUH MELAPORKAN KEGIATAN?</span><strong>Mulai dari formulir aktivitas harian.</strong></div><button onClick={onStart}>Isi formulir <b>→</b></button></section>
   </main>
 }
 
