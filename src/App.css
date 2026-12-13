@@ -1509,3 +1509,81 @@ button{transition:background .2s ease,border-color .2s ease,color .2s ease}
 .intelligence-content a{color:#b00020!important}
 .intel-report-form input,.intel-report-form select,.intel-report-form textarea,.login-access-panel input{background:#fff!important;color:#191719!important;border-color:#d8c9cc!important}
 .intelligence-sidebar .side-link:hover,.intelligence-sidebar .side-link.active{background:#ffffff25!important}
+
+
+/* MONOCHROME ONLY: BLACK, WHITE AND GREY */
+:root{
+ --red:#171717;--red-dark:#050505;--red-bright:#555;
+ --paper:#fff;--paper-soft:#ededed;--ink:#111;--muted:#707070;
+ --line:#d2d2d2;--accent-gradient:linear-gradient(110deg,#111 0%,#555 55%,#aaa 100%);
+}
+html,body,#root{background:#f2f2f2!important;color:#171717!important}
+body{background:linear-gradient(135deg,#fff 0%,#f0f0f0 100%)!important}
+.intelligence-nav,.intelligence-sidebar,.login-intel-visual{
+ background:linear-gradient(110deg,#090909 0%,#292929 58%,#555 100%)!important;
+ color:#fff!important;border-color:#444!important
+}
+.intelligence-nav *, .intelligence-sidebar *, .login-intel-visual *{color:inherit}
+.intelligence-nav nav button:hover,.intelligence-sidebar .side-link:hover,
+.intelligence-sidebar .side-link.active{background:#ffffff20!important}
+.intel-home,.intel-home-board,.board-map,.intelligence-form-page,.staff-shell,.intelligence-content{
+ background:linear-gradient(135deg,#fff 0%,#f3f3f3 100%)!important;color:#171717!important
+}
+.intel-home{background:linear-gradient(120deg,#fff 0%,#f7f7f7 65%,#e8e8e8 100%)!important}
+.intel-home-rail,.intel-home-rail small,.intel-home-note,.intel-home-bottomline,
+.intel-home-overline,.intel-home-kicker,.board-head,.board-map-label,.board-map-coord,
+.board-bottom,.process-intro span,.process-step span,.form-intro p,.form-intro small,
+.intelligence-content p,.intelligence-content small,.intelligence-content th{color:#666!important}
+.intel-home-rail>span:first-child,.intel-home-overline b,.intel-home-kicker,
+.board-head b,.board-map-center span,.board-map-center small,.board-metrics b,
+.process-step small,.intelligence-content a{color:#222!important}
+.intel-home-rail i{background:linear-gradient(#222,#aaa 80%,transparent)!important}
+.intel-home-overline b{border-color:#999!important;background:#fff!important}
+.live-indicator{background:#555!important;box-shadow:0 0 10px #777!important}
+.intel-home-copy h1,.process-intro b,.process-step b{color:#171717!important}
+.intel-home-copy h1 em{
+ background:linear-gradient(90deg,#111,#666 75%,#aaa)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important
+}
+.intel-home-copy>p{color:#555!important}
+.intel-launch-button,.intel-home-process>button,.intel-report-form button,.form-submit button,
+.login-access-panel button,.detail-modal button,.intelligence-content button.primary,
+.intelligence-content .primary-button{
+ background:linear-gradient(110deg,#111 0%,#444 65%,#777 100%)!important;
+ color:#fff!important;border-color:#222!important
+}
+.intel-launch-button:hover,.intel-home-process>button:hover{background:#333!important}
+.intel-home-board{background:linear-gradient(145deg,#fff,#ededed)!important;border-color:#bbb!important;box-shadow:0 24px 70px #00000014!important}
+.board-map{background:radial-gradient(ellipse at center,#fff 0%,#eee 72%,#ddd 100%)!important;border-color:#bbb!important}
+.board-map-grid{background-image:linear-gradient(#5552 1px,transparent 1px),linear-gradient(90deg,#5552 1px,transparent 1px)!important}
+.board-map-lines,.board-map-lines:before,.board-map-lines:after{border-color:#7778!important}
+.board-target{color:#222!important}.board-target i{border-color:#333!important;box-shadow:0 0 10px #777!important}
+.board-map-center{background:#fff!important;border-color:#555!important;box-shadow:0 0 0 14px #0000000b,0 0 0 30px #00000006!important}
+.board-map-center span{color:#111!important}.board-map-center small{color:#555!important}
+.board-metrics,.board-metrics>div,.intel-home-process,.intel-home-bottomline{border-color:#ccc!important}
+.board-metrics span{color:#666!important}.board-bottom i{background:linear-gradient(90deg,#222,#888)!important}
+.intel-home-process{border-color:#ccc!important}.process-step{border-color:#777!important}
+.intelligence-form-page{background:linear-gradient(135deg,#fff,#eee)!important}
+.portal-form.intel-report-form,.intel-report-form .form-heading,.login-access-panel,.detail-modal,
+.intelligence-login,.intelligence-content .card,.intelligence-content .panel,
+.intelligence-content .stat-card,.intelligence-content .dashboard-card,
+.intelligence-content table{
+ background:#fff!important;color:#171717!important;border-color:#ccc!important;
+ box-shadow:0 18px 50px #0000000d!important
+}
+.staff-shell,.intelligence-content{background:linear-gradient(135deg,#fff,#eee)!important}
+.staff-topbar.intelligence-topbar,.intel-dashboard-heading{
+ background:linear-gradient(100deg,#fff,#eaeaea)!important;color:#171717!important;border-color:#ccc!important
+}
+.intelligence-content h1,.intelligence-content h2,.intelligence-content h3,
+.intelligence-content strong,.login-access-panel h1,.login-access-panel h2,
+.form-intro h1,.intel-dashboard-heading h1{color:#171717!important}
+.intel-report-form input,.intel-report-form select,.intel-report-form textarea,
+.login-access-panel input{
+ background:#fff!important;color:#171717!important;border-color:#bbb!important
+}
+.intel-report-form label,.login-access-panel label{color:#444!important}
+.intelligence-content button{border-color:#555!important}
+.intelligence-content .status-badge{background:#e5e5e5!important;color:#222!important;border:1px solid #bbb!important}
+.stats-grid>*,.dashboard-grid>*{border-color:#ccc!important}
+.intel-home-bottomline{border-color:#ccc!important}
