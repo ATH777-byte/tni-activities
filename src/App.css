@@ -5305,3 +5305,131 @@ button:disabled {
 .status-badge.pending_division,.status-badge.pending_admin,.status-badge.approved,.status-badge.rejected{border-color:rgba(220,225,220,.2);color:#d2d2d2}
 .status-badge.pending_division i,.status-badge.pending_admin i,.status-badge.approved i,.status-badge.rejected i{background:#aaa}
 @media(max-width:720px){.admin-form-grid{grid-template-columns:1fr}.admin-form-actions{flex-wrap:wrap}}
+
+
+/* REPORT FORM DETAIL PASS — verified personnel identity, date clarity and states */
+.identity-verify-row {
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding-top:2px;
+}
+.identity-verify-button {
+  min-height:44px;
+  min-width:245px;
+  padding:0 16px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  border:1px solid #888;
+  background:linear-gradient(115deg,#414141,#202020);
+  color:#f2f2f2;
+  font:600 9px 'IBM Plex Mono',monospace;
+  letter-spacing:.75px;
+}
+.identity-verify-button span {font-size:17px;font-weight:400}
+.identity-verify-button:hover:not(:disabled) {
+  border-color:#d0d0d0;
+  background:linear-gradient(115deg,#505050,#292929);
+  transform:translateY(-1px);
+}
+.identity-verify-button:disabled {cursor:not-allowed;opacity:.48}
+.identity-verify-hint {color:#858585;font-size:10px;line-height:1.6}
+.identity-message {
+  margin:-7px 0 18px;
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  color:#c7c7c7;
+  font-size:10px;
+  line-height:1.65;
+}
+.identity-message i {
+  width:17px;height:17px;flex:0 0 17px;
+  display:grid;place-items:center;
+  border:1px solid #858585;
+  color:#ddd;font:10px 'IBM Plex Mono',monospace;
+  font-style:normal;
+}
+.identity-message.is-verified {color:#e0e0e0}
+.identity-message.is-verified i {border-color:#aaa;background:#353535}
+.identity-verified-panel {
+  margin:0 0 25px;
+  padding:18px;
+  border:1px solid #555;
+  background:linear-gradient(135deg,#242424,#141414 75%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035);
+}
+.identity-verified-heading {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:13px;border-bottom:1px solid #444;
+  color:#aaa;font:8px 'IBM Plex Mono',monospace;letter-spacing:1px;
+}
+.identity-verified-heading b {
+  display:inline-flex;align-items:center;gap:7px;
+  color:#ddd;font-size:8px;font-weight:500;
+}
+.identity-verified-heading b i {
+  width:6px;height:6px;border-radius:50%;background:#c9c9c9;
+  box-shadow:0 0 0 3px rgba(220,220,220,.09);
+}
+.identity-verified-grid {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+  padding:17px 0 12px;
+}
+.identity-verified-item {
+  min-width:0;min-height:66px;padding:12px;
+  display:flex;flex-direction:column;justify-content:center;gap:8px;
+  border:1px solid #414141;background:rgba(255,255,255,.025);
+}
+.identity-verified-item small {
+  color:#888;font:8px 'IBM Plex Mono',monospace;letter-spacing:.8px;
+}
+.identity-verified-item b {
+  overflow-wrap:anywhere;color:#eee;font-size:12px;font-weight:600;line-height:1.45;
+}
+.identity-verified-panel>p {
+  margin:0;color:#777;font-size:9px;line-height:1.6;
+}
+.identity-date-field {
+  padding:15px;
+  border:1px solid #555;
+  background:linear-gradient(125deg,#202020,#111);
+}
+.identity-date-field input {
+  margin-top:2px;
+  border-color:#666;
+  background:#090909;
+}
+.identity-date-field>small {
+  color:#777;font:9px 'DM Sans',sans-serif;letter-spacing:0;
+  line-height:1.55;
+}
+.report-submit-row button:disabled {
+  cursor:not-allowed;
+  opacity:.42;
+  filter:grayscale(1);
+  transform:none;
+  box-shadow:none;
+}
+.identity-verify-button:focus-visible,
+.report-submit-row button:focus-visible {
+  outline:2px solid #ddd;outline-offset:3px;
+}
+@media(max-width:900px) {
+  .identity-verified-grid {grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px) {
+  .identity-verify-row {align-items:stretch;flex-direction:column}
+  .identity-verify-button {width:100%;min-width:0}
+  .identity-verified-panel {padding:14px}
+  .identity-verified-grid {grid-template-columns:1fr;gap:8px}
+  .identity-verified-item {min-height:58px}
+  .identity-verified-heading {align-items:flex-start;flex-direction:column}
+  .identity-date-field {padding:12px}
+  .report-submit-row {align-items:stretch;flex-direction:column}
+  .report-submit-row button {width:100%;justify-content:space-between}
+}
