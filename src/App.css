@@ -6214,21 +6214,24 @@ html body .staff-shell .intelligence-content .personnel-options-card .admin-erro
 }
 
 
-/* PUBLIC HOMEPAGE — FORCE A CLEARLY VISIBLE GREY OUTER BACKDROP */
+/* PUBLIC HOMEPAGE — THE AREA BEHIND THE MAIN UI MUST BE GREY */
 html,
 body,
-#root {
+#root,
+html body #root > .portal {
   background: #454545 !important;
   background-color: #454545 !important;
 }
-html body #root > .portal {
+html body #root > .portal .route-transition > main.command-home {
   min-height: 100vh !important;
-  background: transparent !important;
-  background-color: transparent !important;
-}
-html body #root > .portal .route-transition > .command-home {
-  background: transparent !important;
-  background-color: transparent !important;
+  background: #454545 !important;
+  background-color: #454545 !important;
   background-image: none !important;
   box-shadow: none !important;
+}
+html body #root > .portal .route-transition > main.command-home::before,
+html body #root > .portal .route-transition > main.command-home::after {
+  background: transparent !important;
+  background-image: none !important;
+  opacity: 0 !important;
 }
