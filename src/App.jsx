@@ -53,6 +53,7 @@ function App() {
     else localStorage.removeItem('tni_staff_session')
   }, [session])
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const lenis = new Lenis({
       duration: 1.05,
       smoothWheel: true,
@@ -75,19 +76,31 @@ function App() {
   useEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduceMotion || window.matchMedia('(pointer: coarse)').matches) return
-    const surfaces = gsap.utils.toArray('.command-hero-main, .command-side, .report-rail, .report-main, .stat-card, .panel-card, .settings-card')
+    const surfaces = gsap.utils.toArray('.command-hero-main, .report-rail, .report-main')
+    const tilt = surfaces.map(element => {
+      gsap.set(element, { transformPerspective: 1100, transformOrigin: 'center center' })
+      return {
+        x: gsap.quickTo(element, 'rotateY', { duration: 0.62, ease: 'power3.out' }),
+        y: gsap.quickTo(element, 'rotateX', { duration: 0.62, ease: 'power3.out' }),
+      }
+    })
     const onPointerMove = event => {
       const x = (event.clientX / window.innerWidth - 0.5) * 2
       const y = (event.clientY / window.innerHeight - 0.5) * 2
-      surfaces.forEach((element, index) => {
-        const depth = index % 2 === 0 ? 1 : -0.65
-        gsap.to(element, { rotateY: x * 1.15 * depth, rotateX: y * -0.8 * depth, transformPerspective: 900, duration: 0.7, ease: 'power2.out', overwrite: 'auto' })
+      tilt.forEach((quick, index) => {
+        const depth = index % 2 === 0 ? 1 : -0.55
+        quick.x(x * 0.7 * depth)
+        quick.y(y * -0.55 * depth)
       })
     }
-    const reset = () => surfaces.forEach(element => gsap.to(element, { rotateX: 0, rotateY: 0, duration: 0.8, ease: 'power2.out' }))
+    const reset = () => tilt.forEach(quick => { quick.x(0); quick.y(0) })
     window.addEventListener('pointermove', onPointerMove, { passive: true })
     document.documentElement.addEventListener('pointerleave', reset)
-    return () => { window.removeEventListener('pointermove', onPointerMove); document.documentElement.removeEventListener('pointerleave', reset); gsap.killTweensOf(surfaces) }
+    return () => {
+      window.removeEventListener('pointermove', onPointerMove)
+      document.documentElement.removeEventListener('pointerleave', reset)
+      gsap.killTweensOf(surfaces)
+    }
   }, [page])
 
   useEffect(() => {
@@ -354,12 +367,12 @@ function DailyForm({ onSuccess }) {
             <label>PANGKAT<input required maxLength={80} value={form.rank} onChange={e => set('rank', e.target.value)} placeholder="Masukkan pangkat" /></label>
             <label>JABATAN<input required maxLength={100} value={form.position} onChange={e => set('position', e.target.value)} placeholder="Masukkan jabatan" /></label>
             <label>MATRA<select required value={form.branch} onChange={e => set('branch', e.target.value)}><option value="">Pilih matra</option><option>TNI AD</option><option>TNI AL</option><option>TNI AU</option></select></label>
-            <label>TANGGAL AKTIVITAS<input required type="date" value={form.activity_date} onChange={e => set('activity_date', e.target.value)} /></label>
+            <label>TANGGAL AKTIVITAS<input required type="date" max={today()} value={form.activity_date} onChange={e => set('activity_date', e.target.value)} /></label>
           </div>
           <div className="report-section-head report-section-second"><span>02</span><div><b>RINCIAN AKTIVITAS</b><small>Jelaskan kegiatan yang telah dilaksanakan</small></div><i>REQUIRED</i></div>
           <div className="report-fields report-fields-detail">
             <label>KATEGORI AKTIVITAS<select required value={form.category} onChange={e => set('category', e.target.value)}><option value="">Pilih kategori aktivitas</option><option>Latihan</option><option>Operasional</option><option>Administrasi</option><option>Apel / Upacara</option><option>Kegiatan Satuan</option><option>Lainnya</option></select></label>
-            <label className="report-description">DESKRIPSI KEGIATAN<textarea required rows="6" maxLength={2000} value={form.description} onChange={e => set('description', e.target.value)} placeholder="Tuliskan rincian aktivitas, lokasi kegiatan, dan hasil yang dicapai..." /></label>
+            <label className="report-description">DESKRIPSI KEGIATAN<textarea required rows="6" maxLength={2000} value={form.description} onChange={e => set('description', e.target.value)} placeholder="Tuliskan rincian aktivitas, lokasi kegiatan, dan hasil yang dicapai..." /><small className="field-counter" aria-live="polite">{form.description.length}/2000 KARAKTER</small></label>
           </div>
           {error && <p className="report-error">{error}</p>}
           <div className="report-submit-row"><div><b>PERIKSA KEMBALI DATA ANDA</b><small>Laporan akan diteruskan ke Staff / Admin untuk ditinjau.</small></div><button disabled={busy}>{busy ? 'MENGIRIM LAPORAN...' : 'KIRIM LAPORAN'}</button></div>
@@ -460,7 +473,7 @@ function Settings({ staffName, role, email, onRefresh, onLogout }) {
 }
 
 function ReportDetail({ report, role, onClose, onUpdate, onDelete }) {
-  return <motion.div className="detail-backdrop" onMouseDown={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.24 }}><section className="detail-modal" onMouseDown={e=>e.stopPropagation()}><div className="detail-top"><div><div className="eyebrow">DETAIL LAPORAN / {report.branch}</div><h2>Laporan Aktivitas</h2></div><button onClick={onClose}>TUTUP</button></div><div className="detail-status"><StatusBadge status={report.status} /><span>{fmtDate(report.activity_date)}</span></div><div className="detail-grid"><DetailField label="Nama Discord" value={report.discord_name}/><DetailField label="Nama Roblox" value={'@'+report.roblox_name}/><DetailField label="Pangkat" value={report.rank}/><DetailField label="Jabatan" value={report.position}/><DetailField label="Matra" value={report.branch}/><DetailField label="Kategori" value={report.category}/></div><div className="detail-description"><span>DESKRIPSI AKTIVITAS</span><p>{report.description}</p></div><div className="detail-actions"><button className="outline-button" onClick={onClose}>TUTUP</button>{report.status!=='reviewed'&&<button className="primary-button" onClick={()=>onUpdate(report.id,'reviewed')}>OK TANDAI DITINJAU</button>}{report.status!=='rejected'&&<button className="reject-button" onClick={()=>onUpdate(report.id,'rejected')}>TOLAK LAPORAN</button>}{role==='admin'&&<button className="delete-button" onClick={()=>onDelete(report.id)}>HAPUS</button>}</div></section></motion.div>
+  return <motion.div className="detail-backdrop" onMouseDown={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.24 }}><section className="detail-modal" role="dialog" aria-modal="true" aria-labelledby="report-detail-title" onMouseDown={e=>e.stopPropagation()}><div className="detail-top"><div><div className="eyebrow">DETAIL LAPORAN / {report.branch}</div><h2 id="report-detail-title">Laporan Aktivitas</h2></div><button onClick={onClose}>TUTUP</button></div><div className="detail-status"><StatusBadge status={report.status} /><span>{fmtDate(report.activity_date)}</span></div><div className="detail-grid"><DetailField label="Nama Discord" value={report.discord_name}/><DetailField label="Nama Roblox" value={'@'+report.roblox_name}/><DetailField label="Pangkat" value={report.rank}/><DetailField label="Jabatan" value={report.position}/><DetailField label="Matra" value={report.branch}/><DetailField label="Kategori" value={report.category}/></div><div className="detail-description"><span>DESKRIPSI AKTIVITAS</span><p>{report.description}</p></div><div className="detail-actions"><button className="outline-button" onClick={onClose}>TUTUP</button>{report.status!=='reviewed'&&<button className="primary-button" onClick={()=>onUpdate(report.id,'reviewed')}>OK TANDAI DITINJAU</button>}{report.status!=='rejected'&&<button className="reject-button" onClick={()=>onUpdate(report.id,'rejected')}>TOLAK LAPORAN</button>}{role==='admin'&&<button className="delete-button" onClick={()=>onDelete(report.id)}>HAPUS</button>}</div></section></motion.div>
 }
 
 function DetailField({label,value}) { return <div className="detail-field"><span>{label}</span><b>{value || '-'}</b></div> }
@@ -469,7 +482,7 @@ function EmptyState({title,text}) { return <div className="empty-state"><b>{titl
 function LoginModal({ onClose, onLogin }) {
   const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [busy,setBusy]=useState(false); const [error,setError]=useState('')
   async function submit(e) { e.preventDefault(); setBusy(true); setError(''); try { await onLogin(email,password) } catch(err) { setError(err.message) } finally { setBusy(false) } }
-  return <motion.div className="modal-backdrop" onMouseDown={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.24 }}><form className="login-modal intelligence-login" onSubmit={submit} onMouseDown={e=>e.stopPropagation()}><div className="login-intel-visual"><span className="login-classification">TNI / INTELLIGENCE OPERATIONS</span><div className="login-emblem"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={170} height={170} radius={0} tiltMax={14} idle shadow /></div><b>PERSONNEL<br/>ACTIVITY SYSTEM</b><small>AUTHORIZED ACCESS ONLY / SYS.01</small></div><div className="login-access-panel"><button type="button" className="close-modal" onClick={onClose}>TUTUP</button><div className="eyebrow">RESTRICTED ACCESS / STAFF</div><h2>Masuk ke panel.</h2><p>Gunakan akun resmi Staff atau Administrator.</p><label>EMAIL<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email akun" /></label><label>KATA SANDI<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Kata sandi" /></label>{error&&<p className="form-error" role="alert">{error}</p>}<button className="primary-button" disabled={busy}>{busy?'MEMERIKSA...':'MASUK KE PANEL'}</button></div></form></motion.div>
+  return <motion.div className="modal-backdrop" onMouseDown={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.24 }}><form className="login-modal intelligence-login" role="dialog" aria-modal="true" aria-labelledby="login-title" onSubmit={submit} onMouseDown={e=>e.stopPropagation()}><div className="login-intel-visual"><span className="login-classification">TNI / INTELLIGENCE OPERATIONS</span><div className="login-emblem"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={170} height={170} radius={0} tiltMax={14} idle shadow /></div><b>PERSONNEL<br/>ACTIVITY SYSTEM</b><small>AUTHORIZED ACCESS ONLY / SYS.01</small></div><div className="login-access-panel"><button type="button" className="close-modal" onClick={onClose}>TUTUP</button><div className="eyebrow">RESTRICTED ACCESS / STAFF</div><h2 id="login-title">Masuk ke panel.</h2><p>Gunakan akun resmi Staff atau Administrator.</p><label>EMAIL<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email akun" /></label><label>KATA SANDI<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Kata sandi" /></label>{error&&<p className="form-error" role="alert">{error}</p>}<button className="primary-button" disabled={busy}>{busy?'MEMERIKSA...':'MASUK KE PANEL'}</button></div></form></motion.div>
 }
 
 export default App
