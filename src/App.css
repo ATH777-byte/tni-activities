@@ -6214,16 +6214,19 @@ html body .staff-shell .intelligence-content .personnel-options-card .admin-erro
 }
 
 
-/* PUBLIC HOMEPAGE — REPLACE THE OUTERMOST BLACK BACKDROP WITH VISIBLE CHARCOAL GREY */
-html, body, #root, body:has(.command-home) {
-  background: #303030 !important;
-  background-color: #303030 !important;
+/* PUBLIC HOMEPAGE — FORCE A CLEARLY VISIBLE GREY OUTER BACKDROP */
+html,
+body,
+#root {
+  background: #454545 !important;
+  background-color: #454545 !important;
 }
-body:has(.command-home) .portal,
-body:has(.command-home) #root,
-body:has(.command-home) main:has(> .top-strip),
-body:has(.command-home) .route-transition,
-body:has(.command-home) .command-home {
+html body #root > .portal {
+  min-height: 100vh !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html body #root > .portal .route-transition > .command-home {
   background: transparent !important;
   background-color: transparent !important;
   background-image: none !important;
