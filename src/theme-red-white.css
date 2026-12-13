@@ -1535,3 +1535,64 @@ html body .portal .online-dot{background:#c8102e!important;box-shadow:0 0 0 3px 
 @media(max-width:900px){
  html body .portal .staff-shell{background:#a30d25!important}
 }
+
+
+/* Specificity correction for late legacy staff-panel selectors in App.css. */
+html body .portal .staff-shell .intelligence-content .notification-panel,
+html body .portal .staff-shell .intelligence-content .chart-panel,
+html body .portal .staff-shell .intelligence-content .status-panel,
+html body .portal .staff-shell .intelligence-content .recent-panel,
+html body .portal .staff-shell .intelligence-content .table-panel,
+html body .portal .staff-shell .intelligence-content .settings-card,
+html body .portal .staff-shell .intelligence-content .empty-state,
+html body .portal .staff-shell .intelligence-content .empty-inline,
+html body .portal .staff-shell .intelligence-content .pagination,
+html body .portal .staff-shell .intelligence-content .notice-banner,
+html body .portal .staff-shell .intelligence-content .filter-panel,
+html body .portal .staff-shell .intelligence-content .table-summary,
+html body .portal .staff-shell .intelligence-content .intel-dashboard-heading,
+html body .portal .staff-shell .intelligence-content .welcome-line,
+html body .portal .staff-shell .intelligence-content .date-chip,
+html body .portal .staff-shell .intelligence-content .command-context{
+  background:#b10e2b!important;
+  background-color:#b10e2b!important;
+  background-image:none!important;
+  color:#fff!important;
+  border-color:#d52b47!important;
+  box-shadow:0 10px 28px #31030b40!important;
+}
+html body .portal .staff-shell .intelligence-content .intel-dashboard-heading h1,
+html body .portal .staff-shell .intelligence-content .intel-dashboard-heading strong,
+html body .portal .staff-shell .intelligence-content .welcome-line b,
+html body .portal .staff-shell .intelligence-content .table-summary b,
+html body .portal .staff-shell .intelligence-content .status-total b,
+html body .portal .staff-shell .intelligence-content .stat-card strong,
+html body .portal .staff-shell .intelligence-content .panel-heading h3,
+html body .portal .staff-shell .intelligence-content .settings-card h2,
+html body .portal .staff-shell .intelligence-content .settings-card h3{
+  color:#fff!important;
+}
+html body .portal .staff-shell .intelligence-content .empty-inline,
+html body .portal .staff-shell .intelligence-content .chart-legend,
+html body .portal .staff-shell .intelligence-content .bar-value,
+html body .portal .staff-shell .intelligence-content .bar-column small,
+html body .portal .staff-shell .intelligence-content .status-total span,
+html body .portal .staff-shell .intelligence-content .status-row>div:first-child,
+html body .portal .staff-shell .intelligence-content .settings-card p,
+html body .portal .staff-shell .intelligence-content .panel-heading p{
+  color:#f5dce1!important;
+}
+html body .portal .staff-shell .intelligence-content .date-chip,
+html body .portal .staff-shell .intelligence-content .table-avatar,
+html body .portal .staff-shell .intelligence-content .settings-action,
+html body .portal .staff-shell .intelligence-content .notification-item,
+html body .portal .staff-shell .intelligence-content .table-wrap th,
+html body .portal .staff-shell .intelligence-content .table-wrap thead,
+html body .portal .staff-shell .intelligence-content .pagination{
+  background:#090909!important;color:#fff!important;border-color:#393939!important;
+}
+html body .portal .staff-shell .intelligence-content .settings-action:hover,
+html body .portal .staff-shell .intelligence-content .notification-item:hover,
+html body .portal .staff-shell .intelligence-content .table-wrap tbody tr:hover{
+  background:#171717!important;color:#fff!important;
+}
