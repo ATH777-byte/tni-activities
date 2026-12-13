@@ -30,6 +30,8 @@ async function api(path, { method = 'GET', body, token } = {}) {
 
 function App() {
   const [page, setPage] = useState('home')
+  const [showIntro, setShowIntro] = useState(true)
+  const [introReady, setIntroReady] = useState(false)
   const [loginOpen, setLoginOpen] = useState(false)
   const [session, setSession] = useState(() => {
     try { return JSON.parse(localStorage.getItem('tni_staff_session') || 'null') } catch { return null }
@@ -40,6 +42,11 @@ function App() {
   const [detail, setDetail] = useState(null)
   const role = session?.user?.app_metadata?.role
   const staffName = session?.user?.user_metadata?.full_name || session?.user?.email?.split('@')[0] || (role === 'admin' ? 'Administrator' : 'Staff')
+
+  useEffect(() => {
+    const introTimer = window.setTimeout(() => setIntroReady(true), 7000)
+    return () => window.clearTimeout(introTimer)
+  }, [])
 
   useEffect(() => {
     if (session?.access_token) localStorage.setItem('tni_staff_session', JSON.stringify(session))
@@ -152,6 +159,21 @@ function App() {
   }
 
   return <MotionConfig reducedMotion="user"><motion.main className="portal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, ease: "easeOut" }}>
+    {showIntro && <section className="military-loading-screen" aria-label="TNI Daily Activities loading screen">
+      <div className="loading-grid"></div><div className="loading-topline"><span>TNI / DAILY ACTIVITIES</span><span>SYSTEM INITIALIZATION / 01</span></div>
+      <div className="loading-center">
+        <div className="loading-insignia"><span>TNI</span><i></i></div>
+        <div className="loading-kicker">PERSONNEL ACTIVITY MANAGEMENT SYSTEM</div>
+        <h1>DAILY<br/><span>ACTIVITIES</span></h1>
+        <p>PORTAL PENCATATAN AKTIVITAS PERSONEL</p>
+        <div className="loading-progress-label"><span>{introReady ? 'INITIALIZATION COMPLETE' : 'MENYIAPKAN SISTEM'}</span><b>{introReady ? '100%' : 'PROCESSING'}</b></div>
+        <div className="loading-progress"><i className={introReady ? 'complete' : ''}></i></div>
+        <button className="loading-continue" disabled={!introReady} onClick={() => setShowIntro(false)}>LANJUTKAN <b>→</b></button>
+        {!introReady && <small className="loading-wait">MOHON TUNGGU, SISTEM SEDANG DISIAPKAN</small>}
+      </div>
+      <div className="loading-bottomline"><span>AUTHORIZED PERSONNEL REPORTING</span><span>EST. 2026</span><span>SYS / 001</span></div>
+    </section>}
+    {!session || !['dashboard', 'members', 'activities', 'notifications', 'settings'].includes(page) ? <> initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, ease: "easeOut" }}>
     {!session || !['dashboard', 'members', 'activities', 'notifications', 'settings'].includes(page) ? <>
       <div className="top-strip intelligence-strip"><span>INTELLIGENCE OPERATIONS / TNI DAILY ACTIVITIES</span><span><i className="signal-dot" /> SECURE PERSONNEL REPORTING NETWORK <b>SYS.01</b></span></div>
       <header className="public-nav intelligence-nav">
