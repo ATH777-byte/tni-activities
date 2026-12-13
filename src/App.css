@@ -5377,7 +5377,7 @@ button:disabled {
   box-shadow:0 0 0 3px rgba(220,220,220,.09);
 }
 .identity-verified-grid {
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
   padding:17px 0 12px;
 }
 .identity-verified-item {
