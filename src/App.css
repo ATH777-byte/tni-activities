@@ -6126,3 +6126,68 @@ button[aria-disabled="true"] {
   border-color:#888!important;
   color:#fff!important;
 }
+
+
+/* MASTER DATA PERSONNEL — FORCE THE ENTIRE ADMIN EDITOR TO MONOCHROME */
+html body .staff-shell .intelligence-content .personnel-options-card {
+  background: #151515 !important;
+  border: 1px solid #454545 !important;
+  color: #eeeeee !important;
+}
+html body .staff-shell .intelligence-content .personnel-options-card .panel-heading,
+html body .staff-shell .intelligence-content .personnel-options-card .personnel-options-grid,
+html body .staff-shell .intelligence-content .personnel-options-card .personnel-option-group,
+html body .staff-shell .intelligence-content .personnel-options-card .personnel-option-list {
+  background: transparent !important;
+  color: #eeeeee !important;
+}
+html body .staff-shell .intelligence-content .personnel-options-card .personnel-option-group {
+  background: #1d1d1d !important;
+  border: 1px solid #494949 !important;
+}
+html body .staff-shell .intelligence-content .personnel-options-card h3,
+html body .staff-shell .intelligence-content .personnel-options-card .personnel-option-title b {
+  color: #eeeeee !important;
+}
+html body .staff-shell .intelligence-content .personnel-options-card p,
+html body .staff-shell .intelligence-content .personnel-options-card small,
+html body .staff-shell .intelligence-content .personnel-options-card .personnel-options-note {
+  color: #a8a8a8 !important;
+}
+html body .staff-shell .intelligence-content .personnel-options-card .personnel-option-chip {
+  background: #303030 !important;
+  border: 1px solid #555555 !important;
+  color: #eeeeee !important;
+}
+html body .staff-shell .intelligence-content .personnel-options-card .personnel-option-chip button {
+  background: transparent !important;
+  color: #cccccc !important;
+}
+html body .staff-shell .intelligence-content .personnel-options-card .personnel-option-add input,
+html body .staff-shell .intelligence-content .personnel-options-card input {
+  background: #101010 !important;
+  border: 1px solid #505050 !important;
+  color: #f0f0f0 !important;
+  color-scheme: dark !important;
+}
+html body .staff-shell .intelligence-content .personnel-options-card input::placeholder {
+  color: #888888 !important;
+  opacity: 1 !important;
+}
+html body .staff-shell .intelligence-content .personnel-options-card .personnel-option-add .outline-button,
+html body .staff-shell .intelligence-content .personnel-options-card .personnel-option-save {
+  background: #292929 !important;
+  border: 1px solid #5a5a5a !important;
+  color: #eeeeee !important;
+}
+html body .staff-shell .intelligence-content .personnel-options-card .personnel-option-add .outline-button:hover,
+html body .staff-shell .intelligence-content .personnel-options-card .personnel-option-save:hover {
+  background: #383838 !important;
+  border-color: #888888 !important;
+  color: #ffffff !important;
+}
+html body .staff-shell .intelligence-content .personnel-options-card .admin-error {
+  color: #dddddd !important;
+  background: #292929 !important;
+  border-color: #666666 !important;
+}
