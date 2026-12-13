@@ -1751,3 +1751,52 @@ body{background:radial-gradient(ellipse at 50% 0%,#303030 0%,#171717 42%,#0b0b0b
 .loading-continue:not(:disabled):hover{background:linear-gradient(110deg,#777,#333);border-color:#ddd}
 .loading-wait{display:block;margin-top:16px;color:#888;font:9px 'IBM Plex Mono',monospace;letter-spacing:1px}
 @media(max-width:600px){.military-loading-screen{padding:22px 18px}.loading-topline,.loading-bottomline{font-size:8px;letter-spacing:.7px}.loading-center h1{font-size:54px}.loading-bottomline span:nth-child(2){display:none}}
+
+
+/* COMMAND POST HOMEPAGE — REBUILT LAYOUT, STRICT MONOCHROME */
+.command-home{max-width:1360px;margin:0 auto;padding:26px clamp(20px,5vw,72px) 42px;color:#eee;background:transparent}
+.command-breadcrumb{display:flex;align-items:center;gap:13px;padding:15px 0;border-bottom:1px solid #484848;color:#858585;font:9px 'IBM Plex Mono',monospace;letter-spacing:1.4px}
+.command-breadcrumb b{color:#555;font-weight:400}.command-breadcrumb strong{color:#ddd;font-weight:500}
+.command-hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.7fr);min-height:600px;border-bottom:1px solid #484848}
+.command-hero-main{position:relative;display:flex;gap:clamp(24px,5vw,72px);padding:75px 42px 28px 0;border-right:1px solid #484848;background:linear-gradient(135deg,#242424 0%,#171717 56%,#101010 100%)}
+.command-index{display:flex;flex-direction:column;align-items:center;gap:14px;flex:0 0 34px}
+.command-index span{font:12px 'IBM Plex Mono',monospace;color:#aaa}
+.command-index i{width:1px;height:115px;background:linear-gradient(#aaa,#444,transparent)}
+.command-index small{writing-mode:vertical-rl;transform:rotate(180deg);font:8px 'IBM Plex Mono',monospace;letter-spacing:1.5px;color:#777}
+.command-title-wrap{max-width:700px}
+.command-overline{font:10px 'IBM Plex Mono',monospace;letter-spacing:2px;color:#999}
+.command-title-wrap h1{font-size:clamp(58px,8vw,112px);line-height:.84;letter-spacing:-5px;font-weight:800;margin:30px 0 27px;color:#f3f3f3}
+.command-title-wrap h1 em{font-style:normal;color:#777}
+.command-title-wrap>p{max-width:460px;color:#aaa;font-size:14px;line-height:1.9;margin:0 0 32px}
+.command-cta{display:flex;align-items:center;justify-content:space-between;gap:55px;min-width:275px;padding:16px 18px;background:linear-gradient(110deg,#555,#242424 72%);border:1px solid #777;color:#fff;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:1.2px;cursor:pointer}
+.command-cta b{font-size:18px;font-weight:400}
+.command-hero-foot{position:absolute;bottom:25px;left:42px;right:30px;display:flex;justify-content:space-between;gap:12px;color:#777;font:8px 'IBM Plex Mono',monospace;letter-spacing:.8px}
+.command-side{display:flex;flex-direction:column;padding:22px 26px 28px;background:linear-gradient(155deg,#303030,#171717 55%,#111);border-top:1px solid #555}
+.command-side-head{display:flex;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid #555;color:#aaa;font:9px 'IBM Plex Mono',monospace;letter-spacing:1.2px}
+.command-side-head b{color:#777;font-weight:400}
+.command-seal{display:grid;place-items:center;padding:48px 0 34px}
+.command-seal-ring{width:154px;height:154px;border:1px solid #777;outline:1px solid #555;outline-offset:8px;transform:rotate(45deg);display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#4a4a4a,#191919);box-shadow:0 16px 45px #0009}
+.command-seal-ring span,.command-seal-ring small{transform:rotate(-45deg)}
+.command-seal-ring span{font-size:32px;font-weight:800;letter-spacing:3px}
+.command-seal-ring small{text-align:center;font:7px/1.4 'IBM Plex Mono',monospace;letter-spacing:1.2px;color:#bbb;margin-top:5px}
+.command-side-title{font-size:24px;line-height:1.05;font-weight:750;letter-spacing:-.7px;color:#eee}
+.command-side-desc{font-size:11px;line-height:1.7;color:#999;margin:12px 0 25px;max-width:260px}
+.command-metrics{margin-top:auto;border-top:1px solid #555}
+.command-metrics>div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #444}
+.command-metrics small{font:8px 'IBM Plex Mono',monospace;letter-spacing:1px;color:#888}
+.command-metrics strong{font:600 9px 'IBM Plex Mono',monospace;color:#ddd}
+.command-protocol{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;padding:62px 0 55px;border-bottom:1px solid #484848}
+.command-protocol-heading>span{font:9px 'IBM Plex Mono',monospace;letter-spacing:1.6px;color:#888}
+.command-protocol-heading h2{font-size:26px;letter-spacing:-.7px;margin:13px 0;color:#eee}
+.command-protocol-heading p{max-width:300px;font-size:12px;line-height:1.8;color:#999}
+.command-protocol-list article{display:grid;grid-template-columns:42px 1fr 20px;align-items:center;gap:15px;padding:17px 0;border-bottom:1px solid #414141}
+.command-protocol-list article:first-child{border-top:1px solid #414141}
+.command-protocol-list article>span{font:11px 'IBM Plex Mono',monospace;color:#888}
+.command-protocol-list h3{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:1.1px;color:#eee;margin:0 0 5px}
+.command-protocol-list p{font-size:11px;color:#999;margin:0;line-height:1.6}
+.command-protocol-list article>b{color:#888;font-weight:400}
+.command-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:22px;color:#888;font:8px 'IBM Plex Mono',monospace;letter-spacing:1.2px}
+.command-bottom button{display:flex;gap:20px;align-items:center;padding:12px 15px;background:linear-gradient(110deg,#555,#222);border:1px solid #777;color:#fff;font:600 9px 'IBM Plex Mono',monospace;letter-spacing:1px;cursor:pointer}
+.command-bottom button b{font-size:16px;font-weight:400}
+@media(max-width:850px){.command-hero{grid-template-columns:1fr}.command-hero-main{min-height:550px;border-right:0;border-bottom:1px solid #484848;padding-right:12px}.command-side{min-height:430px}.command-protocol{grid-template-columns:1fr;gap:25px}}
+@media(max-width:560px){.command-home{padding:18px 16px 30px}.command-breadcrumb{font-size:7px;gap:7px;letter-spacing:.7px}.command-hero-main{gap:15px;padding-top:55px;min-height:500px}.command-index{flex-basis:22px}.command-title-wrap h1{font-size:clamp(48px,14vw,70px);letter-spacing:-3px}.command-title-wrap>p{font-size:12px}.command-hero-foot{left:18px;right:12px;flex-wrap:wrap;font-size:7px}.command-side{padding:20px}.command-protocol{padding:42px 0}.command-bottom{align-items:flex-start;flex-direction:column}.command-bottom button{width:100%;justify-content:space-between}}
