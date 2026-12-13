@@ -5999,3 +5999,27 @@ button[aria-disabled="true"] {
     transform: none !important;
   }
 }
+
+
+/* MONOCHROME CLEANUP — remove legacy green-tinted loading and status remnants */
+.staff-shell.sidebar-collapsed .intelligence-sidebar .classification-status {
+  color: #d0d0d0 !important;
+}
+.skeleton-stat-row i,
+.skeleton-table {
+  border-color: #414141 !important;
+  background: #171717 !important;
+}
+.skeleton-table i {
+  border-color: #414141 !important;
+  background: #252525 !important;
+}
+.staff-shell .skeleton-stat-row i,
+.staff-shell .skeleton-table,
+.staff-shell .skeleton-table i {
+  border-color: #414141 !important;
+  background: #171717 !important;
+}
+.staff-shell .skeleton-table i {
+  background: #252525 !important;
+}
