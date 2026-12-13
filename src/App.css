@@ -3445,3 +3445,11 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
   display:inline!important;font:700 9px 'IBM Plex Mono',monospace!important;
   letter-spacing:1px!important;color:#b5ca8b!important;
 }
+
+
+/* Final sidebar overrides: keep the compact status visible and remove the profile card backing. */
+.staff-shell .intelligence-sidebar .profile-mini{background:transparent!important;border:0!important;box-shadow:none!important;}
+.staff-shell .intelligence-sidebar .profile-mini .avatar,.staff-shell .intelligence-sidebar .profile-mini .avatar::before,.staff-shell .intelligence-sidebar .profile-mini .avatar::after{background:transparent!important;border:0!important;box-shadow:none!important;}
+.staff-shell.sidebar-collapsed .intelligence-sidebar .sidebar-classification{display:flex!important;}
+.staff-shell.sidebar-collapsed .intelligence-sidebar .sidebar-classification span.classification-status{display:inline!important;visibility:visible!important;opacity:1!important;font:700 9px 'IBM Plex Mono',monospace!important;letter-spacing:1px!important;}
+@media(max-width:720px){.staff-shell.sidebar-collapsed .intelligence-sidebar .sidebar-classification{display:flex!important;}.staff-shell.sidebar-collapsed .intelligence-sidebar .sidebar-classification span.classification-status{display:inline!important;}}
