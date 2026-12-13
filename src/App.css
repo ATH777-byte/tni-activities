@@ -6214,9 +6214,10 @@ html body .staff-shell .intelligence-content .personnel-options-card .admin-erro
 }
 
 
-/* PUBLIC HOMEPAGE — REMOVE THE OUTERMOST BLACK BACKDROP */
+/* PUBLIC HOMEPAGE — REPLACE THE OUTERMOST BLACK BACKDROP WITH VISIBLE CHARCOAL GREY */
 html, body, #root, body:has(.command-home) {
-  background: #171717 !important;
+  background: #303030 !important;
+  background-color: #303030 !important;
 }
 body:has(.command-home) .portal,
 body:has(.command-home) #root,
