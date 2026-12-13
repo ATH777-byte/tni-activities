@@ -251,7 +251,7 @@ function PublicHome({ onStart }) {
       </div>
       <aside className="command-side">
         <div className="command-side-head"><span>SYSTEM OVERVIEW</span><b>SYS / 001</b></div>
-        <div className="command-seal"><div className="command-seal-ring"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang TNI" /></div></div>
+        <div className="command-seal"><img className="command-seal-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang TNI" /></div>
         <div className="command-side-title">PERSONNEL<br/>ACTIVITY RECORD</div>
         <div className="command-side-desc">Satu sistem untuk pelaporan aktivitas personel dari tiga matra.</div>
         <div className="command-metrics"><div><small>MATRA</small><strong>AD / AL / AU</strong></div><div><small>REPORT ACCESS</small><strong>OPEN</strong></div><div><small>REVIEW UNIT</small><strong>STAFF / ADMIN</strong></div></div>
