@@ -2178,3 +2178,34 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
 @media(prefers-reduced-motion:reduce){
  .loading-insignia img{animation:none!important}
 }
+
+
+/* FIX MENU UTAMA — HILANGKAN BINGKAI DI SEKITAR LOGO KANAN */
+.command-side .command-seal,
+.command-side .command-seal-ring{
+  border:0!important;
+  outline:0!important;
+  outline-offset:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  border-radius:0!important;
+  transform:none!important;
+}
+.command-side .command-seal-ring::before,
+.command-side .command-seal-ring::after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+}
+.command-side .command-seal-ring img{
+  width:150px!important;
+  height:150px!important;
+  object-fit:contain!important;
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+.command-side{border:0!important;box-shadow:none!important}
