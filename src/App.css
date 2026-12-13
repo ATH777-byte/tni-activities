@@ -4084,3 +4084,23 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
   .command-protocol{padding:26px 19px!important}
   .command-bottom{padding:20px!important}
 }
+
+
+/* SITE-WIDE MOTION SYSTEM — restrained monochrome interactions */
+.route-transition{width:100%;transform-origin:50% 0%;will-change:opacity,transform,filter}
+.command-title-wrap h1,.report-rail-title,.page-title h1,.report-main-header h1,.panel-heading h3,.settings-card h2{
+  animation:tnTextReveal .72s cubic-bezier(.22,1,.36,1) both;
+}
+.command-title-wrap p,.report-main-header p,.page-title p{animation:tnTextReveal .8s .08s cubic-bezier(.22,1,.36,1) both}
+@keyframes tnTextReveal{from{opacity:0;transform:translate3d(0,14px,0);filter:blur(5px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+button,.outline-button,.command-cta,.side-link,.settings-action,.notification-item,.click-row,.stat-card,.panel-card,.report-form-new input,.report-form-new select,.report-form-new textarea{
+  transition:transform .24s cubic-bezier(.22,1,.36,1),background-color .24s ease,border-color .24s ease,box-shadow .24s ease,color .24s ease;
+}
+.command-hero-main,.command-side,.report-rail,.report-main,.stat-card,.panel-card,.settings-card{transform-style:preserve-3d;backface-visibility:hidden}
+.command-cta:hover,.outline-button:hover,.settings-action:hover,.notification-item:hover{transform:translateY(-2px)}
+.stat-card:hover,.panel-card:hover{box-shadow:0 16px 34px rgba(0,0,0,.09)}
+.report-form-new input:focus,.report-form-new select:focus,.report-form-new textarea:focus{transform:translateY(-1px);box-shadow:0 7px 20px rgba(0,0,0,.07)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+  .route-transition{filter:none!important}
+}
