@@ -498,7 +498,18 @@ function Dashboard({ reports, onNavigate, onOpen, onRefresh }) {
 }
 
 function StatCard({ label, value, note, icon, accent }) {
-  return <motion.div className={'stat-card ' + (accent ? 'stat-accent' : '')} variants={{ hidden: { opacity: 0, y: 18, scale: 0.97 }, show: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 220, damping: 22 } } }} whileHover={{ y: -5, scale: 1.012, transition: { duration: 0.2 } }} whileTap={{ scale: 0.99 }}><div className="stat-top"><span>{label}</span><i>{icon}</i></div><strong>{value}</strong><small>{note}</small></motion.div>
+  const iconPaths = {
+    DL: <><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></>,
+    WAIT: <><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
+    OK: <><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></>,
+    HARI: <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></>,
+  }
+  return <motion.div className={'stat-card glass-card ' + (accent ? 'stat-accent' : '')} variants={{ hidden: { opacity: 0, y: 18, scale: 0.97 }, show: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 220, damping: 22 } } }} whileHover={{ y: -5, scale: 1.012, transition: { duration: 0.2 } }} whileTap={{ scale: 0.99 }}>
+    <div className="stat-top"><span>{label}</span><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{iconPaths[icon] || iconPaths.DL}</svg></i></div>
+    <strong>{value}</strong>
+    <small>{note}</small>
+    <span className="stat-card-accent-line" aria-hidden="true" />
+  </motion.div>
 }
 
 function StatusRow({ label, value, total, color }) {
