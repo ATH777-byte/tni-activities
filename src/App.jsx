@@ -162,7 +162,7 @@ function App() {
     {showIntro && <section className="military-loading-screen" aria-label="TNI Daily Activities loading screen">
       <div className="loading-grid"></div><div className="loading-topline"><span>TNI / DAILY ACTIVITIES</span><span>SYSTEM INITIALIZATION / 01</span></div>
       <div className="loading-center">
-        <div className="loading-insignia"><span>TNI</span><i></i></div>
+        <div className="loading-insignia"><img src="https://cdn.discordapp.com/attachments/1580014518820536340/1580019219305857254/Insignia_of_the_Indonesian_National_Armed_Forces.svg.png?ex=6b1f3911&is=6b1de791&hm=b8a73c002d45694c86bf0e9bb8cef3d5ef3eff7d7c20c371fcfb2418ed1fc86f&" alt="Lambang Tentara Nasional Indonesia" /></div>
         <div className="loading-kicker">PERSONNEL ACTIVITY MANAGEMENT SYSTEM</div>
         <h1>DAILY<br/><span>ACTIVITIES</span></h1>
         <p>PORTAL PENCATATAN AKTIVITAS PERSONEL</p>
@@ -176,7 +176,7 @@ function App() {
     {!session || !['dashboard', 'members', 'activities', 'notifications', 'settings'].includes(page) ? <>
       <div className="top-strip intelligence-strip"><span>INTELLIGENCE OPERATIONS / TNI DAILY ACTIVITIES</span><span><i className="signal-dot" /> SECURE PERSONNEL REPORTING NETWORK <b>SYS.01</b></span></div>
       <header className="public-nav intelligence-nav">
-        <button className="brand" onClick={() => setPage('home')}><span className="brand-mark">TNI</span><span><strong>TNI</strong><small>DAILY ACTIVITIES</small></span></button>
+        <button className="brand" onClick={() => setPage('home')}><span className="brand-mark"><img src="https://cdn.discordapp.com/attachments/1580014518820536340/1580019219305857254/Insignia_of_the_Indonesian_National_Armed_Forces.svg.png?ex=6b1f3911&is=6b1de791&hm=b8a73c002d45694c86bf0e9bb8cef3d5ef3eff7d7c20c371fcfb2418ed1fc86f&" alt="Lambang TNI" /></span><span><strong>TNI</strong><small>DAILY ACTIVITIES</small></span></button>
         <nav><button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>BERANDA</button><button className={page === 'daily' ? 'active' : ''} onClick={() => setPage('daily')}>DAILY ACTIVITIES</button><button className="nav-login" onClick={() => openStaff('dashboard')}>LOGIN STAFF </button></nav>
       </header>
       {page === 'home' && <PublicHome onStart={() => setPage('daily')} />}
@@ -389,7 +389,7 @@ function EmptyState({title,text}) { return <div className="empty-state"><b>{titl
 function LoginModal({ onClose, onLogin }) {
   const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [busy,setBusy]=useState(false); const [error,setError]=useState('')
   async function submit(e) { e.preventDefault(); setBusy(true); setError(''); try { await onLogin(email,password) } catch(err) { setError(err.message) } finally { setBusy(false) } }
-  return <div className="modal-backdrop" onMouseDown={onClose}><form className="login-modal intelligence-login" onSubmit={submit} onMouseDown={e=>e.stopPropagation()}><div className="login-intel-visual"><span className="login-classification">TNI / INTELLIGENCE OPERATIONS</span><div className="login-emblem">TNI</div><b>PERSONNEL<br/>ACTIVITY SYSTEM</b><small>AUTHORIZED ACCESS ONLY / SYS.01</small></div><div className="login-access-panel"><button type="button" className="close-modal" onClick={onClose}>TUTUP</button><div className="eyebrow">RESTRICTED ACCESS / STAFF</div><h2>Masuk ke panel.</h2><p>Gunakan akun resmi Staff atau Administrator.</p><label>EMAIL<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email akun" /></label><label>KATA SANDI<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Kata sandi" /></label>{error&&<p className="form-error">{error}</p>}<button className="primary-button" disabled={busy}>{busy?'MEMERIKSA...':'MASUK KE PANEL'}</button></div></form></div>
+  return <div className="modal-backdrop" onMouseDown={onClose}><form className="login-modal intelligence-login" onSubmit={submit} onMouseDown={e=>e.stopPropagation()}><div className="login-intel-visual"><span className="login-classification">TNI / INTELLIGENCE OPERATIONS</span><div className="login-emblem"><img src="https://cdn.discordapp.com/attachments/1580014518820536340/1580019219305857254/Insignia_of_the_Indonesian_National_Armed_Forces.svg.png?ex=6b1f3911&is=6b1de791&hm=b8a73c002d45694c86bf0e9bb8cef3d5ef3eff7d7c20c371fcfb2418ed1fc86f&" alt="Lambang TNI" /></div><b>PERSONNEL<br/>ACTIVITY SYSTEM</b><small>AUTHORIZED ACCESS ONLY / SYS.01</small></div><div className="login-access-panel"><button type="button" className="close-modal" onClick={onClose}>TUTUP</button><div className="eyebrow">RESTRICTED ACCESS / STAFF</div><h2>Masuk ke panel.</h2><p>Gunakan akun resmi Staff atau Administrator.</p><label>EMAIL<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email akun" /></label><label>KATA SANDI<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Kata sandi" /></label>{error&&<p className="form-error">{error}</p>}<button className="primary-button" disabled={busy}>{busy?'MEMERIKSA...':'MASUK KE PANEL'}</button></div></form></div>
 }
 
 export default App
