@@ -188,12 +188,12 @@ function App() {
         <button className="sidebar-toggle" type="button" aria-label={sidebarCollapsed ? "Buka sidebar" : "Tutup sidebar"} aria-expanded={!sidebarCollapsed} onClick={() => setSidebarCollapsed(value => !value)}><span className="sidebar-toggle-symbol">{sidebarCollapsed ? "+" : "−"}</span><span className="sidebar-toggle-label">{sidebarCollapsed ? "BUKA MENU" : "TUTUP MENU"}</span></button>
         <button className="side-brand" onClick={() => setPage('dashboard')}><span className="brand-mark"><img src="https://cdn.discordapp.com/attachments/1580014518820536340/1580019219305857254/Insignia_of_the_Indonesian_National_Armed_Forces.svg.png?ex=6b1f3911&is=6b1de791&hm=b8a73c002d45694c86bf0e9bb8cef3d5ef3eff7d7c20c371fcfb2418ed1fc86f&" alt="Lambang TNI" /></span><span><b>TNI</b><small>ACTIVITY CENTER</small></span></button>
         <div className="side-caption">WORKSPACE</div>
-        <SideLink icon="DB" label="Dashboard" active={page === 'dashboard'} onClick={() => setPage('dashboard')} />
-        <SideLink icon="AG" label="Anggota" active={page === 'members'} onClick={() => setPage('members')} />
-        <SideLink icon="DA" label="Daily Activities" active={page === 'activities'} onClick={() => setPage('activities')} />
-        <SideLink icon="NT" label="Notifikasi" active={page === 'notifications'} count={reports.filter(x => x.status === 'pending').length} onClick={() => setPage('notifications')} />
+        <SideLink icon="dashboard" label="Dashboard" active={page === 'dashboard'} onClick={() => setPage('dashboard')} />
+        <SideLink icon="users" label="Anggota" active={page === 'members'} onClick={() => setPage('members')} />
+        <SideLink icon="activity" label="Daily Activities" active={page === 'activities'} onClick={() => setPage('activities')} />
+        <SideLink icon="bell" label="Notifikasi" active={page === 'notifications'} count={reports.filter(x => x.status === 'pending').length} onClick={() => setPage('notifications')} />
         <div className="side-caption side-caption-bottom">PREFERENSI</div>
-        <SideLink icon="ST" label="Pengaturan" active={page === 'settings'} onClick={() => setPage('settings')} />
+        <SideLink icon="settings" label="Pengaturan" active={page === 'settings'} onClick={() => setPage('settings')} />
         <div className="sidebar-bottom"><div className="profile-mini"><span className="avatar">{staffName.slice(0,1).toUpperCase()}</span><span><b>{staffName}</b><small>{role === 'admin' ? 'Administrator' : 'Staff'}</small></span><span className="online-dot" /></div><button className="logout-link" onClick={logout}>Keluar dari panel</button></div>
       </aside>
       <section className="staff-main intelligence-main">
@@ -299,7 +299,14 @@ function DailyForm({ onSuccess }) {
 }
 
 function SideLink({ icon, label, active, count, onClick }) {
-  return <button className={'side-link ' + (active ? 'selected' : '')} onClick={onClick}><span className="side-icon">{icon}</span><span>{label}</span>{count > 0 && <small>{count > 99 ? '99+' : count}</small>}</button>
+  const paths = {
+    dashboard: <><rect x="3" y="3" width="7" height="7" rx="1.4" /><rect x="14" y="3" width="7" height="7" rx="1.4" /><rect x="3" y="14" width="7" height="7" rx="1.4" /><rect x="14" y="14" width="7" height="7" rx="1.4" /></>,
+    users: <><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20" /><circle cx="9.5" cy="7" r="3.5" /><path d="M17 11a3.5 3.5 0 0 0 0-7M21 20v-1.5a4 4 0 0 0-3-3.87" /></>,
+    activity: <><path d="M3 12h4l3-8 4 16 3-8h4" /></>,
+    bell: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></>,
+    settings: <><circle cx="12" cy="12" r="3" /><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z" /></>
+  }
+  return <button className={'side-link ' + (active ? 'selected' : '')} onClick={onClick} aria-current={active ? 'page' : undefined}><span className="side-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{paths[icon]}</svg></span><span>{label}</span>{count > 0 && <small>{count > 99 ? '99+' : count}</small>}</button>
 }
 
 function PageTitle({ eyebrow, title, description, action }) {
