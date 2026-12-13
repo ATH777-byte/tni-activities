@@ -1800,3 +1800,60 @@ body{background:radial-gradient(ellipse at 50% 0%,#303030 0%,#171717 42%,#0b0b0b
 .command-bottom button b{font-size:16px;font-weight:400}
 @media(max-width:850px){.command-hero{grid-template-columns:1fr}.command-hero-main{min-height:550px;border-right:0;border-bottom:1px solid #484848;padding-right:12px}.command-side{min-height:430px}.command-protocol{grid-template-columns:1fr;gap:25px}}
 @media(max-width:560px){.command-home{padding:18px 16px 30px}.command-breadcrumb{font-size:7px;gap:7px;letter-spacing:.7px}.command-hero-main{gap:15px;padding-top:55px;min-height:500px}.command-index{flex-basis:22px}.command-title-wrap h1{font-size:clamp(48px,14vw,70px);letter-spacing:-3px}.command-title-wrap>p{font-size:12px}.command-hero-foot{left:18px;right:12px;flex-wrap:wrap;font-size:7px}.command-side{padding:20px}.command-protocol{padding:42px 0}.command-bottom{align-items:flex-start;flex-direction:column}.command-bottom button{width:100%;justify-content:space-between}}
+
+
+/* DAILY REPORT FORM — MATCHING COMMAND POST MONOCHROME SYSTEM */
+.report-workspace{max-width:1360px;margin:0 auto;padding:24px clamp(18px,5vw,72px) 55px;color:#eee}
+.report-breadcrumb{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid #484848;font:9px 'IBM Plex Mono',monospace;letter-spacing:1.2px;color:#858585}
+.report-breadcrumb b{color:#555;font-weight:400}.report-breadcrumb strong{color:#ddd;font-weight:500}
+.report-layout{display:grid;grid-template-columns:290px minmax(0,1fr);margin-top:28px;border:1px solid #454545;background:linear-gradient(130deg,#202020,#111)}
+.report-rail{display:flex;flex-direction:column;padding:28px 25px 24px;background:linear-gradient(160deg,#303030,#1a1a1a 55%,#111);border-right:1px solid #4b4b4b}
+.report-rail-tag{display:flex;justify-content:space-between;padding-bottom:15px;border-bottom:1px solid #555;color:#aaa;font:8px 'IBM Plex Mono',monospace;letter-spacing:1.1px}
+.report-rail-tag span{color:#777}
+.report-rail-title{font-size:44px;line-height:.91;font-weight:800;letter-spacing:-2px;margin:42px 0 18px;color:#f0f0f0}
+.report-rail-title em{font-style:normal;color:#888}
+.report-rail>p{font-size:11px;line-height:1.8;color:#999;max-width:210px;margin:0}
+.report-steps{margin-top:54px}
+.report-step{display:flex;align-items:flex-start;gap:14px;padding:16px 0;border-top:1px solid #484848;color:#888}
+.report-step>span{font:11px 'IBM Plex Mono',monospace;color:#777}
+.report-step div{display:flex;flex-direction:column;gap:5px}
+.report-step b{font:600 9px 'IBM Plex Mono',monospace;letter-spacing:.7px;color:#bbb}
+.report-step small{font-size:10px;color:#777}
+.report-step.active>span,.report-step.active b{color:#eee}
+.report-rail-foot{display:flex;flex-direction:column;gap:7px;margin-top:auto;padding-top:22px;border-top:1px solid #4b4b4b}
+.report-rail-foot span{font:8px 'IBM Plex Mono',monospace;letter-spacing:1px;color:#777;margin-top:7px}
+.report-rail-foot b{font:9px 'IBM Plex Mono',monospace;color:#bbb;font-weight:500}
+.report-main{padding:34px clamp(22px,4vw,52px) 30px;min-width:0}
+.report-main-header{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding-bottom:28px;border-bottom:1px solid #4b4b4b}
+.report-main-header>div:first-child>span{font:8px 'IBM Plex Mono',monospace;letter-spacing:1.5px;color:#888}
+.report-main-header h1{font-size:clamp(27px,3vw,39px);letter-spacing:-1.3px;margin:12px 0 7px;color:#f2f2f2}
+.report-main-header p{font-size:11px;line-height:1.7;color:#999;margin:0}
+.report-form-number{width:62px;height:70px;flex:0 0 62px;border:1px solid #555;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#353535,#171717)}
+.report-form-number small,.report-form-number span{font:7px 'IBM Plex Mono',monospace;letter-spacing:1px;color:#888}
+.report-form-number b{font:25px 'IBM Plex Mono',monospace;color:#eee;line-height:1.2}
+.report-section-head{display:flex;align-items:center;gap:13px;padding:26px 0 17px;border-bottom:1px solid #414141}
+.report-section-head>span{width:29px;height:29px;display:grid;place-items:center;border:1px solid #666;color:#ddd;font:10px 'IBM Plex Mono',monospace}
+.report-section-head>div{display:flex;flex-direction:column;gap:4px}
+.report-section-head>div b{font:600 10px 'IBM Plex Mono',monospace;letter-spacing:.8px;color:#eee}
+.report-section-head>div small{font-size:10px;color:#888}
+.report-section-head>i{margin-left:auto;font:8px 'IBM Plex Mono',monospace;color:#888;font-style:normal;letter-spacing:.8px}
+.report-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 16px;padding:22px 0 26px}
+.report-fields label{display:flex;flex-direction:column;gap:9px;min-width:0;font:8px 'IBM Plex Mono',monospace;letter-spacing:.8px;color:#aaa}
+.report-fields input,.report-fields select,.report-fields textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #505050;border-radius:0;background:linear-gradient(120deg,#161616,#0c0c0c);color:#eee;padding:13px 14px;font:11px 'DM Sans',sans-serif;outline:none;transition:border-color .2s,background .2s}
+.report-fields input,.report-fields select{height:44px}
+.report-fields input::placeholder,.report-fields textarea::placeholder{color:#666}
+.report-fields select{color-scheme:dark}
+.report-fields input:focus,.report-fields select:focus,.report-fields textarea:focus{border-color:#aaa;background:#1c1c1c;box-shadow:0 0 0 2px #ffffff0c}
+.report-section-second{margin-top:0}
+.report-fields-detail{grid-template-columns:1fr;padding-bottom:24px}
+.report-description textarea{resize:vertical;min-height:145px;line-height:1.7}
+.report-submit-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:22px;border-top:1px solid #484848}
+.report-submit-row>div{display:flex;flex-direction:column;gap:6px}
+.report-submit-row>div b{font:600 8px 'IBM Plex Mono',monospace;letter-spacing:.8px;color:#ccc}
+.report-submit-row>div small{font-size:10px;color:#888;line-height:1.6}
+.report-submit-row button{display:flex;align-items:center;gap:30px;padding:14px 18px;border:1px solid #888;background:linear-gradient(110deg,#555,#222);color:#fff;font:600 9px 'IBM Plex Mono',monospace;letter-spacing:1px;cursor:pointer;white-space:nowrap}
+.report-submit-row button span{font-size:17px;font-weight:400}
+.report-submit-row button:disabled{opacity:.55;cursor:wait}
+.report-error{padding:12px;border:1px solid #777;background:#292929;color:#eee;font-size:11px}
+@media(max-width:900px){.report-layout{grid-template-columns:230px minmax(0,1fr)}.report-rail{padding:24px 18px}.report-rail-title{font-size:36px}.report-main{padding:28px 22px}}
+@media(max-width:680px){.report-workspace{padding:16px 13px 35px}.report-breadcrumb{font-size:7px;gap:7px}.report-layout{grid-template-columns:1fr}.report-rail{border-right:0;border-bottom:1px solid #4b4b4b;padding:20px}.report-rail-title{font-size:34px;margin:24px 0 12px}.report-rail>p{max-width:330px}.report-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:25px}.report-step{gap:7px;padding:11px 4px}.report-step b{font-size:7px;line-height:1.4}.report-step small{font-size:8px}.report-rail-foot{display:none}.report-main{padding:22px 16px}.report-main-header h1{font-size:27px}.report-fields{grid-template-columns:1fr;gap:15px}.report-submit-row{align-items:stretch;flex-direction:column}.report-submit-row button{justify-content:space-between}.report-section-head>div small{font-size:9px}}
