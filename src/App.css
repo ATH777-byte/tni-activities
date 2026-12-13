@@ -1587,3 +1587,30 @@ body{background:linear-gradient(135deg,#fff 0%,#f0f0f0 100%)!important}
 .intelligence-content .status-badge{background:#e5e5e5!important;color:#222!important;border:1px solid #bbb!important}
 .stats-grid>*,.dashboard-grid>*{border-color:#ccc!important}
 .intel-home-bottomline{border-color:#ccc!important}
+
+
+/* FIX BERANDA NAV BUTTON - STRICT MONOCHROME */
+.public-nav.intelligence-nav nav button,
+.public-nav.intelligence-nav nav button.active,
+.public-nav.intelligence-nav nav button:hover,
+.public-nav.intelligence-nav nav button:focus-visible{
+ background:#e5e5e5!important;
+ color:#171717!important;
+ border:1px solid #bdbdbd!important;
+ box-shadow:none!important;
+}
+.public-nav.intelligence-nav nav button.active{
+ background:#c8c8c8!important;
+ color:#111!important;
+ border-color:#999!important;
+}
+.public-nav.intelligence-nav nav button.nav-login,
+.public-nav.intelligence-nav nav button.nav-login:hover{
+ background:linear-gradient(110deg,#111,#555)!important;
+ color:#fff!important;border-color:#333!important;
+}
+.public-nav.intelligence-nav .brand-mark{
+ background:#222!important;color:#fff!important;border-color:#555!important;
+}
+.public-nav.intelligence-nav .brand strong,
+.public-nav.intelligence-nav .brand small{color:#222!important}
