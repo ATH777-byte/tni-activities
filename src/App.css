@@ -5787,3 +5787,9 @@ button:disabled {cursor:not-allowed!important;opacity:.45!important;filter:grays
   .command-home .command-metrics>div,.staff-shell .side-link,
   .staff-shell .notification-item::after {transition:none!important;transform:none!important}
 }
+
+/* HOME HERO — RAPATKAN LABEL TAHAP LAPORAN */
+.command-hero-foot{
+  justify-content:flex-start!important;
+  gap:8px 18px!important;
+}
