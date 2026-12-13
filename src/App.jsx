@@ -252,7 +252,7 @@ function PublicHome({ onStart }) {
       </div>
       <aside className="command-side">
         <div className="command-side-head"><span>SYSTEM OVERVIEW</span><b>SYS / 001</b></div>
-        <div className="command-seal"><img className="command-seal-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang TNI" /></div>
+        <div className="command-seal"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" preset="bursts" card="mabes-tni" foilColor="#d7dbe0" intensity={0.85} scale={1} edgeSparkle={0.8} frame={4} glare={0.5} tiltMax={14} hoverScale={1.04} radius={14} width={148} idle shadow /></div>
         <div className="command-side-title">PERSONNEL<br/>ACTIVITY RECORD</div>
         <div className="command-side-desc">Satu sistem untuk pelaporan aktivitas personel dari tiga matra.</div>
         <div className="command-metrics"><div><small>MATRA</small><strong>AD / AL / AU</strong></div><div><small>REPORT ACCESS</small><strong>OPEN</strong></div><div><small>REVIEW UNIT</small><strong>STAFF / ADMIN</strong></div></div>
@@ -268,6 +268,36 @@ function PublicHome({ onStart }) {
     </section>
     <div className="command-bottom"><span>TNI / DAILY ACTIVITIES</span><span>TERTIB | TERUKUR | TERDOKUMENTASI</span><button onClick={onStart}>MULAI PELAPORAN</button></div>
   </main>
+}
+
+
+function HoloCard({ image, alt, intensity = 0.85, tiltMax = 14, hoverScale = 1.04, radius = 14, width = 148, idle = true, shadow = true }) {
+  function handlePointerMove(event) {
+    const element = event.currentTarget
+    const rect = element.getBoundingClientRect()
+    const px = (event.clientX - rect.left) / rect.width
+    const py = (event.clientY - rect.top) / rect.height
+    element.style.setProperty('--holo-rx', `${(0.5 - py) * tiltMax}deg`)
+    element.style.setProperty('--holo-ry', `${(px - 0.5) * tiltMax}deg`)
+    element.style.setProperty('--holo-x', `${px * 100}%`)
+    element.style.setProperty('--holo-y', `${py * 100}%`)
+    element.style.setProperty('--holo-intensity', intensity)
+    element.classList.add('is-hovered')
+  }
+  function resetPointer(event) {
+    const element = event.currentTarget
+    element.style.setProperty('--holo-rx', '0deg')
+    element.style.setProperty('--holo-ry', '0deg')
+    element.style.setProperty('--holo-x', '50%')
+    element.style.setProperty('--holo-y', '50%')
+    element.classList.remove('is-hovered')
+  }
+  return <div className={`holo-card${idle ? ' holo-idle' : ''}${shadow ? ' holo-shadow' : ''}`} style={{ '--holo-width': `${width}px`, '--holo-radius': `${radius}px` }} onPointerMove={handlePointerMove} onPointerLeave={resetPointer}>
+    <img src={image} alt={alt} draggable="false" />
+    <span className="holo-foil" aria-hidden="true" />
+    <span className="holo-glare" aria-hidden="true" />
+    <span className="holo-edge" aria-hidden="true" />
+  </div>
 }
 
 function DailyForm({ onSuccess }) {
