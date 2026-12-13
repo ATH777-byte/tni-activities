@@ -4051,16 +4051,11 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
 }
 
 
-/* PUBLIC HOME REFINEMENT — RESTORE THE MONOCHROME CHARCOAL THEME */
+/* PUBLIC HOME — MATCH THE ACTIVITY FORM PAGE BACKGROUND */
 .command-home{
-  background:
-    radial-gradient(ellipse at 14% 8%,rgba(255,255,255,.075),transparent 34%),
-    radial-gradient(ellipse at 88% 38%,rgba(190,190,190,.065),transparent 38%),
-    radial-gradient(circle at 18% 24%,rgba(255,255,255,.055) 0 1px,transparent 2px),
-    radial-gradient(circle at 76% 72%,rgba(255,255,255,.045) 0 1px,transparent 2px),
-    linear-gradient(135deg,#363636 0%,#292929 48%,#1d1d1d 100%)!important;
-  background-size:auto,auto,39px 39px,53px 53px,auto!important;
-  background-color:#292929!important;
+  background:var(--fc-paper)!important;
+  background-image:none!important;
+  background-color:var(--fc-paper)!important;
 }
 .command-hero-main,
 .command-side{
@@ -6214,12 +6209,12 @@ html body .staff-shell .intelligence-content .personnel-options-card .admin-erro
 }
 
 
-/* PUBLIC HOMEPAGE — CHARCOAL GREY ATMOSPHERE, MATCHING THE SITE THEME */
+/* PUBLIC HOMEPAGE — USE THE SAME PAPER BACKGROUND AS THE ACTIVITY FORM */
 body:has(main.command-home) {
-  background:#171717!important;
+  background:var(--fc-paper)!important;
+  background-color:var(--fc-paper)!important;
 }
 body:has(main.command-home) #root,
-body:has(main.command-home) #root > .portal,
 body:has(main.command-home) #root > .portal .route-transition {
   background:transparent!important;
   background-color:transparent!important;
@@ -6227,6 +6222,7 @@ body:has(main.command-home) #root > .portal .route-transition {
 }
 body:has(main.command-home) #root > .portal {
   min-height:100vh!important;
-  background:
-    radial-gradient(ellipse at 50% 0%,#343434 0%,#292929 38%,#1d1d1d 76%,#171717 100%)!important;
+  background:var(--fc-paper)!important;
+  background-color:var(--fc-paper)!important;
+  background-image:none!important;
 }
