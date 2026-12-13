@@ -221,7 +221,7 @@ function PublicHome({ onStart }) {
       <div className="command-hero-main">
         <div className="command-index"><span>01</span><i></i><small>REPORTING DIVISION</small></div>
         <div className="command-title-wrap"><span className="command-overline">TNI DAILY ACTIVITIES / OFFICIAL PORTAL</span><h1>DISCIPLINE<br/><em>IN EVERY</em><br/>ACTIVITY.</h1><p>Sistem pencatatan aktivitas harian personel TNI. Sampaikan laporan kegiatan secara tertib untuk ditinjau oleh Staff dan Admin.</p>
-          <button className="command-cta" onClick={onStart}><span>BUAT LAPORAN AKTIVITAS</span><b>↗</b></button>
+          <button className="command-cta" onClick={onStart}><span>BUAT LAPORAN AKTIVITAS</span></button>
         </div>
         <div className="command-hero-foot"><span>01 — IDENTITAS PERSONEL</span><span>02 — RINCIAN KEGIATAN</span><span>03 — KIRIM LAPORAN</span></div>
       </div>
@@ -241,7 +241,7 @@ function PublicHome({ onStart }) {
         <article><span>03</span><div><h3>VERIFIKASI</h3><p>Kirim laporan untuk diperiksa oleh Staff atau Admin.</p></div><b>→</b></article>
       </div>
     </section>
-    <div className="command-bottom"><span>TNI / DAILY ACTIVITIES</span><span>TERTIB · TERUKUR · TERDOKUMENTASI</span><button onClick={onStart}>MULAI PELAPORAN <b>↗</b></button></div>
+    <div className="command-bottom"><span>TNI / DAILY ACTIVITIES</span><span>TERTIB | TERUKUR | TERDOKUMENTASI</span><button onClick={onStart}>MULAI PELAPORAN</button></div>
   </main>
 }
 
