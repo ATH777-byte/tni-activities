@@ -533,3 +533,443 @@ html body .portal .staff-footer{flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){
   html body .portal *,html body .portal *::before,html body .portal *::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+
+/* VERIFIED COMPONENT SELECTORS — final overrides for the actual JSX class names.
+   Keep this block last: legacy monochrome rules live at the end of App.css. */
+html body .portal{
+  --surface:#fff;--surface-soft:#f8f8f9;--line:#e5e5e8;
+  --ink:#202024;--muted:#66666e;--red:#991a2a;--red-deep:#650d19;
+  background:#f5f5f6!important;color:#202024!important;
+}
+html body .portal .intelligence-strip,
+html body .portal .top-strip{
+  background:#650d19!important;color:#fff!important;border-color:#650d19!important;
+}
+html body .portal .intelligence-nav,
+html body .portal .public-nav{
+  background:#fff!important;color:#202024!important;border-color:#e5e5e8!important;
+}
+html body .portal .intelligence-nav .brand,
+html body .portal .intelligence-nav .brand strong,
+html body .portal .intelligence-nav .brand small{color:#202024!important}
+html body .portal .intelligence-nav .brand-mark{
+  background:#fff!important;border:1px solid #d7a5ac!important;color:#991a2a!important;
+}
+html body .portal .intelligence-nav nav button{
+  color:#4f4f56!important;background:transparent!important;border-color:transparent!important;
+}
+html body .portal .intelligence-nav nav button.active{
+  color:#7f1422!important;background:#fff2f4!important;border-color:#edc8ce!important;
+}
+html body .portal .intelligence-nav nav button.nav-login{
+  background:#991a2a!important;color:#fff!important;border-color:#991a2a!important;
+}
+html body .portal .intelligence-nav nav button.nav-login span{color:#fff!important}
+html body .portal .command-home,
+html body .portal .report-workspace{
+  background:#f5f5f6!important;color:#202024!important;
+}
+html body .portal .command-hero{
+  background:transparent!important;border-color:#e5e5e8!important;
+}
+html body .portal .command-hero-main{
+  background:linear-gradient(135deg,#650d19 0%,#861525 58%,#a51d30 100%)!important;
+  border:1px solid #7f1422!important;color:#fff!important;
+}
+html body .portal .command-hero-main .command-title-wrap h1,
+html body .portal .command-hero-main .command-title-wrap h1 em,
+html body .portal .command-hero-main .command-title-wrap p,
+html body .portal .command-hero-main .command-overline,
+html body .portal .command-hero-main .command-index,
+html body .portal .command-hero-main .command-index span,
+html body .portal .command-hero-main .command-index small,
+html body .portal .command-hero-main .command-hero-foot,
+html body .portal .command-hero-main .command-hero-foot span{color:#fff!important}
+html body .portal .command-hero-main .command-cta{
+  background:#fff!important;color:#7f1422!important;border:1px solid #fff!important;
+}
+html body .portal .command-side,
+html body .portal .command-protocol,
+html body .portal .command-bottom{
+  background:#fff!important;color:#202024!important;border:1px solid #e5e5e8!important;
+  box-shadow:0 10px 28px #32080d0b!important;
+}
+html body .portal .command-side-head,
+html body .portal .command-protocol-heading,
+html body .portal .command-protocol-list article,
+html body .portal .command-bottom{border-color:#e5e5e8!important}
+html body .portal .command-side-title,
+html body .portal .command-protocol-heading h2,
+html body .portal .command-protocol-list h3{color:#202024!important}
+html body .portal .command-side-desc,
+html body .portal .command-protocol-heading p,
+html body .portal .command-protocol-list p{color:#686870!important}
+html body .portal .command-side-head b,
+html body .portal .command-protocol-heading>span{color:#991a2a!important}
+html body .portal .command-protocol-list article>span{
+  background:#fff2f4!important;border:1px solid #edc8ce!important;color:#991a2a!important;
+}
+html body .portal .command-protocol-list article>b{color:#991a2a!important}
+html body .portal .command-bottom>span{color:#55555c!important}
+html body .portal .command-bottom button,
+html body .portal .command-cta{
+  background:#991a2a!important;color:#fff!important;border:1px solid #991a2a!important;
+}
+html body .portal .command-bottom button:hover,
+html body .portal .command-cta:hover{background:#650d19!important;color:#fff!important}
+html body .portal .command-breadcrumb,
+html body .portal .command-breadcrumb span{color:#66666e!important}
+html body .portal .command-breadcrumb strong{color:#991a2a!important}
+
+/* Report form: use actual form/step classes, not generic placeholder selectors. */
+html body .portal .report-layout{background:#fff!important;border:1px solid #e5e5e8!important;box-shadow:0 12px 34px #2a0c110b!important}
+html body .portal .report-rail{
+  background:linear-gradient(160deg,#650d19,#8b1728)!important;color:#fff!important;border-color:#7f1422!important;
+}
+html body .portal .report-rail-title,
+html body .portal .report-rail-title em,
+html body .portal .report-rail-tag,
+html body .portal .report-rail-tag span,
+html body .portal .report-rail-foot,
+html body .portal .report-rail-foot span,
+html body .portal .report-rail-foot b,
+html body .portal .report-rail>p{color:#fff!important}
+html body .portal .report-step{border-color:#ffffff45!important;color:#fff!important}
+html body .portal .report-step b,
+html body .portal .report-step small{color:#fff!important}
+html body .portal .report-step.active{background:#ffffff18!important;border-color:#ffffff90!important}
+html body .portal .report-main,
+html body .portal .report-form-new{background:#fff!important;color:#202024!important;border-color:#e5e5e8!important}
+html body .portal .report-main-header h1,
+html body .portal .report-section-head b{color:#202024!important}
+html body .portal .report-main-header p,
+html body .portal .report-main-header>div>span,
+html body .portal .report-section-head small{color:#686870!important}
+html body .portal .report-form-number,
+html body .portal .report-section-head>span{
+  background:#fff2f4!important;border:1px solid #edc8ce!important;color:#991a2a!important;
+}
+html body .portal .report-section-head{border-color:#e5e5e8!important}
+html body .portal .report-form-new label,
+html body .portal .report-identity-fields label{color:#4f4f56!important}
+html body .portal .report-form-new input,
+html body .portal .report-form-new select,
+html body .portal .report-form-new textarea{
+  background:#fff!important;color:#202024!important;border:1px solid #d8d8dd!important;color-scheme:light!important;
+}
+html body .portal .report-form-new input:focus,
+html body .portal .report-form-new select:focus,
+html body .portal .report-form-new textarea:focus{
+  border-color:#b51f32!important;box-shadow:0 0 0 3px #b51f3217!important;
+}
+html body .portal .identity-verify-button,
+html body .portal .report-submit-row button{
+  background:#991a2a!important;color:#fff!important;border:1px solid #991a2a!important;
+}
+html body .portal .identity-verify-hint,
+html body .portal .report-description{color:#686870!important}
+
+/* Staff panel: actual shell uses .sidebar.intelligence-sidebar and .intelligence-content. */
+html body .portal .staff-shell{
+  background:#f5f5f6!important;color:#202024!important;
+}
+html body .portal .sidebar.intelligence-sidebar{
+  background:linear-gradient(180deg,#650d19,#7f1422)!important;
+  color:#fff!important;border-color:#650d19!important;
+}
+html body .portal .intelligence-sidebar .sidebar-classification,
+html body .portal .intelligence-sidebar .classification-status,
+html body .portal .intelligence-sidebar .side-caption,
+html body .portal .intelligence-sidebar .side-brand,
+html body .portal .intelligence-sidebar .side-brand b,
+html body .portal .intelligence-sidebar .side-brand small,
+html body .portal .intelligence-sidebar .profile-mini b,
+html body .portal .intelligence-sidebar .profile-mini small,
+html body .portal .intelligence-sidebar .logout-link{color:#fff!important}
+html body .portal .intelligence-sidebar .sidebar-toggle{
+  background:#ffffff12!important;border:1px solid #ffffff55!important;color:#fff!important;
+}
+html body .portal .intelligence-sidebar .brand-mark,
+html body .portal .intelligence-sidebar .avatar{
+  background:#fff!important;border:1px solid #fff!important;color:#7f1422!important;
+}
+html body .portal .intelligence-sidebar .side-link,
+html body .portal .intelligence-sidebar .logout-link{
+  color:#fff!important;background:transparent!important;
+}
+html body .portal .intelligence-sidebar .side-link:hover,
+html body .portal .intelligence-sidebar .logout-link:hover{background:#ffffff18!important;color:#fff!important}
+html body .portal .intelligence-sidebar .side-link.selected{
+  background:#fff!important;color:#7f1422!important;box-shadow:inset 3px 0 #e6aab3!important;
+}
+html body .portal .intelligence-sidebar .side-link.selected .side-icon{color:#7f1422!important}
+html body .portal .intelligence-sidebar .side-icon{color:#ffe3e6!important}
+html body .portal .intelligence-sidebar .side-link small{background:#fff!important;color:#7f1422!important}
+html body .portal .intelligence-sidebar .sidebar-bottom,
+html body .portal .intelligence-sidebar .profile-mini{border-color:#ffffff45!important}
+html body .portal .intelligence-main,
+html body .portal .intelligence-content,
+html body .portal .staff-content{
+  background:#f5f5f6!important;color:#202024!important;
+}
+html body .portal .intelligence-topbar{
+  background:#fff!important;color:#202024!important;border-color:#e5e5e8!important;
+}
+html body .portal .intelligence-topbar .breadcrumb{color:#55555c!important}
+html body .portal .intelligence-topbar .breadcrumb span{color:#999!important}
+html body .portal .intelligence-topbar .system-status{color:#991a2a!important}
+html body .portal .intelligence-topbar .system-status i{background:#991a2a!important}
+html body .portal .intelligence-topbar .top-avatar{
+  background:#fff2f4!important;border:1px solid #edc8ce!important;color:#991a2a!important;
+}
+html body .portal .intelligence-content .command-context{
+  background:#fff!important;border:1px solid #e5e5e8!important;color:#686870!important;box-shadow:none!important;
+}
+html body .portal .intelligence-content .command-context span{color:#686870!important}
+html body .portal .intelligence-content h1,
+html body .portal .intelligence-content h2,
+html body .portal .intelligence-content h3,
+html body .portal .intelligence-content .page-title h1,
+html body .portal .intelligence-content .panel-heading h3{color:#202024!important}
+html body .portal .intelligence-content p,
+html body .portal .intelligence-content .page-title p{color:#686870!important}
+html body .portal .intelligence-content .eyebrow{color:#991a2a!important}
+html body .portal .intelligence-content .staff-footer{color:#77777f!important;border-color:#e5e5e8!important}
+
+/* Cards and data controls — enforce light surfaces including old high-specificity rules. */
+html body .portal .intelligence-content .stat-card,
+html body .portal .intelligence-content .panel-card,
+html body .portal .intelligence-content .recent-panel,
+html body .portal .intelligence-content .chart-panel,
+html body .portal .intelligence-content .status-panel,
+html body .portal .intelligence-content .settings-card,
+html body .portal .intelligence-content .personnel-options-card,
+html body .portal .intelligence-content .table-panel,
+html body .portal .intelligence-content .filter-panel,
+html body .portal .intelligence-content .list-toolbar,
+html body .portal .intelligence-content .admin-form-panel,
+html body .portal .intelligence-content .notification-panel,
+html body .portal .intelligence-content .empty-state,
+html body .portal .intelligence-content .welcome-line,
+html body .portal .intelligence-content .date-chip,
+html body .portal .intelligence-content .detail-modal{
+  background:#fff!important;border:1px solid #e5e5e8!important;color:#202024!important;
+  box-shadow:0 10px 28px #2a0c110b!important;
+}
+html body .portal .intelligence-content .personnel-option-group,
+html body .portal .intelligence-content .personnel-option-list{
+  background:#fafafa!important;border-color:#e5e5e8!important;color:#202024!important;
+}
+html body .portal .intelligence-content .personnel-options-card h3,
+html body .portal .intelligence-content .personnel-option-title b,
+html body .portal .intelligence-content .stat-card>strong,
+html body .portal .intelligence-content .stat-top,
+html body .portal .intelligence-content .detail-top h2,
+html body .portal .intelligence-content .detail-field b{color:#202024!important}
+html body .portal .intelligence-content .personnel-options-card p,
+html body .portal .intelligence-content .personnel-options-card small,
+html body .portal .intelligence-content .personnel-options-card .personnel-options-note{color:#686870!important}
+html body .portal .intelligence-content .personnel-option-chip{
+  background:#fff2f4!important;border:1px solid #edc8ce!important;color:#7f1422!important;
+}
+html body .portal .intelligence-content .personnel-option-add input,
+html body .portal .intelligence-content .personnel-options-card input{
+  background:#fff!important;border:1px solid #d8d8dd!important;color:#202024!important;color-scheme:light!important;
+}
+html body .portal .intelligence-content .personnel-option-add input::placeholder,
+html body .portal .intelligence-content input::placeholder,
+html body .portal .intelligence-content textarea::placeholder{color:#92929a!important}
+html body .portal .intelligence-content .personnel-option-add .outline-button,
+html body .portal .intelligence-content .personnel-option-save{
+  background:#991a2a!important;border:1px solid #991a2a!important;color:#fff!important;
+}
+html body .portal .intelligence-content table,
+html body .portal .intelligence-content table td{background:#fff!important;color:#4f4f56!important;border-color:#e5e5e8!important}
+html body .portal .intelligence-content table th{
+  background:#f5f5f6!important;color:#55555c!important;border-color:#e5e5e8!important;
+}
+html body .portal .intelligence-content .table-wrap tbody tr:hover,
+html body .portal .intelligence-content .click-row:hover{background:#fff5f6!important}
+html body .portal .intelligence-content input,
+html body .portal .intelligence-content select,
+html body .portal .intelligence-content textarea{
+  background:#fff!important;color:#202024!important;border-color:#d8d8dd!important;color-scheme:light!important;
+}
+html body .portal .intelligence-content input:focus,
+html body .portal .intelligence-content select:focus,
+html body .portal .intelligence-content textarea:focus{
+  border-color:#b51f32!important;box-shadow:0 0 0 3px #b51f3217!important;
+}
+html body .portal .intelligence-content .primary-button,
+html body .portal .intelligence-content .personnel-option-save,
+html body .portal .intelligence-content .admin-form-actions button{
+  background:#991a2a!important;border:1px solid #991a2a!important;color:#fff!important;
+}
+html body .portal .intelligence-content .outline-button,
+html body .portal .intelligence-content .filter-reset,
+html body .portal .intelligence-content .pagination button,
+html body .portal .intelligence-content .row-open,
+html body .portal .intelligence-content .close-modal,
+html body .portal .intelligence-content .detail-top>button{
+  background:#fff!important;border:1px solid #d8d8dd!important;color:#7f1422!important;
+}
+html body .portal .intelligence-content .branch-tag,
+html body .portal .intelligence-content .status-badge,
+html body .portal .intelligence-content .role-tag,
+html body .portal .intelligence-content .notice-banner,
+html body .portal .intelligence-content .global-notice,
+html body .portal .intelligence-content .admin-success,
+html body .portal .intelligence-content .admin-error{
+  background:#fff2f4!important;border:1px solid #edc8ce!important;color:#7f1422!important;
+}
+html body .portal .intelligence-content .status-track,
+html body .portal .intelligence-content .bar-track{background:#eeeef0!important}
+html body .portal .intelligence-content .status-track i,
+html body .portal .intelligence-content .bar-track i,
+html body .portal .intelligence-content .chart-legend i{background:#991a2a!important}
+
+/* Authentication dialog and details overlay */
+html body .portal .modal-backdrop,
+html body .portal .detail-backdrop{background:#26080ee0!important;z-index:1000!important}
+html body .portal .login-modal,
+html body .portal .intelligence-login,
+html body .portal .login-access-panel,
+html body .portal .login-intel-visual,
+html body .portal .detail-modal{
+  background:#fff!important;color:#202024!important;border:1px solid #e5e5e8!important;
+}
+html body .portal .login-access-panel h2,
+html body .portal .login-access-panel p,
+html body .portal .login-intel-visual b,
+html body .portal .login-intel-visual small{color:#202024!important}
+html body .portal .login-access-panel label{color:#55555c!important}
+html body .portal .login-access-panel input{background:#fff!important;color:#202024!important;border-color:#d8d8dd!important}
+html body .portal .login-intel-visual{
+  background:linear-gradient(145deg,#650d19,#991a2a)!important;color:#fff!important;
+}
+html body .portal .login-intel-visual b,
+html body .portal .login-intel-visual small,
+html body .portal .login-intel-visual .login-classification{color:#fff!important}
+html body .portal .detail-description{background:#fafafa!important;border-color:#e5e5e8!important}
+html body .portal .detail-description p,
+html body .portal .detail-field span{color:#686870!important}
+
+/* Recruitment uses its own component stylesheet; cover its actual class names. */
+html body .portal .recruit-public,
+html body .portal .recruit-staff{color:#202024!important}
+html body .portal .recruit-public{background:transparent!important}
+html body .portal .recruit-hero{background:transparent!important;border-color:#e5e5e8!important}
+html body .portal .recruit-hero h1,
+html body .portal .recruit-hero h1 em,
+html body .portal .recruit-section-heading h2,
+html body .portal .recruit-steps h2,
+html body .portal .recruit-staff-heading h1{color:#202024!important}
+html body .portal .recruit-hero p,
+html body .portal .recruit-staff-heading p,
+html body .portal .recruit-opening-card p,
+html body .portal .recruit-opening-card small,
+html body .portal .recruit-privacy{color:#686870!important}
+html body .portal .recruit-kicker,
+html body .portal .recruit-overline,
+html body .portal .recruit-section-heading>div>span,
+html body .portal .recruit-steps>span,
+html body .portal .opening-type{color:#991a2a!important}
+html body .portal .recruit-opening-card,
+html body .portal .recruit-form-panel,
+html body .portal .recruit-admin-panel,
+html body .portal .recruit-managed-item,
+html body .portal .recruit-candidate{
+  background:#fff!important;border:1px solid #e5e5e8!important;color:#202024!important;
+  box-shadow:0 10px 28px #2a0c110b!important;
+}
+html body .portal .recruit-opening-card>b,
+html body .portal .recruit-managed-item b,
+html body .portal .candidate-head b,
+html body .portal .candidate-scores b{color:#202024!important}
+html body .portal .recruit-opening-card:hover,
+html body .portal .recruit-opening-card.active{background:#fff5f6!important;border-color:#dcaab1!important}
+html body .portal .recruit-selected-opening,
+html body .portal .recruit-empty,
+html body .portal .recruit-alert{
+  background:#fff2f4!important;border:1px solid #edc8ce!important;color:#7f1422!important;
+}
+html body .portal .recruit-form label,
+html body .portal .recruit-create-form label,
+html body .portal .recruit-filter,
+html body .portal .candidate-review-grid label,
+html body .portal .candidate-note{color:#55555c!important}
+html body .portal .recruit-form input,
+html body .portal .recruit-create-form input,
+html body .portal .recruit-create-form select,
+html body .portal .recruit-create-form textarea,
+html body .portal .recruit-filter select,
+html body .portal .recruit-search,
+html body .portal .candidate-review-grid input,
+html body .portal .candidate-review-grid select,
+html body .portal .candidate-note textarea{
+  background:#fff!important;color:#202024!important;border:1px solid #d8d8dd!important;color-scheme:light!important;
+}
+html body .portal .recruit-submit,
+html body .portal .recruit-open{
+  background:#991a2a!important;border:1px solid #991a2a!important;color:#fff!important;
+}
+html body .portal .recruit-close,
+html body .portal .recruit-refresh,
+html body .portal .candidate-footer button{
+  background:#fff!important;border:1px solid #d8d8dd!important;color:#7f1422!important;
+}
+html body .portal .candidate-result.passed,
+html body .portal .candidate-result.failed{background:#fff2f4!important;border-color:#edc8ce!important;color:#7f1422!important}
+html body .portal .candidate-review-grid,
+html body .portal .candidate-footer,
+html body .portal .recruit-steps,
+html body .portal .recruit-steps>div,
+html body .portal .recruit-steps article{border-color:#e5e5e8!important}
+
+/* Layout safeguards: avoid overlap, clipping, and horizontal page overflow. */
+html body .portal .staff-shell,
+html body .portal .intelligence-main,
+html body .portal .intelligence-content,
+html body .portal .route-transition,
+html body .portal .recruit-public,
+html body .portal .recruit-staff,
+html body .portal .recruit-admin-grid,
+html body .portal .recruit-public-grid,
+html body .portal .recruit-candidates-panel{min-width:0}
+html body .portal .staff-content{padding-inline:clamp(14px,3vw,38px)!important}
+html body .portal .table-wrap{width:100%;max-width:100%;overflow-x:auto}
+html body .portal .page-title,
+html body .portal .panel-heading,
+html body .portal .recruit-section-heading,
+html body .portal .candidate-head,
+html body .portal .candidate-footer{min-width:0;flex-wrap:wrap}
+html body .portal .detail-modal{max-width:min(650px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+html body .portal .modal-backdrop,
+html body .portal .detail-backdrop{padding:12px;overflow-y:auto}
+html body .portal input,
+html body .portal select,
+html body .portal textarea{min-width:0;max-width:100%}
+@media(max-width:900px){
+ html body .portal .staff-shell{grid-template-columns:minmax(0,1fr)!important}
+ html body .portal .sidebar.intelligence-sidebar{position:relative!important;height:auto!important;min-height:0!important}
+}
+@media(max-width:680px){
+ html body .portal .intelligence-nav{height:auto!important;min-height:0!important;flex-direction:column;align-items:stretch;padding:12px 16px!important}
+ html body .portal .intelligence-nav nav{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ html body .portal .intelligence-nav nav button{min-width:0;width:100%;white-space:normal}
+ html body .portal .command-hero{grid-template-columns:minmax(0,1fr)!important}
+ html body .portal .report-layout{grid-template-columns:minmax(0,1fr)!important}
+ html body .portal .report-rail{border-right:0!important;border-bottom:1px solid #ffffff45!important}
+ html body .portal .report-fields,
+ html body .portal .report-fields-detail{grid-template-columns:minmax(0,1fr)!important}
+ html body .portal .recruit-public{padding-inline:16px!important}
+ html body .portal .recruit-public-grid,
+ html body .portal .recruit-admin-grid{grid-template-columns:minmax(0,1fr)!important}
+ html body .portal .candidate-review-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ html body .portal .intelligence-sidebar{grid-template-columns:minmax(0,1fr)!important}
+ html body .portal .candidate-review-grid{grid-template-columns:minmax(0,1fr)}
+ html body .portal .candidate-review-grid label:last-child{grid-column:auto}
+}
