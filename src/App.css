@@ -2063,3 +2063,93 @@ html,body,#root,.portal{background:linear-gradient(135deg,#090909 0%,#170707 48%
   .command-hero-foot{left:0!important;right:0!important}
   .command-context{flex-wrap:wrap!important}
 }
+
+
+
+/* STAFF PANEL — STRICT BLACK / GREY, LEGIBLE CONTRAST */
+.staff-shell,.staff-main,.intelligence-main,.intelligence-content{
+  background:#101010!important;color:#ededed!important;
+}
+.sidebar.intelligence-sidebar{
+  background:#090909!important;border-right:1px solid #343434!important;
+}
+.staff-topbar.intelligence-topbar{
+  background:#111!important;border-bottom:1px solid #383838!important;
+}
+.intelligence-sidebar .brand-mark,
+.intelligence-sidebar .avatar,
+.top-avatar{
+  background:#252525!important;border:1px solid #555!important;color:#fff!important;
+}
+.sidebar-classification,.intelligence-sidebar .side-caption,
+.intelligence-sidebar .side-link,.intelligence-content p,
+.intelligence-content small,.intelligence-content th,
+.intelligence-content .breadcrumb,.staff-footer{
+  color:#bdbdbd!important;
+}
+.sidebar-classification,.intelligence-sidebar .side-brand,
+.intelligence-sidebar .profile-mini,.staff-topbar,
+.intelligence-content table,.intelligence-content tr,
+.intelligence-content td,.intelligence-content th{
+  border-color:#383838!important;
+}
+.intelligence-sidebar .side-link.selected{
+  background:#292929!important;box-shadow:inset 2px 0 #aaa!important;color:#fff!important;
+}
+.sidebar-classification span,.intelligence-sidebar .side-icon,
+.intelligence-topbar .breadcrumb span,.intelligence-content .status-badge{
+  color:#e5e5e5!important;
+}
+.intelligence-topbar .system-status i,.online-dot{background:#bdbdbd!important}
+.intelligence-content .stat-card,.intelligence-content .panel-card,
+.intelligence-content .recent-panel,.intelligence-content .table-panel,
+.intelligence-content .settings-card,.intel-report-form,
+.detail-modal{
+  background:#191919!important;border:1px solid #414141!important;
+  color:#f2f2f2!important;box-shadow:none!important;
+}
+.intelligence-content h1,.intelligence-content h2,.intelligence-content h3,
+.intelligence-content strong,.intelligence-content label,
+.intelligence-content th,.intelligence-content td,
+.login-access-panel h1,.login-access-panel h2,
+.login-access-panel label,.login-access-panel p{
+  color:#f0f0f0!important;
+}
+.intelligence-content input,.intelligence-content select,
+.intelligence-content textarea,.intel-report-form input,
+.intel-report-form select,.intel-report-form textarea,
+.login-access-panel input{
+  color:#f5f5f5!important;background:#101010!important;
+  border:1px solid #555!important;
+}
+.intelligence-content input::placeholder,
+.intelligence-content textarea::placeholder,
+.login-access-panel input::placeholder{color:#999!important;opacity:1!important}
+.intelligence-content button.primary-button,
+.login-access-panel button.primary-button{
+  color:#fff!important;background:#3a3a3a!important;border:1px solid #777!important;
+}
+.intelligence-content .status-badge,.notice-banner,.global-notice{
+  background:#242424!important;border:1px solid #555!important;color:#fff!important;
+}
+.command-context{color:#aaa!important;border-color:#3c3c3c!important}
+
+/* OFFICIAL TNI INSIGNIA — IMAGE ONLY, NO EMBLEM FRAME */
+.loading-insignia,.brand-mark,.login-emblem{
+  display:grid!important;place-items:center!important;
+  background:transparent!important;border:0!important;outline:0!important;
+  box-shadow:none!important;border-radius:0!important;
+}
+.loading-insignia{width:100px!important;height:100px!important;margin:0 auto 25px!important}
+.brand-mark{width:42px!important;height:42px!important;flex:0 0 42px!important}
+.login-emblem{width:112px!important;height:112px!important;margin:30px 0!important;
+  font-size:0!important}
+.loading-insignia img,.brand-mark img,.login-emblem img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;filter:none!important;
+}
+.loading-insignia i{display:none!important}
+@media(max-width:600px){
+ .login-emblem{width:88px!important;height:88px!important}
+}
