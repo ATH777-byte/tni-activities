@@ -257,14 +257,43 @@ function DailyForm({ onSuccess }) {
       onSuccess('Laporan berhasil dikirim. Terima kasih telah mengisi Daily Activities.')
     } catch (e) { setError(e.message) } finally { setBusy(false) }
   }
-  return <section className="form-page intelligence-form-page"><div className="form-intro"><div className="form-classification">TNI PERSONNEL SYSTEM / CLASSIFICATION: INTERNAL</div><span className="eyebrow">FORMULIR / 01 - DAILY ACTIVITIES</span><h1>Catat aktivitas<br /><em>hari ini.</em></h1><p>Lengkapi informasi personel dan aktivitas yang telah dilaksanakan. Pastikan data yang dimasukkan sudah benar.</p><div className="form-aside">TNI DAILY ACTIVITIES<br />PERSONNEL REPORTING SYSTEM</div></div><form className="portal-form intel-report-form" onSubmit={submit}><div className="report-form-top"><span>FIELD REPORT / DAILY ACTIVITY</span><b>FORM 01-A</b></div><div className="form-heading"><span>01 / DATA PERSONEL</span><small>* WAJIB DIISI</small></div><div className="form-grid">
-    <label>NAMA DISCORD<input required value={form.discord_name} onChange={e => set('discord_name', e.target.value)} placeholder="Nama Discord" /></label>
-    <label>NAMA ROBLOX<input required value={form.roblox_name} onChange={e => set('roblox_name', e.target.value)} placeholder="Username Roblox" /></label>
-    <label>PANGKAT<input required value={form.rank} onChange={e => set('rank', e.target.value)} placeholder="Masukkan pangkat" /></label>
-    <label>JABATAN<input required value={form.position} onChange={e => set('position', e.target.value)} placeholder="Masukkan jabatan" /></label>
-    <label>MATRA<select required value={form.branch} onChange={e => set('branch', e.target.value)}><option value="">Pilih matra</option><option>TNI AD</option><option>TNI AL</option><option>TNI AU</option></select></label>
-    <label>TANGGAL AKTIVITAS<input required type="date" value={form.activity_date} onChange={e => set('activity_date', e.target.value)} /></label>
-  </div><div className="form-heading second-heading"><span>02 / DETAIL AKTIVITAS</span></div><div className="form-grid"><label>KATEGORI AKTIVITAS<select required value={form.category} onChange={e => set('category', e.target.value)}><option value="">Pilih kategori</option><option>Latihan</option><option>Operasional</option><option>Administrasi</option><option>Apel / Upacara</option><option>Kegiatan Satuan</option><option>Lainnya</option></select></label><label className="wide-label">DESKRIPSI AKTIVITAS<textarea required rows="5" value={form.description} onChange={e => set('description', e.target.value)} placeholder="Jelaskan aktivitas yang dilakukan..." /></label></div>{error && <p className="form-error">{error}</p>}<div className="form-submit"><span>DATA AKAN DITERUSKAN KE PANEL STAFF</span><button className="primary-button" disabled={busy}>{busy ? 'MENGIRIM...' : 'KIRIM LAPORAN'}</button></div></form></section>
+  return <main className="report-workspace">
+    <div className="report-breadcrumb"><span>TNI</span><b>/</b><span>DAILY ACTIVITIES</span><b>/</b><strong>FORMULIR LAPORAN</strong></div>
+    <div className="report-layout">
+      <aside className="report-rail">
+        <div className="report-rail-tag">REPORTING UNIT <span>01-A</span></div>
+        <div className="report-rail-title">DAILY<br/>ACTIVITY<br/><em>REPORT.</em></div>
+        <p>Formulir resmi pencatatan aktivitas harian personel TNI.</p>
+        <div className="report-steps">
+          <div className="report-step active"><span>01</span><div><b>DATA PERSONEL</b><small>Identitas pelapor</small></div></div>
+          <div className="report-step active"><span>02</span><div><b>DETAIL AKTIVITAS</b><small>Informasi kegiatan</small></div></div>
+          <div className="report-step"><span>03</span><div><b>PENGIRIMAN</b><small>Review Staff / Admin</small></div></div>
+        </div>
+        <div className="report-rail-foot"><span>DOCUMENT TYPE</span><b>PERSONNEL ACTIVITY</b><span>ACCESS LEVEL</span><b>PUBLIC SUBMISSION</b></div>
+      </aside>
+      <section className="report-main">
+        <header className="report-main-header"><div><span>PERSONNEL MANAGEMENT SYSTEM</span><h1>Formulir aktivitas</h1><p>Isi seluruh kolom dengan informasi yang benar sebelum mengirim laporan.</p></div><div className="report-form-number"><small>FORM</small><b>01</b><span>DAILY</span></div></header>
+        <form className="report-form-new" onSubmit={submit}>
+          <div className="report-section-head"><span>01</span><div><b>IDENTITAS PERSONEL</b><small>Informasi dasar anggota yang melaporkan</small></div><i>REQUIRED</i></div>
+          <div className="report-fields">
+            <label>NAMA DISCORD<input required value={form.discord_name} onChange={e => set('discord_name', e.target.value)} placeholder="Masukkan nama Discord" /></label>
+            <label>NAMA ROBLOX<input required value={form.roblox_name} onChange={e => set('roblox_name', e.target.value)} placeholder="Masukkan username Roblox" /></label>
+            <label>PANGKAT<input required value={form.rank} onChange={e => set('rank', e.target.value)} placeholder="Masukkan pangkat" /></label>
+            <label>JABATAN<input required value={form.position} onChange={e => set('position', e.target.value)} placeholder="Masukkan jabatan" /></label>
+            <label>MATRA<select required value={form.branch} onChange={e => set('branch', e.target.value)}><option value="">Pilih matra</option><option>TNI AD</option><option>TNI AL</option><option>TNI AU</option></select></label>
+            <label>TANGGAL AKTIVITAS<input required type="date" value={form.activity_date} onChange={e => set('activity_date', e.target.value)} /></label>
+          </div>
+          <div className="report-section-head report-section-second"><span>02</span><div><b>RINCIAN AKTIVITAS</b><small>Jelaskan kegiatan yang telah dilaksanakan</small></div><i>REQUIRED</i></div>
+          <div className="report-fields report-fields-detail">
+            <label>KATEGORI AKTIVITAS<select required value={form.category} onChange={e => set('category', e.target.value)}><option value="">Pilih kategori aktivitas</option><option>Latihan</option><option>Operasional</option><option>Administrasi</option><option>Apel / Upacara</option><option>Kegiatan Satuan</option><option>Lainnya</option></select></label>
+            <label className="report-description">DESKRIPSI KEGIATAN<textarea required rows="6" value={form.description} onChange={e => set('description', e.target.value)} placeholder="Tuliskan rincian aktivitas, lokasi kegiatan, dan hasil yang dicapai..." /></label>
+          </div>
+          {error && <p className="report-error">{error}</p>}
+          <div className="report-submit-row"><div><b>PERIKSA KEMBALI DATA ANDA</b><small>Laporan akan diteruskan ke Staff / Admin untuk ditinjau.</small></div><button disabled={busy}>{busy ? 'MENGIRIM LAPORAN...' : 'KIRIM LAPORAN'} <span>↗</span></button></div>
+        </form>
+      </section>
+    </div>
+  </main>
 }
 
 function SideLink({ icon, label, active, count, onClick }) {
