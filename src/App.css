@@ -6023,3 +6023,29 @@ button[aria-disabled="true"] {
 .staff-shell .skeleton-table i {
   background: #252525 !important;
 }
+
+
+/* LAST COLOR-CASCADE GUARD — keep nested staff content strictly grayscale */
+.staff-shell .intelligence-sidebar .profile-mini .avatar {
+  color: #ddd !important;
+}
+.staff-shell .intelligence-content h1,
+.staff-shell .intelligence-content h2,
+.staff-shell .intelligence-content h3,
+.staff-shell .intelligence-content strong {
+  color: #e6e6e6 !important;
+}
+.staff-shell .intelligence-content p {
+  color: #bdbdbd !important;
+}
+.staff-shell .intelligence-content small {
+  color: #999 !important;
+}
+.staff-shell .intelligence-content .status-badge {
+  background: #2b2b2b !important;
+  border-color: #555 !important;
+  color: #ddd !important;
+}
+.staff-shell .intelligence-content .status-badge i {
+  background: #bbb !important;
+}
