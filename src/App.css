@@ -789,3 +789,22 @@ html:has(.portal), body:has(.portal), #root:has(.portal), .portal{
 .staff-shell.sidebar-collapsed .side-caption{display:none!important}
 .staff-shell.sidebar-collapsed .sidebar-bottom{align-items:center!important;width:100%!important}
 }
+
+
+/* GLOBAL ROUNDED UI SYSTEM */
+:root{--ui-radius-xl:26px;--ui-radius-lg:20px;--ui-radius-md:15px;--ui-radius-sm:12px}
+.portal .command-hero,.portal .command-side,.portal .command-protocol-list article,.portal .report-rail,.portal .report-main,.portal .report-form-number,.portal .recruit-opening-list,.portal .recruit-form-panel,.portal .recruit-admin-panel,.portal .recruit-step,.portal .recruit-card,.portal .recruit-stage,.portal .recruit-form,.portal .recruit-staff-card,.portal .recruit-table-wrap,.portal .recruit-candidate,.portal .recruit-opening-card,.portal .recruit-managed-item,.portal .panel-card,.portal .stat-card,.portal .glass-card,.portal .notice-banner,.portal .welcome-line,.portal .command-context,.portal .login-modal,.portal .detail-modal,.portal .modal-card,.portal .settings-card,.portal .personnel-option-group,.portal .filter-panel,.portal .table-wrap,.portal .report-table-wrap,.portal .activity-card,.portal .member-card,.portal .staff-card,.portal .audit-card,.portal .notification-card{border-radius:var(--ui-radius-lg)!important}
+.portal .command-hero{border-radius:30px!important}
+.portal .command-protocol-list article,.portal .stat-card,.portal .panel-card{border-radius:22px!important}
+.portal :is(button,.primary-button,.outline-button,.identity-verify-button,.recruit-submit,.recruit-refresh,.settings-action,.logout-link,.sidebar-toggle,.side-link,.loading-continue,.command-cta){border-radius:14px}
+.portal :is(input,select,textarea,.search-box,.filter-control){border-radius:12px!important}
+.portal .public-nav{border-radius:22px!important}
+.portal .public-nav:before{border-radius:21px!important}
+.portal .military-loading-screen{background:radial-gradient(ellipse at 80% 20%,rgba(145,20,37,.17),transparent 38%),#101114!important}
+.portal .loading-grid{opacity:.055}
+.portal .loading-insignia,.portal .brand-mark,.portal .command-seal,.portal .login-emblem,.portal .settings-avatar{width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+.portal .brand-mark,.portal .command-seal{display:grid;place-items:center}
+.portal .mabes-logo{display:inline-grid;place-items:center;width:var(--holo-width);height:var(--holo-height);max-width:100%;overflow:visible!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important}
+.portal .mabes-logo img,.portal .mabes-logo-spin{display:block;width:100%;height:100%;object-fit:contain;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform-origin:50% 50%;animation:mabesLogoRotate 12s linear infinite}
+@keyframes mabesLogoRotate{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.portal .mabes-logo-spin{animation:none!important}}
