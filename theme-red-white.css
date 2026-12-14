@@ -22,10 +22,8 @@ input,select,textarea{color-scheme:dark}
 .portal .loading-insignia{display:grid!important;place-items:center!important;margin:0 auto 26px!important}
 .portal .brand-mark,.portal .command-seal,.portal .login-emblem,.portal .settings-avatar{display:grid!important;place-items:center!important}
 .portal .mabes-logo,.portal .mabes-logo.holo-card{display:inline-grid!important;place-items:center!important;width:var(--holo-width)!important;height:var(--holo-height)!important;min-width:0!important;min-height:0!important;max-width:100%!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;overflow:visible!important;isolation:auto!important}
-.portal .mabes-logo img,.portal .mabes-logo-spin{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;transform-origin:50% 50%!important;animation:mabesLogoRotate 4s linear infinite!important;will-change:transform}
+.portal .mabes-logo img,.portal .mabes-logo-spin{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;transform-origin:50% 50%!important;animation:mabesLogoRotate 4s linear infinite!important}
 @keyframes mabesLogoRotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-/* Logo tetap berputar terus, juga saat "kurangi animasi" aktif */
-@media(prefers-reduced-motion:reduce){.mabes-logo img.mabes-logo-spin,.portal .mabes-logo img.mabes-logo-spin{animation-name:mabesLogoRotate!important;animation-duration:4s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}}
 
 
 
