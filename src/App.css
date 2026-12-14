@@ -619,3 +619,20 @@
 .portal .public-footer{
   background:rgba(16,17,20,.72) !important;
 }
+
+/* HOME BACKGROUND — one continuous surface, no split color fields */
+html:has(.portal), body:has(.portal), #root:has(.portal), .portal{
+  background:#101114 !important;
+  background-image:none !important;
+}
+.portal:before{
+  content:none !important;
+  display:none !important;
+  background:none !important;
+  animation:none !important;
+}
+.portal .route-transition,
+.portal .command-home{
+  background:#101114 !important;
+  background-image:none !important;
+}
