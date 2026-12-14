@@ -937,3 +937,64 @@ html:has(.portal), body:has(.portal), #root:has(.portal), .portal{
   max-width:none!important;object-fit:contain!important;
   border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
 }
+
+
+
+/* Definitive navbar logo sizing: target the exact HoloCard markup used by the navbar. */
+header.public-nav.intelligence-nav > .brand > .brand-mark{
+  display:flex!important;
+  flex:0 0 66px!important;
+  width:66px!important;
+  min-width:66px!important;
+  height:66px!important;
+  min-height:66px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:visible!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+header.public-nav.intelligence-nav > .brand > .brand-mark > .holo-card.mabes-logo{
+  display:block!important;
+  position:relative!important;
+  flex:0 0 62px!important;
+  width:62px!important;
+  min-width:62px!important;
+  max-width:none!important;
+  height:62px!important;
+  min-height:62px!important;
+  max-height:none!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+header.public-nav.intelligence-nav > .brand > .brand-mark > .holo-card.mabes-logo > img.mabes-logo-spin{
+  display:block!important;
+  position:static!important;
+  width:62px!important;
+  min-width:62px!important;
+  max-width:none!important;
+  height:62px!important;
+  min-height:62px!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+header.public-nav.intelligence-nav > .brand > span:last-child{
+  flex:0 0 auto!important;
+  min-width:0!important;
+}
