@@ -8,6 +8,7 @@ import Recruitment from './Recruitment'
 import './theme-red-white.css'
 import './glass-military.css'
 import './crimson-noir.css'
+import './market-curve.css'
 import { clean, cleanDeep, isEmail, loginGate, loginFail, loginOk, useSessionGuard } from './security'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -485,9 +486,48 @@ function Dashboard({ reports, onNavigate, onOpen, onRefresh }) {
   return <><div className="intel-dashboard-heading"><div><div className="eyebrow">INTELLIGENCE SUMMARY / LIVE FEED</div><h1>Operations overview</h1><p>Monitoring aktivitas personel dan status pelaporan seluruh matra.</p></div><div className="intel-clock"><span>REPORTING DATE</span><b>{today()}</b><small>DATA STREAM / ACTIVE</small></div><button className="outline-button" onClick={onRefresh}>SYNCHRONIZE DATA</button></div>
     <div className="welcome-line"><div><b>Selamat bertugas.</b><span>Berikut ringkasan pelaporan aktivitas personel.</span></div><span className="date-chip">{new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span></div>
     <motion.div className="stats-grid" initial="hidden" animate="show" variants={{ hidden: {}, show: { transition: { staggerChildren: 0.075, delayChildren: 0.06 } } }}><StatCard label="TOTAL LAPORAN" value={reports.length} note="Seluruh laporan masuk" icon="DL" /><StatCard label="MENUNGGU REVIEW" value={pending} note="Perlu ditindaklanjuti" icon="WAIT" accent /><StatCard label="TELAH DITINJAU" value={reviewed} note="Laporan selesai diperiksa" icon="OK" /><StatCard label="LAPORAN HARI INI" value={todayCount} note="Aktivitas tanggal ini" icon="HARI" /></motion.div>
-    <div className="dashboard-grid"><motion.section className="panel-card chart-panel" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12, duration: 0.48, ease: [0.22, 1, 0.36, 1] }}><div className="panel-heading"><div><h3>Aktivitas Laporan</h3><p>Jumlah laporan dalam 7 hari terakhir</p></div><span className="chart-legend"><i /> Laporan</span></div><div className="bar-chart">{days.map(day => <div className="bar-column" key={day.key}><span className="bar-value">{day.value || ''}</span><div className="bar-track"><i style={{ height: (day.value / max * 100) + '%' }} /></div><small>{day.label}</small></div>)}</div></motion.section><motion.section className="panel-card status-panel" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.48, ease: [0.22, 1, 0.36, 1] }}><div className="panel-heading"><div><h3>Status Laporan</h3><p>Distribusi seluruh laporan</p></div></div><div className="status-total"><b className="status-total-value">{reports.length}</b><span className="status-total-label">Total laporan</span></div><StatusRow label="Menunggu" value={pending} total={reports.length} color="amber" /><StatusRow label="Disetujui" value={reviewed} total={reports.length} color="green" /><StatusRow label="Ditolak" value={rejected} total={reports.length} color="red" /></motion.section></div>
+    <div className="dashboard-grid"><motion.section className="panel-card chart-panel" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12, duration: 0.48, ease: [0.22, 1, 0.36, 1] }}><div className="panel-heading"><div><h3>Aktivitas Laporan</h3><p>Jumlah laporan dalam 7 hari terakhir</p></div><span className="chart-legend"><i /> Laporan</span></div><CurveChart days={days} max={max} /></motion.section><motion.section className="panel-card status-panel" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.48, ease: [0.22, 1, 0.36, 1] }}><div className="panel-heading"><div><h3>Status Laporan</h3><p>Distribusi seluruh laporan</p></div></div><div className="status-total"><b className="status-total-value">{reports.length}</b><span className="status-total-label">Total laporan</span></div><StatusRow label="Menunggu" value={pending} total={reports.length} color="amber" /><StatusRow label="Disetujui" value={reviewed} total={reports.length} color="green" /><StatusRow label="Ditolak" value={rejected} total={reports.length} color="red" /></motion.section></div>
     <motion.section className="panel-card recent-panel" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.26, duration: 0.48, ease: [0.22, 1, 0.36, 1] }}><div className="panel-heading"><div><h3>Laporan Terbaru</h3><p>Aktivitas terbaru yang dikirim personel</p></div><button className="text-link" onClick={() => onNavigate('activities')}>LIHAT SEMUA</button></div><ReportTable reports={latest} onOpen={onOpen} compact /></motion.section>
   </>
+}
+
+function CurveChart({ days, max }) {
+  const W = 720, H = 290, padL = 46, padR = 30, padT = 40, padB = 46
+  const base = H - padB
+  const top = Math.max(4, Math.ceil(max / 4) * 4)
+  const n = days.length
+  const inset = 26
+  const step = n > 1 ? (W - padL - padR - inset * 2) / (n - 1) : 0
+  const pts = days.map((d, i) => [padL + inset + i * step, padT + (1 - d.value / top) * (base - padT)])
+  const clamp = y => Math.min(base, Math.max(padT - 10, y))
+  const line = pts.reduce((acc, p, i, a) => {
+    if (i === 0) return 'M' + p[0] + ',' + p[1]
+    const p0 = a[i - 2] || a[i - 1], p1 = a[i - 1], p3 = a[i + 1] || p
+    const c1 = [p1[0] + (p[0] - p0[0]) / 6, clamp(p1[1] + (p[1] - p0[1]) / 6)]
+    const c2 = [p[0] - (p3[0] - p1[0]) / 6, clamp(p[1] - (p3[1] - p1[1]) / 6)]
+    return acc + ' C' + c1[0] + ',' + c1[1] + ' ' + c2[0] + ',' + c2[1] + ' ' + p[0] + ',' + p[1]
+  }, '')
+  const area = line + ' L' + pts[n - 1][0] + ',' + base + ' L' + pts[0][0] + ',' + base + ' Z'
+  const peakIndex = max > 0 ? days.findIndex(d => d.value === max) : -1
+  const ticks = [0, 1, 2, 3, 4].map(i => ({ v: (top / 4) * i, y: base - (i / 4) * (base - padT) }))
+  return <div className="curve-chart">
+    <svg viewBox={'0 0 ' + W + ' ' + H} role="img" aria-label="Grafik jumlah laporan dalam 7 hari terakhir">
+      <defs>
+        <linearGradient id="cvFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ff2d3f" stopOpacity=".42" /><stop offset="1" stopColor="#ff2d3f" stopOpacity="0" /></linearGradient>
+        <linearGradient id="cvStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#ff9aa3" /><stop offset="1" stopColor="#ff2d3f" /></linearGradient>
+      </defs>
+      {ticks.map(t => <g key={t.v}><line className="cv-grid" x1={padL} x2={W - padR} y1={t.y} y2={t.y} /><text className="cv-y" x={padL - 12} y={t.y + 4} textAnchor="end">{t.v}</text></g>)}
+      <path className="cv-area" d={area} fill="url(#cvFill)" />
+      <path className="cv-line" d={line} pathLength="1" fill="none" stroke="url(#cvStroke)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      {days.map((d, i) => <g className={'cv-pt' + (i === peakIndex ? ' peak' : '')} key={d.key}>
+        <line className="cv-guide" x1={pts[i][0]} x2={pts[i][0]} y1={padT - 6} y2={base} />
+        {i === peakIndex && <circle className="cv-ring" cx={pts[i][0]} cy={pts[i][1]} r="9" />}
+        <circle className="cv-dot" cx={pts[i][0]} cy={pts[i][1]} r={i === peakIndex ? 6.5 : 5} />
+        {d.value > 0 && <g className="cv-chip"><rect x={pts[i][0] - 17} y={pts[i][1] - 34} width="34" height="22" rx="11" /><text x={pts[i][0]} y={pts[i][1] - 19} textAnchor="middle">{d.value}</text></g>}
+        <text className="cv-x" x={pts[i][0]} y={H - 16} textAnchor="middle">{d.label}</text>
+      </g>)}
+    </svg>
+  </div>
 }
 
 function StatCard({ label, value, note, icon, accent }) {

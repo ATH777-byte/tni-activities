@@ -178,6 +178,10 @@ export default function Recruitment({ mode = 'public', token }) {
     </main>
   }
 
+  const idxOpen = openings.filter(x => x.is_open).length
+  const idxTotal = openings.length
+  const idxRatio = idxTotal ? Math.round(idxOpen / idxTotal * 100) : 0
+
   return <main className="recruit-staff">
     <div className="recruit-staff-heading"><div><span className="recruit-overline">MABES TNI / OPERATOR DESK</span><h1>Manajemen Rekrutmen</h1><p>Kelola pembukaan pendaftaran, verifikasi data peserta, penilaian setiap tahap, serta hasil akhir seleksi.</p></div><button className="recruit-refresh" onClick={()=>{loadOpenings().then(()=>loadApplications()).catch(e=>setError(e.message))}}>MUAT ULANG DATA</button></div>
     {error && <div className="recruit-alert error">{error}</div>}
@@ -187,6 +191,16 @@ export default function Recruitment({ mode = 'public', token }) {
         <div className="recruit-section-heading"><div><span>01 / OPENING CONTROL</span><h2>Gelombang Pendaftaran</h2></div><small>{openings.filter(x=>x.is_open).length} TERBUKA</small></div>
         <div className="recruit-managed-list">{openings.map(item=><article key={item.id} className="recruit-managed-item"><div><span className="opening-type">{item.opening_type === 'promotion' ? 'KENAIKAN PANGKAT' : 'REKRUTMEN'}</span><b>{item.title}</b><small>{item.unit_name}{item.target_rank ? ' / ' + item.target_rank : ''}</small></div><button disabled={busy} className={item.is_open?'recruit-close':'recruit-open'} onClick={()=>toggleOpening(item)}>{item.is_open?'TUTUP PENDAFTARAN':'BUKA PENDAFTARAN'}</button></article>)}</div>
         <form className="recruit-create-form" onSubmit={createOpening}>
+          <div className="idx-board">
+            <div className="idx-head"><span>INDEKS REKRUTMEN / MABES TNI</span><span className="idx-live"><i />LIVE</span></div>
+            <div className="idx-tiles">
+              <div className="idx-tile"><small>GELOMBANG</small><b>{idxTotal}</b></div>
+              <div className="idx-tile up"><small>DIBUKA</small><b><em>▲</em>{idxOpen}</b></div>
+              <div className="idx-tile down"><small>DITUTUP</small><b><em>▼</em>{idxTotal - idxOpen}</b></div>
+              <div className="idx-tile"><small>PELAMAR TERPILIH</small><b>{applications.length}</b></div>
+            </div>
+            <div className="idx-ratio"><span>RASIO TERBUKA</span><div className="idx-meter" style={{ '--r': idxRatio + '%' }}><i /></div><b>{idxRatio}%</b></div>
+          </div>
           <h3>Buat gelombang baru</h3>
           <label>JENIS PENDAFTARAN<select value={draft.opening_type} onChange={e=>setDraft(v=>({...v,opening_type:e.target.value}))}><option value="recruitment">Rekrutmen satuan</option><option value="promotion">Kenaikan pangkat</option></select></label>
           <label>NAMA PENDAFTARAN<input required minLength="3" maxLength="120" value={draft.title} onChange={e=>setDraft(v=>({...v,title:e.target.value}))} placeholder="Contoh: Rekrutmen Pusat Penerangan TNI"/></label>
