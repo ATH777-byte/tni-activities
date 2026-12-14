@@ -254,7 +254,7 @@ function App() {
     <AnimatePresence>{showIntro && <motion.section className="military-loading-screen" aria-label="TNI Daily Activities loading screen" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, filter: 'blur(7px)', scale: 1.015 }} transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}>
       <div className="loading-grid"></div><div className="loading-topline"><span>TNI / DAILY ACTIVITIES</span><span>SYSTEM INITIALIZATION / 01</span></div>
       <div className="loading-center">
-        <div className="loading-insignia"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={76} height={76} radius={0} tiltMax={14} idle shadow /></div>
+        <div className="loading-insignia"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={112} height={112} radius={0} tiltMax={14} idle shadow /></div>
         <div className="loading-kicker">PERSONNEL ACTIVITY MANAGEMENT SYSTEM</div>
         <h1>DAILY<br/><span>ACTIVITIES</span></h1>
         <p>PORTAL PENCATATAN AKTIVITAS PERSONEL</p>
@@ -340,7 +340,7 @@ function PublicHome({ onStart }) {
       </div>
       <aside className="command-side">
         <div className="command-side-head"><span>SYSTEM OVERVIEW</span><b>SYS / 001</b></div>
-        <div className="command-seal"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={96} height={96} radius={0} intensity={0.85} tiltMax={14} hoverScale={1.04} idle shadow /></div>
+        <div className="command-seal"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={160} height={160} radius={0} intensity={0.85} tiltMax={14} hoverScale={1.04} idle shadow /></div>
         <div className="command-side-title">PERSONNEL<br/>ACTIVITY RECORD</div>
         <div className="command-side-desc">Satu sistem untuk pelaporan aktivitas personel dari tiga matra.</div>
         <div className="command-metrics"><div><small>MATRA</small><strong>AD / AL / AU</strong></div><div><small>REPORT ACCESS</small><strong>OPEN</strong></div><div><small>REVIEW UNIT</small><strong>STAFF / ADMIN</strong></div></div>
