@@ -587,3 +587,35 @@
   .portal :is(button,.primary-button,.command-cta,.recruit-submit,.outline-button,
   .panel-card,.stat-card,.settings-card,.settings-action){transition:none!important}
 }
+
+/* UNIFIED PAGE CANVAS — remove section-sized background blocks */
+.portal{
+  width:100%;
+  min-height:100vh;
+  background:#101114 !important;
+}
+.portal:before{
+  position:fixed;
+  inset:-20%;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(158,24,43,.105),transparent 42%),
+    radial-gradient(ellipse at 85% 75%,rgba(119,124,133,.055),transparent 38%);
+  filter:blur(56px);
+  opacity:.8;
+  pointer-events:none;
+}
+.portal .route-transition{
+  width:100%;
+  min-height:calc(100vh - 30px);
+  background:transparent !important;
+}
+.portal :is(.command-home,.report-workspace,.recruit-public,.recruit-staff,.staff-shell,.staff-main,.staff-content){
+  background:transparent !important;
+}
+.portal :is(.command-home,.report-workspace,.recruit-public){
+  background-color:transparent !important;
+  background-image:none !important;
+}
+.portal .public-footer{
+  background:rgba(16,17,20,.72) !important;
+}
