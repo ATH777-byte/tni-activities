@@ -187,3 +187,12 @@ input,select,textarea{color-scheme:dark}
 .report-workspace .report-fields label{min-width:0!important;line-height:1.55!important}
 .report-workspace .report-fields label>small{display:block!important;line-height:1.6!important;letter-spacing:0!important}
 @media(max-width:700px){.report-workspace .report-submit-row{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}.report-workspace .report-submit-row>button{width:100%!important}.report-workspace .report-section-head>i{font-size:7px!important}}
+
+
+/* Final hard layout for the report submission note */
+.report-workspace .report-submit-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;column-gap:20px!important;row-gap:14px!important}
+.report-workspace .report-submit-info{display:block!important;min-width:0!important;width:100%!important}
+.report-workspace .report-submit-copy{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:start!important;align-content:start!important;gap:7px!important;min-width:0!important;width:100%!important}
+.report-workspace .report-submit-copy>strong{display:block!important;position:static!important;float:none!important;margin:0!important;padding:0!important;line-height:1.5!important}
+.report-workspace .report-submit-copy>span{display:block!important;position:static!important;float:none!important;margin:0!important;padding:0!important;max-width:100%!important;white-space:normal!important;line-height:1.7!important;overflow-wrap:anywhere!important}
+@media(max-width:700px){.report-workspace .report-submit-row{grid-template-columns:minmax(0,1fr)!important}.report-workspace .report-submit-row>button{width:100%!important}}
