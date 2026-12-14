@@ -1,0 +1,199 @@
+/* TNI DAILY ACTIVITIES — REBUILT GLOBAL TOKENS */
+:root{color-scheme:dark;accent-color:#e11d36;--tni-red-950:#530b19;--tni-red-900:#790e23;--tni-red-800:#a70f28;--tni-red-700:#d51b35;--tni-red-600:#ef334d;--tni-white:#fff;--tni-paper:#100d10;--tni-line:rgba(255,255,255,.1);--tni-text:#f8f7f7;--tni-muted:#a39ba0}
+html{min-width:320px;background:#09090b;scroll-behavior:smooth}
+body{margin:0;min-width:320px;min-height:100vh;background:#09090b;color:#f8f7f7;font-family:'DM Sans',sans-serif}
+#root{min-height:100vh}
+::selection{background:#e11d36;color:#fff}
+input,select,textarea{color-scheme:dark}
+
+
+
+/* FINAL UI OVERRIDES — imported after App.css and Recruitment.css */
+:root{--tni-radius-xl:30px;--tni-radius-lg:24px;--tni-radius-md:18px;--tni-radius-sm:13px}
+.portal :is(.command-hero,.command-hero-main,.command-side,.command-protocol-list article,.report-rail,.report-main,.report-form-number,.identity-verified-panel,.identity-message,.report-section-head>span,.report-step,.panel-card,.stat-card,.glass-card,.chart-panel,.status-panel,.recent-panel,.admin-form-panel,.table-panel,.table-wrap,.filter-panel,.search-box,.notification-panel,.notification-item,.settings-card,.settings-action,.personnel-options-card,.personnel-option-group,.personnel-option-chip,.detail-modal,.login-modal,.login-intel-visual,.login-access-panel,.detail-field,.detail-description,.notice-banner,.global-notice,.welcome-line,.command-context,.intel-clock,.date-chip,.recruit-hero,.recruit-hero-index,.recruit-opening-list,.recruit-form-panel,.recruit-admin-panel,.recruit-step,.recruit-card,.recruit-stage,.recruit-form,.recruit-staff-card,.recruit-table-wrap,.recruit-candidate,.recruit-opening-card,.recruit-managed-item,.recruit-alert,.recruit-empty,.recruit-selected-opening,.recruit-status,.recruit-search,.recruit-filter,.recruit-progress,.report-table-wrap,.empty-state,.data-skeleton){border-radius:24px!important}
+.portal :is(.command-hero,.report-main,.report-rail,.recruit-hero,.recruit-form-panel,.recruit-admin-panel,.panel-card,.stat-card,.glass-card){border-radius:26px!important}
+.portal :is(.command-protocol-list article,.recruit-opening-card,.recruit-candidate,.recruit-managed-item,.detail-field,.personnel-option-group){border-radius:19px!important}
+.portal :is(button,a.button,.primary-button,.outline-button,.identity-verify-button,.recruit-submit,.recruit-refresh,.settings-action,.logout-link,.sidebar-toggle,.side-link,.loading-continue,.command-cta,.filter-reset,.row-open,.pagination button,.text-link,.nav-login,.personnel-option-save){border-radius:15px!important}
+.portal :is(input,select,textarea,.search-box,.filter-control,.recruit-search input){border-radius:14px!important}
+.portal .public-nav{border-radius:24px!important}.portal .public-nav:before{border-radius:23px!important}
+.portal .military-loading-screen{background:radial-gradient(ellipse at 80% 20%,rgba(145,20,37,.17),transparent 38%),#101114!important}
+.portal .loading-grid{opacity:.035!important}
+.portal .loading-insignia,.portal .brand-mark,.portal .command-seal,.portal .login-emblem,.portal .settings-avatar{width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;padding:0!important;margin-inline:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+.portal .loading-insignia{display:grid!important;place-items:center!important;margin:0 auto 26px!important}
+.portal .brand-mark,.portal .command-seal,.portal .login-emblem,.portal .settings-avatar{display:grid!important;place-items:center!important}
+.portal .mabes-logo,.portal .mabes-logo.holo-card{display:inline-grid!important;place-items:center!important;width:var(--holo-width)!important;height:var(--holo-height)!important;min-width:0!important;min-height:0!important;max-width:100%!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;overflow:visible!important;isolation:auto!important}
+.portal .mabes-logo img,.portal .mabes-logo-spin{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;transform-origin:50% 50%!important;animation:mabesLogoRotate 4s linear infinite!important;will-change:transform}
+@keyframes mabesLogoRotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+/* Logo tetap berputar terus, juga saat "kurangi animasi" aktif */
+@media(prefers-reduced-motion:reduce){.mabes-logo img.mabes-logo-spin,.portal .mabes-logo img.mabes-logo-spin{animation-name:mabesLogoRotate!important;animation-duration:4s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important}}
+
+
+
+/* DAILY ACTIVITY FORM — typography, spacing and footer alignment */
+.portal .report-main-header{
+  align-items:flex-start;gap:24px;padding-bottom:26px;
+}
+.portal .report-main-header>div:first-child{min-width:0;flex:1}
+.portal .report-main-header h1{line-height:1.08;letter-spacing:-.035em;margin:9px 0 8px}
+.portal .report-main-header p{max-width:620px;line-height:1.65;margin:0}
+.portal .report-form-new{padding-top:12px}
+.portal .report-section-head{
+  min-width:0;gap:12px;padding:10px 12px;margin:22px 0 16px;
+  border:1px solid rgba(225,228,235,.12);border-radius:15px;
+  background:rgba(255,255,255,.025);
+}
+.portal .report-section-head>div{min-width:0;flex:1}
+.portal .report-section-head b{line-height:1.35;letter-spacing:.075em}
+.portal .report-section-head small{line-height:1.5;overflow-wrap:anywhere}
+.portal .report-section-head>i{flex:none;margin-left:8px;white-space:nowrap;font-size:8px}
+.portal .report-fields,.portal .report-identity-fields{column-gap:18px;row-gap:20px}
+.portal .report-fields label,.portal .report-identity-fields label{
+  min-width:0;line-height:1.45;letter-spacing:.045em;
+}
+.portal .report-fields label>small{
+  display:block;line-height:1.5;letter-spacing:0;font-size:10px;color:#9da2aa;
+}
+.portal .report-fields input,.portal .report-fields select,.portal .report-fields textarea{
+  min-height:44px;border-radius:13px!important;line-height:1.45;
+}
+.portal .report-fields textarea{min-height:150px;line-height:1.6}
+.portal .report-description .field-counter{display:block;text-align:right;margin-top:5px}
+.portal .identity-verified-panel{padding:16px;border-radius:18px!important}
+.portal .identity-verified-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.portal .identity-verified-heading>span{line-height:1.5}
+.portal .identity-verified-grid{gap:12px}
+.portal .identity-verified-item{min-width:0}
+.portal .identity-verified-panel>p{margin:12px 0 0;line-height:1.6;overflow-wrap:anywhere}
+.portal .identity-verify-row{align-items:center;gap:12px}
+.portal .identity-verify-hint{display:block;min-width:0;line-height:1.5;max-width:340px}
+.portal .report-submit-row{
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;gap:18px;margin-top:26px;padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.1);
+}
+.portal .report-submit-row>div{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:7px;
+  min-width:0;align-content:start;
+}
+.portal .report-submit-row>div>b{
+  display:block;font-size:11px;line-height:1.4;letter-spacing:.07em;
+}
+.portal .report-submit-row>div>small{
+  display:block;max-width:520px;font-size:10px;line-height:1.65;
+  letter-spacing:0;color:#aeb2ba;overflow-wrap:anywhere;
+}
+.portal .report-submit-row button{
+  width:auto;min-width:190px;max-width:100%;align-self:end;
+  white-space:normal;line-height:1.4;padding:13px 18px;
+}
+@media(max-width:760px){
+  .portal .report-submit-row{grid-template-columns:minmax(0,1fr);align-items:stretch}
+  .portal .report-submit-row button{width:100%;min-width:0}
+  .portal .report-section-head{gap:9px;padding:9px}
+  .portal .report-section-head>i{font-size:7px}
+  .portal .report-main-header{gap:12px}
+}
+@media(max-width:420px){
+  .portal .report-main-header{flex-direction:column}
+  .portal .report-form-number{width:52px;height:60px}
+  .portal .identity-verified-grid{grid-template-columns:minmax(0,1fr)}
+  .portal .report-section-head>i{display:none}
+}
+
+
+
+/* STRUCTURAL FIX: daily report footer and form text rhythm */
+.portal .report-submit-row{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(190px,auto)!important;
+ align-items:center!important;
+ justify-content:stretch!important;
+ gap:22px!important;
+ padding:20px 0 2px!important;
+ margin-top:24px!important;
+ border-top:1px solid rgba(255,255,255,.12)!important;
+}
+.portal .report-submit-row .report-submit-info{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ justify-content:center!important;
+ gap:8px!important;
+ min-width:0!important;
+ width:100%!important;
+}
+.portal .report-submit-row .report-submit-info>b{
+ display:block!important;
+ margin:0!important;
+ font-size:11px!important;
+ line-height:1.5!important;
+ letter-spacing:.09em!important;
+}
+.portal .report-submit-row .report-submit-info>p{
+ display:block!important;
+ margin:0!important;
+ max-width:560px!important;
+ color:#aeb2ba!important;
+ font-size:11px!important;
+ font-weight:400!important;
+ line-height:1.7!important;
+ letter-spacing:0!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere!important;
+}
+.portal .report-submit-row>button{
+ display:inline-flex!important;
+ justify-content:center!important;
+ align-items:center!important;
+ gap:12px!important;
+ width:auto!important;
+ min-width:190px!important;
+ min-height:46px!important;
+ white-space:normal!important;
+ line-height:1.45!important;
+ padding:13px 18px!important;
+}
+.portal .report-main-header>div:first-child{min-width:0!important}
+.portal .report-main-header h1{line-height:1.12!important}
+.portal .report-main-header p{line-height:1.7!important;overflow-wrap:anywhere}
+.portal .report-section-head{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important}
+.portal .report-section-head>div{flex:1 1 auto!important;min-width:0!important}
+.portal .report-section-head b{display:block!important;line-height:1.5!important}
+.portal .report-section-head small{display:block!important;margin-top:4px!important;line-height:1.6!important;white-space:normal!important}
+.portal .report-section-head>i{flex:0 0 auto!important;margin-left:auto!important;white-space:nowrap!important}
+.portal .report-fields label{min-width:0!important;line-height:1.55!important}
+.portal .report-fields label>small{display:block!important;line-height:1.6!important;letter-spacing:0!important}
+.portal .report-description .field-counter{text-align:right!important}
+@media(max-width:700px){
+ .portal .report-submit-row{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ .portal .report-submit-row>button{width:100%!important}
+ .portal .report-section-head>i{font-size:7px!important}
+}
+
+
+
+/* Correct scope: DailyForm is rendered under .report-workspace, not .portal. */
+.report-workspace .report-submit-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(190px,auto)!important;align-items:center!important;gap:22px!important;padding:20px 0 2px!important;margin-top:24px!important;border-top:1px solid rgba(255,255,255,.12)!important}
+.report-workspace .report-submit-info{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:9px!important;width:100%!important;min-width:0!important}
+.report-workspace .report-submit-info>b{display:block!important;width:100%!important;margin:0!important;font-size:11px!important;line-height:1.5!important;letter-spacing:.09em!important}
+.report-workspace .report-submit-info>p{display:block!important;width:100%!important;max-width:560px!important;margin:0!important;color:#aeb2ba!important;font-size:11px!important;font-weight:400!important;line-height:1.7!important;letter-spacing:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.report-workspace .report-submit-row>button{display:inline-flex!important;justify-content:center!important;align-items:center!important;gap:12px!important;width:auto!important;min-width:190px!important;min-height:46px!important;white-space:normal!important;line-height:1.45!important;padding:13px 18px!important}
+.report-workspace .report-section-head{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important}
+.report-workspace .report-section-head>div{flex:1 1 auto!important;min-width:0!important}
+.report-workspace .report-section-head b{display:block!important;line-height:1.5!important}
+.report-workspace .report-section-head small{display:block!important;margin-top:4px!important;line-height:1.6!important;white-space:normal!important}
+.report-workspace .report-section-head>i{flex:0 0 auto!important;margin-left:auto!important;white-space:nowrap!important}
+.report-workspace .report-main-header h1{line-height:1.12!important}
+.report-workspace .report-main-header p{line-height:1.7!important;overflow-wrap:anywhere!important}
+.report-workspace .report-fields label{min-width:0!important;line-height:1.55!important}
+.report-workspace .report-fields label>small{display:block!important;line-height:1.6!important;letter-spacing:0!important}
+@media(max-width:700px){.report-workspace .report-submit-row{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}.report-workspace .report-submit-row>button{width:100%!important}.report-workspace .report-section-head>i{font-size:7px!important}}
+
+
+/* Final hard layout for the report submission note */
+.report-workspace .report-submit-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;column-gap:20px!important;row-gap:14px!important}
+.report-workspace .report-submit-info{display:block!important;min-width:0!important;width:100%!important}
+.report-workspace .report-submit-copy{display:grid!important;grid-template-columns:minmax(0,1fr)!important;justify-items:start!important;align-content:start!important;gap:7px!important;min-width:0!important;width:100%!important}
+.report-workspace .report-submit-copy>strong{display:block!important;position:static!important;float:none!important;margin:0!important;padding:0!important;line-height:1.5!important}
+.report-workspace .report-submit-copy>span{display:block!important;position:static!important;float:none!important;margin:0!important;padding:0!important;max-width:100%!important;white-space:normal!important;line-height:1.7!important;overflow-wrap:anywhere!important}
+@media(max-width:700px){.report-workspace .report-submit-row{grid-template-columns:minmax(0,1fr)!important}.report-workspace .report-submit-row>button{width:100%!important}}
