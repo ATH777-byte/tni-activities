@@ -98,3 +98,73 @@ input,select,textarea{color-scheme:dark}
   .portal .identity-verified-grid{grid-template-columns:minmax(0,1fr)}
   .portal .report-section-head>i{display:none}
 }
+
+
+
+/* STRUCTURAL FIX: daily report footer and form text rhythm */
+.portal .report-submit-row{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(190px,auto)!important;
+ align-items:center!important;
+ justify-content:stretch!important;
+ gap:22px!important;
+ padding:20px 0 2px!important;
+ margin-top:24px!important;
+ border-top:1px solid rgba(255,255,255,.12)!important;
+}
+.portal .report-submit-row .report-submit-info{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:flex-start!important;
+ justify-content:center!important;
+ gap:8px!important;
+ min-width:0!important;
+ width:100%!important;
+}
+.portal .report-submit-row .report-submit-info>b{
+ display:block!important;
+ margin:0!important;
+ font-size:11px!important;
+ line-height:1.5!important;
+ letter-spacing:.09em!important;
+}
+.portal .report-submit-row .report-submit-info>p{
+ display:block!important;
+ margin:0!important;
+ max-width:560px!important;
+ color:#aeb2ba!important;
+ font-size:11px!important;
+ font-weight:400!important;
+ line-height:1.7!important;
+ letter-spacing:0!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere!important;
+}
+.portal .report-submit-row>button{
+ display:inline-flex!important;
+ justify-content:center!important;
+ align-items:center!important;
+ gap:12px!important;
+ width:auto!important;
+ min-width:190px!important;
+ min-height:46px!important;
+ white-space:normal!important;
+ line-height:1.45!important;
+ padding:13px 18px!important;
+}
+.portal .report-main-header>div:first-child{min-width:0!important}
+.portal .report-main-header h1{line-height:1.12!important}
+.portal .report-main-header p{line-height:1.7!important;overflow-wrap:anywhere}
+.portal .report-section-head{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important}
+.portal .report-section-head>div{flex:1 1 auto!important;min-width:0!important}
+.portal .report-section-head b{display:block!important;line-height:1.5!important}
+.portal .report-section-head small{display:block!important;margin-top:4px!important;line-height:1.6!important;white-space:normal!important}
+.portal .report-section-head>i{flex:0 0 auto!important;margin-left:auto!important;white-space:nowrap!important}
+.portal .report-fields label{min-width:0!important;line-height:1.55!important}
+.portal .report-fields label>small{display:block!important;line-height:1.6!important;letter-spacing:0!important}
+.portal .report-description .field-counter{text-align:right!important}
+@media(max-width:700px){
+ .portal .report-submit-row{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ .portal .report-submit-row>button{width:100%!important}
+ .portal .report-section-head>i{font-size:7px!important}
+}
