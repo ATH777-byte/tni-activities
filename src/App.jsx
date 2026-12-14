@@ -7,6 +7,7 @@ import './App.css'
 import Recruitment from './Recruitment'
 import './theme-red-white.css'
 import './glass-military.css'
+import './crimson-noir.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -34,6 +35,7 @@ function App() {
   const [page, setPage] = useState('home')
   const [showIntro, setShowIntro] = useState(true)
   const [introReady, setIntroReady] = useState(false)
+  const [introPct, setIntroPct] = useState(0)
   const [loginOpen, setLoginOpen] = useState(false)
   const [session, setSession] = useState(() => {
     try { return JSON.parse(localStorage.getItem('tni_staff_session') || 'null') } catch { return null }
@@ -52,7 +54,10 @@ function App() {
 
   useEffect(() => {
     const introTimer = window.setTimeout(() => setIntroReady(true), 7000)
-    return () => window.clearTimeout(introTimer)
+    const pctTimer = window.setInterval(() => setIntroPct(v => Math.min(99, v + 1)), 70)
+    const onScroll = () => document.body.classList.toggle('is-scrolled', window.scrollY > 24)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => { window.clearTimeout(introTimer); window.clearInterval(pctTimer); window.removeEventListener('scroll', onScroll) }
   }, [])
 
   useEffect(() => {
@@ -259,8 +264,8 @@ function App() {
         <div className="loading-kicker">PERSONNEL ACTIVITY MANAGEMENT SYSTEM</div>
         <h1>DAILY<br/><span>ACTIVITIES</span></h1>
         <p>PORTAL PENCATATAN AKTIVITAS PERSONEL</p>
-        <div className="loading-progress-label"><span>{introReady ? 'INITIALIZATION COMPLETE' : 'MENYIAPKAN SISTEM'}</span><b>{introReady ? '100%' : 'PROCESSING'}</b></div>
-        <div className="loading-progress"><i className={introReady ? 'complete' : ''}></i></div>
+        <div className="loading-progress-label"><span>{introReady ? 'INITIALIZATION COMPLETE' : 'MENYIAPKAN SISTEM'}</span><b>{introReady ? '100%' : introPct + '%'}</b></div>
+        <div className="loading-progress"><i className={introReady ? 'complete' : ''} style={{ width: (introReady ? 100 : introPct) + '%' }}></i></div>
         <button className="loading-continue" disabled={!introReady} onClick={() => setShowIntro(false)}>LANJUTKAN <b>→</b></button>
         {!introReady && <small className="loading-wait">MOHON TUNGGU, SISTEM SEDANG DISIAPKAN</small>}
       </div>
