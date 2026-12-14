@@ -179,3 +179,15 @@
 @media(prefers-reduced-motion:reduce){
  .recruit-opening-card,.recruit-candidate,.recruit-managed-item{transition:none!important}
 }
+
+/* RECRUITMENT CANVAS FIX
+   The centered .recruit-public panel was painting its own background,
+   exposing the page background as two different side gutters. */
+.portal .recruit-public{
+  width:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  background:transparent !important;
+  background-image:none !important;
+  background-color:transparent !important;
+}
