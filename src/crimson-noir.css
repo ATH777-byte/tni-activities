@@ -79,8 +79,7 @@ html::after{background:repeating-radial-gradient(circle at 76% 32%,transparent 0
   background:linear-gradient(120deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(8,8,11,.55)!important;
   -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
   border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 20px 60px -25px #000,inset 0 1px 0 rgba(255,255,255,.12)!important;
-  animation:cnDrop .8s var(--gm-ease) both;transition:padding .35s var(--gm-ease),box-shadow .35s,background .35s}
-@keyframes cnDrop{from{opacity:0;transform:translateY(-40px) scale(.97)}}
+  transition:padding .35s var(--gm-ease),box-shadow .35s,background .35s}
 body.is-scrolled #root .portal .public-nav{padding-top:6px!important;padding-bottom:6px!important;box-shadow:0 14px 50px -14px rgba(225,29,46,.55),inset 0 1px 0 rgba(255,255,255,.15)!important}
 #root .portal .public-nav::after{content:"";position:absolute;left:8%;right:8%;bottom:-1px;height:2px;pointer-events:none;
   background:linear-gradient(90deg,transparent,#ff2d3f,#fff,#ff2d3f,transparent);background-size:200% 100%;animation:cnSweep 3.5s linear infinite;filter:drop-shadow(0 0 6px #ff2d3f)}
@@ -98,8 +97,6 @@ body.is-scrolled #root .portal .public-nav{padding-top:6px!important;padding-bot
 #root .portal .sidebar.intelligence-sidebar::before{content:"";position:absolute;top:0;right:-1px;width:2px;height:100%;pointer-events:none;
   background:linear-gradient(180deg,transparent,#ff2d3f,transparent);background-size:100% 220%;animation:cnEdge 4s linear infinite;filter:drop-shadow(0 0 8px #ff2d3f)}
 @keyframes cnEdge{from{background-position:0 -120%}to{background-position:0 120%}}
-#root .portal .sidebar>*{animation:cnSlideIn .6s var(--gm-ease) both}
-@keyframes cnSlideIn{from{opacity:0;transform:translateX(-26px)}}
 #root .portal .side-link{border-radius:12px!important;color:#cbbfc2!important;position:relative;overflow:hidden}
 #root .portal .side-link::before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:3px;border-radius:3px;background:#ff2d3f;
   transform:scaleY(0);transition:transform .3s var(--gm-ease);box-shadow:0 0 12px #ff2d3f}
@@ -125,13 +122,11 @@ body.is-scrolled #root .portal .public-nav{padding-top:6px!important;padding-bot
 #root .portal .stat-card::before{content:"";position:absolute;top:-40%;right:-20%;width:70%;aspect-ratio:1;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle,rgba(255,45,63,.28),transparent 65%);transition:transform .6s var(--gm-ease)}
 #root .portal .stat-card:hover::before{transform:scale(1.4)}
-#root .portal .staff-content>*{animation:cnRise .7s var(--gm-ease) both}
-@keyframes cnRise{from{opacity:0;transform:translateY(22px)}}
 #root .portal .status-badge,#root .portal .role-tag,#root .portal .branch-tag{border-radius:99px!important;backdrop-filter:blur(8px)}
 
 /* ---------- MENU UTAMA / HERO ---------- */
 #root .portal .command-title-wrap h1{background:linear-gradient(180deg,#fff 20%,#ff5a68 70%,#b3101f);-webkit-background-clip:text;background-clip:text;color:transparent!important;
-  filter:drop-shadow(0 10px 40px rgba(225,29,46,.45));animation:cnRise .9s var(--gm-ease) both}
+  filter:drop-shadow(0 10px 40px rgba(225,29,46,.45))}
 #root .portal .command-hero{gap:22px}
 #root .portal .command-hero-main{position:relative;overflow:hidden}
 #root .portal .command-hero-main::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;padding:1px;
@@ -139,7 +134,6 @@ body.is-scrolled #root .portal .public-nav{padding-top:6px!important;padding-bot
   -webkit-mask-composite:xor;mask-composite:exclude;animation:cnAng 6s linear infinite}
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes cnAng{to{--ang:360deg}}
-#root .portal .command-side{animation:cnRise .9s .15s var(--gm-ease) both}
 #root .portal .top-strip{background:rgba(225,29,46,.12)!important;border-bottom:1px solid rgba(255,45,63,.3)!important;color:#ffb3ba!important}
 #root .portal .public-footer{border-top:1px solid rgba(255,45,63,.25)!important;background:rgba(5,5,7,.6)!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -276,3 +270,28 @@ input[type=checkbox],input[type=radio]{border-radius:0!important}
 /* Judul loading: kata tidak pernah terpotong di tengah, walau font Barlow gagal termuat */
 #root#root .military-loading-screen h1{font-size:min(94px,11vw)!important;overflow-wrap:normal!important;word-break:keep-all!important;hyphens:none}
 #root#root .military-loading-screen h1 span{white-space:nowrap}
+
+/* ---------- Jarak teks ke tepi kotak ---------- */
+#root#root .recruit-public .recruit-hero{padding-left:clamp(22px,4vw,64px)!important;padding-right:clamp(22px,4vw,64px)!important}
+#root#root .search-box{padding-left:14px!important;padding-right:14px!important}
+#root#root .report-section-head{padding-top:14px!important;padding-bottom:14px!important}
+#root#root .command-context{padding-top:12px!important;padding-bottom:12px!important}
+
+/* Sidebar: animasi masuk lewat CSS (sidebar sticky, jadi TIDAK memakai ScrollTrigger GSAP yang menyembunyikan menu di bawah layar) */
+#root .portal .staff-shell .sidebar>*{animation:cnSlideIn .55s var(--gm-ease) both}
+@keyframes cnSlideIn{from{opacity:0;transform:translateX(-22px)}}
+#root .portal .staff-shell .sidebar>*:nth-child(1){animation-delay:0.04s}
+#root .portal .staff-shell .sidebar>*:nth-child(2){animation-delay:0.08s}
+#root .portal .staff-shell .sidebar>*:nth-child(3){animation-delay:0.12s}
+#root .portal .staff-shell .sidebar>*:nth-child(4){animation-delay:0.16s}
+#root .portal .staff-shell .sidebar>*:nth-child(5){animation-delay:0.2s}
+#root .portal .staff-shell .sidebar>*:nth-child(6){animation-delay:0.24s}
+#root .portal .staff-shell .sidebar>*:nth-child(7){animation-delay:0.28s}
+#root .portal .staff-shell .sidebar>*:nth-child(8){animation-delay:0.32s}
+#root .portal .staff-shell .sidebar>*:nth-child(9){animation-delay:0.36s}
+#root .portal .staff-shell .sidebar>*:nth-child(10){animation-delay:0.4s}
+#root .portal .staff-shell .sidebar>*:nth-child(11){animation-delay:0.44s}
+#root .portal .staff-shell .sidebar>*:nth-child(12){animation-delay:0.48s}
+#root .portal .staff-shell .sidebar>*:nth-child(13){animation-delay:0.52s}
+#root .portal .staff-shell .sidebar>*:nth-child(14){animation-delay:0.56s}
+#root .portal .staff-shell .sidebar>*:nth-child(15){animation-delay:0.6s}
