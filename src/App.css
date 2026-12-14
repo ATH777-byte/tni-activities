@@ -808,3 +808,42 @@ html:has(.portal), body:has(.portal), #root:has(.portal), .portal{
 .portal .mabes-logo img,.portal .mabes-logo-spin{display:block;width:100%;height:100%;object-fit:contain;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform-origin:50% 50%;animation:mabesLogoRotate 12s linear infinite}
 @keyframes mabesLogoRotate{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.portal .mabes-logo-spin{animation:none!important}}
+
+
+/* Public navbar: enlarge the MABES TNI insignia without adding a frame. */
+.public-nav .brand{gap:12px!important;align-items:center!important}
+.public-nav .brand-mark{
+ width:48px!important;
+ height:48px!important;
+ min-width:48px!important;
+ min-height:48px!important;
+ display:grid!important;
+ place-items:center!important;
+ flex:0 0 48px!important;
+ padding:0!important;
+ margin:0!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ overflow:visible!important;
+}
+.public-nav .brand-mark .mabes-logo,
+.public-nav .brand-mark .mabes-logo.holo-card{
+ width:44px!important;
+ height:44px!important;
+ min-width:44px!important;
+ min-height:44px!important;
+ max-width:none!important;
+ overflow:visible!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+.public-nav .brand-mark img,
+.public-nav .brand-mark canvas{
+ width:44px!important;
+ height:44px!important;
+ object-fit:contain!important;
+}
