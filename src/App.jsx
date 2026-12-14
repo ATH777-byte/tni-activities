@@ -437,7 +437,7 @@ function DailyForm({ onSuccess }) {
           <label className="report-description">DESKRIPSI KEGIATAN<textarea required rows="6" maxLength={2000} value={form.description} onChange={e=>set('description',e.target.value)} placeholder="Tuliskan rincian aktivitas, lokasi kegiatan, dan hasil yang dicapai..."/><small className="field-counter" aria-live="polite">{form.description.length}/2000 KARAKTER</small></label>
         </div>
         {error&&<p className="report-error" role="alert">{error}</p>}
-        <div className="report-submit-row"><div><b>BATAS PENGIRIMAN</b><small>Satu laporan per anggota untuk setiap periode 06.00–05.59 WIB. Reset otomatis pukul 06.00 WIB.</small></div><button disabled={busy||verifying||!verifiedMember||!form.category||!form.description.trim()}>{busy?'MENGIRIM LAPORAN...':'KIRIM LAPORAN'}<span>→</span></button></div>
+        <div className="report-submit-row"><div className="report-submit-info"><b>BATAS PENGIRIMAN</b><p>Satu laporan per anggota untuk setiap periode 06.00–05.59 WIB. Reset otomatis pukul 06.00 WIB.</p></div><button disabled={busy||verifying||!verifiedMember||!form.category||!form.description.trim()}>{busy?'MENGIRIM LAPORAN...':'KIRIM LAPORAN'}<span aria-hidden="true">→</span></button></div>
       </form>
     </section></div></main>
 }
