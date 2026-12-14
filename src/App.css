@@ -913,3 +913,27 @@ html:has(.portal), body:has(.portal), #root:has(.portal), .portal{
  .staff-shell .side-brand .brand-mark{width:40px!important;height:40px!important;min-width:40px!important;flex-basis:40px!important}
  .staff-shell .side-brand .brand-mark img,.staff-shell .side-brand .brand-mark canvas{width:36px!important;height:36px!important}
 }
+
+
+
+/* Navbar insignia: increase the actual image canvas, not only its outer wrapper. */
+.public-nav .brand{min-height:66px!important;gap:13px!important}
+.public-nav .brand-mark{
+  width:64px!important;height:64px!important;min-width:64px!important;min-height:64px!important;
+  flex:0 0 64px!important;padding:0!important;margin:0!important;
+  display:grid!important;place-items:center!important;overflow:visible!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.public-nav .brand-mark .mabes-logo,
+.public-nav .brand-mark .holo-card{
+  display:inline-grid!important;width:60px!important;height:60px!important;
+  min-width:60px!important;min-height:60px!important;max-width:none!important;
+  padding:0!important;margin:0!important;overflow:visible!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.public-nav .brand-mark .mabes-logo-spin,
+.public-nav .brand-mark img{
+  display:block!important;width:60px!important;height:60px!important;min-width:60px!important;min-height:60px!important;
+  max-width:none!important;object-fit:contain!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
