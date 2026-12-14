@@ -199,3 +199,71 @@ input[type=checkbox],input[type=radio]{border-radius:0!important}
   #root .portal .public-nav nav{width:100%;justify-content:flex-start}
   #root .portal .top-strip{display:none}
 }
+
+/* =====================================================================
+   v2 — PERBAIKAN: sudut kotak yang BENAR-BENAR berlaku + 3 panel dirapikan
+   (spesifisitas #root#root#root mengalahkan semua aturan lama ber-!important)
+   ===================================================================== */
+#root#root#root *,#root#root#root *::before,#root#root#root *::after{border-radius:0!important}
+
+/* ---------- 1) PROSEDUR PELAPORAN ---------- */
+#root#root .command-protocol{padding:clamp(22px,4vw,44px)!important}
+#root#root .command-protocol-heading{display:grid;gap:10px;margin:0 0 clamp(20px,3vw,32px)!important;max-width:760px}
+#root#root .command-protocol-heading h2{font-size:clamp(30px,5vw,58px)!important;line-height:.95!important;margin:0!important}
+#root#root .command-protocol-heading p{font-size:clamp(13px,1.4vw,15px)!important;line-height:1.55!important;color:#cbbfc2!important;margin:0!important}
+#root#root .command-protocol-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;align-items:stretch}
+#root#root .command-protocol-list article{position:relative;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:14px!important;
+  min-height:200px;padding:24px 22px 20px!important;overflow:hidden;transition:transform .35s var(--gm-ease),border-color .35s,box-shadow .35s}
+#root#root .command-protocol-list article::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,#ff2d3f,transparent);
+  transform:scaleX(.18);transform-origin:left;transition:transform .5s var(--gm-ease)}
+#root#root .command-protocol-list article:hover{transform:translateY(-5px);border-color:rgba(255,45,63,.6)!important;box-shadow:var(--cn-glow)!important}
+#root#root .command-protocol-list article:hover::before{transform:scaleX(1)}
+#root#root .command-protocol-list article>span{font:800 clamp(44px,5vw,60px)/1 var(--gm-display)!important;color:transparent!important;-webkit-text-stroke:1.5px #ff2d3f;letter-spacing:.02em}
+#root#root .command-protocol-list article>div{display:grid;gap:8px;min-width:0;width:100%}
+#root#root .command-protocol-list article h3{font-size:clamp(20px,2vw,24px)!important;letter-spacing:.06em;margin:0!important}
+#root#root .command-protocol-list article p{font-size:14px!important;line-height:1.55!important;color:#cbbfc2!important;margin:0!important}
+#root#root .command-protocol-list article>b{margin-top:auto;align-self:flex-end;font-size:24px;line-height:1;color:#ff2d3f;transition:transform .3s var(--gm-ease)}
+#root#root .command-protocol-list article:hover>b{transform:translateX(6px)}
+@media(max-width:860px){#root#root .command-protocol-list{grid-template-columns:minmax(0,1fr)!important}#root#root .command-protocol-list article{min-height:0}}
+
+/* ---------- 2) PENILAIAN PESERTA ---------- */
+#root#root .recruit-candidates-panel{display:flex!important;flex-direction:column;gap:16px!important;padding:clamp(18px,3vw,28px)!important}
+#root#root .recruit-candidates-panel .recruit-section-heading{display:flex!important;justify-content:space-between;align-items:flex-end;gap:12px;
+  padding:0 0 16px!important;margin:0!important;border-bottom:1px solid rgba(255,255,255,.12)}
+#root#root .recruit-candidates-panel .recruit-section-heading>div{display:grid;gap:6px;min-width:0}
+#root#root .recruit-candidates-panel .recruit-section-heading h2{font-size:clamp(26px,3.4vw,40px)!important;line-height:1!important;margin:0!important}
+#root#root .recruit-candidates-panel .recruit-section-heading small{flex:0 0 auto;white-space:nowrap;padding:7px 12px;border:1px solid rgba(255,45,63,.55);
+  background:rgba(255,45,63,.10);color:#ffa0a8;font:600 10px/1 var(--gm-mono);letter-spacing:.16em}
+#root#root .recruit-candidates-panel .recruit-filter{display:grid!important;gap:8px;margin:0!important;font:600 10px/1.2 var(--gm-mono)!important;letter-spacing:.2em;color:#ff8a94!important}
+#root#root .recruit-candidates-panel :is(.recruit-filter select,.recruit-search){width:100%;min-height:48px;padding:13px 16px!important;font:500 14px/1.3 var(--gm-body)!important;letter-spacing:.02em;text-transform:none;margin:0!important}
+#root#root .recruit-candidates-panel .recruit-filter select{appearance:none;-webkit-appearance:none;padding-right:46px!important;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23ff2d3f' stroke-width='2'/%3E%3C/svg%3E")!important;
+  background-repeat:no-repeat!important;background-position:right 16px center!important}
+#root#root .recruit-candidates-panel .recruit-empty{display:grid;place-items:center;text-align:center;min-height:120px;padding:28px 18px!important;margin:0!important;
+  border:1px dashed rgba(255,45,63,.45)!important;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 8px,transparent 8px 16px)!important;
+  color:#b9a9ac!important;font-size:13px!important;line-height:1.5}
+
+/* ---------- 3) STATUS LAPORAN ---------- */
+#root#root .staff-content .status-panel{display:flex!important;flex-direction:column;padding:0!important;overflow:hidden}
+#root#root .staff-content .status-panel .panel-heading{padding:22px 24px 16px!important;margin:0!important;border-bottom:1px solid rgba(255,255,255,.08)!important}
+#root#root .staff-content .status-panel .panel-heading :is(h3,p){margin:0!important}
+#root#root .staff-content .status-panel .panel-heading p{margin-top:4px!important}
+#root#root .staff-content .status-panel .status-total{display:flex!important;flex-direction:row!important;align-items:baseline!important;justify-content:flex-start!important;gap:14px!important;
+  margin:0!important;padding:20px 24px!important;border:0!important;border-left:3px solid #ff2d3f!important;border-bottom:1px solid rgba(255,255,255,.08)!important;
+  background:linear-gradient(90deg,rgba(255,45,63,.16),transparent 80%)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#root#root .staff-content .status-panel .status-total-value{font:800 clamp(40px,4vw,52px)/1 var(--gm-display)!important;margin:0!important;padding:0!important;color:#fff!important}
+#root#root .staff-content .status-panel .status-total-label{font:600 11px/1.3 var(--gm-mono)!important;letter-spacing:.16em;text-transform:uppercase;color:#c9b3b7!important;margin:0!important;padding:0!important}
+#root#root .staff-content .status-panel .status-row{display:grid!important;gap:10px!important;margin:0!important;padding:16px 24px!important;border-bottom:1px solid rgba(255,255,255,.06)}
+#root#root .staff-content .status-panel .status-row:last-child{border-bottom:0}
+#root#root .staff-content .status-panel .status-row>div:first-child{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:12px!important;
+  width:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#root#root .staff-content .status-panel .status-row>div:first-child span{font:600 11px/1.3 var(--gm-mono)!important;letter-spacing:.16em;text-transform:uppercase;color:#d8c9cc!important}
+#root#root .staff-content .status-panel .status-row>div:first-child b{font:800 20px/1 var(--gm-display)!important;color:#fff!important}
+#root#root .staff-content .status-panel .status-track{display:block!important;width:100%!important;height:6px!important;flex:none!important;margin:0!important;padding:0!important;
+  border:0!important;background:rgba(255,255,255,.09)!important;overflow:hidden;box-shadow:none!important}
+#root#root .staff-content .status-panel .status-track i{display:block;height:100%;min-width:0;transition:width .8s var(--gm-ease)}
+#root#root .staff-content .status-panel .status-track i.amber{background:linear-gradient(90deg,#b97800,#ffb020)!important;box-shadow:0 0 12px rgba(255,176,32,.5)}
+#root#root .staff-content .status-panel .status-track i.green{background:linear-gradient(90deg,#0f9d63,#2ee59d)!important;box-shadow:0 0 12px rgba(46,229,157,.45)}
+#root#root .staff-content .status-panel .status-track i.red{background:linear-gradient(90deg,#8f0c19,#ff2d3f)!important;box-shadow:0 0 12px rgba(255,45,63,.55)}
+#root#root .staff-content .status-panel .status-row{grid-template-columns:minmax(0,1fr)!important;justify-items:stretch!important;justify-content:stretch!important;width:100%!important;box-sizing:border-box}
+#root#root .staff-content .status-panel .status-row>*{width:100%!important;box-sizing:border-box}
