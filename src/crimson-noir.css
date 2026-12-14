@@ -64,11 +64,6 @@ html::after{background:repeating-radial-gradient(circle at 76% 32%,transparent 0
 .military-loading-screen .loading-center{position:relative;z-index:2;padding:44px 54px;border-radius:26px;
   background:var(--cn-glass),rgba(10,10,14,.5);border:1px solid rgba(255,255,255,.12);
   -webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:0 40px 120px -30px rgba(225,29,46,.55),inset 0 1px 0 rgba(255,255,255,.12)}
-.loading-insignia{position:relative}
-.loading-insignia::before,.loading-insignia::after{content:"";position:absolute;inset:-22px;border-radius:50%;pointer-events:none;
-  border:2px solid transparent;border-top-color:#ff2d3f;border-right-color:rgba(255,45,63,.3);animation:cnSpin 2.4s linear infinite;filter:drop-shadow(0 0 8px #ff2d3f)}
-.loading-insignia::after{inset:-36px;border-top-color:rgba(255,255,255,.5);border-right-color:transparent;animation-duration:4s;animation-direction:reverse;filter:none}
-@keyframes cnSpin{to{transform:rotate(360deg)}}
 .military-loading-screen .loading-progress{height:6px!important;border-radius:99px;background:rgba(255,255,255,.09)!important;overflow:hidden}
 .military-loading-screen .loading-progress i{display:block;height:100%;border-radius:99px;animation:none!important;
   background:linear-gradient(90deg,#6b0a14,#ff2d3f,#ff8a94,#ff2d3f);background-size:200% 100%;box-shadow:0 0 18px #ff2d3f;
@@ -277,3 +272,7 @@ input[type=checkbox],input[type=radio]{border-radius:0!important}
 #root#root .portal :is(.brand,.side-brand) .mabes-logo img.mabes-logo-spin{animation:none!important;transform:none!important;will-change:auto}
 #root#root .recruit-public .recruit-hero-index{padding:22px 26px!important;min-width:min(220px,100%)}
 #root#root .recruit-public .recruit-hero-index span{overflow-wrap:break-word}
+
+/* Judul loading: kata tidak pernah terpotong di tengah, walau font Barlow gagal termuat */
+#root#root .military-loading-screen h1{font-size:min(94px,11vw)!important;overflow-wrap:normal!important;word-break:keep-all!important;hyphens:none}
+#root#root .military-loading-screen h1 span{white-space:nowrap}
