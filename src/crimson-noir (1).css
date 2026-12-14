@@ -1,0 +1,166 @@
+/* =====================================================================
+   TNI — CRIMSON NOIR  (merah + hitam, glassmorphism)
+   Dimuat paling akhir. Hanya visual; logika & fitur tidak disentuh.
+   ===================================================================== */
+:root{
+  --gm-ink:#050507;--gm-od-900:#0a0a0d;--gm-od-700:#17171c;--gm-od-500:#2a2a31;--gm-od-400:#3a3a43;
+  --gm-khaki:#e8dede;--gm-bone:#f6f2f2;--gm-mute:#a99ea1;
+  --gm-red:#e11d2e;--gm-red-hot:#ff2d3f;--gm-red-deep:#6b0a14;
+  --gm-edge:rgba(255,255,255,.14);--gm-edge-soft:rgba(255,255,255,.07);
+  --cn-glass:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 40%,rgba(225,29,46,.06));
+  --cn-glow:0 0 0 1px rgba(255,45,63,.35),0 10px 40px -10px rgba(225,29,46,.55);
+  accent-color:#e11d2e;
+}
+html,html:has(.portal),html:has(.portal) body{background-color:#050507!important}
+html::before{background:
+  radial-gradient(55% 50% at 8% -5%,rgba(225,29,46,.34),transparent 62%),
+  radial-gradient(45% 45% at 100% 100%,rgba(225,29,46,.20),transparent 65%),
+  radial-gradient(30% 30% at 70% 20%,rgba(255,255,255,.04),transparent 62%),
+  linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/52px 52px,
+  linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/52px 52px,
+  linear-gradient(180deg,#0b0b0e,#050507)!important}
+html::after{background:repeating-radial-gradient(circle at 76% 32%,transparent 0 46px,rgba(255,45,63,.05) 46px 47px),
+  repeating-radial-gradient(circle at 12% 86%,transparent 0 62px,rgba(255,255,255,.03) 62px 63px)!important}
+::selection{background:#e11d2e;color:#fff}
+#root .portal{color:var(--gm-bone)}
+
+/* ---------- KACA UMUM ---------- */
+#root .portal :is(.panel-card,.stat-card,.glass-card,.intel-dashboard-heading,.command-hero-main,.command-side,.report-rail,.report-main,.recruit-hero,.recruit-form-panel,.recruit-admin-panel,.settings-card,.login-modal,.detail-modal){
+  background:var(--cn-glass),rgba(12,12,16,.55)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid rgba(255,255,255,.11)!important;border-radius:18px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 18px 50px -24px rgba(0,0,0,.9)!important;
+  transition:transform .35s var(--gm-ease),box-shadow .35s,border-color .35s}
+#root .portal :is(.stat-card,.panel-card,.settings-card):hover{
+  transform:translateY(-4px);border-color:rgba(255,45,63,.55)!important;box-shadow:var(--cn-glow),inset 0 1px 0 rgba(255,255,255,.14)!important}
+#root .portal :is(input,select,textarea,.search-box,.filter-control){
+  background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.12)!important;border-radius:12px!important;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff}
+#root .portal :is(input,select,textarea):focus,#root .portal .search-box:focus-within{
+  border-color:#ff2d3f!important;box-shadow:0 0 0 3px rgba(255,45,63,.22),0 0 24px -4px rgba(255,45,63,.5)!important;outline:none}
+#root .portal :is(.primary-button,.command-cta,.recruit-submit,.login-submit,.nav-login){
+  background:linear-gradient(135deg,#ff2d3f,#b3101f 60%,#6b0a14)!important;color:#fff!important;border:0!important;border-radius:12px!important;
+  box-shadow:0 10px 30px -8px rgba(255,45,63,.65),inset 0 1px 0 rgba(255,255,255,.35)!important;
+  position:relative;overflow:hidden;transition:transform .25s var(--gm-ease),box-shadow .25s,filter .25s}
+#root .portal :is(.primary-button,.command-cta,.recruit-submit,.login-submit,.nav-login)::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .7s var(--gm-ease)}
+#root .portal :is(.primary-button,.command-cta,.recruit-submit,.login-submit,.nav-login):hover{transform:translateY(-2px);filter:brightness(1.1)}
+#root .portal :is(.primary-button,.command-cta,.recruit-submit,.login-submit,.nav-login):hover::after{transform:translateX(120%)}
+#root .portal :is(.outline-button,.row-open,.filter-reset){border-radius:12px!important;border:1px solid rgba(255,255,255,.2)!important;background:rgba(255,255,255,.04)!important}
+#root .portal :is(.outline-button,.row-open,.filter-reset):hover{border-color:#ff2d3f!important;box-shadow:0 0 20px -4px rgba(255,45,63,.6)}
+#root .portal th{background:rgba(255,45,63,.10)!important;color:#ffb3ba!important}
+#root .portal tbody tr:hover{background:linear-gradient(90deg,rgba(255,45,63,.14),transparent)!important}
+
+/* ---------- LOADING SCREEN ---------- */
+.military-loading-screen{background:
+  radial-gradient(60% 60% at 50% 45%,rgba(225,29,46,.30),transparent 65%),
+  radial-gradient(100% 100% at 50% 50%,#0c0c10,#030304)!important;overflow:hidden}
+.military-loading-screen::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px);mix-blend-mode:overlay}
+.military-loading-screen::after{content:"";position:absolute;left:0;right:0;height:22%;top:-25%;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(255,45,63,.16),transparent);animation:cnScan 3.2s linear infinite}
+@keyframes cnScan{to{top:110%}}
+.military-loading-screen .loading-center{position:relative;z-index:2;padding:44px 54px;border-radius:26px;
+  background:var(--cn-glass),rgba(10,10,14,.5);border:1px solid rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:0 40px 120px -30px rgba(225,29,46,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.loading-insignia{position:relative}
+.loading-insignia::before,.loading-insignia::after{content:"";position:absolute;inset:-22px;border-radius:50%;pointer-events:none;
+  border:2px solid transparent;border-top-color:#ff2d3f;border-right-color:rgba(255,45,63,.3);animation:cnSpin 2.4s linear infinite;filter:drop-shadow(0 0 8px #ff2d3f)}
+.loading-insignia::after{inset:-36px;border-top-color:rgba(255,255,255,.5);border-right-color:transparent;animation-duration:4s;animation-direction:reverse;filter:none}
+@keyframes cnSpin{to{transform:rotate(360deg)}}
+.military-loading-screen .loading-progress{height:6px!important;border-radius:99px;background:rgba(255,255,255,.09)!important;overflow:hidden}
+.military-loading-screen .loading-progress i{display:block;height:100%;border-radius:99px;animation:none!important;
+  background:linear-gradient(90deg,#6b0a14,#ff2d3f,#ff8a94,#ff2d3f);background-size:200% 100%;box-shadow:0 0 18px #ff2d3f;
+  transition:width .25s linear;animation:cnShimmer 1.4s linear infinite!important}
+@keyframes cnShimmer{to{background-position:-200% 0}}
+.military-loading-screen .loading-continue{border-radius:14px!important;background:linear-gradient(135deg,#ff2d3f,#8f0c19)!important;color:#fff!important;border:0!important}
+.military-loading-screen .loading-continue:not(:disabled){animation:cnPulse 1.6s ease-in-out infinite}
+.military-loading-screen .loading-continue:disabled{opacity:.35;filter:grayscale(.6)}
+@keyframes cnPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,45,63,.55)}50%{box-shadow:0 0 0 14px rgba(255,45,63,0)}}
+
+/* ---------- NAVBAR (melayang, mengecil saat scroll) ---------- */
+#root .portal .public-nav{margin:14px auto 0!important;width:min(1240px,calc(100% - 28px));border-radius:20px!important;position:sticky;top:10px;z-index:50;
+  background:linear-gradient(120deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(8,8,11,.55)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+  border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 20px 60px -25px #000,inset 0 1px 0 rgba(255,255,255,.12)!important;
+  animation:cnDrop .8s var(--gm-ease) both;transition:padding .35s var(--gm-ease),box-shadow .35s,background .35s}
+@keyframes cnDrop{from{opacity:0;transform:translateY(-40px) scale(.97)}}
+body.is-scrolled #root .portal .public-nav{padding-top:6px!important;padding-bottom:6px!important;box-shadow:0 14px 50px -14px rgba(225,29,46,.55),inset 0 1px 0 rgba(255,255,255,.15)!important}
+#root .portal .public-nav::after{content:"";position:absolute;left:8%;right:8%;bottom:-1px;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#ff2d3f,#fff,#ff2d3f,transparent);background-size:200% 100%;animation:cnSweep 3.5s linear infinite;filter:drop-shadow(0 0 6px #ff2d3f)}
+@keyframes cnSweep{to{background-position:-200% 0}}
+#root .portal .public-nav nav button:not(.nav-login){border-radius:12px!important;color:#cfc4c6!important;transition:color .25s,transform .25s var(--gm-ease)}
+#root .portal .public-nav nav button:not(.nav-login):hover{color:#fff!important;transform:translateY(-2px)}
+#root .portal .public-nav nav button.active{color:#fff!important}
+#root .portal .nav-active-bg{border-radius:12px!important;background:linear-gradient(135deg,rgba(255,45,63,.55),rgba(107,10,20,.55))!important;box-shadow:0 0 24px -2px rgba(255,45,63,.7),inset 0 1px 0 rgba(255,255,255,.3)!important}
+
+/* ---------- SIDEBAR ---------- */
+#root .portal .sidebar.intelligence-sidebar{
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015)),rgba(7,7,10,.62)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+  border-right:1px solid rgba(255,255,255,.10)!important;box-shadow:20px 0 70px -30px rgba(225,29,46,.45)!important}
+#root .portal .sidebar.intelligence-sidebar::before{content:"";position:absolute;top:0;right:-1px;width:2px;height:100%;pointer-events:none;
+  background:linear-gradient(180deg,transparent,#ff2d3f,transparent);background-size:100% 220%;animation:cnEdge 4s linear infinite;filter:drop-shadow(0 0 8px #ff2d3f)}
+@keyframes cnEdge{from{background-position:0 -120%}to{background-position:0 120%}}
+#root .portal .sidebar>*{animation:cnSlideIn .6s var(--gm-ease) both}
+@keyframes cnSlideIn{from{opacity:0;transform:translateX(-26px)}}
+#root .portal .side-link{border-radius:12px!important;color:#cbbfc2!important;position:relative;overflow:hidden}
+#root .portal .side-link::before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:3px;border-radius:3px;background:#ff2d3f;
+  transform:scaleY(0);transition:transform .3s var(--gm-ease);box-shadow:0 0 12px #ff2d3f}
+#root .portal .side-link:hover{background:rgba(255,255,255,.06)!important;color:#fff!important}
+#root .portal .side-link:hover::before,#root .portal .side-link.active::before{transform:scaleY(1)}
+#root .portal .side-link:hover .side-icon{transform:scale(1.15) rotate(-6deg);color:#ff5a68}
+#root .portal .side-link .side-icon{transition:transform .35s var(--gm-ease),color .25s}
+#root .portal .side-link.active,#root .portal .side-link.selected{color:#fff!important}
+#root .portal .side-active-bg{border-radius:12px!important;background:linear-gradient(90deg,rgba(255,45,63,.42),rgba(255,45,63,.06))!important;
+  border:1px solid rgba(255,45,63,.5)!important;box-shadow:0 0 28px -6px rgba(255,45,63,.8),inset 0 1px 0 rgba(255,255,255,.2)!important}
+#root .portal .side-link small{background:#ff2d3f!important;color:#fff!important;border-radius:99px;box-shadow:0 0 12px rgba(255,45,63,.8);animation:cnPulse 2s infinite}
+#root .portal .sidebar-bottom .profile-mini{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:14px!important}
+#root .portal .logout-link:hover{background:rgba(255,45,63,.18)!important;border-color:#ff2d3f!important}
+
+/* ---------- PANEL STAFF ---------- */
+#root .portal .staff-topbar{background:rgba(8,8,11,.55)!important;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+  border-bottom:1px solid rgba(255,255,255,.09)!important}
+#root .portal .staff-topbar::after{background:linear-gradient(90deg,#ff2d3f,transparent 60%)!important;height:1px}
+#root .portal .system-status{color:#ff8a94!important}
+#root .portal .system-status i,#root .portal .online-dot{background:#ff2d3f!important;box-shadow:0 0 0 0 rgba(255,45,63,.7);animation:cnPulse 1.8s infinite}
+#root .portal .top-avatar,#root .portal .avatar{background:linear-gradient(135deg,#ff2d3f,#6b0a14)!important;color:#fff!important;box-shadow:0 0 18px rgba(255,45,63,.55)}
+#root .portal .stat-card{position:relative;overflow:hidden}
+#root .portal .stat-card::before{content:"";position:absolute;top:-40%;right:-20%;width:70%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,45,63,.28),transparent 65%);transition:transform .6s var(--gm-ease)}
+#root .portal .stat-card:hover::before{transform:scale(1.4)}
+#root .portal .staff-content>*{animation:cnRise .7s var(--gm-ease) both}
+@keyframes cnRise{from{opacity:0;transform:translateY(22px)}}
+#root .portal .status-badge,#root .portal .role-tag,#root .portal .branch-tag{border-radius:99px!important;backdrop-filter:blur(8px)}
+
+/* ---------- MENU UTAMA / HERO ---------- */
+#root .portal .command-title-wrap h1{background:linear-gradient(180deg,#fff 20%,#ff5a68 70%,#b3101f);-webkit-background-clip:text;background-clip:text;color:transparent!important;
+  filter:drop-shadow(0 10px 40px rgba(225,29,46,.45));animation:cnRise .9s var(--gm-ease) both}
+#root .portal .command-hero{gap:22px}
+#root .portal .command-hero-main{position:relative;overflow:hidden}
+#root .portal .command-hero-main::before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;padding:1px;
+  background:conic-gradient(from var(--ang,0deg),transparent 0 70%,#ff2d3f,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;animation:cnAng 6s linear infinite}
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes cnAng{to{--ang:360deg}}
+#root .portal .command-side{animation:cnRise .9s .15s var(--gm-ease) both}
+#root .portal .top-strip{background:rgba(225,29,46,.12)!important;border-bottom:1px solid rgba(255,45,63,.3)!important;color:#ffb3ba!important}
+#root .portal .public-footer{border-top:1px solid rgba(255,45,63,.25)!important;background:rgba(5,5,7,.6)!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ---------- FIX: sidebar terpotong di layar pendek / browser mobile ---------- */
+#root .portal .staff-shell>.sidebar.intelligence-sidebar{
+  height:100vh;height:100dvh;min-height:0!important;max-height:100dvh;
+  overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:rgba(255,45,63,.5) transparent}
+#root .portal .staff-shell>.sidebar.intelligence-sidebar::-webkit-scrollbar{width:5px}
+#root .portal .staff-shell>.sidebar.intelligence-sidebar::-webkit-scrollbar-thumb{background:rgba(255,45,63,.5);border-radius:9px}
+#root .portal .staff-shell>.sidebar .sidebar-bottom{margin-top:auto;padding-bottom:8px}
+#root .portal .staff-shell>.sidebar>*{flex-shrink:0}
+/* garis merah tepi mengikuti tinggi layar, bukan tinggi isi yang bisa di-scroll */
+#root .portal .sidebar.intelligence-sidebar::before{position:fixed;left:auto;height:100dvh}
+@media(max-width:900px){
+  #root .portal .staff-shell>.sidebar.intelligence-sidebar{height:auto;max-height:none;overflow-x:auto!important;overflow-y:hidden!important}
+  #root .portal .sidebar.intelligence-sidebar::before{display:none}
+}
