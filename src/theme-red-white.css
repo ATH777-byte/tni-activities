@@ -5,3 +5,23 @@ body{margin:0;min-width:320px;min-height:100vh;background:#09090b;color:#f8f7f7;
 #root{min-height:100vh}
 ::selection{background:#e11d36;color:#fff}
 input,select,textarea{color-scheme:dark}
+
+
+
+/* FINAL UI OVERRIDES — imported after App.css and Recruitment.css */
+:root{--tni-radius-xl:30px;--tni-radius-lg:24px;--tni-radius-md:18px;--tni-radius-sm:13px}
+.portal :is(.command-hero,.command-hero-main,.command-side,.command-protocol-list article,.report-rail,.report-main,.report-form-number,.identity-verified-panel,.identity-message,.report-section-head>span,.report-step,.panel-card,.stat-card,.glass-card,.chart-panel,.status-panel,.recent-panel,.admin-form-panel,.table-panel,.table-wrap,.filter-panel,.search-box,.notification-panel,.notification-item,.settings-card,.settings-action,.personnel-options-card,.personnel-option-group,.personnel-option-chip,.detail-modal,.login-modal,.login-intel-visual,.login-access-panel,.detail-field,.detail-description,.notice-banner,.global-notice,.welcome-line,.command-context,.intel-clock,.date-chip,.recruit-hero,.recruit-hero-index,.recruit-opening-list,.recruit-form-panel,.recruit-admin-panel,.recruit-step,.recruit-card,.recruit-stage,.recruit-form,.recruit-staff-card,.recruit-table-wrap,.recruit-candidate,.recruit-opening-card,.recruit-managed-item,.recruit-alert,.recruit-empty,.recruit-selected-opening,.recruit-status,.recruit-search,.recruit-filter,.recruit-progress,.report-table-wrap,.empty-state,.data-skeleton){border-radius:24px!important}
+.portal :is(.command-hero,.report-main,.report-rail,.recruit-hero,.recruit-form-panel,.recruit-admin-panel,.panel-card,.stat-card,.glass-card){border-radius:26px!important}
+.portal :is(.command-protocol-list article,.recruit-opening-card,.recruit-candidate,.recruit-managed-item,.detail-field,.personnel-option-group){border-radius:19px!important}
+.portal :is(button,a.button,.primary-button,.outline-button,.identity-verify-button,.recruit-submit,.recruit-refresh,.settings-action,.logout-link,.sidebar-toggle,.side-link,.loading-continue,.command-cta,.filter-reset,.row-open,.pagination button,.text-link,.nav-login,.personnel-option-save){border-radius:15px!important}
+.portal :is(input,select,textarea,.search-box,.filter-control,.recruit-search input){border-radius:14px!important}
+.portal .public-nav{border-radius:24px!important}.portal .public-nav:before{border-radius:23px!important}
+.portal .military-loading-screen{background:radial-gradient(ellipse at 80% 20%,rgba(145,20,37,.17),transparent 38%),#101114!important}
+.portal .loading-grid{opacity:.035!important}
+.portal .loading-insignia,.portal .brand-mark,.portal .command-seal,.portal .login-emblem,.portal .settings-avatar{width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;padding:0!important;margin-inline:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+.portal .loading-insignia{display:grid!important;place-items:center!important;margin:0 auto 26px!important}
+.portal .brand-mark,.portal .command-seal,.portal .login-emblem,.portal .settings-avatar{display:grid!important;place-items:center!important}
+.portal .mabes-logo,.portal .mabes-logo.holo-card{display:inline-grid!important;place-items:center!important;width:var(--holo-width)!important;height:var(--holo-height)!important;min-width:0!important;min-height:0!important;max-width:100%!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;overflow:visible!important;isolation:auto!important}
+.portal .mabes-logo img,.portal .mabes-logo-spin{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;filter:none!important;transform-origin:50% 50%!important;animation:mabesLogoRotate 10s linear infinite!important}
+@keyframes mabesLogoRotate{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.portal .mabes-logo img,.portal .mabes-logo-spin{animation:none!important}}
