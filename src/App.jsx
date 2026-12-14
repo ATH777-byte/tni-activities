@@ -9,6 +9,7 @@ import './theme-red-white.css'
 import './glass-military.css'
 import './crimson-noir.css'
 import './market-curve.css'
+import './staff-sidebar.css'
 import { clean, cleanDeep, isEmail, loginGate, loginFail, loginOk, useSessionGuard } from './security'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -295,7 +296,7 @@ function App() {
       <footer className="public-footer"><strong>TNI / DAILY ACTIVITIES</strong><span>2026 / SISTEM PENCATATAN AKTIVITAS HARIAN</span></footer>
     </> : <div className={`staff-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
       <aside className="sidebar intelligence-sidebar"><div className="sidebar-classification"><span className="classification-full">OPERATIONS CENTER</span><span className="classification-status">{sidebarCollapsed ? "ON" : "ONLINE"}</span></div>
-        <button className="sidebar-toggle" type="button" aria-label={sidebarCollapsed ? "Buka sidebar" : "Sembunyikan sidebar"} aria-expanded={!sidebarCollapsed} onClick={() => setSidebarCollapsed(value => !value)}><span className="sidebar-toggle-symbol">{sidebarCollapsed ? "+" : "−"}</span><span className="sidebar-toggle-label">{sidebarCollapsed ? "BUKA MENU" : "SEMBUNYIKAN MENU"}</span></button>
+        <button className="sidebar-toggle" type="button" aria-label={sidebarCollapsed ? "Buka sidebar" : "Sembunyikan sidebar"} aria-expanded={!sidebarCollapsed} onClick={() => setSidebarCollapsed(value => !value)}><span className="sidebar-toggle-symbol">{sidebarCollapsed ? "›" : "‹"}</span><span className="sidebar-toggle-label">{sidebarCollapsed ? "BUKA MENU" : "SEMBUNYIKAN MENU"}</span></button>
         <button className="side-brand" onClick={() => setPage(role==='operator'?'recruitment-admin':'dashboard')}><span className="brand-mark"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={40} height={40} radius={0} tiltMax={14} idle shadow /></span><span><b>TNI</b><small>ACTIVITY CENTER</small></span></button>
         <div className="side-caption">WORKSPACE</div>
         {role!=='operator'&&<><SideLink icon="dashboard" label="Dashboard" active={page==='dashboard'} onClick={()=>setPage('dashboard')}/>
@@ -468,7 +469,7 @@ function SideLink({ icon, label, active, count, onClick }) {
     audit: <><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="10" cy="19" r="1"/></>,
     settings: <><circle cx="13" cy="13" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.09-.03a1.7 1.7 0 0 0-1.83.34 1.7 1.7 0 0 0-.58 1.3V22h-3.4v-.1a1.7 1.7 0 0 0-1.13-1.6 1.7 1.7 0 0 0-1.83.34l-.08.06-2.95-1.7.04-.1a1.7 1.7 0 0 0-.34-1.82 1.7 1.7 0 0 0-1.3-.58H4.5v-3.4h.1a1.7 1.7 0 0 0 1.6-1.13 1.7 1.7 0 0 0-.34-1.83l-.06-.08 1.7-2.95.1.04a1.7 1.7 0 0 0 1.82-.34 1.7 1.7 0 0 0 .58-1.3V5.5h3.4v.1a1.7 1.7 0 0 0 1.13 1.6 1.7 1.7 0 0 0 1.83-.34l.08-.06 2.95 1.7-.04.1a1.7 1.7 0 0 0 .34 1.82 1.7 1.7 0 0 0 1.3.58h.1v3.4h-.1a1.7 1.7 0 0 0-1.6 1.13Z" /></>
   }
-  return <motion.button whileHover={{ x: 3 }} whileTap={{ scale: 0.985 }} transition={{ type: "spring", stiffness: 360, damping: 26 }} className={'side-link ' + (active ? 'active selected' : '')} onClick={onClick} aria-current={active ? 'page' : undefined}>{active && <motion.i layoutId="side-active" className="side-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}<span className={"side-icon " + (icon === "settings" ? "settings-side-icon" : "")} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{paths[icon]}</svg></span><span>{label}</span>{count > 0 && <small>{count > 99 ? '99+' : count}</small>}</motion.button>
+  return <motion.button title={label} whileTap={{ scale: 0.985 }} transition={{ type: "spring", stiffness: 360, damping: 26 }} className={'side-link ' + (active ? 'active selected' : '')} onClick={onClick} aria-current={active ? 'page' : undefined}>{active && <motion.i layoutId="side-active" className="side-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}<span className={"side-icon " + (icon === "settings" ? "settings-side-icon" : "")} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{paths[icon]}</svg></span><span>{label}</span>{count > 0 && <small>{count > 99 ? '99+' : count}</small>}</motion.button>
 }
 
 function PageTitle({ eyebrow, title, description, action }) {
