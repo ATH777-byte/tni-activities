@@ -168,7 +168,7 @@ body.is-scrolled #root .portal .public-nav{padding-top:6px!important;padding-bot
 /* =====================================================================
    BENTUK TEGAS: tanpa lengkungan sama sekali (kotak, tajam, militer)
    ===================================================================== */
-*,*::before,*::after,::-webkit-scrollbar-thumb,::-webkit-scrollbar-track{border-radius:0!important}
+*:not(.recruit-public *),*:not(.recruit-public *)::before,*:not(.recruit-public *)::after,::-webkit-scrollbar-thumb,::-webkit-scrollbar-track{border-radius:0!important}
 input[type=checkbox],input[type=radio]{border-radius:0!important}
 
 /* =====================================================================
@@ -204,7 +204,7 @@ input[type=checkbox],input[type=radio]{border-radius:0!important}
    v2 — PERBAIKAN: sudut kotak yang BENAR-BENAR berlaku + 3 panel dirapikan
    (spesifisitas #root#root#root mengalahkan semua aturan lama ber-!important)
    ===================================================================== */
-#root#root#root *,#root#root#root *::before,#root#root#root *::after{border-radius:0!important}
+#root#root#root *:not(.recruit-public *),#root#root#root *:not(.recruit-public *)::before,#root#root#root *:not(.recruit-public *)::after{border-radius:0!important}
 
 /* ---------- 1) PROSEDUR PELAPORAN ---------- */
 #root#root .command-protocol{padding:clamp(22px,4vw,44px)!important}
@@ -267,3 +267,13 @@ input[type=checkbox],input[type=radio]{border-radius:0!important}
 #root#root .staff-content .status-panel .status-track i.red{background:linear-gradient(90deg,#8f0c19,#ff2d3f)!important;box-shadow:0 0 12px rgba(255,45,63,.55)}
 #root#root .staff-content .status-panel .status-row{grid-template-columns:minmax(0,1fr)!important;justify-items:stretch!important;justify-content:stretch!important;width:100%!important;box-sizing:border-box}
 #root#root .staff-content .status-panel .status-row>*{width:100%!important;box-sizing:border-box}
+
+/* ---------- Halaman Rekrutmen publik: kembali MELENGKUNG (lingkaran dekoratif hero ikut pulih) ---------- */
+#root#root .recruit-public :is(.recruit-hero-index,.recruit-opening-list,.recruit-form-panel,.recruit-alert,article,section>div[class*="panel"]){border-radius:18px!important}
+#root#root .recruit-public :is(input,select,textarea,button){border-radius:12px!important}
+#root#root .recruit-public :is(.recruit-hero-index,.recruit-opening-list,.recruit-form-panel){overflow:hidden}
+
+/* ---------- Logo Mabes di navbar & sidebar: DIAM (tidak berputar) ---------- */
+#root#root .portal :is(.brand,.side-brand) .mabes-logo img.mabes-logo-spin{animation:none!important;transform:none!important;will-change:auto}
+#root#root .recruit-public .recruit-hero-index{padding:22px 26px!important;min-width:min(220px,100%)}
+#root#root .recruit-public .recruit-hero-index span{overflow-wrap:break-word}
