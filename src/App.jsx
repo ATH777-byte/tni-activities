@@ -359,34 +359,12 @@ function PublicHome({ onStart }) {
 }
 
 
-function HoloCard({ image, alt, intensity = 0.85, tiltMax = 14, hoverScale = 1.04, width = 148, height = width, idle = true, shadow = true }) {
-  function handlePointerMove(event) {
-    if (event.pointerType === 'touch' || window.matchMedia('(pointer: coarse)').matches) return
-    const element = event.currentTarget
-    const rect = element.getBoundingClientRect()
-    const px = (event.clientX - rect.left) / rect.width
-    const py = (event.clientY - rect.top) / rect.height
-    element.style.setProperty('--holo-rx', `${(0.5 - py) * tiltMax}deg`)
-    element.style.setProperty('--holo-ry', `${(px - 0.5) * tiltMax}deg`)
-    element.style.setProperty('--holo-x', `${px * 100}%`)
-    element.style.setProperty('--holo-y', `${py * 100}%`)
-    element.style.setProperty('--holo-intensity', intensity)
-    element.classList.add('is-hovered')
-  }
-  function resetPointer(event) {
-    const element = event.currentTarget
-    element.style.setProperty('--holo-rx', '0deg')
-    element.style.setProperty('--holo-ry', '0deg')
-    element.style.setProperty('--holo-x', '50%')
-    element.style.setProperty('--holo-y', '50%')
-    element.classList.remove('is-hovered')
-  }
-  return <div className={`holo-card${idle ? ' holo-idle' : ''}${shadow ? ' holo-shadow' : ''}`} style={{ '--holo-width': `${width}px`, '--holo-height': `${height}px`, '--holo-mask': `url("${image}")` }} onPointerMove={handlePointerMove} onPointerLeave={resetPointer}>
-    <img src={image} alt={alt} draggable="false" />
-    <span className="holo-foil" aria-hidden="true" />
-    <span className="holo-glare" aria-hidden="true" />
-  </div>
+function HoloCard({ image, alt, width = 148, height = width }) {
+  return <span className="holo-card mabes-logo" style={{ '--holo-width': `${width}px`, '--holo-height': `${height}px` }}>
+    <img className="mabes-logo-spin" src={image} alt={alt} draggable="false" />
+  </span>
 }
+
 function DailyForm({ onSuccess }) {
   const [form,setForm]=useState({discord_name:'',roblox_name:'',activity_date:today(),category:'',description:''})
   const [verifiedMember,setVerifiedMember]=useState(null)
