@@ -847,3 +847,69 @@ html:has(.portal), body:has(.portal), #root:has(.portal), .portal{
  height:44px!important;
  object-fit:contain!important;
 }
+
+
+
+/* STAFF SIDEBAR — centered collapsed footer and larger frameless insignia */
+.staff-shell .side-brand{
+  display:flex!important;
+  align-items:center!important;
+  min-height:58px!important;
+  gap:10px!important;
+}
+.staff-shell .side-brand .brand-mark{
+  width:46px!important;height:46px!important;min-width:46px!important;
+  flex:0 0 46px!important;display:grid!important;place-items:center!important;
+  padding:0!important;margin:0!important;overflow:visible!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;
+}
+.staff-shell .side-brand .brand-mark .holo-card,
+.staff-shell .side-brand .brand-mark .mabes-logo{
+  width:40px!important;height:40px!important;min-width:40px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;overflow:visible!important;
+}
+.staff-shell .side-brand .brand-mark img,
+.staff-shell .side-brand .brand-mark canvas{
+  display:block!important;width:40px!important;height:40px!important;
+  object-fit:contain!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.staff-shell.sidebar-collapsed .sidebar-bottom{
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  align-self:stretch!important;width:100%!important;gap:10px!important;
+  margin-top:auto!important;margin-left:0!important;padding:10px 0 4px!important;
+  box-sizing:border-box!important;
+}
+.staff-shell.sidebar-collapsed .profile-mini{
+  display:flex!important;flex:0 0 auto!important;
+  align-items:center!important;justify-content:center!important;
+  width:46px!important;min-width:46px!important;min-height:46px!important;
+  padding:6px 0!important;margin:0 auto!important;gap:0!important;
+  border-top:1px solid rgba(255,255,255,.12)!important;
+  border-bottom:1px solid rgba(255,255,255,.12)!important;
+  box-sizing:border-box!important;
+}
+.staff-shell.sidebar-collapsed .profile-mini .avatar{
+  display:grid!important;place-items:center!important;
+  width:34px!important;height:34px!important;min-width:34px!important;
+  margin:0 auto!important;flex:0 0 34px!important;
+}
+.staff-shell.sidebar-collapsed .profile-mini .profile-identity,
+.staff-shell.sidebar-collapsed .profile-mini .online-dot{display:none!important}
+.staff-shell.sidebar-collapsed .logout-link{
+  display:grid!important;place-items:center!important;
+  width:46px!important;min-width:46px!important;height:42px!important;
+  min-height:42px!important;padding:0!important;margin:0 auto!important;
+  text-align:center!important;box-sizing:border-box!important;
+}
+.staff-shell.sidebar-collapsed .logout-short-label{
+  display:block!important;width:100%!important;text-align:center!important;
+  line-height:1!important;margin:0!important;padding:0!important;
+}
+@media(max-width:780px){
+ .staff-shell .side-brand .brand-mark{width:40px!important;height:40px!important;min-width:40px!important;flex-basis:40px!important}
+ .staff-shell .side-brand .brand-mark img,.staff-shell .side-brand .brand-mark canvas{width:36px!important;height:36px!important}
+}
