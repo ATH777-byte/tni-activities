@@ -663,3 +663,49 @@ html:has(.portal), body:has(.portal), #root:has(.portal), .portal{
   box-shadow:inset 0 1px rgba(255,255,255,.07),0 12px 28px rgba(0,0,0,.2);
 }
 @media(prefers-reduced-motion:reduce){.portal .report-step{transition:none}.portal .report-step:hover{transform:none}}
+
+/* STAFF SIDEBAR — stable compact state on desktop */
+@media (min-width:901px){
+  .staff-shell.sidebar-collapsed{grid-template-columns:78px minmax(0,1fr)!important}
+  .staff-shell.sidebar-collapsed>.sidebar{width:78px;min-width:78px;box-sizing:border-box;align-items:stretch;padding:16px 10px;gap:8px;overflow:visible}
+  .staff-shell.sidebar-collapsed .sidebar-classification{justify-content:center;padding:0 0 10px}
+  .staff-shell.sidebar-collapsed .classification-status{display:block;font-size:8px;letter-spacing:.08em}
+  .staff-shell.sidebar-collapsed .sidebar-toggle{width:42px;height:42px;min-width:42px;justify-content:center;align-self:center;padding:0;margin:0 auto 8px;gap:0}
+  .staff-shell.sidebar-collapsed .sidebar-toggle-symbol{font-size:20px;line-height:1}
+  .staff-shell.sidebar-collapsed .side-brand{width:46px;height:48px;min-height:48px;justify-content:center;align-self:center;padding:6px;margin:0 auto 8px;border-bottom:1px solid var(--line)}
+  .staff-shell.sidebar-collapsed .side-brand .brand-mark{width:34px;height:34px;flex:0 0 34px}
+  .staff-shell.sidebar-collapsed .side-link{width:46px;height:46px;min-height:46px;min-width:46px;align-self:center;justify-content:center;gap:0;margin:2px auto;padding:0;border-radius:12px;overflow:visible}
+  .staff-shell.sidebar-collapsed .side-link .side-icon{width:20px;height:20px;flex:0 0 20px;display:grid;place-items:center}
+  .staff-shell.sidebar-collapsed .side-link .side-icon svg{width:19px;height:19px}
+  .staff-shell.sidebar-collapsed .side-link small{position:absolute;top:2px;right:0;transform:translate(25%,-25%);min-width:17px;height:17px;padding:0 4px;display:grid;place-items:center;border-radius:20px;background:var(--red);color:#fff;font-size:8px}
+  .staff-shell.sidebar-collapsed .sidebar-bottom{width:100%;display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:auto}
+  .staff-shell.sidebar-collapsed .profile-mini{width:46px;min-height:48px;justify-content:center;padding:8px 0}
+  .staff-shell.sidebar-collapsed .profile-mini .avatar{flex:0 0 34px}
+  .staff-shell.sidebar-collapsed .logout-link{width:46px;height:42px;min-width:46px;display:grid;place-items:center;padding:0;margin:0;text-align:center;border-radius:10px}
+  .staff-shell.sidebar-collapsed .logout-short-label{font-size:0;line-height:0}
+  .staff-shell.sidebar-collapsed .logout-short-label:after{content:"OUT";font:700 9px var(--mono);letter-spacing:.04em;line-height:1}
+}
+
+/* DASHBOARD SPACING & STATUS TYPOGRAPHY */
+.staff-content .welcome-line{margin-bottom:16px;gap:14px;min-height:76px}
+.staff-content .stats-grid{gap:14px;margin-bottom:20px}
+.staff-content .dashboard-grid{gap:16px;margin-top:0}
+.staff-content .status-panel{padding:22px;min-width:0}
+.staff-content .status-panel .panel-heading{padding:0 0 16px;margin-bottom:14px}
+.staff-content .status-total{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:2px 0 14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.staff-content .status-total b{display:block;font:800 38px/.98 var(--display);margin:0}
+.staff-content .status-total span{display:block;font:600 10px/1.5 'DM Sans',sans-serif;color:#a0a6af}
+.staff-content .status-row{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin:14px 0 0;line-height:1.5}
+.staff-content .status-row>div:first-child{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.staff-content .status-row>div:first-child span{font-size:10px;color:#aab0b8}
+.staff-content .status-row>div:first-child b{font:700 11px var(--mono);color:#f1f2f4}
+.staff-content .status-row .status-track{width:100%;height:6px;flex:0 0 6px}
+.staff-content .panel-heading{gap:14px}
+.staff-content .panel-heading>div{min-width:0}
+.staff-content .panel-heading h3{line-height:1.2}
+.staff-content .panel-heading p{line-height:1.55}
+.staff-content .chart-panel{min-width:0}
+.staff-content .bar-chart{min-width:0;gap:10px}
+@media(max-width:1180px){.staff-content .dashboard-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.staff-shell.sidebar-collapsed>.sidebar{width:100%;min-width:0}}
+@media(prefers-reduced-motion:reduce){.staff-shell.sidebar-collapsed .side-link{transition:none}}
