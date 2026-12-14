@@ -805,9 +805,8 @@ html:has(.portal), body:has(.portal), #root:has(.portal), .portal{
 .portal .loading-insignia,.portal .brand-mark,.portal .command-seal,.portal .login-emblem,.portal .settings-avatar{width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
 .portal .brand-mark,.portal .command-seal{display:grid;place-items:center}
 .portal .mabes-logo{display:inline-grid;place-items:center;width:var(--holo-width);height:var(--holo-height);max-width:100%;overflow:visible!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:none!important}
-.portal .mabes-logo img,.portal .mabes-logo-spin{display:block;width:100%;height:100%;object-fit:contain;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform-origin:50% 50%;animation:mabesLogoRotate 12s linear infinite}
-@keyframes mabesLogoRotate{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.portal .mabes-logo-spin{animation:none!important}}
+.portal .mabes-logo img,.portal .mabes-logo-spin{display:block;width:100%;height:100%;object-fit:contain;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform-origin:50% 50%;animation:mabesLogoRotate 4s linear infinite}
+@keyframes mabesLogoRotate{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 
 
 /* Public navbar: enlarge the MABES TNI insignia without adding a frame. */

@@ -6,6 +6,7 @@ import Lenis from 'lenis'
 import './App.css'
 import Recruitment from './Recruitment'
 import './theme-red-white.css'
+import './glass-military.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -269,7 +270,7 @@ function App() {
       <div className="top-strip intelligence-strip"><span>INTELLIGENCE OPERATIONS / TNI DAILY ACTIVITIES</span><span><i className="signal-dot" /> SECURE PERSONNEL REPORTING NETWORK <b>SYS.01</b></span></div>
       <header className="public-nav intelligence-nav">
         <button className="brand" onClick={() => setPage('home')}><span className="brand-mark"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={60} height={60} radius={0} tiltMax={14} idle shadow /></span><span><strong>TNI</strong><small>DAILY ACTIVITIES</small></span></button>
-        <nav><button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>BERANDA</button><button className={page === 'daily' ? 'active' : ''} onClick={() => setPage('daily')}>DAILY ACTIVITIES</button><button className={page === 'recruitment' ? 'active' : ''} onClick={() => setPage('recruitment')}>REKRUTMEN</button><button className="nav-login" onClick={() => openStaff('dashboard')}>LOGIN STAFF </button></nav>
+        <nav><button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>{page === 'home' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}BERANDA</button><button className={page === 'daily' ? 'active' : ''} onClick={() => setPage('daily')}>{page === 'daily' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}DAILY ACTIVITIES</button><button className={page === 'recruitment' ? 'active' : ''} onClick={() => setPage('recruitment')}>{page === 'recruitment' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}REKRUTMEN</button><button className="nav-login" onClick={() => openStaff('dashboard')}>LOGIN STAFF </button></nav>
       </header>
       <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 26, scale: 0.985, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -14, scale: 1.012, filter: 'blur(9px)' }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
         {page === 'home' && <PublicHome onStart={() => setPage('daily')} />}
@@ -452,7 +453,7 @@ function SideLink({ icon, label, active, count, onClick }) {
     audit: <><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="10" cy="19" r="1"/></>,
     settings: <><circle cx="13" cy="13" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.09-.03a1.7 1.7 0 0 0-1.83.34 1.7 1.7 0 0 0-.58 1.3V22h-3.4v-.1a1.7 1.7 0 0 0-1.13-1.6 1.7 1.7 0 0 0-1.83.34l-.08.06-2.95-1.7.04-.1a1.7 1.7 0 0 0-.34-1.82 1.7 1.7 0 0 0-1.3-.58H4.5v-3.4h.1a1.7 1.7 0 0 0 1.6-1.13 1.7 1.7 0 0 0-.34-1.83l-.06-.08 1.7-2.95.1.04a1.7 1.7 0 0 0 1.82-.34 1.7 1.7 0 0 0 .58-1.3V5.5h3.4v.1a1.7 1.7 0 0 0 1.13 1.6 1.7 1.7 0 0 0 1.83-.34l.08-.06 2.95 1.7-.04.1a1.7 1.7 0 0 0 .34 1.82 1.7 1.7 0 0 0 1.3.58h.1v3.4h-.1a1.7 1.7 0 0 0-1.6 1.13Z" /></>
   }
-  return <motion.button whileHover={{ x: 3 }} whileTap={{ scale: 0.985 }} transition={{ type: "spring", stiffness: 360, damping: 26 }} className={'side-link ' + (active ? 'active selected' : '')} onClick={onClick} aria-current={active ? 'page' : undefined}><span className={"side-icon " + (icon === "settings" ? "settings-side-icon" : "")} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{paths[icon]}</svg></span><span>{label}</span>{count > 0 && <small>{count > 99 ? '99+' : count}</small>}</motion.button>
+  return <motion.button whileHover={{ x: 3 }} whileTap={{ scale: 0.985 }} transition={{ type: "spring", stiffness: 360, damping: 26 }} className={'side-link ' + (active ? 'active selected' : '')} onClick={onClick} aria-current={active ? 'page' : undefined}>{active && <motion.i layoutId="side-active" className="side-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}<span className={"side-icon " + (icon === "settings" ? "settings-side-icon" : "")} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{paths[icon]}</svg></span><span>{label}</span>{count > 0 && <small>{count > 99 ? '99+' : count}</small>}</motion.button>
 }
 
 function PageTitle({ eyebrow, title, description, action }) {
