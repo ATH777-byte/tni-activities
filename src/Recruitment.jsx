@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { cleanDeep } from './security'
 import './Recruitment.css'
 
 const SUPABASE_URL = 'https://ruxnqwkcjfxokzsdocns.supabase.co'
@@ -20,7 +21,7 @@ async function request(path, { method = 'GET', body, token } = {}) {
       'Content-Type': 'application/json',
       Prefer: 'return=representation',
     },
-    ...(body ? { body: JSON.stringify(body) } : {}),
+    ...(body ? { body: JSON.stringify(cleanDeep(body)) } : {}),
   })
   const data = await response.json().catch(() => null)
   if (!response.ok) throw new Error(data?.message || data?.details || data?.hint || 'Permintaan gagal. Periksa koneksi atau izin database.')

@@ -8,6 +8,7 @@ import Recruitment from './Recruitment'
 import './theme-red-white.css'
 import './glass-military.css'
 import './crimson-noir.css'
+import { clean, cleanDeep, isEmail, loginGate, loginFail, loginOk, useSessionGuard } from './security'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -24,7 +25,7 @@ async function api(path, { method = 'GET', body, token } = {}) {
       Authorization: 'Bearer ' + (token || SUPABASE_KEY),
       'Content-Type': 'application/json',
     },
-    ...(body ? { body: JSON.stringify(body) } : {}),
+    ...(body ? { body: JSON.stringify(path.startsWith('/auth/') ? body : cleanDeep(body)) } : {}),
   })
   const data = await response.json().catch(() => null)
   if (!response.ok) throw new Error(data?.message || data?.msg || data?.hint || 'Permintaan gagal. Periksa koneksi dan izin database.')
@@ -68,6 +69,7 @@ function App() {
     if (session?.access_token) localStorage.setItem('tni_staff_session', JSON.stringify(session))
     else localStorage.removeItem('tni_staff_session')
   }, [session])
+  useSessionGuard(session, reason => { logout(); setNotice(reason) })
 
   // Refresh persisted sessions on startup so app_metadata role claims stay current.
   useEffect(() => {
@@ -215,12 +217,19 @@ function App() {
   async function removeMember(id){if(!window.confirm('Hapus data anggota ini?'))return;try{await api('/rest/v1/members?id=eq.'+id,{method:'DELETE',token:session.access_token});await loadMembers();setNotice('Data anggota dihapus.')}catch(e){setNotice(e.message)}}
   async function manageStaff(payload){const response=await fetch(SUPABASE_URL+'/functions/v1/manage-staff',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json().catch(()=>null);if(!response.ok)throw new Error(data?.error||'Pengelolaan akun Staff gagal.');await loadStaffAccounts();await loadAuditLogs();return data}
 
-  async function signIn(email, password) {
-    const data = await api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } })
+  async function signIn(emailRaw, password) {
+    loginGate()
+    const email = clean(emailRaw, 254).toLowerCase()
+    if (!isEmail(email) || !password || password.length > 256) { loginFail(); throw new Error('Email atau kata sandi tidak valid.') }
+    let data
+    try { data = await api('/auth/v1/token?grant_type=password', { method: 'POST', body: { email, password } }) }
+    catch (err) { if (err instanceof TypeError) throw err; loginFail(); throw new Error('Email atau kata sandi salah.', { cause: err }) }
     if (!['admin', 'staff', 'head_of_division', 'operator'].includes(data?.user?.app_metadata?.role)) {
       await fetch(SUPABASE_URL + '/auth/v1/logout', { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + data.access_token } })
+      loginFail()
       throw new Error('Akun ini belum memiliki akses Panel Staff.')
     }
+    loginOk()
     setSession(data)
     setLoginOpen(false)
     setPage(data?.user?.app_metadata?.role === 'operator' ? 'recruitment-admin' : 'dashboard')

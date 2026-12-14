@@ -8,6 +8,14 @@ const adminClient = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
 });
 const allowedOrigins = new Set(["https://ath777-byte.github.io", "https://tni-activities.vercel.app", "http://localhost:5173"]);
 
+// Lapis 4: pembatas laju per akun admin (20 aksi / menit) di memori instance.
+const hits = new Map<string, number[]>();
+function limited(id: string) {
+  const now = Date.now(), recent = (hits.get(id) || []).filter(t => now - t < 60_000);
+  recent.push(now); hits.set(id, recent);
+  return recent.length > 20;
+}
+
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("origin") || "";
   const cors = {
@@ -16,6 +24,8 @@ Deno.serve(async (req: Request) => {
     "Access-Control-Allow-Methods": "POST, OPTIONS",
     "Vary": "Origin",
     "Content-Type": "application/json",
+    "X-Content-Type-Options": "nosniff",
+    "Cache-Control": "no-store",
   };
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return new Response(JSON.stringify({ error: "Method not allowed" }), { status: 405, headers: cors });
@@ -30,6 +40,8 @@ Deno.serve(async (req: Request) => {
       return new Response(JSON.stringify({ error: "Akses hanya untuk Admin." }), { status: 403, headers: cors });
     }
 
+    if (limited(actor.id)) return new Response(JSON.stringify({ error: "Terlalu banyak permintaan. Coba lagi sebentar." }), { status: 429, headers: cors });
+    if (Number(req.headers.get("content-length") || 0) > 4096) return new Response(JSON.stringify({ error: "Payload terlalu besar." }), { status: 413, headers: cors });
     const body = await req.json();
     if (body.action === "create") {
       const email = String(body.email || "").trim().toLowerCase();
@@ -83,6 +95,7 @@ Deno.serve(async (req: Request) => {
       if (!/^[0-9a-f-]{36}$/i.test(userId)) {
         return new Response(JSON.stringify({ error: "ID akun tidak valid." }), { status: 400, headers: cors });
       }
+      if (userId === actor.id) return new Response(JSON.stringify({ error: "Admin tidak dapat mencabut akses akunnya sendiri." }), { status: 400, headers: cors });
       const { data: account, error: lookupError } = await adminClient
         .from("staff_accounts").select("user_id,staff_name,role,branch").eq("user_id", userId).maybeSingle();
       if (lookupError || !account) return new Response(JSON.stringify({ error: "Akun Staff tidak ditemukan." }), { status: 404, headers: cors });
