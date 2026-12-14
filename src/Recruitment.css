@@ -191,3 +191,9 @@
   background-image:none !important;
   background-color:transparent !important;
 }
+
+
+/* RECRUITMENT — MATCH THE GLOBAL ROUNDED INTERFACE */
+.portal .recruit-hero-index,.portal .recruit-opening-list,.portal .recruit-form-panel,.portal .recruit-admin-panel,.portal .recruit-step,.portal .recruit-card,.portal .recruit-stage,.portal .recruit-form,.portal .recruit-staff-card,.portal .recruit-table-wrap,.portal .recruit-candidate,.portal .recruit-opening-card,.portal .recruit-managed-item,.portal .recruit-alert,.portal .recruit-empty,.portal .recruit-selected-opening,.portal .recruit-status{border-radius:20px!important}
+.portal .recruit-form input,.portal .recruit-form select,.portal .recruit-form textarea,.portal .recruit-staff input,.portal .recruit-staff select,.portal .recruit-staff textarea{border-radius:13px!important}
+.portal .recruit-form button,.portal .recruit-staff button{border-radius:14px!important}
