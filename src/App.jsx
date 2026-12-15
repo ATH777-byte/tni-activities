@@ -10,6 +10,7 @@ import './glass-military.css'
 import './crimson-noir.css'
 import './market-curve.css'
 import './staff-sidebar.css'
+import './ui-polish.css'
 import { clean, cleanDeep, isEmail, loginGate, loginFail, loginOk, useSessionGuard } from './security'
 
 gsap.registerPlugin(ScrollTrigger)

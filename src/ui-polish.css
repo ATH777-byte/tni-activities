@@ -1,0 +1,169 @@
+/* =====================================================================
+   TNI — UI POLISH
+   Merapikan: Rekrutmen (publik), Notifikasi, Pengaturan, Daily Activities.
+   Prinsip: satu bahasa panel (radius, garis, bayangan, padding yang sama),
+   semua tepi sejajar, tinggi kontrol seragam, tidak ada teks patah.
+   Dimuat paling akhir. Hanya visual.
+   ===================================================================== */
+:root{--pl-line:rgba(255,255,255,.10);--pl-line-soft:rgba(255,255,255,.06);--pl-mute:rgba(246,242,242,.58);--pl-red:#ff5b69;--pl-r:14px}
+
+/* ---------- Satu bahasa panel ---------- */
+#root#root#root .portal :is(.notification-panel,.settings-card,.personnel-options-card,.filter-panel,.table-panel,.recruit-opening-list,.recruit-form-panel){
+  background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.02))!important;
+  border:1px solid var(--pl-line)!important;border-radius:var(--pl-r)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 22px 44px -30px rgba(0,0,0,.85)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(130%)!important;backdrop-filter:blur(16px) saturate(130%)!important;
+  overflow:hidden;transition:border-color .25s!important}
+#root#root#root .portal :is(.notification-panel,.settings-card,.personnel-options-card,.filter-panel,.table-panel,.recruit-opening-list,.recruit-form-panel):hover{
+  border-color:rgba(255,255,255,.18)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 22px 44px -30px rgba(0,0,0,.85)!important}
+#root#root#root .portal :is(.notification-panel,.settings-card,.personnel-options-card,.filter-panel,.table-panel,.recruit-opening-list,.recruit-form-panel)::before,
+#root#root#root .portal :is(.notification-panel,.settings-card,.personnel-options-card,.filter-panel,.table-panel,.recruit-opening-list,.recruit-form-panel)::after{content:none!important;display:none!important}
+
+/* ---------- Judul halaman ---------- */
+#root#root#root .portal .page-title{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 24px;flex-wrap:wrap;margin:6px 0 22px!important}
+#root#root#root .portal .page-title>div:first-child{min-width:0;flex:1 1 320px}
+#root#root#root .portal .page-title h1{font-size:clamp(34px,4vw,56px)!important;line-height:1!important;margin:6px 0 10px!important;overflow-wrap:normal!important;word-break:normal!important}
+#root#root#root .portal .page-title p{margin:0;max-width:62ch;color:var(--pl-mute)}
+#root#root#root .portal .page-title>.outline-button,#root#root#root .portal .page-title>button{flex:0 0 auto;height:42px;padding:0 18px!important;align-self:flex-end}
+
+/* ---------- Kepala panel & isi (NOTIFIKASI, PENGATURAN) ---------- */
+#root#root#root .portal :is(.notification-panel,.personnel-options-card,.table-panel) .panel-heading{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px 16px;flex-wrap:wrap;
+  margin:0!important;padding:18px 24px!important;background:none!important;border:0!important;border-bottom:1px solid var(--pl-line-soft)!important}
+#root#root#root .portal :is(.notification-panel,.personnel-options-card) .panel-heading h3{margin:0;font:700 22px/1.1 'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:.02em!important;text-transform:uppercase}
+#root#root#root .portal :is(.notification-panel,.personnel-options-card) .panel-heading p{margin:6px 0 0;font-size:13px;color:var(--pl-mute)}
+#root#root#root .portal .notification-panel{padding:0!important}
+#root#root#root .portal .notification-item{
+  display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;margin:0;padding:14px 24px!important;border:0!important;border-bottom:1px solid var(--pl-line-soft)!important;border-radius:0!important;background:transparent!important;color:inherit;text-align:left}
+#root#root#root .portal .notification-item:last-child{border-bottom:0!important}
+#root#root#root .portal .notification-item>span:nth-child(2){flex:1 1 auto;min-width:0;display:grid;gap:4px}
+#root#root#root .portal .notification-item small{color:var(--pl-mute)}
+#root#root#root .portal .empty-inline{margin:0!important;padding:22px 24px!important;color:var(--pl-mute);font-size:14px}
+#root#root#root .portal .empty-state{display:grid;gap:8px;justify-items:center;text-align:center;padding:44px 24px!important;margin:0}
+#root#root#root .portal .empty-state b{font:700 20px/1.1 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.03em;text-transform:uppercase}
+#root#root#root .portal .empty-state p{margin:0;max-width:46ch;font-size:14px;color:var(--pl-mute)}
+
+/* ---------- PENGATURAN ---------- */
+#root#root#root .portal .settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+#root#root#root .portal .settings-grid>.personnel-options-card{grid-column:1/-1;order:3}
+#root#root#root .portal .settings-card{padding:26px 28px!important;min-width:0}
+#root#root#root .portal .settings-card:first-child{
+  display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;row-gap:4px;align-content:start;align-items:center}
+#root#root#root .portal .settings-card .settings-avatar{grid-column:1;grid-row:1 / span 4;width:64px;height:64px;margin:0;display:grid;place-items:center}
+#root#root#root .portal .settings-card:first-child>:is(.eyebrow,h2,p,.role-tag){grid-column:2;margin:0}
+#root#root#root .portal .settings-card:first-child h2{font:700 30px/1.05 'Barlow Condensed','Arial Narrow',sans-serif!important;letter-spacing:.015em!important;overflow-wrap:anywhere}
+#root#root#root .portal .settings-card:first-child p{color:var(--pl-mute);overflow-wrap:anywhere}
+#root#root#root .portal .settings-card .role-tag{justify-self:start;margin-top:6px!important}
+#root#root#root .portal .settings-card .settings-divider{grid-column:1/-1;height:1px;margin:20px 0 4px;background:var(--pl-line-soft)}
+#root#root#root .portal .settings-card .settings-info{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--pl-line-soft)}
+#root#root#root .portal .settings-card .settings-info:last-child{border-bottom:0;padding-bottom:0}
+#root#root#root .portal .settings-card .settings-info span{color:var(--pl-mute);font-size:14px}
+#root#root#root .portal .settings-card:not(:first-child) h3{margin:4px 0 6px;font:700 24px/1.1 'Barlow Condensed','Arial Narrow',sans-serif!important;text-transform:uppercase}
+#root#root#root .portal .settings-card:not(:first-child)>p{margin:0 0 18px;color:var(--pl-mute);font-size:14px}
+#root#root#root .portal .settings-action{
+  display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:14px;width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px 14px!important;
+  border:1px solid var(--pl-line)!important;border-radius:12px!important;background:rgba(255,255,255,.04)!important;color:inherit!important;text-align:left;
+  font-family:'Barlow',sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+#root#root#root .portal .settings-action:last-child{margin-bottom:0}
+#root#root#root .portal .settings-action>span:first-child{display:grid;place-items:center;width:48px;height:48px;border-radius:10px;border:1px solid var(--pl-line);background:rgba(255,255,255,.05);font:600 11px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;color:var(--pl-red)}
+#root#root#root .portal .settings-action>span:last-child{display:grid;gap:3px;min-width:0}
+#root#root#root .portal .settings-action b{font:600 15px/1.2 'Barlow',sans-serif;color:#fff}
+#root#root#root .portal .settings-action small{font-size:13px;color:var(--pl-mute)}
+
+/* ---------- DAILY ACTIVITIES: bilah filter ---------- */
+#root#root#root .portal .filter-panel{
+  display:grid;grid-template-columns:minmax(200px,1fr) 176px 150px 176px auto;gap:10px;align-items:center;padding:12px!important;margin-bottom:12px!important}
+#root#root#root .portal .filter-panel>*{min-width:0;box-sizing:border-box;margin:0!important}
+#root#root#root .portal .filter-panel :is(select,input[type="month"],.filter-reset){
+  height:44px;width:100%;padding:0 14px!important;border-radius:10px!important;font:500 15px/1 'Barlow',sans-serif!important;letter-spacing:.01em!important;text-transform:none}
+#root#root#root .portal .filter-panel .filter-reset{width:auto;padding:0 20px!important;font:600 13px/1 'Barlow Condensed',sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase}
+#root#root#root .portal .filter-panel .search-box{
+  display:flex;align-items:center;gap:10px;height:44px;padding:0 14px!important;border-radius:10px!important;
+  background:rgba(6,9,5,.42)!important;border:1px solid var(--pl-line)!important}
+#root#root#root .portal .filter-panel .search-box:focus-within{border-color:var(--pl-red)!important;box-shadow:0 0 0 3px rgba(225,29,46,.22)!important}
+#root#root#root .portal .filter-panel .search-box input{
+  flex:1 1 auto;min-width:0;height:100%!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;font:500 15px/1 'Barlow',sans-serif!important;text-overflow:ellipsis}
+#root#root#root .portal .filter-panel .search-label{
+  flex:0 0 18px;width:18px;height:18px;padding:0!important;border:0!important;background:rgba(246,242,242,.55)!important;font-size:0!important;color:transparent;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") center/contain no-repeat}
+#root#root#root .portal .table-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 12px!important;padding:0!important;color:var(--pl-mute);font-size:13px}
+#root#root#root .portal .table-summary b{color:#fff}
+#root#root#root .portal .table-summary .text-link{height:34px;padding:0 14px!important;border-radius:9px!important;font:600 12px/1 'Barlow Condensed',sans-serif!important;letter-spacing:.14em!important}
+#root#root#root .portal .table-panel .pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px!important;border-top:1px solid var(--pl-line-soft)!important;color:var(--pl-mute);font-size:13px}
+#root#root#root .portal .table-panel .pagination>div{display:flex;gap:8px}
+#root#root#root .portal .table-panel .pagination button{height:34px;padding:0 14px!important;border-radius:9px!important;font:600 12px/1 'Barlow Condensed',sans-serif!important;letter-spacing:.12em!important}
+@media (max-width:1100px){
+  #root#root#root .portal .filter-panel{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #root#root#root .portal .filter-panel .search-box{grid-column:1/-1}
+  #root#root#root .portal .filter-panel .filter-reset{width:100%}
+}
+@media (max-width:600px){
+  #root#root#root .portal .filter-panel{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- REKRUTMEN PUBLIK ---------- */
+#root#root#root .portal .recruit-public-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);gap:20px;align-items:stretch}
+#root#root#root .portal :is(.recruit-opening-list,.recruit-form-panel){padding:28px!important;display:flex;flex-direction:column;min-width:0}
+#root#root#root .portal :is(.recruit-opening-list,.recruit-form-panel) .recruit-section-heading{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px 16px;flex-wrap:wrap;margin:0 0 22px!important;padding:0!important;border:0!important}
+#root#root#root .portal .recruit-section-heading>div{min-width:0}
+#root#root#root .portal .recruit-section-heading h2{margin:6px 0 0!important;font-size:clamp(26px,2.6vw,34px)!important;line-height:1!important;overflow-wrap:normal!important;word-break:normal!important}
+#root#root#root .portal .recruit-section-heading small{
+  flex:0 0 auto;align-self:flex-start;padding:6px 12px;border:1px solid var(--pl-line);border-radius:999px;background:rgba(255,255,255,.04);
+  font:500 10px/1 'IBM Plex Mono',monospace!important;letter-spacing:.12em!important;white-space:nowrap;color:var(--pl-mute)}
+#root#root#root .portal .recruit-empty{
+  flex:1 1 auto;display:grid;place-items:center;min-height:96px;padding:24px!important;margin:0!important;text-align:center;
+  border:1px dashed rgba(255,255,255,.18)!important;border-radius:12px!important;background:rgba(255,255,255,.02)!important;color:var(--pl-mute);font-size:14px;line-height:1.5}
+/* proses seleksi: judul di kiri, lima tahap di kanan, sejajar */
+#root#root#root .portal .recruit-steps{
+  display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,2.2fr);column-gap:40px;row-gap:8px;align-items:center;
+  margin-top:8px;padding:36px 0 8px!important;border-top:1px solid var(--pl-line)!important}
+#root#root#root .portal .recruit-steps>span{grid-column:1;grid-row:1;align-self:end;text-align:left;font:500 11px/1 'IBM Plex Mono',monospace!important;letter-spacing:.16em!important;color:var(--pl-red)}
+#root#root#root .portal .recruit-steps>h2{grid-column:1;grid-row:2;align-self:start;margin:0!important;text-align:left!important;font-size:clamp(28px,3vw,40px)!important;line-height:1!important}
+#root#root#root .portal .recruit-steps>div{grid-column:2;grid-row:1 / span 2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;border:0!important;background:none!important;padding:0!important}
+#root#root#root .portal .recruit-steps article{
+  display:grid;gap:10px;align-content:start;min-width:0;padding:16px 14px!important;border:1px solid var(--pl-line)!important;border-radius:12px!important;
+  background:linear-gradient(165deg,rgba(255,255,255,.06),rgba(255,255,255,.02))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)!important}
+#root#root#root .portal .recruit-steps article b{font:700 26px/1 'Barlow Condensed',sans-serif!important;color:var(--pl-red)}
+#root#root#root .portal .recruit-steps article span{font:500 10px/1.3 'IBM Plex Mono',monospace!important;letter-spacing:.06em!important;color:rgba(246,242,242,.82);overflow-wrap:normal;word-break:normal;hyphens:none}
+@media (max-width:1000px){
+  #root#root#root .portal .recruit-public-grid{grid-template-columns:minmax(0,1fr)}
+  #root#root#root .portal .recruit-steps{grid-template-columns:minmax(0,1fr)}
+  #root#root#root .portal .recruit-steps>div{grid-column:1;grid-row:3;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+}
+@media (max-width:560px){
+  #root#root#root .portal :is(.recruit-opening-list,.recruit-form-panel){padding:20px!important}
+  #root#root#root .portal .settings-grid{grid-template-columns:minmax(0,1fr)}
+  #root#root#root .portal .settings-card{padding:22px 20px!important}
+}
+@media (max-width:760px){
+  #root#root#root .portal .settings-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- Pengaturan: detail yang tersisa ---------- */
+#root#root#root .portal .settings-card .settings-info b{font:600 15px/1.2 'Barlow',sans-serif!important;color:#fff;letter-spacing:0!important;text-transform:none!important}
+#root#root#root .portal .settings-card .settings-info b.active-text{color:#5fd28a}
+#root#root#root .portal .settings-action small{font-weight:400!important}
+#root#root#root .portal .personnel-options-card .panel-heading .eyebrow{margin-bottom:8px}
+/* editor pilihan personel: kartu sama tinggi, tombol sejajar di dasar */
+#root#root#root .portal .personnel-options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:20px 24px 4px;align-items:stretch}
+#root#root#root .portal .personnel-option-group{display:flex;flex-direction:column;gap:12px;min-width:0;padding:16px!important;border-radius:12px!important}
+#root#root#root .portal .personnel-option-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#root#root#root .portal .personnel-option-title b{font:600 15px/1.2 'Barlow',sans-serif}
+#root#root#root .portal .personnel-option-title small{color:var(--pl-mute);font-size:12px}
+#root#root#root .portal .personnel-option-list{display:flex;flex-wrap:wrap;gap:8px;min-height:34px;align-content:flex-start}
+#root#root#root .portal .personnel-option-add{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:auto}
+#root#root#root .portal .personnel-option-add input{height:42px;min-width:0;padding:0 12px!important;border-radius:10px!important;font:500 15px/1 'Barlow',sans-serif!important}
+#root#root#root .portal .personnel-option-add button{height:42px;padding:0 16px!important;border-radius:10px!important;white-space:nowrap;font:600 13px/1 'Barlow Condensed',sans-serif!important;letter-spacing:.12em!important}
+#root#root#root .portal .personnel-option-save{width:100%;height:44px;border-radius:10px!important;white-space:nowrap;font:600 13px/1 'Barlow Condensed',sans-serif!important;letter-spacing:.14em!important}
+#root#root#root .portal .personnel-options-note{margin:0;padding:14px 24px 20px;font-size:13px;color:var(--pl-mute)}
+#root#root#root .portal .admin-error{margin:0 24px 8px;color:#ff8d97;font-size:14px}
+
+/* ---------- Rekrutmen: judul panel & jarak ---------- */
+#root#root#root .portal :is(.recruit-opening-list,.recruit-form-panel) .recruit-section-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}
+#root#root#root .portal .recruit-section-heading small{grid-column:2;grid-row:1}
+#root#root#root .portal .recruit-steps{margin-top:36px!important}
+#root#root#root .portal .page-title>.outline-button,#root#root#root .portal .page-title>button{font:600 13px/1 'Barlow Condensed',sans-serif!important;letter-spacing:.14em!important;border-radius:10px!important}
