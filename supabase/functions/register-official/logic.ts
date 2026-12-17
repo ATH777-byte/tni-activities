@@ -29,11 +29,11 @@ const VIEW = 1024, SEND = 2048, EMBED = 16384, ATTACH = 32768, HISTORY = 65536
 const ALLOW = String(VIEW + SEND + EMBED + ATTACH + HISTORY)
 
 export function ticketFormat(r: Reg) {
-  return ['FORMAT REGISTRASI PEJABAT', `Nama Roblox       : ${r.roblox_username}`, `Pangkat Roblox    : ${r.roblox_rank}`, `Link Akun Roblox  : ${r.roblox_profile_url}`, `Jabatan Diajukan  : ${r.position}`].join('\n')
+  return ['FORMAT PENDAFTARAN PENGURUS', `Nama Roblox       : ${r.roblox_username}`, `Peran Roblox    : ${r.roblox_rank}`, `Link Akun Roblox  : ${r.roblox_profile_url}`, `Jabatan Diajukan  : ${r.position}`].join('\n')
 }
 
 async function discord(env: Env, f: typeof fetch, path: string, method: string, body?: unknown) {
-  const call = () => f('https://discord.com/api/v10' + path, { method, headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}`, 'Content-Type': 'application/json', 'User-Agent': 'MabesTNI (register-official, 1.0)' }, body: body ? JSON.stringify(body) : undefined })
+  const call = () => f('https://discord.com/api/v10' + path, { method, headers: { Authorization: `Bot ${env.DISCORD_BOT_TOKEN}`, 'Content-Type': 'application/json', 'User-Agent': 'IndonesiaActivities (register-official, 1.0)' }, body: body ? JSON.stringify(body) : undefined })
   let res = await call()
   if (res.status === 429) { const j = await res.json().catch(() => ({})); const wait = Math.min(3, Number(j.retry_after) || 1); await new Promise(r => setTimeout(r, wait * 1000)); res = await call() }
   if (!res.ok) throw new Error(`Discord ${method} ${path} -> ${res.status}`)
@@ -57,10 +57,10 @@ export async function openTicket(r: Reg, regId: string, env: Env, f: typeof fetc
     { id: botId, type: 1, allow: ALLOW },
     ...(applicantId ? [{ id: applicantId, type: 1, allow: ALLOW }] : [])
   ]
-  const name = ('🎟️︱pejabat-' + r.roblox_username.toLowerCase().replace(/[^a-z0-9_-]/g, '')).slice(0, 90)
-  const ch = await discord(env, f, `/guilds/${guild}/channels`, 'POST', { name, type: 0, topic: `Registrasi pejabat: ${r.position}`.slice(0, 1000), ...(cat ? { parent_id: cat } : {}), permission_overwrites: overwrites }) as { id: string }
+  const name = ('🎟️︱pengurus-' + r.roblox_username.toLowerCase().replace(/[^a-z0-9_-]/g, '')).slice(0, 90)
+  const ch = await discord(env, f, `/guilds/${guild}/channels`, 'POST', { name, type: 0, topic: `Pendaftaran pengurus: ${r.position}`.slice(0, 1000), ...(cat ? { parent_id: cat } : {}), permission_overwrites: overwrites }) as { id: string }
   await discord(env, f, `/channels/${ch.id}/messages`, 'POST', {
-    content: `<@&${staff}> ${applicantId ? `<@${applicantId}> ` : ''}tiket registrasi pejabat baru.`,
+    content: `<@&${staff}> ${applicantId ? `<@${applicantId}> ` : ''}tiket pendaftaran pengurus baru.`,
     allowed_mentions: { parse: [], roles: [staff], users: applicantId ? [applicantId] : [] },
     components: [{
       type: 1,
@@ -71,25 +71,25 @@ export async function openTicket(r: Reg, regId: string, env: Env, f: typeof fetc
       ]
     }],
     embeds: [{
-      title: 'PERSONNEL INTAKE',
+      title: 'INDONESIA ACTIVITIES / PENDAFTARAN',
       color: 0x30343b,
       timestamp: new Date().toISOString(),
       description: [
-        '**PUSAT PENERIMAAN DAN PENINJAUAN PERSONEL**',
-        'Permohonan penempatan jabatan telah diterima melalui portal resmi komunitas. Periksa data berikut sebelum memberikan keputusan.',
+        '**PUSAT PENDAFTARAN DAN PENINJAUAN ANGGOTA**',
+        'Permohonan bergabung sebagai pengurus telah diterima melalui portal Indonesia Activities. Periksa data berikut sebelum memberikan keputusan.',
         '',
         '**STATUS  /  OPEN**',
         'Peninjauan belum diselesaikan.'
       ].join('\n'),
       fields: [
-        { name: 'DATA PERSONEL', value: '**NAMA ROBLOX**\n> **' + esc(r.roblox_username) + '**\n\n**PANGKAT SAAT INI**\n> **' + esc(r.roblox_rank) + '**', inline: false },
-        { name: 'JABATAN YANG DIAJUKAN', value: '> **' + esc(r.position) + '**', inline: false },
-        { name: 'PROFIL ROBLOX', value: '[Lihat profil personel](<' + r.roblox_profile_url + '>)', inline: false },
+        { name: 'DATA PENDAFTAR', value: '**NAMA ROBLOX**\n> **' + esc(r.roblox_username) + '**\n\n**PERAN SAAT INI**\n> **' + esc(r.roblox_rank) + '**', inline: false },
+        { name: 'POSISI YANG DIAJUKAN', value: '> **' + esc(r.position) + '**', inline: false },
+        { name: 'PROFIL ROBLOX', value: '[Lihat profil Roblox](<' + r.roblox_profile_url + '>)', inline: false },
         { name: 'KONTAK DISCORD', value: r.discord_username ? '> **@' + esc(r.discord_username) + '**\\n' + (applicantId ? 'Akun ditemukan dan ditambahkan ke tiket.' : 'Akun belum ditemukan di server; verifikasi secara manual.') : '> **Tidak dicantumkan oleh pendaftar.**', inline: false },
-        { name: 'PANDUAN PETUGAS', value: '1. Cocokkan identitas dan profil Roblox.\n2. Tinjau kelayakan jabatan yang diajukan.\n3. Pilih **Terima** atau **Tolak** untuk menetapkan keputusan.\n4. Gunakan **Tutup Tiket** setelah seluruh proses selesai.', inline: false },
-        { name: 'KETENTUAN PENANGANAN', value: 'Jaga kerahasiaan informasi pendaftar. Setiap keputusan harus berdasarkan hasil peninjauan dan dilaksanakan secara bertanggung jawab.', inline: false }
+        { name: 'PANDUAN STAFF', value: '1. Cocokkan identitas dan profil Roblox.\n2. Tinjau kelayakan posisi yang diajukan.\n3. Pilih **Terima** atau **Tolak** untuk menetapkan keputusan.\n4. Gunakan **Tutup Tiket** setelah seluruh proses selesai.', inline: false },
+        { name: 'KETENTUAN PENINJAUAN', value: 'Jaga kerahasiaan informasi pendaftar. Setiap keputusan harus berdasarkan hasil peninjauan dan dilaksanakan secara bertanggung jawab.', inline: false }
       ],
-      footer: { text: 'PERSONNEL INTAKE  |  REFERENCE ' + regId }
+      footer: { text: 'INDONESIA ACTIVITIES / PENDAFTARAN  |  REFERENCE ' + regId }
     }]
   })
   return { channelId: ch.id, channelName: name, applicantAdded: !!applicantId }
