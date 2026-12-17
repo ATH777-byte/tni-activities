@@ -330,3 +330,107 @@ html,body,#root{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSyst
   #root .portal .loading-progress-label { margin-top: 16px; }
   #root .portal .loading-continue { margin-top: 14px; min-height: 46px; }
 }
+
+
+/* CONTRAST AND LAYERING REPAIR — prevent text from disappearing on pale surfaces */
+#root .portal {
+  color:#202127!important;
+  background:#fff!important;
+}
+#root .portal :is(.command-home,.report-workspace,.staff-shell,.staff-main,.staff-content,.recruit-public,.recruit-staff,.official-page,.attendance-workspace,.military-loading-screen) {
+  color:#202127!important;
+  background-color:#fff!important;
+  background-image:none!important;
+}
+#root .portal :is(.command-hero,.command-hero-main,.command-side,.report-rail,.report-main,.panel-card,.stat-card,.glass-card,.chart-panel,.recent-panel,.status-panel,.table-panel,.notification-panel,.admin-form-panel,.settings-card,.recruit-opening-list,.recruit-form-panel,.recruit-admin-panel,.recruit-step,.recruit-card,.recruit-stage,.recruit-staff-card,.recruit-candidate,.recruit-managed-item,.official-panel,.attendance-summary-card,.attendance-policy-row>div,.login-modal,.detail-modal) {
+  color:#202127!important;
+  background:#fff!important;
+  background-image:none!important;
+  border-color:#e7e7eb!important;
+  box-shadow:0 8px 28px rgba(20,24,35,.065)!important;
+}
+#root .portal :is(h1,h2,h3,h4,h5,h6,p,span,strong,b,small,label,li,dt,dd,th,td,legend,figcaption,.breadcrumb,.command-breadcrumb,.report-breadcrumb,.command-index,.command-overline,.command-side-head,.command-side-title,.command-side-desc,.command-metrics,.command-metrics small,.command-metrics strong,.command-protocol-heading,.command-protocol-list p,.command-bottom,.report-rail-tag,.report-rail-title,.report-rail>p,.report-step,.report-step b,.report-step small,.report-main-header,.report-main-header p,.report-section-head,.report-section-head b,.report-section-head small,.identity-verify-hint,.identity-verified-heading,.identity-verified-item small,.recruit-kicker,.recruit-overline,.recruit-hero h1,.recruit-hero p,.recruit-section-heading,.recruit-section-heading h2,.recruit-section-heading small,.recruit-opening-card,.recruit-opening-card b,.recruit-opening-card small,.recruit-opening-card p,.opening-select,.recruit-selected-opening,.recruit-selected-opening b,.recruit-selected-opening small,.recruit-steps,.recruit-steps h2,.recruit-steps article>span,.recruit-staff-heading,.recruit-staff-heading p,.recruit-managed-item,.candidate-head,.candidate-head b,.candidate-head small,.candidate-scores,.candidate-footer,.official-head,.official-head p,.loading-topline,.loading-bottomline,.loading-kicker,.loading-center h1,.loading-center>p,.loading-progress-label,.loading-wait) {
+  color:#292a30!important;
+  text-shadow:none!important;
+}
+#root .portal :is(.command-overline,.command-index>span,.command-side-head b,.command-protocol-heading>span,.command-protocol-list article>span,.report-rail-title em,.report-main-header>div:first-child>span,.report-section-head>i,.recruit-kicker,.recruit-overline,.recruit-hero h1 em,.recruit-steps article>b,.official-kicker,.loading-kicker) {
+  color:#b51e34!important;
+}
+#root .portal :is(.command-title-wrap h1,.report-main-header h1,.report-rail-title,.page-title h1,.intel-dashboard-heading h1,.welcome-line h1,.recruit-staff-heading h1,.official-head h1,.loading-center h1) {
+  color:#17181d!important;
+  text-shadow:none!important;
+}
+#root .portal :is(.command-title-wrap p,.command-side-desc,.command-protocol-list p,.report-main-header p,.report-rail>p,.report-step small,.recruit-hero p,.recruit-opening-card>p,.recruit-section-heading>small,.recruit-selected-opening>small,.recruit-privacy,.recruit-staff-heading p,.candidate-head small,.official-head p,.loading-center>p,.loading-topline,.loading-bottomline,.loading-wait) {
+  color:#62656e!important;
+}
+#root .portal :is(.public-nav,.public-nav .brand,.public-nav .brand strong,.public-nav .brand small,.public-nav nav button,.top-strip,.top-strip span,.public-footer,.public-footer strong,.command-cta,.primary-button,.identity-verify-button,.recruit-submit,.loading-continue,.login-submit,.nav-login) {
+  text-shadow:none!important;
+}
+#root .portal .public-nav {background:#fff!important;border-color:#e7e7eb!important}
+#root .portal .public-nav .brand,
+#root .portal .public-nav .brand strong,
+#root .portal .public-nav nav button:not(.nav-login) {color:#24252b!important}
+#root .portal .public-nav .brand small,
+#root .portal .top-strip,
+#root .portal .top-strip span,
+#root .portal .public-footer {color:#656872!important}
+#root .portal :is(.command-cta,.primary-button,.identity-verify-button,.recruit-submit,.loading-continue,.login-submit,.nav-login) {
+  color:#fff!important;background:#bd2038!important;border-color:#bd2038!important;
+}
+#root .portal :is(.outline-button,.filter-reset,.row-open,.recruit-refresh,.settings-action,.pagination button,.command-bottom button) {
+  color:#9f1830!important;background:#fff!important;border-color:#e5e5e9!important;
+}
+#root .portal :is(input,select,textarea,.search-box input,.filter-panel input,.filter-panel select,.recruit-form input,.recruit-form select,.recruit-form textarea,.recruit-staff input,.recruit-staff select,.recruit-staff textarea,.admin-form-grid input,.admin-form-grid select,.login-access-panel input) {
+  color:#24252b!important;background:#fff!important;border:1px solid #d9dbe1!important;
+  caret-color:#bd2038!important;box-shadow:none!important;
+}
+#root .portal :is(input,textarea)::placeholder {color:#858892!important;opacity:1!important}
+#root .portal :is(select option){color:#24252b!important;background:#fff!important}
+#root .portal :is(table,thead,tbody,tr,th,td){color:#292a30!important;background-color:transparent}
+#root .portal :is(th){background:#f5f5f7!important;color:#4b4d55!important}
+#root .portal :is(td){border-color:#ececf0!important}
+#root .portal :is(.badge,.status-badge,.pill,.chip,.recruit-status){color:#9f1830!important;background:#fff0f2!important;border-color:#f2d3d9!important}
+#root .portal :is(.recruit-alert.error,.report-error,.form-error){color:#a71930!important;background:#fff1f3!important}
+#root .portal :is(.recruit-alert:not(.error),.identity-message.is-verified){color:#176a47!important;background:#effaf4!important}
+#root .portal :is(.sidebar,.sidebar *) {color:#f3f4f6}
+#root .portal .sidebar :is(.side-caption,.sidebar-classification,.profile-identity small,.logout-link){color:#b9bdc5}
+#root .portal .sidebar :is(.side-link.active,.side-link:hover){color:#fff}
+#root .portal :is(.command-hero:before,.command-hero:after,.report-rail:after,.recruit-hero:after,.holo-foil,.holo-glare){pointer-events:none;z-index:0}
+#root .portal :is(.command-hero-main,.command-side,.report-rail,.report-main,.recruit-hero,.recruit-opening-list,.recruit-form-panel,.recruit-admin-panel,.panel-card,.stat-card,.settings-card,.table-panel,.notification-panel) > * {position:relative;z-index:1}
+#root .portal :is(.command-hero,.report-rail,.report-main,.recruit-opening-list,.recruit-form-panel,.recruit-admin-panel,.panel-card,.stat-card,.settings-card,.table-panel,.notification-panel){overflow:hidden}
+#root .portal :is(.command-title-wrap,.command-title-wrap h1,.report-main-header,.report-main-header>div,.report-rail-title,.recruit-hero>div,.recruit-section-heading,.recruit-opening-card,.recruit-form label,.recruit-staff-heading,.candidate-head,.candidate-review-grid,.loading-center) {min-width:0;max-width:100%}
+#root .portal :is(.command-title-wrap h1,.report-main-header h1,.report-rail-title,.recruit-hero h1,.recruit-staff-heading h1,.loading-center h1) {overflow-wrap:anywhere;word-break:normal;line-height:1.12}
+#root .portal :is(.command-title-wrap p,.report-main-header p,.recruit-hero p,.recruit-opening-card p,.recruit-privacy,.recruit-staff-heading p,.loading-center>p) {overflow-wrap:anywhere;line-height:1.75}
+#root .portal .military-loading-screen {
+  inset:12px!important;padding:clamp(16px,3vw,34px)!important;
+  border:1px solid #e4e4e9!important;border-radius:28px!important;
+  background:#f7f7f9!important;color:#202127!important;
+  display:flex;align-items:stretch;justify-content:space-between;gap:18px;
+  overflow:auto!important;
+}
+#root .portal .loading-grid{display:none!important}
+#root .portal .loading-center{
+  width:min(100%,560px)!important;max-width:560px!important;
+  align-self:center!important;margin:auto!important;
+  padding:clamp(22px,4vw,40px)!important;
+  border:1px solid #e5e5e9!important;border-radius:28px!important;
+  background:#fff!important;box-shadow:0 16px 48px rgba(20,24,35,.08)!important;
+}
+#root .portal .loading-insignia{
+  width:104px!important;height:104px!important;max-width:100%;
+  margin:0 auto 22px!important;padding:10px!important;
+  border:1px solid #e6e6ea!important;border-radius:26px!important;
+  background:#fff!important;overflow:hidden!important;
+}
+#root .portal .loading-insignia img{width:100%!important;height:100%!important;object-fit:contain!important}
+#root .portal .loading-center h1{font-size:clamp(38px,7vw,68px)!important;line-height:1.04!important;margin:18px 0!important}
+#root .portal .loading-progress{height:7px!important;border-radius:999px!important;background:#ececf0!important;overflow:hidden}
+#root .portal .loading-progress i{background:#bd2038!important;border-radius:999px!important}
+#root .portal .loading-continue{width:100%!important;min-height:50px!important;border-radius:15px!important;padding:13px 18px!important}
+#root .portal .loading-topline,#root .portal .loading-bottomline{z-index:1;gap:8px 18px;flex-wrap:wrap;line-height:1.5}
+@media(max-width:640px){
+ #root .portal .military-loading-screen{inset:7px!important;padding:12px!important;border-radius:21px!important}
+ #root .portal .loading-center{padding:22px 16px!important;border-radius:22px!important}
+ #root .portal .loading-insignia{width:84px!important;height:84px!important;border-radius:22px!important}
+ #root .portal .loading-topline,#root .portal .loading-bottomline{justify-content:center;text-align:center}
+}
