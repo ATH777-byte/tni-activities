@@ -387,7 +387,7 @@ function App() {
 
 function HoloCard({ image, alt, width = 148, height = width }) {
   return <span className="holo-card mabes-logo" style={{ '--holo-width': `${width}px`, '--holo-height': `${height}px` }}>
-    <img className="mabes-logo-spin" src={image} alt={alt} draggable="false" />
+    <img className="mabes-logo-spin" src={image.startsWith("/") ? `${import.meta.env.BASE_URL}${image.slice(1)}` : image} alt={alt} draggable="false" onError={event => { event.currentTarget.style.display = "none" }} />
   </span>
 }
 
