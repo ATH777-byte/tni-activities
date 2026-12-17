@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import Recruitment from './Recruitment'
 import OfficialRegistration from './OfficialRegistration'
+import StrategicHome from './StrategicHome.jsx'
 import { clean, cleanDeep, isEmail, loginGate, loginFail, loginOk, useSessionGuard } from './security'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -337,7 +338,7 @@ function App() {
         </nav>
       </header>
       <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 26, scale: 0.985, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -14, scale: 1.012, filter: 'blur(9px)' }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
-        {page === 'home' && <PublicHome onStart={() => setPage('daily')} onNavigate={setPage} onStaff={() => openStaff('dashboard')} />}
+        {page === 'home' && <StrategicHome onStart={() => setPage('daily')} onNavigate={setPage} onStaff={() => openStaff('dashboard')} />}
         {page === 'attendance' && <AttendanceForm onSuccess={message => { setNotice(message); setPage('home') }} />}
          {page === 'daily' && <DailyForm onSuccess={message => { setNotice(message); setPage('home') }} />}
         {page === 'recruitment' && <Recruitment mode="public" />}
@@ -382,60 +383,6 @@ function App() {
     {notice && !session && <div className="global-notice" role="status" aria-live="polite">{notice}<button onClick={() => setNotice('')} aria-label="Tutup">×</button></div>}
     <AnimatePresence>{loginOpen && <LoginModal onClose={() => setLoginOpen(false)} onLogin={signIn} />}</AnimatePresence>
   </motion.main></MotionConfig>
-}
-
-function PublicHome({ onStart, onNavigate, onStaff }) {
-  const services = [
-    { number: '01', title: 'Daily activities', description: 'Catat dan kirim laporan kegiatan harian secara terstruktur.', action: () => onNavigate('daily'), label: 'BUAT LAPORAN', tone: 'red' },
-    { number: '02', title: 'Cek kehadiran', description: 'Kirim absensi dan pastikan kehadiran tercatat dalam sistem.', action: () => onNavigate('attendance'), label: 'ISI ABSENSI', tone: 'light' },
-    { number: '03', title: 'Rekrutmen anggota', description: 'Lihat gelombang yang tersedia dan ajukan pendaftaran.', action: () => onNavigate('recruitment'), label: 'LIHAT REKRUTMEN', tone: 'light' },
-    { number: '04', title: 'Pendaftaran pengelola', description: 'Ajukan diri untuk membantu pengelolaan Indonesian Activities.', action: () => onNavigate('official'), label: 'AJUKAN DIRI', tone: 'light' }
-  ]
-  return <main className="command-home">
-    <section className="home-hero" aria-labelledby="home-title">
-      <div className="home-hero-copy">
-        <div className="home-eyebrow"><span className="home-eyebrow-dot" /> PORTAL RESMI <span className="home-eyebrow-divider">/</span> INDONESIAN ACTIVITIES</div>
-        <h1 id="home-title">Aktivitas tertata.<br/><em>Kontribusi tercatat.</em></h1>
-        <p className="home-lead">Satu pusat layanan untuk pelaporan aktivitas, absensi, dan pendaftaran anggota Indonesian Activities. Semua proses dalam satu alur yang jelas dan mudah diakses.</p>
-        <div className="home-actions">
-          <button className="command-cta" onClick={onStart}><span>BUAT LAPORAN AKTIVITAS</span><b aria-hidden="true">↗</b></button>
-          <button className="home-secondary-action" onClick={() => onNavigate('attendance')}>ISI ABSENSI <span aria-hidden="true">→</span></button>
-        </div>
-        <div className="home-trust-line"><span><i /> LAYANAN PUBLIK AKTIF</span><span>AKSES TERBUKA</span><span>SYS. / 2026</span></div>
-      </div>
-      <aside className="home-hero-visual" aria-label="Identitas Indonesian Activities">
-        <div className="hero-visual-orbit hero-orbit-one" />
-        <div className="hero-visual-orbit hero-orbit-two" />
-        <div className="hero-visual-top"><span>INDONESIAN ACTIVITIES</span><span>IA / 001</span></div>
-        <div className="hero-emblem-wrap"><img src={import.meta.env.BASE_URL + 'logo-mabes.png'} alt="Lambang Indonesian Activities" /></div>
-        <div className="hero-visual-caption"><span className="hero-caption-index">01 — 04</span><div><b>ONE CENTRAL PORTAL</b><small>PELAYANAN DIGITAL TERPADU</small></div></div>
-        <div className="hero-visual-stamp">IA</div>
-      </aside>
-      <div className="home-hero-bottom"><span>TERTIB <b>·</b> TERUKUR <b>·</b> TERDOKUMENTASI</span><span>GULIR UNTUK MENJELAJAH <i aria-hidden="true">↓</i></span></div>
-    </section>
-    <section className="home-services" aria-labelledby="services-title">
-      <div className="home-section-heading">
-        <div><span className="eyebrow">PUSAT LAYANAN</span><h2 id="services-title">Apa yang ingin kamu lakukan?</h2></div>
-        <p>Pilih layanan untuk melanjutkan ke proses yang sesuai. Setiap langkah dirancang agar informasi mudah ditemukan dan dikirim dengan benar.</p>
-      </div>
-      <div className="home-service-grid">
-        {services.map(service => <button key={service.number} type="button" className={'home-service-card home-service-' + service.tone} onClick={service.action}>
-          <span className="service-card-top"><small>{service.number} / 04</small><i aria-hidden="true">↗</i></span>
-          <span className="service-card-content"><b>{service.title}</b><span>{service.description}</span></span>
-          <span className="service-card-link">{service.label} <b aria-hidden="true">→</b></span>
-        </button>)}
-      </div>
-    </section>
-    <section className="home-process" aria-labelledby="process-title">
-      <div className="process-intro"><span className="eyebrow">ALUR YANG SEDERHANA</span><h2 id="process-title">Dari pengajuan<br/>hingga tercatat.</h2><p>Gunakan layanan sesuai kebutuhan. Pastikan data yang dikirim benar agar proses pencatatan dan peninjauan berjalan lancar.</p><button className="process-staff-link" onClick={onStaff}>AKSES PANEL STAFF <span aria-hidden="true">↗</span></button></div>
-      <div className="process-steps">
-        <article><span>01</span><div><b>Pilih layanan</b><p>Tentukan pelaporan, absensi, atau pendaftaran yang ingin dilakukan.</p></div></article>
-        <article><span>02</span><div><b>Lengkapi informasi</b><p>Isi data dengan jelas dan gunakan identitas akun yang sesuai.</p></div></article>
-        <article><span>03</span><div><b>Kirim dan pantau</b><p>Data diteruskan ke sistem untuk dicatat atau ditinjau oleh petugas.</p></div></article>
-      </div>
-    </section>
-    <section className="home-contact-strip"><div><span className="eyebrow">INDONESIAN ACTIVITIES</span><h2>Semua layanan, satu tempat.</h2></div><button onClick={onStart}>MULAI SEKARANG <span aria-hidden="true">↗</span></button></section>
-  </main>
 }
 
 function HoloCard({ image, alt, width = 148, height = width }) {
