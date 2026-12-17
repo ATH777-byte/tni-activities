@@ -960,3 +960,195 @@ body::after {
     transform: none;
   }
 }
+
+
+/* Staff workspace — crimson glass analytics dashboard */
+.portal .staff-shell {
+  position:relative; z-index:2; display:grid;
+  grid-template-columns:76px minmax(0,1fr); gap:18px;
+  width:min(1500px,calc(100% - 52px)); min-height:calc(100vh - 34px);
+  margin:18px auto; padding:0; border:0; border-radius:0;
+  background:transparent; box-shadow:none;
+}
+.portal .staff-shell:not(.sidebar-collapsed) { grid-template-columns:250px minmax(0,1fr); }
+.portal .intelligence-sidebar {
+  position:sticky; top:18px; align-self:start; height:calc(100vh - 36px);
+  min-height:620px; width:auto; padding:18px 14px;
+  border:1px solid rgba(255,255,255,.38); border-radius:22px;
+  color:#fff; background:linear-gradient(165deg,rgba(127,29,29,.82),rgba(69,10,10,.78));
+  box-shadow:0 22px 58px rgba(69,10,10,.24),inset 0 1px 0 rgba(255,255,255,.28);
+  backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);
+  overflow:hidden;
+}
+.portal .intelligence-sidebar::before {
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.7;
+  background:radial-gradient(ellipse at 20% 0%,rgba(255,255,255,.18),transparent 42%),
+    linear-gradient(180deg,rgba(255,255,255,.06),transparent 36%);
+}
+.portal .intelligence-sidebar>* { position:relative;z-index:1; }
+.portal .intelligence-sidebar .sidebar-classification { color:rgba(255,255,255,.66);font-size:9px;letter-spacing:.13em; }
+.portal .intelligence-sidebar .sidebar-toggle { color:rgba(255,255,255,.76);border-color:rgba(255,255,255,.18); }
+.portal .intelligence-sidebar .side-brand { color:#fff;border-bottom-color:rgba(255,255,255,.15); }
+.portal .intelligence-sidebar .side-brand b { color:#fff; }
+.portal .intelligence-sidebar .side-brand small,.portal .intelligence-sidebar .side-caption { color:rgba(255,255,255,.56); }
+.portal .intelligence-sidebar .side-link {
+  min-height:44px;margin:4px 0;padding:0 12px;border:1px solid transparent;
+  border-radius:12px;color:rgba(255,255,255,.78);
+}
+.portal .intelligence-sidebar .side-link:hover {
+  color:#fff;background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.12);
+}
+.portal .intelligence-sidebar .side-link.active,.portal .intelligence-sidebar .side-link.selected {
+  color:#7F1D1D;background:rgba(255,255,255,.94);
+  border-color:rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(40,4,4,.18);
+}
+.portal .intelligence-sidebar .side-link.active .side-icon { color:#B91C1C; }
+.portal .intelligence-sidebar .side-link small { color:#991B1B;background:#FEE2E2; }
+.portal .intelligence-sidebar .sidebar-bottom { border-top-color:rgba(255,255,255,.16); }
+.portal .intelligence-sidebar .profile-mini b,.portal .intelligence-sidebar .profile-mini small { color:#fff; }
+.portal .intelligence-sidebar .logout-link { color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2); }
+.portal .intelligence-main {
+  min-width:0;min-height:calc(100vh - 36px);padding:0;
+  background:transparent;border:0;box-shadow:none;
+}
+.portal .intelligence-topbar {
+  position:sticky;top:18px;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  min-height:62px;margin:0 0 20px;padding:12px 22px;border:1px solid rgba(255,255,255,.45);
+  border-radius:18px;color:#fff;background:rgba(127,29,29,.76);
+  box-shadow:0 16px 42px rgba(69,10,10,.18),inset 0 1px 0 rgba(255,255,255,.28);
+  backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);
+}
+.portal .intelligence-topbar .breadcrumb,.portal .intelligence-topbar .breadcrumb span,
+.portal .intelligence-topbar .system-status { color:rgba(255,255,255,.86); }
+.portal .intelligence-topbar .system-status i { background:#86EFAC;box-shadow:0 0 12px rgba(134,239,172,.8); }
+.portal .intelligence-topbar .top-avatar { color:#991B1B;background:#fff;border:2px solid rgba(255,255,255,.6); }
+.portal .intelligence-content { padding:6px 0 22px; }
+.portal .intelligence-content .command-context {
+  display:flex;justify-content:space-between;gap:12px;margin:0 0 16px;padding:0 4px;
+  color:#991B1B;font-size:9px;font-weight:800;letter-spacing:.12em;
+}
+.portal .intelligence-content .intel-dashboard-heading,
+.portal .intelligence-content .welcome-line { color:#fff; }
+.portal .intelligence-content .intel-dashboard-heading {
+  display:flex;align-items:center;gap:18px;padding:24px 26px;margin-bottom:16px;
+  border:1px solid rgba(255,255,255,.34);border-radius:20px;
+  background:linear-gradient(125deg,rgba(127,29,29,.88),rgba(185,28,28,.78));
+  box-shadow:0 18px 48px rgba(69,10,10,.18),inset 0 1px 0 rgba(255,255,255,.24);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.portal .intelligence-content .intel-dashboard-heading .eyebrow,
+.portal .intelligence-content .intel-dashboard-heading p,
+.portal .intelligence-content .intel-clock span,
+.portal .intelligence-content .intel-clock small { color:rgba(255,255,255,.72); }
+.portal .intelligence-content .intel-dashboard-heading h1 { color:#fff; }
+.portal .intelligence-content .intel-clock { border-left-color:rgba(255,255,255,.24); }
+.portal .intelligence-content .intel-clock b { color:#fff; }
+.portal .intelligence-content .outline-button {
+  color:#991B1B;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.78);
+  box-shadow:0 8px 22px rgba(69,10,10,.14);
+}
+.portal .intelligence-content .welcome-line {
+  padding:18px 22px;margin-bottom:16px;border:1px solid rgba(255,255,255,.28);
+  border-radius:17px;background:rgba(127,29,29,.68);
+  box-shadow:0 12px 34px rgba(69,10,10,.13);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.portal .intelligence-content .welcome-line b,.portal .intelligence-content .welcome-line span { color:#fff; }
+.portal .intelligence-content .date-chip { color:#991B1B;background:#fff;border:1px solid rgba(255,255,255,.8); }
+.portal .intelligence-content .stats-grid {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px;
+}
+.portal .intelligence-content .stat-card,
+.portal .intelligence-content .panel-card,
+.portal .intelligence-content .attendance-summary-card {
+  color:#fff;border:1px solid rgba(255,255,255,.34);border-radius:18px;
+  background:linear-gradient(145deg,rgba(127,29,29,.78),rgba(69,10,10,.72));
+  box-shadow:0 18px 44px rgba(69,10,10,.17),inset 0 1px 0 rgba(255,255,255,.22);
+  backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);
+}
+.portal .intelligence-content .stat-card { min-height:148px;padding:19px; }
+.portal .intelligence-content .stat-card .stat-top span,
+.portal .intelligence-content .stat-card small { color:rgba(255,255,255,.72); }
+.portal .intelligence-content .stat-card strong { color:#fff; }
+.portal .intelligence-content .stat-card .stat-top i { color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2); }
+.portal .intelligence-content .stat-card-accent-line { background:linear-gradient(90deg,#FCA5A5,#fff); }
+.portal .intelligence-content .dashboard-grid { display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.8fr);gap:14px;margin-bottom:14px; }
+.portal .intelligence-content .panel-card { padding:20px; }
+.portal .intelligence-content .panel-heading h3,
+.portal .intelligence-content .panel-heading p,
+.portal .intelligence-content .panel-heading .text-link,
+.portal .intelligence-content .status-total-value,
+.portal .intelligence-content .status-total-label,
+.portal .intelligence-content .status-row,
+.portal .intelligence-content .chart-legend { color:#fff; }
+.portal .intelligence-content .panel-heading p,
+.portal .intelligence-content .status-row>div:first-child span { color:rgba(255,255,255,.68); }
+.portal .intelligence-content .status-track { background:rgba(255,255,255,.18); }
+.portal .intelligence-content .cv-grid,.portal .intelligence-content .cv-guide { stroke:rgba(255,255,255,.17); }
+.portal .intelligence-content .cv-y,.portal .intelligence-content .cv-x { fill:rgba(255,255,255,.7); }
+.portal .intelligence-content .cv-chip rect { fill:rgba(255,255,255,.94); }
+.portal .intelligence-content .cv-chip text { fill:#991B1B; }
+.portal .intelligence-content .table-wrap { overflow-x:auto; }
+.portal .intelligence-content table { color:#fff; }
+.portal .intelligence-content thead th { color:rgba(255,255,255,.72);border-bottom-color:rgba(255,255,255,.2); }
+.portal .intelligence-content tbody td { color:#fff;border-bottom-color:rgba(255,255,255,.13); }
+.portal .intelligence-content tbody tr:hover { background:rgba(255,255,255,.08); }
+.portal .intelligence-content .table-avatar { color:#991B1B;background:#fff; }
+.portal .intelligence-content .cell-sub,
+.portal .intelligence-content .person-cell small { color:rgba(255,255,255,.68); }
+.portal .intelligence-content .notice-banner { color:#fff;background:rgba(127,29,29,.86);border-color:rgba(255,255,255,.3); }
+.portal .intelligence-content .staff-footer { color:#991B1B; }
+.portal .intelligence-content .page-title,
+.portal .intelligence-content .page-title h1,
+.portal .intelligence-content .page-title p { color:#fff; }
+.portal .intelligence-content .page-title { padding:22px 24px;border:1px solid rgba(255,255,255,.32);border-radius:18px;background:rgba(127,29,29,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px); }
+.portal .intelligence-content .admin-form-panel,
+.portal .intelligence-content .table-panel,
+.portal .intelligence-content .filter-panel,
+.portal .intelligence-content .settings-card,
+.portal .intelligence-content .notification-panel,
+.portal .intelligence-content .attendance-summary-card { color:#fff; }
+.portal .intelligence-content label { color:#fff; }
+.portal .intelligence-content input,.portal .intelligence-content select,
+.portal .intelligence-content textarea,.portal .intelligence-content .search-box {
+  color:#fff;background:rgba(69,10,10,.38);border:1px solid rgba(255,255,255,.28);
+}
+.portal .intelligence-content input::placeholder,.portal .intelligence-content textarea::placeholder { color:rgba(255,255,255,.56); }
+.portal .intelligence-content option { color:#450A0A;background:#fff; }
+.portal .intelligence-content .side-link,.portal .intelligence-content button { transition:background-color .2s,border-color .2s,color .2s; }
+.portal .intelligence-content .primary-button,.portal .intelligence-content button.primary-button {
+  color:#991B1B;background:#fff;border-color:#fff;
+}
+@media(max-width:1100px) {
+  .portal .staff-shell,.portal .staff-shell:not(.sidebar-collapsed) { width:calc(100% - 28px);grid-template-columns:76px minmax(0,1fr);gap:12px; }
+  .portal .intelligence-content .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .portal .intelligence-content .dashboard-grid { grid-template-columns:1fr; }
+}
+@media(max-width:720px) {
+  .portal .staff-shell,.portal .staff-shell:not(.sidebar-collapsed) { width:calc(100% - 20px);margin:10px auto;grid-template-columns:1fr;gap:10px; }
+  .portal .intelligence-sidebar { position:relative;top:auto;height:auto;min-height:0;padding:12px;border-radius:17px; }
+  .portal .intelligence-sidebar .sidebar-bottom { display:none; }
+  .portal .intelligence-sidebar .side-brand { margin:0;border:0;padding:4px 8px; }
+  .portal .intelligence-sidebar .side-caption,.portal .intelligence-sidebar .sidebar-classification,
+  .portal .intelligence-sidebar .sidebar-toggle { display:none; }
+  .portal .intelligence-sidebar .side-link { display:inline-flex;width:auto;min-height:40px;margin:4px 2px;padding:0 10px; }
+  .portal .intelligence-sidebar .side-link span:not(.side-icon) { font-size:10px; }
+  .portal .intelligence-sidebar .side-link .side-icon { width:17px;height:17px; }
+  .portal .intelligence-topbar { position:relative;top:auto;margin-bottom:12px;padding:12px 14px; }
+  .portal .intelligence-content .command-context { flex-wrap:wrap;font-size:8px; }
+  .portal .intelligence-content .intel-dashboard-heading { flex-wrap:wrap;padding:18px; }
+  .portal .intelligence-content .intel-clock { border-left:0;padding-left:0; }
+  .portal .intelligence-content .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+  .portal .intelligence-content .stat-card { min-height:132px;padding:14px; }
+  .portal .intelligence-content .panel-card { padding:15px; }
+}
+@media(max-width:420px) {
+  .portal .intelligence-content .stats-grid { grid-template-columns:1fr; }
+  .portal .intelligence-topbar .breadcrumb { font-size:9px; }
+}
+@media(prefers-reduced-transparency:reduce) {
+  .portal .intelligence-sidebar,.portal .intelligence-topbar,.portal .intelligence-content .panel-card,
+  .portal .intelligence-content .stat-card,.portal .intelligence-content .welcome-line {
+    backdrop-filter:none;-webkit-backdrop-filter:none;background:#7F1D1D;
+  }
+}
+
