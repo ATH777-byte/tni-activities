@@ -898,3 +898,65 @@ html, body, .portal {
  .portal .national-services--floating .national-services__grid {grid-template-columns:1fr;gap:12px}
  .portal .national-service--reference {min-height:178px}
 }
+
+
+/* Site-wide animated crimson glass atmosphere */
+html, body {
+  background: #F8FAFC;
+}
+body {
+  position: relative;
+  isolation: isolate;
+}
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: -16%;
+  z-index: 0;
+  pointer-events: none;
+  will-change: transform, background-position;
+}
+body::before {
+  opacity: .92;
+  background:
+    radial-gradient(ellipse 34% 27% at 12% 18%, rgba(220,38,38,.22) 0%, rgba(220,38,38,.10) 38%, transparent 72%),
+    radial-gradient(ellipse 29% 34% at 88% 22%, rgba(153,27,27,.19) 0%, rgba(220,38,38,.08) 44%, transparent 74%),
+    radial-gradient(ellipse 36% 28% at 72% 86%, rgba(220,38,38,.16) 0%, rgba(185,28,28,.07) 46%, transparent 76%),
+    radial-gradient(ellipse 28% 32% at 18% 78%, rgba(153,27,27,.13) 0%, transparent 72%);
+  filter: blur(34px);
+  animation: crimson-atmosphere-drift 26s ease-in-out infinite alternate;
+}
+body::after {
+  opacity: .56;
+  background:
+    radial-gradient(ellipse 220px 150px at 26% 34%, rgba(255,255,255,.78) 0%, rgba(255,255,255,.22) 42%, transparent 74%),
+    radial-gradient(ellipse 260px 180px at 78% 62%, rgba(255,255,255,.66) 0%, rgba(255,255,255,.16) 46%, transparent 76%),
+    radial-gradient(ellipse 170px 130px at 54% 8%, rgba(254,226,226,.72) 0%, rgba(254,226,226,.12) 50%, transparent 78%);
+  filter: blur(26px);
+  animation: crimson-glass-float 34s ease-in-out infinite alternate;
+}
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+.portal {
+  background: transparent;
+}
+@keyframes crimson-atmosphere-drift {
+  0% { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+  50% { transform: translate3d(1.8%, 1.2%, 0) scale(1.045); }
+  100% { transform: translate3d(-.5%, 2%, 0) scale(1.02); }
+}
+@keyframes crimson-glass-float {
+  0% { transform: translate3d(1%, -1%, 0) rotate(-2deg); }
+  50% { transform: translate3d(-1.5%, 1.5%, 0) rotate(2deg); }
+  100% { transform: translate3d(.5%, -1%, 0) rotate(-1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after {
+    animation: none;
+    transform: none;
+  }
+}
