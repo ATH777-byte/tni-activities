@@ -253,3 +253,122 @@ body { line-height: 1.55; }
     scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;
   }
 }
+
+
+/* Final cascade repair: override legacy high-specificity theme layers. */
+#root#root#root#root#root#root .portal {
+  background: #f6f7f9 !important;
+  color: #17191e !important;
+}
+#root#root#root#root#root#root .portal > .public-nav,
+#root#root#root#root#root#root .portal .public-nav {
+  position: sticky !important;
+  top: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 76px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 12px clamp(20px, 5vw, 76px) !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e6e8ec !important;
+  border-radius: 0 !important;
+  background: rgba(255,255,255,.98) !important;
+  box-shadow: 0 4px 18px rgba(20,25,35,.045) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  backdrop-filter: blur(12px) !important;
+}
+#root#root#root#root#root#root .portal .public-nav nav button {
+  min-height: 42px !important;
+  padding: 10px 14px !important;
+  border: 1px solid transparent !important;
+  border-radius: 9px !important;
+  background: transparent !important;
+  color: #454b55 !important;
+  font-size: 12px !important;
+  letter-spacing: .02em !important;
+}
+#root#root#root#root#root#root .portal .public-nav nav button.active,
+#root#root#root#root#root#root .portal .public-nav nav button[aria-current] {
+  background: #b5122b !important;
+  border-color: #b5122b !important;
+  color: #fff !important;
+}
+#root#root#root#root#root#root .portal .public-nav nav .nav-login {
+  background: #b5122b !important;
+  border-color: #b5122b !important;
+  color: #fff !important;
+}
+#root#root#root#root#root#root .portal .command-home,
+#root#root#root#root#root#root .portal .report-workspace {
+  width: 100% !important;
+  max-width: 1440px !important;
+  margin-inline: auto !important;
+  padding: 48px clamp(20px, 5vw, 72px) 72px !important;
+  background: #f6f7f9 !important;
+}
+#root#root#root#root#root#root .portal .command-hero {
+  width: 100% !important;
+  max-width: none !important;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, .55fr) !important;
+  border: 1px solid #e6e8ec !important;
+  border-radius: 18px !important;
+  background: #fff !important;
+  box-shadow: 0 8px 24px rgba(20,25,35,.06) !important;
+}
+#root#root#root#root#root#root .portal .command-hero-main {
+  min-width: 0 !important;
+  background: #fff !important;
+  border-top: 3px solid #b5122b !important;
+}
+#root#root#root#root#root#root .portal .command-title-wrap h1 {
+  color: #17191e !important;
+  font-size: clamp(52px, 6vw, 82px) !important;
+  line-height: 1 !important;
+  letter-spacing: -.055em !important;
+}
+#root#root#root#root#root#root .portal .command-title-wrap p {
+  color: #68707c !important;
+  font-size: 15px !important;
+  line-height: 1.8 !important;
+}
+#root#root#root#root#root#root .portal .command-side {
+  min-width: 0 !important;
+  background: #fbf3f4 !important;
+  border-left: 1px solid #e6e8ec !important;
+}
+#root#root#root#root#root#root .portal .command-seal,
+#root#root#root#root#root#root .portal .command-seal .holo-card {
+  width: 112px !important;
+  height: 112px !important;
+  overflow: hidden !important;
+  transform: none !important;
+  animation: none !important;
+}
+#root#root#root#root#root#root .portal .command-seal img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  object-fit: contain !important;
+  transform: none !important;
+  animation: none !important;
+}
+@media (max-width: 980px) {
+  #root#root#root#root#root#root .portal .command-hero {
+    grid-template-columns: 1fr !important;
+  }
+  #root#root#root#root#root#root .portal .command-side {
+    border-left: 0 !important;
+    border-top: 1px solid #e6e8ec !important;
+  }
+}
+@media (max-width: 680px) {
+  #root#root#root#root#root#root .portal .command-home,
+  #root#root#root#root#root#root .portal .report-workspace {
+    padding: 28px 16px 48px !important;
+  }
+  #root#root#root#root#root#root .portal .command-title-wrap h1 {
+    font-size: clamp(42px, 12vw, 62px) !important;
+  }
+}
