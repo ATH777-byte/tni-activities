@@ -508,3 +508,25 @@ html,body,#root{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSyst
 #root .portal .recruit-form{gap:8px 15px!important}
 #root .portal :is(.recruit-form label,.recruit-create-form label){margin:7px 0 10px!important}
 @media(max-width:760px){#root .portal .recruit-public{padding:94px 14px 100px!important}#root .portal .recruit-form{grid-template-columns:minmax(0,1fr)!important}#root .portal .recruit-public-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+
+/* NAVBAR BRAND FIX: reserve a dedicated logo column and prevent text collision. */
+#root .portal .public-nav.intelligence-nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:clamp(14px,2vw,30px)!important;min-width:0!important}
+#root .portal .public-nav.intelligence-nav>.brand{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex:0 0 auto!important;flex-shrink:0!important;gap:13px!important;min-width:max-content!important;width:auto!important;max-width:none!important;overflow:visible!important;white-space:nowrap!important}
+#root .portal .public-nav.intelligence-nav>.brand .brand-mark{display:grid!important;place-items:center!important;flex:0 0 48px!important;width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;margin:0!important;padding:0!important;overflow:visible!important}
+#root .portal .public-nav.intelligence-nav>.brand .nav-mabes-logo{display:block!important;flex:none!important;width:46px!important;height:46px!important;max-width:none!important;max-height:none!important;object-fit:contain!important}
+#root .portal .public-nav.intelligence-nav>.brand>span:last-child{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px!important;min-width:max-content!important;width:auto!important;line-height:1.15!important;white-space:nowrap!important}
+#root .portal .public-nav.intelligence-nav>.brand strong{display:block!important;position:static!important;margin:0!important;padding:0!important;line-height:1.1!important;font-size:20px!important;letter-spacing:.09em!important}
+#root .portal .public-nav.intelligence-nav>.brand small{display:block!important;position:static!important;margin:0!important;padding:0!important;line-height:1.25!important;font-size:8px!important;letter-spacing:.12em!important}
+#root .portal .public-nav.intelligence-nav>nav{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:1 1 auto!important;min-width:0!important;gap:clamp(2px,.5vw,7px)!important;white-space:nowrap!important}
+#root .portal .public-nav.intelligence-nav>nav button{flex:0 1 auto!important;min-width:0!important;white-space:nowrap!important}
+@media(max-width:1100px) and (min-width:781px){
+ #root .portal .public-nav.intelligence-nav{padding-left:18px!important;padding-right:18px!important;gap:12px!important}
+ #root .portal .public-nav.intelligence-nav>.brand{gap:9px!important}
+ #root .portal .public-nav.intelligence-nav>.brand .brand-mark{flex-basis:42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+ #root .portal .public-nav.intelligence-nav>.brand .nav-mabes-logo{width:40px!important;height:40px!important}
+ #root .portal .public-nav.intelligence-nav>nav button{padding:9px 8px!important;font-size:9px!important}
+}
+@media(max-width:780px){
+ #root .portal .public-nav.intelligence-nav>.brand{display:none!important}
+}
