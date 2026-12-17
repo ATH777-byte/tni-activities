@@ -6,7 +6,6 @@ import Lenis from 'lenis'
 import './App.css'
 import Recruitment from './Recruitment'
 import OfficialRegistration from './OfficialRegistration'
-import './design-system.css'
 import { clean, cleanDeep, isEmail, loginGate, loginFail, loginOk, useSessionGuard } from './security'
 
 gsap.registerPlugin(ScrollTrigger)
