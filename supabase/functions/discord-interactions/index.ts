@@ -51,7 +51,7 @@ Deno.serve(async (req: Request) => {
       const embeds = (message.embeds ?? []).map((e: any) => ({
         ...e,
         color: action === "accept" ? 0x3f6b52 : 0x765252,
-        description: (e.description ?? "").replace(/\\*\\*STATUS\\s*\\/\\s*OPEN\\*\\*/, "**STATUS  /  " + decisionLabel + "**").replace("Peninjauan belum diselesaikan.", "Keputusan peninjauan telah ditetapkan."),
+        description: (e.description ?? "").replace("**STATUS  /  OPEN**", "**STATUS  /  " + decisionLabel + "**").replace("Peninjauan belum diselesaikan.", "Keputusan peninjauan telah ditetapkan."),
         footer: { ...(e.footer ?? {}), text: (e.footer?.text ?? "PERSONNEL INTAKE") + "  |  " + decisionLabel }
       }));
       // Tombol keputusan dikunci, tetapi Tutup Tiket tetap aktif sampai petugas menutupnya.
@@ -69,7 +69,7 @@ Deno.serve(async (req: Request) => {
     const embeds = (message.embeds ?? []).map((e: any) => ({
       ...e,
       color: 0x555b63,
-      description: (e.description ?? "").replace(/\\*\\*STATUS\\s*\\/\\s*(?:OPEN|DITERIMA|DITOLAK)\\*\\*/, "**STATUS  /  CLOSED**").replace("Peninjauan belum diselesaikan.", "Tiket telah ditutup oleh petugas."),
+      description: (e.description ?? "").replace("**STATUS  /  OPEN**", "**STATUS  /  " + decisionLabel + "**").replace("Peninjauan belum diselesaikan.", "Keputusan peninjauan telah ditetapkan."),
       footer: { ...(e.footer ?? {}), text: (e.footer?.text ?? "PERSONNEL INTAKE") + "  |  TIKET DITUTUP" }
     }));
     // Tombol tetap ditampilkan pada tiket tertutup, tetapi seluruh aksi dinonaktifkan.
