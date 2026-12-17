@@ -15,6 +15,7 @@ import './ui-polish.css'
 import './light-red-white.css'
 import './ui-consistency.css'
 import './original-design.css'
+import './design-system.css'
 import { clean, cleanDeep, isEmail, loginGate, loginFail, loginOk, useSessionGuard } from './security'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -295,11 +296,11 @@ function App() {
   }
 
   return <MotionConfig reducedMotion="user"><motion.main className="portal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, ease: "easeOut" }}>
-    <AnimatePresence>{showIntro && <motion.section className="military-loading-screen" aria-label="INDONESIA Daily Activities loading screen" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, filter: 'blur(7px)', scale: 1.015 }} transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}>
+    <AnimatePresence>{showIntro && <motion.section className="military-loading-screen" aria-label="Indonesian Activities loading screen" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, filter: 'blur(7px)', scale: 1.015 }} transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}>
       <div className="loading-grid"></div><div className="loading-topline"><span>INDONESIAN ACTIVITIES / DAILY ACTIVITIES</span><span>SYSTEM INITIALIZATION / 01</span></div>
       <div className="loading-center">
         <div className="loading-insignia"><HoloCard image="/logo-mabes.png" alt="Lambang Mabes TNI" width={112} height={112} radius={0} tiltMax={14} idle shadow /></div>
-        <div className="loading-kicker">COMMUNITY ACTIVITY MANAGEMENT SYSTEM</div>
+        <div className="loading-kicker">INDONESIAN ACTIVITIES MANAGEMENT SYSTEM</div>
         <h1>DAILY<br/><span>ACTIVITIES</span></h1>
         <p>PORTAL PENCATATAN AKTIVITAS HARIAN</p>
         <div className="loading-progress-label"><span>{introReady ? 'INITIALIZATION COMPLETE' : 'MENYIAPKAN SISTEM'}</span><b>{introReady ? '100%' : introPct + '%'}</b></div>
@@ -307,7 +308,7 @@ function App() {
         <button className="loading-continue" disabled={!introReady} onClick={() => setShowIntro(false)}>LANJUTKAN <b>→</b></button>
         {!introReady && <small className="loading-wait">MOHON TUNGGU, SISTEM SEDANG DISIAPKAN</small>}
       </div>
-      <div className="loading-bottomline"><span>COMMUNITY ACTIVITY REPORTING</span><span>EST. 2026</span><span>SYS / 001</span></div>
+      <div className="loading-bottomline"><span>ACTIVITY REPORTING SYSTEM</span><span>EST. 2026</span><span>SYS / 001</span></div>
     </motion.section>}</AnimatePresence>
     {!session || !['dashboard','members','activities','attendance-admin','notifications','settings','staff','audit','recruitment-admin'].includes(page) ? <>
       <div className="top-strip intelligence-strip"><span>INDONESIAN ACTIVITIES</span><span><i className="signal-dot" /> SISTEM PELAPORAN AKTIVITAS <b>SYS.01</b></span></div>
@@ -318,7 +319,7 @@ function App() {
           <button className={page === 'attendance' ? 'active' : ''} onClick={() => setPage('attendance')}>CEK STATUS</button>
           <button className={page === 'daily' ? 'active' : ''} onClick={() => setPage('daily')}>DAILY ACTIVITIES</button>
           <button className={page === 'recruitment' ? 'active' : ''} onClick={() => setPage('recruitment')}>REKRUTMEN</button>
-          <button className={page === 'official' ? 'active' : ''} onClick={() => setPage('official')}>REGISTRASI PEJABAT</button>
+          <button className={page === 'official' ? 'active' : ''} onClick={() => setPage('official')}>PENDAFTARAN PENGELOLA</button>
           <button className="nav-login" onClick={() => openStaff('dashboard')}>LOGIN STAFF</button>
         </nav>
       </header>
@@ -331,7 +332,7 @@ function App() {
       </motion.div></AnimatePresence>
       <footer className="public-footer"><strong>INDONESIAN ACTIVITIES / DAILY ACTIVITIES</strong><span>2026 / SISTEM PENCATATAN AKTIVITAS HARIAN</span></footer>
     </> : <div className={`staff-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
-      <aside className="sidebar intelligence-sidebar"><div className="sidebar-classification"><span className="classification-full">COMMUNITY CENTER</span><span className="classification-status">{sidebarCollapsed ? "ON" : "ONLINE"}</span></div>
+      <aside className="sidebar intelligence-sidebar"><div className="sidebar-classification"><span className="classification-full">INDONESIAN ACTIVITIES</span><span className="classification-status">{sidebarCollapsed ? "ON" : "ONLINE"}</span></div>
         <button className="sidebar-toggle" type="button" aria-label={sidebarCollapsed ? "Buka sidebar" : "Sembunyikan sidebar"} aria-expanded={!sidebarCollapsed} onClick={() => setSidebarCollapsed(value => !value)}><span className="sidebar-toggle-symbol">{sidebarCollapsed ? "›" : "‹"}</span><span className="sidebar-toggle-label">{sidebarCollapsed ? "BUKA MENU" : "SEMBUNYIKAN MENU"}</span></button>
         <button className="side-brand" onClick={() => setPage(role==='operator'?'recruitment-admin':'dashboard')}><span className="brand-mark"><HoloCard image="/logo-mabes.png" alt="Lambang Mabes TNI" width={40} height={40} radius={0} tiltMax={14} idle shadow /></span><span><b>IND</b><small>ACTIVITY CENTER</small></span></button>
         <div className="side-caption">WORKSPACE</div>
@@ -346,7 +347,7 @@ function App() {
       </aside>
       <section className="staff-main intelligence-main">
         <header className="staff-topbar intelligence-topbar"><div className="breadcrumb">INDONESIA <span>/</span> {page==='dashboard'?'Dashboard':page==='members'?'Data Pengguna':page==='activities'?'Daily Activities':page==='attendance-admin'?'Absensi Website':page==='notifications'?'Notifikasi':page==='staff'?'Kelola Staff':page==='audit'?'Audit Log':page==='recruitment-admin'?'Rekrutmen Indonesia':'Pengaturan'}</div><div className="topbar-right"><span className="system-status"><i /> SISTEM AKTIF</span><span className="top-avatar">{staffName.slice(0,1).toUpperCase()}</span></div></header>
-        <div className="staff-content intelligence-content"><div className="command-context"><span>LIVE ACTIVITY FEED</span><span>CHANNEL / COMMUNITY ACTIVITY</span><span>SYSTEM / ACTIVE</span></div>
+        <div className="staff-content intelligence-content"><div className="command-context"><span>LIVE ACTIVITY FEED</span><span>CHANNEL / ACTIVITY REPORTING</span><span>SYSTEM / ACTIVE</span></div>
           {notice && <div className="notice-banner" role="status" aria-live="polite"><span>{notice}</span><button onClick={() => setNotice('')} aria-label="Tutup">×</button></div>}
           {loading && <div className="data-skeleton" role="status" aria-label="Memuat data"><div className="skeleton-stat-row"><i/><i/><i/><i/></div><div className="skeleton-table"><i/><i/><i/><i/></div></div>}
           <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 26, scale: 0.985, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -14, scale: 1.012, filter: 'blur(9px)' }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
@@ -360,7 +361,7 @@ function App() {
             {page==='notifications'&&<Notifications reports={reports} onOpen={setDetail} role={role}/>}
             {page==='settings'&&<Settings staffName={staffName} role={role} email={session?.user?.email} fieldOptions={fieldOptions} onSaveFieldOptions={saveFieldOptions} onRefresh={loadReports} onLogout={logout}/>}
           </motion.div></AnimatePresence>
-          <div className="staff-footer"><span>INDONESIAN ACTIVITIES MANAGEMENT SYSTEM</span><span>2026 INDONESIA</span></div>
+          <div className="staff-footer"><span>INDONESIAN ACTIVITIES MANAGEMENT SYSTEM</span><span>2026 / INDONESIAN ACTIVITIES</span></div>
         </div>
       </section>
       <AnimatePresence>{detail&&<ReportDetail report={detail} role={role} onClose={()=>setDetail(null)} onReview={reviewReport} onDelete={deleteReport}/>}</AnimatePresence>
@@ -384,14 +385,14 @@ function PublicHome({ onStart }) {
     event.currentTarget.style.setProperty('--home-pointer-y', '0')
   }
   return <main className="command-home" onPointerMove={trackHomePointer} onPointerLeave={resetHomePointer}>
-    <div className="command-breadcrumb"><span>COMMUNITY SYSTEM</span><b>/</b><span>DAILY ACTIVITIES</span><b>/</b><strong>REPORTING PORTAL</strong></div>
+    <div className="command-breadcrumb"><span>INDONESIAN ACTIVITIES</span><b>/</b><span>DAILY ACTIVITIES</span><b>/</b><strong>REPORTING PORTAL</strong></div>
     <section className="command-hero">
       <div className="command-hero-main">
-        <div className="command-index"><span>01</span><i></i><small>COMMUNITY PORTAL</small></div>
+        <div className="command-index"><span>01</span><i></i><small>PUBLIC PORTAL</small></div>
         <div className="command-title-wrap"><span className="command-overline">INDONESIAN ACTIVITIES / OFFICIAL PORTAL</span><h1>DISCIPLINE<br/><em>IN EVERY</em><br/>ACTIVITY.</h1><p>Sistem pencatatan aktivitas harian untuk seluruh pengguna Indonesian Activities. Kirim laporan kegiatan agar dapat ditinjau oleh Staff dan Admin.</p>
           <button className="command-cta" onClick={onStart}><span>BUAT LAPORAN AKTIVITAS</span></button>
         </div>
-        <div className="command-hero-foot"><span>01 — IDENTITAS ANGGOTA</span><span>02 — RINCIAN KEGIATAN</span><span>03 — KIRIM LAPORAN</span></div>
+        <div className="command-hero-foot"><span>01 — IDENTITAS PENGGUNA</span><span>02 — RINCIAN KEGIATAN</span><span>03 — KIRIM LAPORAN</span></div>
       </div>
       <aside className="command-side">
         <div className="command-side-head"><span>SYSTEM OVERVIEW</span><b>SYS / 001</b></div>
@@ -442,8 +443,8 @@ function DailyForm({ onSuccess }) {
     }catch(e){setError(e.message)}finally{setBusy(false)}
   }
   return <main className="report-workspace"><div className="report-breadcrumb"><span>INDONESIA</span><b>/</b><span>DAILY ACTIVITIES</span><b>/</b><strong>FORMULIR LAPORAN</strong></div><div className="report-layout">
-    <aside className="report-rail"><div className="report-rail-tag"><span>COMMUNITY PORTAL</span><span>01-A</span></div><div className="report-rail-title">DAILY<br/>ACTIVITY<br/><em>REPORT.</em></div><p>Formulir terbuka untuk siapa saja yang ingin mengirim laporan aktivitas.</p><div className="report-steps"><div className="report-step active"><span>01</span><div><b>IDENTITAS PELAPOR</b><small>Isi identitas akun yang digunakan</small></div></div><div className="report-step active"><span>02</span><div><b>DETAIL AKTIVITAS</b><small>Tanggal dan uraian kegiatan</small></div></div><div className="report-step"><span>03</span><div><b>PENGIRIMAN</b><small>Laporan masuk ke Panel Staff</small></div></div></div><div className="report-rail-foot"><span>DOCUMENT TYPE</span><b>ACTIVITY REPORT</b><span>ACCESS LEVEL</span><b>PUBLIC SUBMISSION</b></div></aside>
-    <section className="report-main"><header className="report-main-header"><div><span>COMMUNITY MANAGEMENT SYSTEM</span><h1>Formulir aktivitas</h1><p>Siapa saja dapat mengirim laporan tanpa registrasi anggota terlebih dahulu.</p></div><div className="report-form-number"><small>FORM</small><b>01</b><span>DAILY</span></div></header>
+    <aside className="report-rail"><div className="report-rail-tag"><span>PUBLIC PORTAL</span><span>01-A</span></div><div className="report-rail-title">DAILY<br/>ACTIVITY<br/><em>REPORT.</em></div><p>Formulir terbuka untuk siapa saja yang ingin mengirim laporan aktivitas.</p><div className="report-steps"><div className="report-step active"><span>01</span><div><b>IDENTITAS PELAPOR</b><small>Isi identitas akun yang digunakan</small></div></div><div className="report-step active"><span>02</span><div><b>DETAIL AKTIVITAS</b><small>Tanggal dan uraian kegiatan</small></div></div><div className="report-step"><span>03</span><div><b>PENGIRIMAN</b><small>Laporan masuk ke Panel Staff</small></div></div></div><div className="report-rail-foot"><span>DOCUMENT TYPE</span><b>ACTIVITY REPORT</b><span>ACCESS LEVEL</span><b>PUBLIC SUBMISSION</b></div></aside>
+    <section className="report-main"><header className="report-main-header"><div><span>INDONESIAN ACTIVITIES / REPORTING</span><h1>Formulir aktivitas</h1><p>Siapa saja dapat mengirim laporan tanpa registrasi anggota terlebih dahulu.</p></div><div className="report-form-number"><small>FORM</small><b>01</b><span>DAILY</span></div></header>
       <form className="report-form-new" onSubmit={submit} noValidate>
         <div className="report-section-head"><span>01</span><div><b>IDENTITAS PELAPOR</b><small>Masukkan identitas akun yang digunakan</small></div><i>REQUIRED</i></div>
         <div className="report-fields report-identity-fields">
@@ -454,7 +455,7 @@ function DailyForm({ onSuccess }) {
         <div className="report-section-head report-section-second"><span>02</span><div><b>DETAIL AKTIVITAS</b><small>Isi tanggal, kegiatan, dan uraian pelaksanaan</small></div><i>REQUIRED</i></div>
         <div className="report-fields report-fields-detail">
           <label className="identity-date-field">TANGGAL PELAKSANAAN AKTIVITAS<input required type="date" max={today()} value={form.activity_date} onChange={e=>set('activity_date',e.target.value)} /><small>Tanggal kegiatan benar-benar dilaksanakan.</small></label>
-          <label>KEGIATAN / KATEGORI<select required value={form.category} onChange={e=>set('category',e.target.value)}><option value="">Pilih kategori kegiatan</option><option>Latihan</option><option>Operasional</option><option>Administrasi</option><option>Apel / Upacara</option><option>Kegiatan Komunitas</option><option>Lainnya</option></select></label>
+          <label>KEGIATAN / KATEGORI<select required value={form.category} onChange={e=>set('category',e.target.value)}><option value="">Pilih kategori kegiatan</option><option>Latihan</option><option>Operasional</option><option>Administrasi</option><option>Apel / Upacara</option><option>Aktivitas Lainnya</option><option>Lainnya</option></select></label>
           <label className="report-description">DESKRIPSI KEGIATAN<textarea required rows="6" maxLength={2000} value={form.description} onChange={e=>set('description',e.target.value)} placeholder="Tuliskan rincian aktivitas, lokasi kegiatan, dan hasil yang dicapai..."/><small className="field-counter" aria-live="polite">{form.description.length}/2000 KARAKTER</small></label>
         </div>
         {error&&<p className="report-error" role="alert">{error}</p>}
@@ -488,11 +489,11 @@ function AttendanceForm({ onSuccess }) {
   return <main className="report-workspace attendance-workspace">
     <div className="report-breadcrumb"><span>INDONESIA</span><b>/</b><span>ATTENDANCE</span><b>/</b><strong>FORMULIR ABSENSI</strong></div>
     <div className="report-layout">
-      <aside className="report-rail"><div className="report-rail-tag"><span>COMMUNITY PORTAL</span><span>02-A</span></div><div className="report-rail-title">DAILY<br/>ATTENDANCE<br/><em>CHECK.</em></div><p>Formulir absensi harian untuk seluruh pengguna Indonesian Activities.</p>
+      <aside className="report-rail"><div className="report-rail-tag"><span>PUBLIC PORTAL</span><span>02-A</span></div><div className="report-rail-title">DAILY<br/>ATTENDANCE<br/><em>CHECK.</em></div><p>Formulir absensi harian untuk seluruh pengguna Indonesian Activities.</p>
         <div className="report-steps"><div className="report-step active"><span>01</span><div><b>IDENTITAS</b><small>Isi nama Discord dan Roblox</small></div></div><div className="report-step active"><span>02</span><div><b>KIRIM ABSENSI</b><small>Data langsung tercatat</small></div></div><div className="report-step"><span>03</span><div><b>KONFIRMASI</b><small>Status otomatis menjadi Hadir</small></div></div></div>
         <div className="report-rail-foot"><span>DOCUMENT TYPE</span><b>DAILY ATTENDANCE</b><span>ACCESS LEVEL</span><b>PUBLIC SUBMISSION</b></div>
       </aside>
-      <section className="report-main"><header className="report-main-header"><div><span>COMMUNITY MANAGEMENT SYSTEM</span><h1>Formulir absensi</h1><p>Isi data akun yang digunakan. Absensi langsung tercatat tanpa persetujuan Admin.</p></div><div className="report-form-number"><small>FORM</small><b>02</b><span>DAILY</span></div></header>
+      <section className="report-main"><header className="report-main-header"><div><span>INDONESIAN ACTIVITIES / REPORTING</span><h1>Formulir absensi</h1><p>Isi data akun yang digunakan. Absensi langsung tercatat tanpa persetujuan Admin.</p></div><div className="report-form-number"><small>FORM</small><b>02</b><span>DAILY</span></div></header>
         <form className="report-form-new" onSubmit={submit} noValidate>
           <div className="report-section-head"><span>01</span><div><b>IDENTITAS PENGGUNA</b><small>Pastikan nama dan profil sesuai dengan akun</small></div><i>REQUIRED</i></div>
           <div className="report-fields report-identity-fields">
@@ -646,7 +647,7 @@ function Activities({ reports, onOpen, onRefresh }) {
   const [query, setQuery] = useState(''); const [status, setStatus] = useState('all'); const [branch, setBranch] = useState('all'); const [month, setMonth] = useState('all'); const [page, setPage] = useState(1)
   const filtered = useMemo(() => reports.filter(r => {
     const q = [r.discord_name,r.roblox_name,r.rank,r.position,r.division,r.description,r.category].join(' ').toLowerCase()
-    return q.includes(query.toLowerCase()) && (status === 'all' || r.status === status) && (branch === 'all' || (branch === 'Indonesia' ? /^TNI\s+(AD|AL|AU)$/i.test(r.branch || '') || r.branch === 'Indonesia' : r.branch === branch)) && (month === 'all' || (r.activity_date || '').slice(0,7) === month)
+    return q.includes(query.toLowerCase()) && (status === 'all' || r.status === status) && (branch === 'all' || (branch === 'Seluruh Indonesia' ? /^TNI\s+(AD|AL|AU)$/i.test(r.branch || '') || r.branch === 'Seluruh Indonesia' : r.branch === branch)) && (month === 'all' || (r.activity_date || '').slice(0,7) === month)
   }), [reports,query,status,branch,month])
   const pages = Math.max(1, Math.ceil(filtered.length / 10))
   const visible = filtered.slice((page - 1) * 10, page * 10)
@@ -683,8 +684,8 @@ function AuditLogs({ logs, onRefresh }) {
   return <><PageTitle eyebrow="KEAMANAN / AUDIT TRAIL" title="Audit Log" description="Riwayat perubahan data, laporan, dan aktivitas pengelolaan akun." action={<button className="outline-button" onClick={onRefresh}>MUAT ULANG</button>}/><section className="panel-card table-panel"><div className="table-wrap"><table><thead><tr><th>WAKTU</th><th>AKSI</th><th>OBJEK</th><th>ID TARGET</th><th>DETAIL</th></tr></thead><tbody>{logs.map(log=><tr key={log.id}><td>{new Date(log.created_at).toLocaleString('id-ID')}</td><td><b>{String(log.action).toUpperCase()}</b></td><td>{log.target_type}</td><td><small>{log.target_id||'-'}</small></td><td><small>{log.details?.new?.discord_name||log.details?.old?.discord_name||log.details?.new?.staff_name||log.details?.old?.staff_name||log.details?.new?.status||log.details?.old?.status||'-'}</small></td></tr>)}</tbody></table>{!logs.length&&<EmptyState title="Belum ada aktivitas" text="Aktivitas administrasi akan tercatat di sini."/>}</div></section></>
 }
 function StaffManagement({ accounts, onCreate, onRemove, onRefresh }) {
-  const [form,setForm]=useState({email:'',full_name:'',role:'staff',branch:'Indonesia'}),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('')
-  async function submit(e){e.preventDefault();setBusy(true);setMessage('');setError('');try{await onCreate(form);setMessage('Undangan akun berhasil dikirim. Minta penerima memeriksa emailnya.');setForm({email:'',full_name:'',role:'staff',branch:'Indonesia'})}catch(e){setError(e.message)}finally{setBusy(false)}}
+  const [form,setForm]=useState({email:'',full_name:'',role:'staff',branch:'Seluruh Indonesia'}),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState('')
+  async function submit(e){e.preventDefault();setBusy(true);setMessage('');setError('');try{await onCreate(form);setMessage('Undangan akun berhasil dikirim. Minta penerima memeriksa emailnya.');setForm({email:'',full_name:'',role:'staff',branch:'Seluruh Indonesia'})}catch(e){setError(e.message)}finally{setBusy(false)}}
   return <><PageTitle eyebrow="ADMINISTRASI / AKUN" title="Kelola Staff" description="Admin dapat mengundang Staff, Pengelola Rekrutmen, dan Koordinator Area. Hak akses ditetapkan melalui server." action={<button className="outline-button" onClick={onRefresh}>MUAT ULANG</button>}/>
     <section className="panel-card admin-form-panel"><div className="panel-heading"><div><h3>Tambah akun Staff</h3><p>Undangan masuk akan dikirim ke alamat email yang didaftarkan.</p></div></div><form className="admin-form-grid" onSubmit={submit}>
       <label>Nama lengkap<input required maxLength={100} value={form.full_name} onChange={e=>setForm(v=>({...v,full_name:e.target.value}))}/></label><label>Email<input required type="email" value={form.email} onChange={e=>setForm(v=>({...v,email:e.target.value}))}/></label><label>Role<select value={form.role} onChange={e=>setForm(v=>({...v,role:e.target.value}))}><option value="staff">Staff</option><option value="operator">Pengelola Rekrutmen</option><option value="head_of_division">Koordinator Area</option></select></label>{form.role==='head_of_division'&&<label>Divisi / Wilayah<select value={form.branch} onChange={e=>setForm(v=>({...v,branch:e.target.value}))}><option>Seluruh Indonesia</option></select></label>}
