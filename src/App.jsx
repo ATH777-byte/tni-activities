@@ -7,6 +7,7 @@ import './App.css'
 import Recruitment from './Recruitment'
 import OfficialRegistration from './OfficialRegistration'
 import { clean, cleanDeep, isEmail, loginGate, loginFail, loginOk, useSessionGuard } from './security'
+import './design.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -40,6 +41,28 @@ function App() {
   const [showIntro, setShowIntro] = useState(true)
   const [introReady, setIntroReady] = useState(false)
   const [introPct, setIntroPct] = useState(0)
+  const [mode3d, setMode3d] = useState(() => { try { return localStorage.getItem('ia-mode3d') !== 'off' } catch { return true } })
+  useEffect(() => {
+    document.documentElement.dataset.mode3d = mode3d ? 'on' : 'off'
+    try { localStorage.setItem('ia-mode3d', mode3d ? 'on' : 'off') } catch { /* penyimpanan tidak tersedia */ }
+    const fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches
+    const calm = window.matchMedia('(prefers-reduced-motion:reduce)').matches
+    if (!mode3d || !fine || calm) return
+    const sel = '.stat-card,.command-hero-main,.command-side,.recruit-opening-card,.settings-card,.official-side,.recruit-hero,.attendance-summary-card,.report-rail'
+    let last = null
+    const reset = el => { el?.style.removeProperty('--rx'); el?.style.removeProperty('--ry') }
+    const move = e => {
+      const el = e.target.closest?.(sel) || null
+      if (last && last !== el) reset(last)
+      last = el
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      el.style.setProperty('--ry', (((e.clientX - r.left) / r.width - 0.5) * 9).toFixed(2) + 'deg')
+      el.style.setProperty('--rx', ((0.5 - (e.clientY - r.top) / r.height) * 7).toFixed(2) + 'deg')
+    }
+    document.addEventListener('pointermove', move, { passive: true })
+    return () => { document.removeEventListener('pointermove', move); reset(last) }
+  }, [mode3d])
   const [loginOpen, setLoginOpen] = useState(false)
   const [session, setSession] = useState(() => {
     try { return JSON.parse(localStorage.getItem('tni_staff_session') || 'null') } catch { return null }
@@ -287,6 +310,7 @@ function App() {
   }
 
   return <MotionConfig reducedMotion="user"><motion.main className="portal" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4, ease: "easeOut" }}>
+      <button type="button" className="mode3d-toggle" aria-pressed={mode3d} aria-label="Ganti Mode 3D" onClick={() => setMode3d(v => !v)}><i aria-hidden="true" />MODE 3D<b>{mode3d ? 'ON' : 'OFF'}</b></button>
     <AnimatePresence>{showIntro && <motion.section className="military-loading-screen" aria-label="Indonesian Activities loading screen" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, filter: 'blur(7px)', scale: 1.015 }} transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}>
       <div className="loading-grid"></div><div className="loading-topline"><span>INDONESIAN ACTIVITIES / DAILY ACTIVITIES</span><span>SYSTEM INITIALIZATION / 01</span></div>
       <div className="loading-center">
@@ -304,7 +328,7 @@ function App() {
     {!session || !['dashboard','members','activities','attendance-admin','notifications','settings','staff','audit','recruitment-admin'].includes(page) ? <>
       <div className="top-strip intelligence-strip"><span>INDONESIAN ACTIVITIES</span><span><i className="signal-dot" /> SISTEM PELAPORAN AKTIVITAS <b>SYS.01</b></span></div>
       <header className="public-nav intelligence-nav">
-        <button className="brand" onClick={() => setPage('home')} aria-label="INDONESIAN ACTIVITIES - Beranda"><span className="brand-mark"><img className="nav-mabes-logo" src={`${import.meta.env.BASE_URL}logo-mabes.png`} alt="Lambang" /></span><span><strong>IND</strong><small>DAILY ACTIVITIES</small></span></button>
+        <button className="brand" onClick={() => setPage('home')} aria-label="INDONESIAN ACTIVITIES - Beranda"><span className="brand-mark"><img className="nav-mabes-logo" src={`${import.meta.env.BASE_URL}logo-mabes.png`} alt="Lambang" /></span><span><strong>INDONESIAN</strong><small>ACTIVITIES</small></span></button>
         <nav>
           <button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>BERANDA</button>
           <button className={page === 'attendance' ? 'active' : ''} onClick={() => setPage('attendance')}>CEK STATUS</button>
@@ -325,7 +349,7 @@ function App() {
     </> : <div className={`staff-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
       <aside className="sidebar intelligence-sidebar"><div className="sidebar-classification"><span className="classification-full">INDONESIAN ACTIVITIES</span><span className="classification-status">{sidebarCollapsed ? "ON" : "ONLINE"}</span></div>
         <button className="sidebar-toggle" type="button" aria-label={sidebarCollapsed ? "Buka sidebar" : "Sembunyikan sidebar"} aria-expanded={!sidebarCollapsed} onClick={() => setSidebarCollapsed(value => !value)}><span className="sidebar-toggle-symbol">{sidebarCollapsed ? "›" : "‹"}</span><span className="sidebar-toggle-label">{sidebarCollapsed ? "BUKA MENU" : "SEMBUNYIKAN MENU"}</span></button>
-        <button className="side-brand" onClick={() => setPage(role==='operator'?'recruitment-admin':'dashboard')}><span className="brand-mark"><HoloCard image="/logo-mabes.png" alt="Lambang Indonesian Activities" width={40} height={40} radius={0} tiltMax={14} idle shadow /></span><span><b>IND</b><small>ACTIVITY CENTER</small></span></button>
+        <button className="side-brand" onClick={() => setPage(role==='operator'?'recruitment-admin':'dashboard')}><span className="brand-mark"><HoloCard image="/logo-mabes.png" alt="Lambang Indonesian Activities" width={40} height={40} radius={0} tiltMax={14} idle shadow /></span><span><b>INDONESIAN</b><small>ACTIVITY CENTER</small></span></button>
         <div className="side-caption">WORKSPACE</div>
         {role!=='operator'&&<><SideLink icon="dashboard" label="Dashboard" active={page==='dashboard'} onClick={()=>setPage('dashboard')}/>
         <SideLink icon="activity" label="Daily Activities" active={page==='activities'} onClick={()=>setPage('activities')}/>

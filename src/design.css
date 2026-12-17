@@ -1,0 +1,219 @@
+/* =====================================================================
+   INDONESIAN ACTIVITIES — DESIGN SYSTEM v3
+   Modern · tegas · minimalis. Putih + hitam tinta + satu aksen merah.
+   Dimuat setelah App.css (layout) dan Recruitment.css. Mode 3D di bawah.
+   ===================================================================== */
+:root{
+  --ink:#0b0b0f;--ink-2:#2a2a31;--muted:#6b6b76;--subtle:#9c9ca6;
+  --paper:#fff;--paper-2:#f6f6f7;--line:#e6e6ea;--line-strong:#cfcfd6;
+  --red:#e11d2e;--red-deep:#b80f1f;--red-soft:#fff0f1;
+  --r:18px;--r-sm:12px;
+  --sh-1:0 1px 2px rgba(11,11,15,.05),0 8px 24px -14px rgba(11,11,15,.22);
+  --sh-2:0 2px 4px rgba(11,11,15,.06),0 28px 50px -24px rgba(11,11,15,.45);
+  --display:'Manrope','DM Sans',Arial,sans-serif;
+}
+body{background:var(--paper);color:var(--ink)}
+.portal{background:var(--paper);color:var(--ink);isolation:isolate}
+.portal :where(h1,h2,h3,h4){font-family:var(--display);font-weight:800;letter-spacing:-.035em;color:var(--ink);line-height:1.04}
+.portal :where(p){color:var(--muted)}
+.portal :where(.eyebrow,.command-overline,.recruit-overline,.official-kicker,.recruit-kicker,.loading-kicker,.report-rail-tag,.search-label){
+  font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.portal ::selection{background:var(--ink);color:#fff}
+.portal :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---------- Layar pembuka ---------- */
+.portal .military-loading-screen{background:#fff}
+.portal .loading-topline,.portal .loading-bottomline{color:var(--subtle);letter-spacing:.2em}
+.portal .loading-center{border:0;border-radius:0;background:transparent;box-shadow:none;text-align:center}
+.portal .loading-center h1{font-size:clamp(40px,8vw,84px);line-height:.92}
+.portal .loading-logo{width:96px;max-width:96px;height:auto}
+.portal .loading-progress{background:var(--line);border-radius:99px;overflow:hidden}
+.portal .loading-progress i{background:var(--red);border-radius:99px}
+.portal .loading-progress-label,.portal .loading-wait{color:var(--muted);font-size:10px;letter-spacing:.16em}
+
+/* ---------- Bar atas & navigasi ---------- */
+.portal .top-strip{background:var(--ink);color:#fff;padding:0 28px;font-size:10px;letter-spacing:.2em;font-weight:700}
+.portal .top-strip :where(span,b,i){color:#fff}
+.portal .signal-dot,.portal .online-dot{background:var(--red);border-radius:50%}
+.portal .public-nav{background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line);padding:0 28px;box-shadow:none}
+.portal .brand{background:none;border:0;gap:12px;padding:0}
+.portal .brand strong{font-family:var(--display);font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.portal .brand small{font-size:9px;letter-spacing:.2em;color:var(--subtle);font-weight:700}
+.portal .brand-mark{background:none;border:0}
+.portal .nav-mabes-logo{filter:drop-shadow(0 6px 8px rgba(11,11,15,.25))}
+.portal .public-nav nav{gap:4px}
+.portal .public-nav nav button{background:transparent;border:0;border-radius:99px;padding:0 16px;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--ink-2)}
+.portal .public-nav nav button:hover{background:var(--paper-2);color:var(--ink)}
+.portal .public-nav nav button.active{background:var(--ink);color:#fff}
+.portal .public-nav nav button.nav-login{background:var(--red);color:#fff;margin-left:8px}
+.portal .public-nav nav button.nav-login:hover{background:var(--red-deep)}
+.portal .public-footer{border-top:1px solid var(--line);color:var(--subtle);font-size:11px;letter-spacing:.14em;padding:28px}
+
+/* ---------- Tombol ---------- */
+.portal :where(.primary-button,.command-cta,.recruit-submit,.loading-continue,.login-access-panel button[type=submit],.admin-form-actions .primary-button){
+  background:var(--red);color:#fff;border:0;border-radius:var(--r-sm);padding:0 24px;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 10px 22px -10px rgba(225,29,46,.7)}
+.portal :where(.primary-button,.command-cta,.recruit-submit,.loading-continue):hover:not(:disabled){background:var(--red-deep);box-shadow:0 16px 28px -12px rgba(225,29,46,.75)}
+.portal :where(.outline-button,.filter-reset,.recruit-refresh,.row-open,.pagination button,.text-link){
+  background:#fff;color:var(--ink);border:1.5px solid var(--line-strong);border-radius:var(--r-sm);padding:0 16px;font-weight:700;font-size:12px}
+.portal :where(.outline-button,.filter-reset,.recruit-refresh,.row-open,.pagination button):hover:not(:disabled){border-color:var(--ink);background:var(--ink);color:#fff}
+.portal :where(.reject-button,.delete-button){background:#fff;color:var(--red);border:1.5px solid var(--red);border-radius:var(--r-sm);font-weight:800}
+.portal :where(.reject-button,.delete-button):hover{background:var(--red);color:#fff}
+
+/* ---------- Permukaan ---------- */
+.portal :where(.panel-card,.stat-card,.glass-card,.chart-panel,.status-panel,.recent-panel,.admin-form-panel,.table-panel,.filter-panel,.notification-panel,.settings-card,.personnel-options-card,.report-main,.report-rail,.official-panel,.official-side,.recruit-form-panel,.recruit-admin-panel,.recruit-candidates-panel,.recruit-opening-card,.attendance-summary-card,.intel-dashboard-heading,.command-context,.empty-state){
+  background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-1)}
+.portal :where(.stat-card,.recruit-opening-card,.settings-card,.attendance-summary-card):hover{box-shadow:var(--sh-2);border-color:var(--line-strong)}
+.portal .stat-card strong,.portal .stat-card h3{font-family:var(--display);font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.05em;color:var(--ink)}
+.portal .stat-card span,.portal .stat-top span{color:var(--muted);font-size:10px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+.portal .stat-card-accent-line{background:var(--red);border-radius:99px;width:36px}
+.portal .panel-heading h2,.portal .panel-heading h3{font-size:18px}
+.portal .status-track{background:var(--paper-2);border-radius:99px;overflow:hidden}
+.portal .status-track i{background:var(--ink);border-radius:99px}
+.portal .notice-banner,.portal .global-notice{background:var(--ink);color:#fff;border:0;border-radius:var(--r-sm)}
+.portal :where(.notice-banner,.global-notice) :where(span,p,b,button){color:#fff}
+
+/* ---------- Beranda (hero) ---------- */
+.portal .command-home{padding:48px 28px 80px}
+.portal .command-breadcrumb,.portal .report-breadcrumb{font-size:10px;letter-spacing:.2em;font-weight:800;color:var(--subtle);text-transform:uppercase}
+.portal .command-hero{gap:20px;background:none;border:0;box-shadow:none}
+.portal .command-hero-main{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh-1);padding:clamp(28px,5vw,64px)}
+.portal .command-title-wrap h1{font-size:clamp(48px,9vw,128px);line-height:.88;letter-spacing:-.06em}
+.portal .command-title-wrap h1 :where(span,em){color:var(--red);font-style:normal}
+.portal .command-title-wrap p{font-size:17px;color:var(--muted)}
+.portal .command-index{font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--ink)}
+.portal .command-index i{background:var(--red)}
+.portal .command-side{background:var(--ink);border:0;border-radius:28px;box-shadow:var(--sh-2);color:#fff;padding:32px}
+.portal .command-side :where(h2,h3,p,span,small,b,strong,div,li){color:#fff}
+.portal .command-side :where(small,p,.command-side-desc){color:rgba(255,255,255,.62)}
+.portal .command-side-head span{font-size:10px;letter-spacing:.2em;font-weight:800;color:rgba(255,255,255,.55)}
+.portal .command-seal{width:132px;height:132px;background:none}
+.portal .command-metrics>div{border-top:1px solid rgba(255,255,255,.14);padding:12px 0;font-size:11px;letter-spacing:.12em}
+.portal .command-protocol-list{gap:16px}
+.portal .command-protocol-list article{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.portal .command-protocol-list article :where(b,strong){color:var(--ink)}
+.portal .command-hero-foot{color:var(--subtle);font-size:11px;letter-spacing:.14em;gap:18px}
+
+/* ---------- Formulir ---------- */
+.portal :where(input,select,textarea){background:#fff;border:1.5px solid var(--line-strong);border-radius:var(--r-sm);padding:12px 14px;font-size:14px;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.portal :where(input,select,textarea)::placeholder{color:var(--subtle)}
+.portal :where(input,select,textarea):focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(225,29,46,.14);outline:none}
+.portal :where(label){font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.portal :where(label) :where(input,select,textarea){text-transform:none;letter-spacing:0;font-weight:500}
+.portal .search-box{background:#fff;border:1.5px solid var(--line-strong);border-radius:var(--r-sm);padding:0 14px}
+.portal .search-box input{border:0;box-shadow:none;padding:12px 6px}
+.portal .search-box:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px rgba(225,29,46,.14)}
+.portal .field-counter,.portal .official-form-note,.portal .recruit-privacy{color:var(--subtle);font-size:11px}
+.portal .report-main{padding:clamp(22px,4vw,44px)}
+.portal .report-rail{background:var(--paper-2);padding:28px}
+.portal .report-step,.portal .report-form-number{background:var(--ink);color:#fff;border-radius:50%;font-weight:800}
+.portal .report-section-head{border-bottom:1px solid var(--line);padding-bottom:14px;background:none;border-radius:0;box-shadow:none}
+.portal .report-submit-row{border-top:1px solid var(--line);padding-top:22px}
+
+/* ---------- Pendaftaran Pengelola & Rekrutmen ---------- */
+.portal .official-page{max-width:1180px;margin:0 auto;padding:48px 28px 80px}
+.portal .official-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:20px;align-items:start}
+.portal .official-head h1{font-size:clamp(36px,6vw,72px);letter-spacing:-.055em}
+.portal .official-form{display:grid;gap:16px}
+.portal .official-side{background:var(--ink);color:#fff;border:0}
+.portal .official-side :where(h2,h3,p,li,span,b,strong){color:#fff}
+.portal .official-alert,.portal .recruit-alert{background:var(--red-soft);border:1px solid #f6c3c7;color:var(--red-deep);border-radius:var(--r-sm)}
+.portal .recruit-public,.portal .recruit-staff{max-width:1240px;margin:0 auto;padding:48px 28px 80px}
+.portal .recruit-hero{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--sh-1);padding:clamp(28px,5vw,60px)}
+.portal .recruit-hero h1{font-size:clamp(40px,7vw,100px);line-height:.9;letter-spacing:-.055em}
+.portal .recruit-hero h1 em{color:var(--red);font-style:normal}
+.portal :where(.recruit-candidate,.recruit-managed-item,.recruit-empty,.idx-tile){background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-sm)}
+.portal .recruit-opening-card.selected,.portal .recruit-opening-card.active{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),var(--sh-2)}
+
+/* ---------- Sidebar staf ---------- */
+.portal .staff-shell{background:var(--paper-2)}
+.portal .sidebar{background:#fff;border-right:1px solid var(--line);padding:22px 16px;box-shadow:none}
+.portal .side-brand b{font-family:var(--display);font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.portal .side-brand small,.portal .sidebar-classification{color:var(--subtle);font-size:9px;letter-spacing:.2em;font-weight:800}
+.portal .sidebar .side-link{background:transparent;border:0;border-radius:var(--r-sm);padding:0 14px;gap:12px;color:var(--ink-2);font-size:13px;font-weight:700;position:relative}
+.portal .sidebar .side-link:hover{background:var(--paper-2);color:var(--ink)}
+.portal .sidebar .side-link.active{background:var(--ink);color:#fff;box-shadow:0 12px 20px -12px rgba(11,11,15,.7)}
+.portal .sidebar .side-link.active::after{content:"";position:absolute;right:12px;width:6px;height:6px;border-radius:50%;background:var(--red)}
+.portal .side-active-bg{background:transparent;display:none}
+.portal .sidebar-toggle{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-sm);color:var(--ink)}
+.portal .sidebar-bottom{background:#fff;border-top:1px solid var(--line);margin:auto -16px -22px;padding:14px 16px 22px}
+.portal .profile-mini{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;gap:10px}
+.portal .avatar,.portal .top-avatar,.portal .table-avatar,.portal .settings-avatar{background:var(--ink);color:#fff;border-radius:10px;font-weight:800;place-items:center}
+.portal .profile-identity b{color:var(--ink);font-size:13px}
+.portal .profile-identity small{color:var(--muted)}
+.portal .logout-link{background:#fff;border:1.5px solid var(--line-strong);border-radius:var(--r-sm);color:var(--ink);font-weight:800;min-height:40px;margin-top:10px}
+.portal .logout-link:hover{background:var(--red);border-color:var(--red);color:#fff}
+.portal .staff-topbar{background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line);padding:0 28px;box-shadow:none}
+.portal .breadcrumb{font-size:11px;letter-spacing:.16em;font-weight:800;text-transform:uppercase;color:var(--ink)}
+.portal .breadcrumb span{color:var(--red)}
+.portal .system-status{color:var(--ink);font-size:10px;letter-spacing:.16em;font-weight:800;gap:8px}
+.portal .staff-content{padding:32px 28px 64px}
+.portal .page-title h1{font-size:clamp(32px,4.5vw,56px);letter-spacing:-.055em}
+.portal .staff-footer{color:var(--subtle);font-size:10px;letter-spacing:.16em;padding:20px 28px}
+
+/* ---------- Tabel & status ---------- */
+.portal .table-wrap{border-radius:var(--r);overflow:auto}
+.portal table{border-collapse:collapse}
+.portal th{background:#fff;color:var(--subtle);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;text-align:left;padding:14px 16px;border-bottom:1.5px solid var(--ink)}
+.portal td{padding:14px 16px;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:13px;background:transparent}
+.portal tbody tr:hover td{background:var(--paper-2)}
+.portal .cell-sub{color:var(--subtle);font-size:11px}
+.portal :where(.status-badge,.role-tag,.branch-tag,.cv-chip,.attendance-present-badge){border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.1em;padding:4px 10px}
+
+/* ---------- Modal & login ---------- */
+.portal :where(.modal-backdrop,.detail-backdrop){background:rgba(11,11,15,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.portal :where(.login-modal,.detail-modal){background:#fff;border:0;border-radius:28px;box-shadow:0 40px 90px -30px rgba(0,0,0,.6);overflow:hidden}
+.portal .login-intel-visual{background:var(--ink);color:#fff;padding:36px}
+.portal .login-intel-visual :where(*){color:#fff}
+.portal .close-modal{background:var(--paper-2);border:0;border-radius:50%;color:var(--ink)}
+.portal .close-modal:hover{background:var(--ink);color:#fff}
+.portal .detail-field{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:14px}
+.portal .detail-field small{color:var(--subtle);font-size:10px;letter-spacing:.14em;font-weight:800;text-transform:uppercase}
+
+/* ---------- Logo: putaran 2D (default) ---------- */
+@keyframes ia-spin{to{transform:rotate(360deg)}}
+@keyframes ia-spin-y{to{transform:rotateY(360deg)}}
+.portal :where(.loading-logo,.command-seal img,.nav-mabes-logo,.mabes-logo-spin){animation:ia-spin 16s linear infinite}
+
+/* ---------- Tombol Mode 3D ---------- */
+.portal .mode3d-toggle{position:fixed;right:20px;bottom:20px;z-index:90;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 14px;background:var(--ink);color:#fff;border:0;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.16em;box-shadow:0 18px 30px -12px rgba(11,11,15,.6)}
+.portal .mode3d-toggle i{width:26px;height:14px;border-radius:99px;background:rgba(255,255,255,.28);position:relative;transition:background .2s}
+.portal .mode3d-toggle i::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:#fff;transition:transform .2s}
+.portal .mode3d-toggle[aria-pressed=true] i{background:var(--red)}
+.portal .mode3d-toggle[aria-pressed=true] i::after{transform:translateX(12px)}
+.portal .mode3d-toggle b{color:var(--red);min-width:22px;text-align:left}
+
+/* =====================================================================
+   MODE 3D — kedalaman, kemiringan mengikuti kursor, lantai grid, logo 3D
+   ===================================================================== */
+html[data-mode3d=on] .portal::before{content:"";position:fixed;left:-40%;right:-40%;bottom:-8vh;height:72vh;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(225,29,46,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(225,29,46,.16) 1px,transparent 1px);
+  background-size:64px 64px;transform:perspective(520px) rotateX(66deg);transform-origin:50% 100%;
+  -webkit-mask-image:linear-gradient(to top,#000 5%,transparent 80%);mask-image:linear-gradient(to top,#000 5%,transparent 80%)}
+html[data-mode3d=on] .portal .staff-shell{background:transparent}
+html[data-mode3d=on] .portal :where(.stat-card,.command-hero-main,.command-side,.recruit-opening-card,.settings-card,.official-side,.recruit-hero,.attendance-summary-card,.report-rail){
+  transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .25s;will-change:transform;
+  box-shadow:0 1px 2px rgba(11,11,15,.06),0 30px 50px -26px rgba(11,11,15,.5)}
+html[data-mode3d=on] .portal :where(.stat-card,.recruit-opening-card,.settings-card):hover{box-shadow:0 2px 4px rgba(11,11,15,.08),0 44px 70px -28px rgba(11,11,15,.6)}
+html[data-mode3d=on] .portal :where(.stat-card strong,.command-title-wrap h1,.recruit-hero h1,.command-seal){transform:translateZ(42px)}
+html[data-mode3d=on] .portal :where(.stat-card span,.command-title-wrap p,.command-side-title,.recruit-opening-card h3){transform:translateZ(22px)}
+html[data-mode3d=on] .portal :where(.primary-button,.command-cta,.recruit-submit,.loading-continue){box-shadow:0 6px 0 var(--red-deep),0 20px 26px -10px rgba(225,29,46,.55);transform:translateY(-2px)}
+html[data-mode3d=on] .portal :where(.primary-button,.command-cta,.recruit-submit,.loading-continue):active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 var(--red-deep),0 8px 12px -6px rgba(225,29,46,.5)}
+html[data-mode3d=on] .portal :where(.loading-logo,.command-seal img,.nav-mabes-logo,.mabes-logo-spin){animation:ia-spin-y 9s linear infinite;transform-style:preserve-3d;filter:drop-shadow(0 22px 18px rgba(11,11,15,.38))}
+html[data-mode3d=on] .portal :where(.loading-center,.login-modal,.detail-modal){transform:perspective(1400px) rotateX(2deg)}
+html[data-mode3d=on] .portal :where(.public-nav,.staff-topbar){box-shadow:0 18px 30px -22px rgba(11,11,15,.5)}
+
+@media(max-width:820px){
+  .portal .top-strip,.portal .public-nav,.portal .staff-topbar,.portal .command-home,.portal .staff-content{padding-left:16px;padding-right:16px}
+  .portal .official-grid{grid-template-columns:1fr}
+  html[data-mode3d=on] .portal::before{height:50vh}
+}
+@media(hover:none),(prefers-reduced-motion:reduce){
+  html[data-mode3d=on] .portal :where(.stat-card,.command-hero-main,.command-side,.recruit-opening-card,.settings-card,.official-side,.recruit-hero,.attendance-summary-card,.report-rail){transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .portal :where(.loading-logo,.command-seal img,.nav-mabes-logo,.mabes-logo-spin){animation:none!important}
+}
+
+/* Merek: tidak terpotong */
+.portal .brand strong,.portal .side-brand b{font-size:15px;letter-spacing:.02em;white-space:nowrap}
+.portal .brand>span:last-child,.portal .side-brand>span:last-child{min-width:0}
