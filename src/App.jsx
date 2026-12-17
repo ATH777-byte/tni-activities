@@ -50,7 +50,7 @@ function App() {
   const [introPct, setIntroPct] = useState(0)
   const [loginOpen, setLoginOpen] = useState(false)
   const [session, setSession] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('indonesia_staff_session') || 'null') } catch { return null }
+    try { return JSON.parse(localStorage.getItem('tni_staff_session') || 'null') } catch { return null }
   })
   const [reports,setReports]=useState([])
   const [attendanceRecords,setAttendanceRecords]=useState([])
@@ -79,8 +79,8 @@ function App() {
   }, [session?.access_token])
 
   useEffect(() => {
-    if (session?.access_token) localStorage.setItem('indonesia_staff_session', JSON.stringify(session))
-    else localStorage.removeItem('indonesia_staff_session')
+    if (session?.access_token) localStorage.setItem('tni_staff_session', JSON.stringify(session))
+    else localStorage.removeItem('tni_staff_session')
   }, [session])
   useSessionGuard(session, reason => { logout(); setNotice(reason) })
 
