@@ -239,3 +239,10 @@ input,select,textarea{color-scheme:light!important}
 
 /* Sidebar ciut: tanpa kotak di sekeliling avatar */
 #root#root#root#root .portal .staff-shell.sidebar-collapsed>.sidebar .profile-mini{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+
+/* ---------- Sidebar & profil menempel saat halaman di-scroll ---------- */
+/* .portal tidak boleh jadi scroll container (overflow:hidden mematikan position:sticky) */
+#root#root#root#root .portal{overflow-x:clip!important;overflow-y:visible!important}
+@media(min-width:901px){
+  #root#root#root#root .portal .staff-shell>.sidebar{position:sticky!important;top:0!important;align-self:start!important;height:100vh!important;height:100dvh!important;overflow-y:auto!important;overflow-x:hidden!important}
+}
