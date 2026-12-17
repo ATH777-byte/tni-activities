@@ -37,6 +37,7 @@ async function api(path, { method = 'GET', body, token } = {}) {
 function App() {
   const [page, setPage] = useState('home')
   const [showIntro, setShowIntro] = useState(true)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [introReady, setIntroReady] = useState(false)
   const [introPct, setIntroPct] = useState(0)
   const [mode3d, setMode3d] = useState(() => { try { return localStorage.getItem('ia-mode3d') !== 'off' } catch { return true } })
@@ -326,14 +327,15 @@ function App() {
     {!session || !['dashboard','members','activities','attendance-admin','notifications','settings','staff','audit','recruitment-admin'].includes(page) ? <>
       <div className="top-strip intelligence-strip"><span>INDONESIAN ACTIVITIES</span><span><i className="signal-dot" /> SISTEM PELAPORAN AKTIVITAS <b>SYS.01</b></span></div>
       <header className="public-nav intelligence-nav">
-        <button className="brand" onClick={() => setPage('home')} aria-label="INDONESIAN ACTIVITIES - Beranda"><span className="brand-mark"><img className="nav-mabes-logo" src={`${import.meta.env.BASE_URL}logo-mabes.png`} alt="Lambang" /></span><span><strong>INDONESIAN</strong><small>ACTIVITIES</small></span></button>
-        <nav>
-          <button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>BERANDA</button>
-          <button className={page === 'attendance' ? 'active' : ''} onClick={() => setPage('attendance')}>CEK STATUS</button>
-          <button className={page === 'daily' ? 'active' : ''} onClick={() => setPage('daily')}>DAILY ACTIVITIES</button>
-          <button className={page === 'recruitment' ? 'active' : ''} onClick={() => setPage('recruitment')}>REKRUTMEN</button>
-          <button className={page === 'official' ? 'active' : ''} onClick={() => setPage('official')}>PENDAFTARAN PENGELOLA</button>
-          <button className="nav-login" onClick={() => openStaff('dashboard')}>LOGIN STAFF</button>
+        <button className="brand" onClick={() => { setPage('home'); setMobileMenuOpen(false) }} aria-label="INDONESIAN ACTIVITIES - Beranda"><span className="brand-mark"><img className="nav-mabes-logo" src={`${import.meta.env.BASE_URL}logo-mabes.png`} alt="Lambang" /></span><span><strong>INDONESIAN</strong><small>ACTIVITIES</small></span></button>
+        <button className="mobile-nav-toggle" type="button" aria-label={mobileMenuOpen ? "Tutup navigasi" : "Buka navigasi"} aria-expanded={mobileMenuOpen} aria-controls="public-navigation" onClick={() => setMobileMenuOpen(value => !value)}><span></span><span></span><span></span></button>
+        <nav id="public-navigation" className={mobileMenuOpen ? 'is-open' : ''} aria-label="Navigasi utama">
+          <button className={page === 'home' ? 'active' : ''} onClick={() => { setPage('home'); setMobileMenuOpen(false) }}>BERANDA</button>
+          <button className={page === 'attendance' ? 'active' : ''} onClick={() => { setPage('attendance'); setMobileMenuOpen(false) }}>CEK STATUS</button>
+          <button className={page === 'daily' ? 'active' : ''} onClick={() => { setPage('daily'); setMobileMenuOpen(false) }}>DAILY ACTIVITIES</button>
+          <button className={page === 'recruitment' ? 'active' : ''} onClick={() => { setPage('recruitment'); setMobileMenuOpen(false) }}>REKRUTMEN</button>
+          <button className={page === 'official' ? 'active' : ''} onClick={() => { setPage('official'); setMobileMenuOpen(false) }}>PENDAFTARAN PENGELOLA</button>
+          <button className="nav-login" onClick={() => { setMobileMenuOpen(false); openStaff('dashboard') }}>LOGIN STAFF</button>
         </nav>
       </header>
       <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 26, scale: 0.985, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -14, scale: 1.012, filter: 'blur(9px)' }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
