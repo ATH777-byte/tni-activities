@@ -69,7 +69,7 @@ Deno.serve(async (req: Request) => {
     const embeds = (message.embeds ?? []).map((e: any) => ({
       ...e,
       color: 0x555b63,
-      description: (e.description ?? "").replace("**STATUS  /  OPEN**", "**STATUS  /  " + decisionLabel + "**").replace("Peninjauan belum diselesaikan.", "Keputusan peninjauan telah ditetapkan."),
+      description: (e.description ?? "").replace("**STATUS  /  OPEN**", "**STATUS  /  CLOSED**").replace("**STATUS  /  DITERIMA**", "**STATUS  /  CLOSED**").replace("**STATUS  /  DITOLAK**", "**STATUS  /  CLOSED**").replace("Peninjauan belum diselesaikan.", "Tiket telah ditutup oleh petugas."),
       footer: { ...(e.footer ?? {}), text: (e.footer?.text ?? "PERSONNEL INTAKE") + "  |  TIKET DITUTUP" }
     }));
     // Tombol tetap ditampilkan pada tiket tertutup, tetapi seluruh aksi dinonaktifkan.
