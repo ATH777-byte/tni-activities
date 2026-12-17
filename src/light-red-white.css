@@ -198,3 +198,18 @@ input,select,textarea{color-scheme:light!important}
 #root#root#root#root .portal .public-nav nav button.active *{color:#fff!important}
 #root#root#root#root .portal .public-nav nav button.nav-login,#root#root#root#root .portal .public-nav nav button.nav-login *{color:#fff!important}
 #root#root#root#root .portal .public-nav nav button.nav-login:hover{background:var(--w-red-hot)!important}
+
+/* ---------- Perbaikan sidebar: area bawah, profil, tombol keluar ---------- */
+#root#root#root#root .portal .staff-shell{background:linear-gradient(90deg,#a80014 260px,#fff 260px)!important}
+#root#root#root#root .portal .staff-shell.sidebar-collapsed{background:linear-gradient(90deg,#a80014 78px,#fff 78px)!important}
+#root#root#root#root .portal .sidebar-bottom{background:linear-gradient(180deg,rgba(168,0,20,0),#a80014 16px)!important;border:0!important;box-shadow:none!important}
+#root#root#root#root .portal .profile-mini{background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.4)!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#root#root#root#root .portal .profile-mini .avatar{background:#fff!important;color:var(--w-red)!important;box-shadow:var(--sh-sm)!important}
+#root#root#root#root .portal .profile-mini .avatar,#root#root#root#root .portal .profile-mini .avatar *{color:var(--w-red)!important}
+#root#root#root#root .portal .profile-identity b{color:#fff!important}
+#root#root#root#root .portal .profile-identity small{color:rgba(255,255,255,.8)!important}
+#root#root#root#root .portal .profile-mini .online-dot{background:#4ade80!important;box-shadow:0 0 0 3px rgba(255,255,255,.25)!important}
+#root#root#root#root .portal .sidebar .logout-link{background:#fff!important;border:0!important;border-radius:10px!important;box-shadow:var(--sh-btn)!important;font-weight:800!important}
+#root#root#root#root .portal .sidebar .logout-link,#root#root#root#root .portal .sidebar .logout-link *{color:var(--w-red-deep)!important}
+#root#root#root#root .portal .sidebar .logout-link:hover{background:var(--w-black)!important;transform:translateY(-1px)!important}
+#root#root#root#root .portal .sidebar .logout-link:hover,#root#root#root#root .portal .sidebar .logout-link:hover *{color:#fff!important}
