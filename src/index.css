@@ -1369,7 +1369,8 @@ body::after {
 .portal:has(.national-home) .intelligence-nav {
   position:fixed !important;
   top:auto !important;
-  bottom:clamp(22px,6vh,58px) !important;
+  top:clamp(18px,4vh,34px) !important;
+  bottom:auto !important;
   left:50% !important;
   right:auto !important;
   transform:translateX(-50%) !important;
@@ -1456,7 +1457,7 @@ body::after {
 .portal:has(.national-home) .national-home {
   position:relative;
   min-height:100vh;
-  padding:5vh 0 140px;
+  padding:150px 0 140px;
   isolation:isolate;
 }
 .portal:has(.national-home) .national-hero--reference {
@@ -1601,19 +1602,21 @@ body::after {
     width:calc(100% - 40px);height:auto;min-height:650px;margin-bottom:100px;
     padding:100px 28px 140px;border-radius:24px;
   }
-  .portal:has(.national-home) .intelligence-nav { width:calc(100% - 36px) !important;bottom:18px !important;padding:8px 12px !important; }
+  .portal:has(.national-home) .intelligence-nav { width:calc(100% - 36px) !important;top:16px !important;
+    bottom:auto !important;padding:8px 12px !important; }
   .portal:has(.national-home) .intelligence-nav nav { gap:2px !important; }
   .portal:has(.national-home) .intelligence-nav nav button { padding:0 8px !important;font-size:8px !important; }
 }
 @media(max-width:620px) {
-  .portal:has(.national-home) .national-home { padding:18px 0 110px; }
+  .portal:has(.national-home) .national-home { padding:100px 0 110px; }
   .portal:has(.national-home) .national-hero--reference {
     width:calc(100% - 24px);min-height:620px;padding:70px 20px 130px;border-radius:20px;
   }
   .portal:has(.national-home) .national-hero--reference h1 { font-size:clamp(34px,10vw,54px); }
   .portal:has(.national-home) .national-hero__lead { font-size:clamp(13px,4vw,18px); }
   .portal:has(.national-home) .intelligence-nav {
-    width:calc(100% - 24px) !important;min-height:62px !important;bottom:12px !important;
+    width:calc(100% - 24px) !important;min-height:62px !important;top:10px !important;
+    bottom:auto !important;
     padding:7px 9px !important;gap:5px !important;
   }
   .portal:has(.national-home) .intelligence-nav .brand { gap:0 !important;padding:0 !important; }
