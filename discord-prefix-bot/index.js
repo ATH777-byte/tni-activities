@@ -32,19 +32,12 @@ client.on("messageCreate", async (message) => {
 
   try {
     switch (command) {
-      case "mabestni": {
-        const embed = new EmbedBuilder()
-          .setColor(0x263746)
-          .setTitle("MARKAS BESAR TENTARA NASIONAL INDONESIA")
-          .setDescription(
-            "Mabes TNI merupakan unsur pimpinan dan staf pembantu pimpinan di tingkat pusat dalam organisasi Tentara Nasional Indonesia.\n\n" +
-            "Mabes TNI mendukung pelaksanaan tugas pokok TNI serta koordinasi unsur TNI Angkatan Darat, Angkatan Laut, dan Angkatan Udara.\n\n" +
-            "Discord Mabes TNI: Tersedia"
-          )
-          .setFooter({ text: "INDONESIAN ACTIVITIES" });
-        await message.reply({ embeds: [embed], allowedMentions: { repliedUser: false } });
+      case "mabestni":
+        await message.reply({
+          content: "Komunitas Mabes TNI:\nDiscord Tersedia",
+          allowedMentions: { repliedUser: false },
+        });
         break;
-      }
 
       case "tnial":
         await message.reply({
