@@ -27,6 +27,7 @@ const currentAttendanceDate = () => { const shifted = new Date(Date.now() - 6 * 
 const INDONESIAN_PROVINCES = ["Aceh","Sumatera Utara","Sumatera Barat","Riau","Kepulauan Riau","Jambi","Sumatera Selatan","Kepulauan Bangka Belitung","Bengkulu","Lampung","DKI Jakarta","Jawa Barat","Jawa Tengah","DI Yogyakarta","Jawa Timur","Banten","Bali","Nusa Tenggara Barat","Nusa Tenggara Timur","Kalimantan Barat","Kalimantan Tengah","Kalimantan Selatan","Kalimantan Timur","Kalimantan Utara","Sulawesi Utara","Gorontalo","Sulawesi Tengah","Sulawesi Barat","Sulawesi Selatan","Sulawesi Tenggara","Maluku","Maluku Utara","Papua","Papua Barat","Papua Selatan","Papua Tengah","Papua Pegunungan","Papua Barat Daya"]
 const REGION_OPTIONS = ['Seluruh Indonesia', ...INDONESIAN_PROVINCES]
 const displayRegion = value => /^TNI\s+(AD|AL|AU)$/i.test(value || '') || value === 'Indonesia' ? 'Seluruh Indonesia' : (value || '-')
+const displayRole = value => ({ Pama: 'Junior', Pamen: 'Madya', Pati: 'Senior' }[value] || value || '-')
 const fmtDate = value => value ? new Date(value + 'T00:00:00').toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '-'
 
 async function api(path, { method = 'GET', body, token } = {}) {
