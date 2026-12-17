@@ -24,7 +24,7 @@ export default function OfficialRegistration({ options = {} }) {
   useEffect(() => { opened.current = Date.now() }, [])
   const set = k => e => setF(v => ({ ...v, [k]: e.target.value }))
   const val = v => clean(v, 200) || '-'
-  const preview = ['FORMAT PENDAFTARAN PENGURUS', `Nama Roblox       : ${val(f.roblox_username)}`, `Pangkat Roblox    : ${val(f.roblox_rank)}`, `Link Akun Roblox  : ${val(f.roblox_profile_url)}`, `Jabatan Diajukan  : ${val(f.position)}`].join('\n')
+  const preview = ['FORMAT PENDAFTARAN PENGELOLA', `Nama Roblox       : ${val(f.roblox_username)}`, `Pangkat Roblox    : ${val(f.roblox_rank)}`, `Link Akun Roblox  : ${val(f.roblox_profile_url)}`, `Jabatan Diajukan  : ${val(f.position)}`].join('\n')
 
   async function submit(e) {
     e.preventDefault()
@@ -54,7 +54,7 @@ export default function OfficialRegistration({ options = {} }) {
       <section className="panel-card official-panel official-done">
         <span className="official-kicker">PENDAFTARAN PENGURUS / TERKIRIM</span>
         <h1>{done.ticket ? 'Tiket Discord sudah dibuka.' : 'Pendaftaran tersimpan.'}</h1>
-        <p>{done.ticket ? <>Bot Discord telah membuat tiket untuk <b>{done.name}</b> dan menuliskan format sesuai isian Anda. Staff akan menghubungi Anda di Discord. Pastikan Anda sudah berada di server komunitas Indonesia.</> : <>Data <b>{done.name}</b> sudah kami terima, tetapi tiket Discord belum bisa dibuat otomatis. Panitia akan membukanya secara manual dan menghubungi Anda.</>}</p>
+        <p>{done.ticket ? <>Bot Discord telah membuat tiket untuk <b>{done.name}</b> dan menuliskan format sesuai isian Anda. Staff akan menghubungi Anda di Discord. Pastikan Anda sudah bergabung di server Indonesian Activities.</> : <>Data <b>{done.name}</b> sudah kami terima, tetapi tiket Discord belum bisa dibuat otomatis. Panitia akan membukanya secara manual dan menghubungi Anda.</>}</p>
         <button className="recruit-submit" onClick={() => { setDone(null); setF({ roblox_username: '', roblox_rank: '', roblox_profile_url: '', position: '', discord_username: '' }) }}>DAFTARKAN AKUN LAIN <span>→</span></button>
       </section>
     </main>
@@ -68,9 +68,9 @@ export default function OfficialRegistration({ options = {} }) {
   return (
     <main className="official-page">
       <header className="official-head">
-        <span className="official-kicker">INDONESIA COMMUNITY / PENDAFTARAN PENGURUS</span>
-        <h1>PENDAFTARAN<em>PENGURUS</em></h1>
-        <p>Isi format pendaftaran di bawah. Setelah dikirim, bot Discord membuka tiket khusus untuk Anda dan menuliskan data yang Anda isi, sehingga staff bisa langsung memprosesnya.</p>
+        <span className="official-kicker">INDONESIAN ACTIVITIES / PENDAFTARAN PENGELOLA</span>
+        <h1>PENDAFTARAN<em>PENGELOLA</em></h1>
+        <p>Isi formulir di bawah. Setelah dikirim, bot Discord akan membuka tiket dan mengirimkan data Anda agar Staff dapat memproses pengajuan.</p>
       </header>
       <div className="official-grid">
         <form className="panel-card official-panel official-form" onSubmit={submit} noValidate>
@@ -78,7 +78,7 @@ export default function OfficialRegistration({ options = {} }) {
           {field('roblox_username', 'NAMA ROBLOX', { required: true, maxLength: 20, autoComplete: 'off', placeholder: 'Username Roblox Anda' })}
           {pick('roblox_rank', 'PANGKAT ROBLOX', ranks, 'Pilih peran saat ini')}
           {field('roblox_profile_url', 'LINK AKUN ROBLOX', { required: true, type: 'url', maxLength: 200, placeholder: 'https://www.roblox.com/users/123456/profile' })}
-          {field('position', 'POSISI YANG INGIN DIISI', { required: true, maxLength: 80, placeholder: 'Contoh: Admin, Moderator, Koordinator...' })}
+          {field('position', 'POSISI YANG DIAJUKAN', { required: true, maxLength: 80, placeholder: 'Contoh: Admin, Moderator, Koordinator...' })}
           {field('discord_username', 'USERNAME DISCORD (OPSIONAL)', { maxLength: 33, autoComplete: 'off', placeholder: 'contoh: budi.s, agar ikut ditambahkan ke tiket' })}
           <div className="official-trap" aria-hidden="true"><label>Situs web<input tabIndex={-1} autoComplete="off" value={trap} onChange={e => setTrap(e.target.value)} /></label></div>
           {err && <p className="official-alert" role="alert">{err}</p>}
