@@ -1685,3 +1685,28 @@ body::after {
 .staff-shell.sidebar-collapsed .side-link { gap: 0 !important; }
 .portal .intelligence-content .welcome-line,
 .portal .intelligence-content .panel-card:has(h3) { background: linear-gradient(160deg,var(--ia-700),var(--ia-800)) !important; }
+
+/* === Perbaikan bug UI Panel Staff === */
+/* Indikator aktif sidebar: sebelumnya ikut jadi item flex sehingga menu aktif bergeser ke kanan */
+.side-link .side-active-bg { position: absolute; inset: 0; z-index: 0; border-radius: inherit; background: transparent; pointer-events: none; }
+.side-link > .side-icon, .side-link > span:not(.side-active-bg), .side-link > small { position: relative; z-index: 1; }
+/* Ikon Pengaturan di sidebar disamakan dengan ikon menu lain (tanpa kotak pink) */
+.staff-shell .side-icon.settings-side-icon { width: 19px; height: 19px; border-radius: 0; background: transparent; color: inherit; }
+/* Label kecil terbaca di atas kartu merah gelap */
+.portal .staff-shell .eyebrow, .portal .staff-shell .search-label { color: rgba(255,255,255,.74); }
+/* Pengelolaan panel: judul dan deskripsi tidak lagi menempel */
+.settings-action > span:last-child { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.settings-action small { color: rgba(255,255,255,.72); font-size: 12px; }
+.settings-action + .settings-action { margin-top: 12px; }
+.settings-action-icon { width: auto; min-width: 44px; height: 38px; padding: 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .06em; }
+/* Kolom cari: label CARI di dalam kotak, input tidak membuat kotak ganda dan tidak terpotong */
+.staff-shell .search-box { padding: 0 14px; gap: 10px; }
+.staff-shell .filter-panel .search-box { flex: 1 1 280px; min-width: 220px; }
+.portal .staff-shell .search-box input { flex: 1 1 auto; width: 100%; min-width: 0; border: 0; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 12px 0; }
+.staff-shell input[type="month"], .staff-shell input[type="date"] { color-scheme: dark; }
+/* Ringkasan tabel: ruang napas dan tombol MUAT ULANG yang terbaca */
+.staff-shell .table-summary { justify-content: space-between; padding: 10px 16px; border-radius: 14px; color: rgba(255,255,255,.84); font-size: 11px; }
+.staff-shell .table-summary .text-link { min-height: 30px; padding: 0 12px; border: 1px solid rgba(255,255,255,.38); border-radius: 8px; background: transparent !important; color: #fff; font-size: 10px; letter-spacing: .08em; }
+.staff-shell .table-summary .text-link:hover { background: rgba(255,255,255,.14) !important; }
+/* Modal login: teks pengantar dulu abu-abu gelap di atas latar gelap */
+.portal .login-access-panel p:not(.form-error) { color: rgba(255,255,255,.84); }
