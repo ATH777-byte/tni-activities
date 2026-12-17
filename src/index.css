@@ -1710,3 +1710,5 @@ body::after {
 .staff-shell .table-summary .text-link:hover { background: rgba(255,255,255,.14) !important; }
 /* Modal login: teks pengantar dulu abu-abu gelap di atas latar gelap */
 .portal .login-access-panel p:not(.form-error) { color: rgba(255,255,255,.84); }
+
+.staff-shell .search-label { flex: 0 0 auto; white-space: nowrap; }
