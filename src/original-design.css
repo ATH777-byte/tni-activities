@@ -76,3 +76,120 @@ html,body,#root{background:#0b0d10!important;color:#f0f2f5!important}
  #root .portal .command-protocol-list article+article{border-left:0!important}
 }
 @media(prefers-reduced-motion:reduce){#root .portal *,#root .portal *:before,#root .portal *:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Stabilitas logo navbar dan tata letak formulir laporan */
+#root .portal header.public-nav.intelligence-nav > .brand > .brand-mark {
+  display: flex !important;
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#root .portal header.public-nav.intelligence-nav > .brand > .brand-mark > img.nav-mabes-logo {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative !important;
+  z-index: 3 !important;
+  flex: 0 0 46px !important;
+  width: 46px !important;
+  min-width: 46px !important;
+  max-width: 46px !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  max-height: 46px !important;
+  object-fit: contain !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#root .portal .report-workspace {
+  width: calc(100% - 48px) !important;
+  max-width: 1240px !important;
+  min-width: 0 !important;
+  margin-inline: auto !important;
+  padding: 132px 0 64px !important;
+}
+#root .portal .report-layout {
+  display: grid !important;
+  grid-template-columns: minmax(240px, .72fr) minmax(0, 1.55fr) !important;
+  align-items: start !important;
+  gap: clamp(16px, 2.5vw, 30px) !important;
+  min-width: 0 !important;
+}
+#root .portal .report-rail,
+#root .portal .report-main,
+#root .portal .report-main-header,
+#root .portal .report-main-header > div,
+#root .portal .report-form-new,
+#root .portal .report-fields,
+#root .portal .report-identity-fields,
+#root .portal .report-fields-detail {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+#root .portal .report-main-header {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 18px !important;
+}
+#root .portal .report-main-header h1,
+#root .portal .report-main-header p,
+#root .portal .report-rail-title,
+#root .portal .report-rail p,
+#root .portal .report-fields label {
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+}
+#root .portal .report-fields,
+#root .portal .report-identity-fields,
+#root .portal .report-fields-detail {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+#root .portal .report-fields > *,
+#root .portal .report-identity-fields > *,
+#root .portal .report-fields-detail > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+@media (max-width: 900px) {
+  #root .portal .report-workspace {
+    width: calc(100% - 32px) !important;
+    padding-top: 112px !important;
+  }
+  #root .portal .report-layout {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  #root .portal .report-rail {
+    display: none !important;
+  }
+}
+@media (max-width: 640px) {
+  #root .portal .report-workspace {
+    width: calc(100% - 24px) !important;
+    padding-top: 100px !important;
+  }
+  #root .portal .report-main {
+    padding: 20px 16px !important;
+  }
+  #root .portal .report-fields,
+  #root .portal .report-identity-fields,
+  #root .portal .report-fields-detail {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 13px !important;
+  }
+}
