@@ -601,3 +601,219 @@ tbody tr:last-child td { border-bottom: 0; }
   .national-hero__ambient span,.national-identity__frame::after { animation: none !important; }
   .national-service:hover,.national-button--primary:hover,.recruit-submit:hover { transform: none; }
 }
+
+
+/* Red-forward Liquid Glass system */
+:root {
+  --ink: #450a0a;
+  --muted: #575569;
+  --subtle: #78717c;
+  --red: #DC2626;
+  --red-strong: #B91C1C;
+  --red-deep: #991B1B;
+  --red-soft: #FEE2E2;
+  --paper: #FFFFFF;
+  --canvas: #F8FAFC;
+  --line: rgba(153,27,27,.16);
+  --line-strong: rgba(153,27,27,.28);
+  --glass: rgba(255,255,255,.14);
+  --shadow-sm: 0 12px 32px rgba(127,29,29,.10);
+  --shadow-lg: 0 24px 64px rgba(127,29,29,.18);
+}
+html, body, .portal {
+  background: #F8FAFC;
+  color: #450a0a;
+}
+.portal {
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(220,38,38,.16), transparent 38%),
+    radial-gradient(ellipse at 92% 16%, rgba(153,27,27,.13), transparent 34%),
+    linear-gradient(145deg,#FFFFFF 0%,#F8FAFC 54%,#FEF2F2 100%);
+}
+.portal .top-strip,.portal .intelligence-strip {
+  color: #FFFFFF;
+  background: linear-gradient(100deg,#991B1B,#B91C1C 58%,#DC2626);
+  border-bottom: 1px solid rgba(255,255,255,.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.portal .top-strip span,.portal .top-strip b,
+.portal .intelligence-strip span,.portal .intelligence-strip b { color:#FFFFFF; }
+.portal .public-nav,.portal .intelligence-nav {
+  color:#FFFFFF;
+  background: rgba(127,29,29,.55);
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 18px 48px rgba(127,29,29,.22),inset 0 1px 0 rgba(255,255,255,.30);
+  backdrop-filter:blur(16px) saturate(155%);
+  -webkit-backdrop-filter:blur(16px) saturate(155%);
+}
+.portal .brand strong,.portal .side-brand b { color:#FFFFFF; }
+.portal .brand small,.portal .side-brand small { color:rgba(255,255,255,.78); }
+.portal .public-nav nav button,.portal .intelligence-nav nav button { color:rgba(255,255,255,.92); }
+.portal .public-nav nav button:hover,.portal .intelligence-nav nav button:hover,
+.portal .public-nav nav button.active,.portal .intelligence-nav nav button.active {
+  color:#FFFFFF;
+  background:rgba(255,255,255,.18);
+}
+.portal .public-nav nav button.nav-login {
+  color:#991B1B;
+  background:#FFFFFF;
+  box-shadow:0 8px 22px rgba(69,10,10,.18),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.portal .public-nav nav button.nav-login:hover { color:#7F1D1D; background:#F8FAFC; }
+.portal .mobile-nav-toggle {
+  background:rgba(127,29,29,.55);
+  border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.portal .mobile-nav-toggle span { background:#FFFFFF; }
+.portal .national-hero {
+  background:linear-gradient(135deg,rgba(255,255,255,.58),rgba(254,242,242,.48)),
+    radial-gradient(ellipse at 82% 8%,rgba(220,38,38,.22),transparent 44%);
+}
+.portal .national-hero__identity,
+.portal .national-service,
+.portal .national-contact,
+.portal .report-rail,
+.portal .report-main,
+.portal .panel-card,
+.portal .chart-panel,
+.portal .status-panel,
+.portal .recent-panel,
+.portal .admin-form-panel,
+.portal .notification-panel,
+.portal .settings-card,
+.portal .recruit-admin-panel,
+.portal .stat-card,
+.portal .command-hero-main,
+.portal .command-side,
+.portal .recruit-opening-card,
+.portal .official-side,
+.portal .attendance-summary-card,
+.portal .login-modal,
+.portal .detail-modal,
+.portal .intel-clock {
+  background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(127,29,29,.55));
+  color:#FFFFFF;
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow:0 18px 48px rgba(127,29,29,.16),inset 0 1px 0 rgba(255,255,255,.24);
+  backdrop-filter:blur(16px) saturate(150%);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+}
+.portal .national-service--primary {
+  background:linear-gradient(140deg,#DC2626,#991B1B);
+  border-color:rgba(255,255,255,.34);
+}
+.portal .national-service--overview {
+  background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(254,226,226,.78));
+  color:#450A0A;
+  border-color:rgba(185,28,28,.18);
+}
+.portal .national-service--overview strong,
+.portal .national-service--overview p,
+.portal .national-service--overview .national-service__top { color:#450A0A; }
+.portal .national-service__body strong,.portal .national-service__body>span,
+.portal .national-contact h2,.portal .panel-heading h3,
+.portal .report-main h1,.portal .report-section-head b,
+.portal .stat-card strong,.portal .intel-dashboard-heading h1 { color:inherit; }
+.portal .national-hero__identity,.portal .national-contact { background:rgba(127,29,29,.55); }
+.portal .national-identity__caption {
+  background:rgba(255,255,255,.92);
+  color:#450A0A;
+  border:1px solid rgba(255,255,255,.25);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.portal .national-identity__caption small { color:#575569; }
+.portal .national-hero__topline,.portal .national-hero__footer { color:#7F1D1D; }
+.portal .national-hero__lead,.portal .national-process p { color:#575569; }
+.portal .national-eyebrow,.portal .national-section-kicker { color:#991B1B; }
+.portal .national-hero h1 em { color:#B91C1C; }
+.portal .national-button--primary {
+  color:#FFFFFF;
+  background:linear-gradient(135deg,#DC2626,#991B1B);
+  box-shadow:0 12px 26px rgba(153,27,27,.26),inset 0 1px 0 rgba(255,255,255,.22);
+}
+.portal .national-button--quiet {
+  color:#991B1B;
+  background:rgba(255,255,255,.78);
+  border:1px solid rgba(185,28,28,.2);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.portal .eyebrow,.portal .command-overline,.portal .recruit-overline,
+.portal .recruit-kicker,.portal .official-kicker,.portal .loading-kicker,
+.portal .search-label,.portal .national-service__eyebrow { color:#B91C1C; }
+.portal .national-service__action { color:#991B1B; }
+.portal .national-service--primary .national-service__action,
+.portal .national-service--primary .national-service__body strong,
+.portal .national-service--primary .national-service__body>span,
+.portal .national-service--primary .national-service__top { color:#FFFFFF; }
+.portal .report-rail { color:#450A0A; background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(254,226,226,.82)); }
+.portal .report-main,.portal .panel-card,.portal .chart-panel,
+.portal .status-panel,.portal .recent-panel,.portal .admin-form-panel,
+.portal .notification-panel,.portal .settings-card,.portal .recruit-admin-panel,
+.portal .stat-card,.portal .command-hero-main,.portal .command-side,
+.portal .recruit-opening-card,.portal .official-side,.portal .attendance-summary-card,
+.portal .intel-clock { color:#450A0A; }
+.portal .report-main p,.portal .panel-card p,.portal .chart-panel p,
+.portal .status-panel p,.portal .recent-panel p,.portal .admin-form-panel p,
+.portal .settings-card p,.portal .recruit-admin-panel p,
+.portal .stat-card small,.portal .intel-clock span,.portal .intel-clock small { color:#575569; }
+.portal input,.portal select,.portal textarea,.portal .opening-select,.portal .candidate-note {
+  color:#450A0A;
+  background:rgba(255,255,255,.92);
+  border:1px solid rgba(255,255,255,.25);
+  box-shadow:inset 0 1px 3px rgba(69,10,10,.06),0 4px 14px rgba(127,29,29,.06);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.portal input::placeholder,.portal textarea::placeholder { color:#78717C; }
+.portal input:focus,.portal select:focus,.portal textarea:focus {
+  background:#FFFFFF;
+  border-color:#DC2626;
+  box-shadow:0 0 0 4px rgba(220,38,38,.13);
+}
+.portal .sidebar {
+  color:#FFFFFF;
+  background:linear-gradient(180deg,rgba(127,29,29,.94),rgba(153,27,27,.90));
+  border-color:rgba(255,255,255,.25);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.portal .sidebar .side-link,.portal .sidebar .side-caption { color:rgba(255,255,255,.82); }
+.portal .sidebar .side-link:hover,.portal .sidebar .side-link.active { color:#FFFFFF; background:rgba(255,255,255,.16); }
+.portal .staff-topbar {
+  color:#450A0A;
+  background:rgba(255,255,255,.82);
+  border-color:rgba(185,28,28,.14);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+.portal .public-footer { color:#575569; border-color:rgba(185,28,28,.16); }
+.portal .public-footer strong { color:#991B1B; }
+.portal .national-process { border-color:rgba(185,28,28,.18); }
+.portal .national-process__steps article,.portal .report-section-head { border-color:rgba(185,28,28,.16); }
+.portal .national-process__steps article>span { color:#B91C1C; }
+.portal .national-status-dot { background:#16A34A; }
+@media (max-width:920px) {
+  .portal .public-nav nav,.portal .intelligence-nav nav {
+    background:rgba(127,29,29,.94);
+    border:1px solid rgba(255,255,255,.25);
+    box-shadow:0 18px 46px rgba(127,29,29,.24);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+  }
+}
+@media (prefers-reduced-transparency:reduce) {
+  .portal .public-nav,.portal .intelligence-nav,.portal .national-hero__identity,
+  .portal .national-service,.portal .national-contact,.portal .report-main,
+  .portal .panel-card,.portal .settings-card {
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+    background:#FFFFFF;
+    color:#450A0A;
+  }
+  .portal .public-nav,.portal .intelligence-nav { background:#991B1B; color:#FFFFFF; }
+}
