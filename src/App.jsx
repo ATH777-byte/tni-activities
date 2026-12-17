@@ -436,7 +436,7 @@ function DailyForm({ onSuccess }) {
       setForm({discord_name:'',roblox_name:'',activity_date:today(),category:'',description:''})
       setVerifiedMember(null)
       setIdentityMessage('')
-      onSuccess('Laporan berhasil dikirim dan menunggu pemeriksaan Kepala Divisi.')
+      onSuccess('Laporan berhasil dikirim dan langsung tercatat di Data Panel Staff.')
     }catch(e){setError(e.message)}finally{setBusy(false)}
   }
   return <main className="report-workspace"><div className="report-breadcrumb"><span>TNI</span><b>/</b><span>DAILY ACTIVITIES</span><b>/</b><strong>FORMULIR LAPORAN</strong></div><div className="report-layout">
