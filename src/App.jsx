@@ -20,6 +20,7 @@ gsap.registerPlugin(ScrollTrigger)
 const SUPABASE_URL = 'https://ruxnqwkcjfxokzsdocns.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_7a6US-HslHxNxCp7c1hblQ_jswMgWUZ'
 const today = () => new Date().toLocaleDateString('en-CA')
+const currentAttendanceDate = () => { const shifted = new Date(Date.now() - 6 * 60 * 60 * 1000); const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(shifted); const v = Object.fromEntries(p.map(x => [x.type, x.value])); return `${v.year}-${v.month}-${v.day}` }
 const INDONESIAN_PROVINCES = ["Aceh","Sumatera Utara","Sumatera Barat","Riau","Kepulauan Riau","Jambi","Sumatera Selatan","Kepulauan Bangka Belitung","Bengkulu","Lampung","DKI Jakarta","Jawa Barat","Jawa Tengah","DI Yogyakarta","Jawa Timur","Banten","Bali","Nusa Tenggara Barat","Nusa Tenggara Timur","Kalimantan Barat","Kalimantan Tengah","Kalimantan Selatan","Kalimantan Timur","Kalimantan Utara","Sulawesi Utara","Gorontalo","Sulawesi Tengah","Sulawesi Barat","Sulawesi Selatan","Sulawesi Tenggara","Maluku","Maluku Utara","Papua","Papua Barat","Papua Selatan","Papua Tengah","Papua Pegunungan","Papua Barat Daya"]
 const REGION_OPTIONS = ['Indonesia', ...INDONESIAN_PROVINCES]
 const displayRegion = value => /^TNI\s+(AD|AL|AU)$/i.test(value || '') ? 'Indonesia' : (value || '-')
@@ -50,6 +51,8 @@ function App() {
     try { return JSON.parse(localStorage.getItem('tni_staff_session') || 'null') } catch { return null }
   })
   const [reports,setReports]=useState([])
+  const [attendanceRecords,setAttendanceRecords]=useState([])
+  const [attendanceLoading,setAttendanceLoading]=useState(false)
   const [members,setMembers]=useState([])
   const [staffAccounts,setStaffAccounts]=useState([])
   const [fieldOptions,setFieldOptions]=useState({branch:REGION_OPTIONS,division:[],rank:[],position:[]})
@@ -206,6 +209,13 @@ function App() {
     if(role==='admin'&&page==='audit')loadAuditLogs()
   },[page,session?.access_token,role])
 
+  useEffect(() => {
+    if (!session?.access_token || page !== 'attendance-admin') return
+    loadAttendance()
+    const timer = window.setInterval(loadAttendance, 15000)
+    return () => window.clearInterval(timer)
+  }, [page, session?.access_token])
+
   async function loadReports() {
     setLoading(true)
     setNotice('')
@@ -214,6 +224,15 @@ function App() {
       setReports(rows || [])
     } catch (error) { setNotice(error.message) }
     finally { setLoading(false) }
+  }
+
+  async function loadAttendance(){
+    setAttendanceLoading(true)
+    try {
+      const rows = await api('/rest/v1/web_attendance?select=id,attendance_date,discord_name,roblox_name,roblox_profile_url,status,submitted_at,discord_notified_at,notification_error&order=submitted_at.desc&limit=1000', { token: session.access_token })
+      setAttendanceRecords(rows || [])
+    } catch (error) { setNotice(error.message) }
+    finally { setAttendanceLoading(false) }
   }
 
   async function loadMembers(){try{setMembers(await api('/rest/v1/members?select=*&order=created_at.desc',{token:session.access_token})||[])}catch(e){setNotice(e.message)}}
@@ -288,15 +307,16 @@ function App() {
       </div>
       <div className="loading-bottomline"><span>COMMUNITY ACTIVITY REPORTING</span><span>EST. 2026</span><span>SYS / 001</span></div>
     </motion.section>}</AnimatePresence>
-    {!session || !['dashboard','members','activities','notifications','settings','staff','audit','recruitment-admin'].includes(page) ? <>
+    {!session || !['dashboard','members','activities','attendance-admin','notifications','settings','staff','audit','recruitment-admin'].includes(page) ? <>
       <div className="top-strip intelligence-strip"><span>INDONESIA ACTIVITIES / INDONESIAN ACTIVITIES</span><span><i className="signal-dot" /> COMMUNITY ACTIVITY REPORTING NETWORK <b>SYS.01</b></span></div>
       <header className="public-nav intelligence-nav">
         <button className="brand" onClick={() => setPage('home')}><span className="brand-mark"><HoloCard image="/logo-mabes.png" alt="Lambang Mabes TNI" width={60} height={60} radius={0} tiltMax={14} idle shadow /></span><span><strong>IND</strong><small>DAILY ACTIVITIES</small></span></button>
-        <nav><button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>{page === 'home' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}BERANDA</button><button className={page === 'daily' ? 'active' : ''} onClick={() => setPage('daily')}>{page === 'daily' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}DAILY ACTIVITIES</button><button className={page === 'recruitment' ? 'active' : ''} onClick={() => setPage('recruitment')}>{page === 'recruitment' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}REKRUTMEN</button><button className={page === 'official' ? 'active' : ''} onClick={() => setPage('official')}>{page === 'official' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}REGISTRASI PEJABAT</button><button className="nav-login" onClick={() => openStaff('dashboard')}>LOGIN STAFF </button></nav>
+        <nav><button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>{page === 'home' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}BERANDA</button><button className={page === 'attendance' ? 'active' : ''} onClick={() => setPage('attendance')}>{page === 'attendance' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}ABSENSI</button><button className={page === 'daily' ? 'active' : ''} onClick={() => setPage('daily')}>{page === 'daily' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}DAILY ACTIVITIES</button><button className={page === 'recruitment' ? 'active' : ''} onClick={() => setPage('recruitment')}>{page === 'recruitment' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}REKRUTMEN</button><button className={page === 'official' ? 'active' : ''} onClick={() => setPage('official')}>{page === 'official' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}REGISTRASI PEJABAT</button><button className="nav-login" onClick={() => openStaff('dashboard')}>LOGIN STAFF </button></nav>
       </header>
       <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 26, scale: 0.985, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -14, scale: 1.012, filter: 'blur(9px)' }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
         {page === 'home' && <PublicHome onStart={() => setPage('daily')} />}
-        {page === 'daily' && <DailyForm onSuccess={message => { setNotice(message); setPage('home') }} />}
+        {page === 'attendance' && <AttendanceForm onSuccess={message => { setNotice(message); setPage('home') }} />}
+         {page === 'daily' && <DailyForm onSuccess={message => { setNotice(message); setPage('home') }} />}
         {page === 'recruitment' && <Recruitment mode="public" />}
         {page === 'official' && <OfficialRegistration options={fieldOptions} />}
       </motion.div></AnimatePresence>
@@ -307,7 +327,8 @@ function App() {
         <button className="side-brand" onClick={() => setPage(role==='operator'?'recruitment-admin':'dashboard')}><span className="brand-mark"><HoloCard image="/logo-mabes.png" alt="Lambang Mabes TNI" width={40} height={40} radius={0} tiltMax={14} idle shadow /></span><span><b>IND</b><small>ACTIVITY CENTER</small></span></button>
         <div className="side-caption">WORKSPACE</div>
         {role!=='operator'&&<><SideLink icon="dashboard" label="Dashboard" active={page==='dashboard'} onClick={()=>setPage('dashboard')}/>
-        <SideLink icon="activity" label="Daily Activities" active={page==='activities'} onClick={()=>setPage('activities')}/></>}
+        <SideLink icon="activity" label="Daily Activities" active={page==='activities'} onClick={()=>setPage('activities')}/>
+         <SideLink icon="audit" label="Absensi Website" active={page==='attendance-admin'} onClick={()=>setPage('attendance-admin')}/></>}
         {(role==='admin'||role==='operator')&&<SideLink icon="staff" label="Rekrutmen Indonesia" active={page==='recruitment-admin'} onClick={()=>setPage('recruitment-admin')}/> }
         {role!=='operator'&&<SideLink icon="bell" label="Notifikasi" active={page==='notifications'} count={reports.filter(x=>role==='head_of_division'?x.status==='pending_division':role==='admin'?['pending_division','pending_admin'].includes(x.status):false).length} onClick={()=>setPage('notifications')}/>}
         {role==='admin'&&<><div className="side-caption">ADMINISTRASI</div><SideLink icon="staff" label="Kelola Staff" active={page==='staff'} onClick={()=>setPage('staff')}/><SideLink icon="audit" label="Audit Log" active={page==='audit'} onClick={()=>setPage('audit')}/></>}
@@ -315,7 +336,7 @@ function App() {
         <div className="sidebar-bottom"><div className="profile-mini"><span className="avatar">{staffName.slice(0,1).toUpperCase()}</span><span className="profile-identity"><b title={staffName}>{staffName}</b><small>{role==='admin'?'Administrator':role==='operator'?'Operator Rekrutmen':role==='head_of_division'?'Koordinator Wilayah':'Staff'}</small></span><span className="online-dot" aria-label="Status online" /></div><button className="logout-link" onClick={logout}><span className="logout-full-label">Keluar dari panel</span><span className="logout-short-label">KELUAR</span></button></div>
       </aside>
       <section className="staff-main intelligence-main">
-        <header className="staff-topbar intelligence-topbar"><div className="breadcrumb">INDONESIA <span>/</span> {page==='dashboard'?'Dashboard':page==='members'?'Database Anggota':page==='activities'?'Daily Activities':page==='notifications'?'Notifikasi':page==='staff'?'Kelola Staff':page==='audit'?'Audit Log':page==='recruitment-admin'?'Rekrutmen Indonesia':'Pengaturan'}</div><div className="topbar-right"><span className="system-status"><i /> SISTEM AKTIF</span><span className="top-avatar">{staffName.slice(0,1).toUpperCase()}</span></div></header>
+        <header className="staff-topbar intelligence-topbar"><div className="breadcrumb">INDONESIA <span>/</span> {page==='dashboard'?'Dashboard':page==='members'?'Database Anggota':page==='activities'?'Daily Activities':page==='attendance-admin'?'Absensi Website':page==='notifications'?'Notifikasi':page==='staff'?'Kelola Staff':page==='audit'?'Audit Log':page==='recruitment-admin'?'Rekrutmen Indonesia':'Pengaturan'}</div><div className="topbar-right"><span className="system-status"><i /> SISTEM AKTIF</span><span className="top-avatar">{staffName.slice(0,1).toUpperCase()}</span></div></header>
         <div className="staff-content intelligence-content"><div className="command-context"><span>LIVE ACTIVITY FEED</span><span>CHANNEL / COMMUNITY ACTIVITY</span><span>SYSTEM / ACTIVE</span></div>
           {notice && <div className="notice-banner" role="status" aria-live="polite"><span>{notice}</span><button onClick={() => setNotice('')} aria-label="Tutup">×</button></div>}
           {loading && <div className="data-skeleton" role="status" aria-label="Memuat data"><div className="skeleton-stat-row"><i/><i/><i/><i/></div><div className="skeleton-table"><i/><i/><i/><i/></div></div>}
@@ -326,6 +347,7 @@ function App() {
             {page==='audit'&&role==='admin'&&<AuditLogs logs={auditLogs} onRefresh={loadAuditLogs}/>}
             {page==='recruitment-admin'&&(role==='admin'||role==='operator')&&<Recruitment mode="staff" token={session.access_token}/> }
             {page==='activities'&&<Activities reports={reports} onOpen={setDetail} onRefresh={loadReports}/>}
+             {page==='attendance-admin'&&role!=='operator'&&<AttendanceRecords records={attendanceRecords} loading={attendanceLoading} onRefresh={loadAttendance}/>}
             {page==='notifications'&&<Notifications reports={reports} onOpen={setDetail} role={role}/>}
             {page==='settings'&&<Settings staffName={staffName} role={role} email={session?.user?.email} fieldOptions={fieldOptions} onSaveFieldOptions={saveFieldOptions} onRefresh={loadReports} onLogout={logout}/>}
           </motion.div></AnimatePresence>
@@ -432,6 +454,53 @@ function DailyForm({ onSuccess }) {
     </section></div></main>
 }
 
+
+function AttendanceForm({ onSuccess }) {
+  const [form,setForm]=useState({discord_name:'',roblox_name:'',roblox_profile_url:''})
+  const [busy,setBusy]=useState(false)
+  const [error,setError]=useState('')
+  const set=(key,value)=>setForm(old=>({...old,[key]:value}))
+  async function submit(event){
+    event.preventDefault();setBusy(true);setError('')
+    try {
+      const response = await fetch(SUPABASE_URL + '/functions/v1/web-attendance', {
+        method: 'POST',
+        headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ discord_name: form.discord_name.trim(), roblox_name: form.roblox_name.trim(), roblox_profile_url: form.roblox_profile_url.trim() })
+      })
+      const result = await response.json().catch(() => null)
+      if (result?.code === 'ALREADY_PRESENT') throw new Error(result.message || 'Akun Roblox ini sudah mengisi absensi hari ini.')
+      if (!response.ok || result?.code !== 'OK') throw new Error(result?.message || 'Absensi belum dapat dikirim. Periksa kembali data yang diisi.')
+      setForm({discord_name:'',roblox_name:'',roblox_profile_url:''})
+      onSuccess(result.message || 'Absensi berhasil dicatat dengan status Hadir.')
+    } catch(e) { setError(e.message || 'Terjadi kendala saat mengirim absensi.') }
+    finally { setBusy(false) }
+  }
+  return <main className="report-workspace attendance-workspace">
+    <div className="report-breadcrumb"><span>INDONESIA</span><b>/</b><span>ATTENDANCE</span><b>/</b><strong>FORMULIR ABSENSI</strong></div>
+    <div className="report-layout">
+      <aside className="report-rail"><div className="report-rail-tag"><span>COMMUNITY PORTAL</span><span>02-A</span></div><div className="report-rail-title">DAILY<br/>ATTENDANCE<br/><em>CHECK.</em></div><p>Formulir absensi harian untuk seluruh pengguna Indonesian Activities.</p>
+        <div className="report-steps"><div className="report-step active"><span>01</span><div><b>IDENTITAS</b><small>Isi nama Discord dan Roblox</small></div></div><div className="report-step active"><span>02</span><div><b>KIRIM ABSENSI</b><small>Data langsung tercatat</small></div></div><div className="report-step"><span>03</span><div><b>KONFIRMASI</b><small>Status otomatis menjadi Hadir</small></div></div></div>
+        <div className="report-rail-foot"><span>DOCUMENT TYPE</span><b>DAILY ATTENDANCE</b><span>ACCESS LEVEL</span><b>PUBLIC SUBMISSION</b></div>
+      </aside>
+      <section className="report-main"><header className="report-main-header"><div><span>COMMUNITY MANAGEMENT SYSTEM</span><h1>Formulir absensi</h1><p>Isi data akun yang digunakan. Absensi langsung tercatat tanpa persetujuan Admin.</p></div><div className="report-form-number"><small>FORM</small><b>02</b><span>DAILY</span></div></header>
+        <form className="report-form-new" onSubmit={submit} noValidate>
+          <div className="report-section-head"><span>01</span><div><b>IDENTITAS PENGGUNA</b><small>Pastikan nama dan profil sesuai dengan akun</small></div><i>REQUIRED</i></div>
+          <div className="report-fields report-identity-fields">
+            <label>NAMA DISCORD<input required maxLength={64} autoComplete="nickname" value={form.discord_name} onChange={e=>set('discord_name',e.target.value)} placeholder="Masukkan nama Discord"/></label>
+            <label>NAMA ROBLOX<input required maxLength={32} value={form.roblox_name} onChange={e=>set('roblox_name',e.target.value)} placeholder="Masukkan username Roblox"/></label>
+            <label className="report-description">LINK PROFILE ROBLOX<input required type="url" maxLength={300} value={form.roblox_profile_url} onChange={e=>set('roblox_profile_url',e.target.value)} placeholder="https://www.roblox.com/users/123456789/profile"/><small>Gunakan tautan profil Roblox milik akun yang melakukan absensi.</small></label>
+          </div>
+          <div className="report-section-head report-section-second"><span>02</span><div><b>PENCATATAN KEHADIRAN</b><small>Periode absensi mengikuti waktu Indonesia Barat</small></div><i>AUTOMATIC</i></div>
+          <div className="attendance-policy-row"><div><span>STATUS SAAT BERHASIL DIKIRIM</span><strong>HADIR</strong></div><div><span>BATAS ABSENSI</span><strong>1 KALI / PERIODE</strong></div><div><span>PERGANTIAN PERIODE</span><strong>06.00 WIB</strong></div></div>
+          {error&&<p className="report-error" role="alert">{error}</p>}
+          <div className="report-submit-row"><div className="report-submit-info"><div className="report-submit-copy"><strong>PERHATIAN</strong><span>Satu akun Roblox hanya dapat mengisi absensi satu kali pada setiap periode. Periode baru dimulai pukul 06.00 WIB.</span></div></div><button disabled={busy||!form.discord_name.trim()||!form.roblox_name.trim()||!form.roblox_profile_url.trim()}>{busy?'MENCATAT ABSENSI...':'KIRIM ABSENSI'}</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+}
+
 function SideLink({ icon, label, active, count, onClick }) {
   const paths = {
     dashboard: <><rect x="3" y="3" width="7" height="7" rx="1.4" /><rect x="14" y="3" width="7" height="7" rx="1.4" /><rect x="3" y="14" width="7" height="7" rx="1.4" /><rect x="14" y="14" width="7" height="7" rx="1.4" /></>,
@@ -535,6 +604,32 @@ function Members({ members, fieldOptions, onSave, onDelete, onRefresh }) {
       <div className="admin-form-actions"><button className="primary-button" disabled={busy}>{busy?'MENYIMPAN...':editing?'SIMPAN PERUBAHAN':'TAMBAH ANGGOTA'}</button>{editing&&<button type="button" className="outline-button" onClick={()=>{setEditing(null);setForm(empty)}}>BATAL</button>}</div></form>{error&&<p className="admin-error">{error}</p>}</section>
     <div className="list-toolbar"><div className="search-box"><span className="search-label">CARI</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Cari nama, peran, jabatan..."/></div><span className="result-count">{filtered.length} anggota terdaftar</span></div>
     <section className="panel-card table-panel"><div className="table-wrap"><table><thead><tr><th>ANGGOTA</th><th>PERAN / JABATAN</th><th>WILAYAH / DIVISI</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>{filtered.map(m=><tr key={m.id}><td><div className="person-cell"><span className="table-avatar">{m.discord_name.slice(0,1).toUpperCase()}</span><span><b>{m.discord_name}</b><small>@{m.roblox_name}</small></span></div></td><td><b>{m.rank}</b><small className="cell-sub">{m.position}</small></td><td><span className="branch-tag">{displayRegion(m.branch)}</span><small className="cell-sub">{m.division||'Divisi belum diisi'}</small></td><td>{m.active?'AKTIF':'NONAKTIF'}</td><td><button className="row-open" onClick={()=>edit(m)}>UBAH</button> <button className="row-open" onClick={()=>onDelete(m.id)}>HAPUS</button></td></tr>)}</tbody></table>{!filtered.length&&<EmptyState title="Belum ada anggota" text="Tambahkan data anggota melalui formulir di atas."/>}</div></section>
+  </>
+}
+
+
+function AttendanceRecords({ records, loading, onRefresh }) {
+  const [query,setQuery]=useState('')
+  const [period,setPeriod]=useState('today')
+  const activeDate=currentAttendanceDate()
+  const todayRecords=records.filter(row=>row.attendance_date===activeDate)
+  const filtered=records.filter(row=>{
+    const q=query.trim().toLowerCase()
+    const matches=!q||[row.discord_name,row.roblox_name].some(value=>String(value||'').toLowerCase().includes(q))
+    return matches&&(period==='all'||row.attendance_date===activeDate)
+  })
+  function exportCsv(){
+    const rows=[['Tanggal','Waktu WIB','Discord','Roblox','Link Profil','Status'],...filtered.map(row=>[row.attendance_date,new Date(row.submitted_at).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'}),row.discord_name,row.roblox_name,row.roblox_profile_url,'Hadir'])]
+    const csv=rows.map(row=>row.map(value=>'"'+String(value??'').replace(/"/g,'""')+'"').join(';')).join('\n')
+    const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'})
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='rekap-absensi-indonesia.csv';a.click();URL.revokeObjectURL(url)
+  }
+  return <>
+    <PageTitle eyebrow="KEHADIRAN / DATABASE" title="Absensi Website" description="Rekap kehadiran yang masuk langsung dari formulir website." action={<><button className="outline-button" onClick={onRefresh}>{loading?'MEMUAT...':'MUAT ULANG'}</button><button className="outline-button" onClick={exportCsv}>EKSPOR CSV</button></>}/>
+    <div className="attendance-summary-grid"><section className="attendance-summary-card"><span>HADIR HARI INI</span><strong>{todayRecords.length}</strong><small>{fmtDate(activeDate)} · periode 06.00–05.59 WIB</small></section><section className="attendance-summary-card"><span>TOTAL DATA TERSIMPAN</span><strong>{records.length}</strong><small>Seluruh catatan absensi website</small></section><section className="attendance-summary-card"><span>NOTIFIKASI DISCORD</span><strong>{records.filter(row=>row.discord_notified_at).length}</strong><small>Notifikasi berhasil dikirim</small></section></div>
+    <div className="filter-panel attendance-filter-panel"><div className="search-box"><span className="search-label">CARI</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Cari nama Discord atau Roblox..."/></div><select value={period} onChange={e=>setPeriod(e.target.value)}><option value="today">Periode hari ini</option><option value="all">Semua periode</option></select><button className="filter-reset" onClick={()=>{setQuery('');setPeriod('today')}}>RESET</button></div>
+    <div className="table-summary"><span>Menampilkan <b>{filtered.length}</b> dari <b>{records.length}</b> absensi</span><span className="attendance-live-indicator">PEMBARUAN OTOMATIS 15 DETIK</span></div>
+    <section className="panel-card table-panel"><div className="table-wrap"><table><thead><tr><th>TANGGAL</th><th>WAKTU</th><th>NAMA DISCORD</th><th>AKUN ROBLOX</th><th>STATUS</th></tr></thead><tbody>{filtered.map(row=><tr key={row.id}><td>{fmtDate(row.attendance_date)}</td><td>{new Date(row.submitted_at).toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})} WIB</td><td><b>{row.discord_name}</b></td><td><a href={row.roblox_profile_url} target="_blank" rel="noreferrer">{row.roblox_name}</a></td><td><span className="attendance-present-badge">HADIR</span></td></tr>)}</tbody></table>{!filtered.length&&<EmptyState title="Belum ada data absensi" text="Catatan absensi dari website akan muncul otomatis di sini."/>}</div></section>
   </>
 }
 
