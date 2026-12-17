@@ -246,3 +246,37 @@ input,select,textarea{color-scheme:light!important}
 @media(min-width:901px){
   #root#root#root#root .portal .staff-shell>.sidebar{position:sticky!important;top:0!important;align-self:start!important;height:100vh!important;height:100dvh!important;overflow-y:auto!important;overflow-x:hidden!important}
 }
+
+
+/* ---------- Navbar: pertahankan bentuk, ratakan posisi menu ---------- */
+@media (min-width: 901px){
+  #root#root#root#root .portal .public-nav{
+    justify-content:space-between!important;
+    gap:clamp(18px,3vw,48px)!important;
+  }
+  #root#root#root#root .portal .public-nav>.brand{
+    flex:0 0 auto!important;
+  }
+  #root#root#root#root .portal .public-nav>nav{
+    flex:1 1 auto!important;
+    min-width:0!important;
+    justify-content:space-evenly!important;
+    gap:clamp(2px,.65vw,10px)!important;
+  }
+  #root#root#root#root .portal .public-nav>nav>button:not(.nav-login){
+    flex:1 1 0!important;
+    min-width:0!important;
+    padding-inline:clamp(8px,1.1vw,16px)!important;
+    white-space:nowrap!important;
+  }
+  #root#root#root#root .portal .public-nav>nav>.nav-login{
+    flex:0 0 auto!important;
+    margin-left:clamp(4px,1vw,14px)!important;
+    white-space:nowrap!important;
+  }
+}
+@media (max-width: 900px){
+  #root#root#root#root .portal .public-nav>nav{
+    justify-content:space-evenly!important;
+  }
+}
