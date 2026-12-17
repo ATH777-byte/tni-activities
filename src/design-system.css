@@ -434,3 +434,49 @@ html,body,#root{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSyst
  #root .portal .loading-insignia{width:84px!important;height:84px!important;border-radius:22px!important}
  #root .portal .loading-topline,#root .portal .loading-bottomline{justify-content:center;text-align:center}
 }
+
+/* LOADING SCREEN — dedicated, uncluttered insignia treatment */
+#root .portal .loading-insignia{
+  display:grid!important;
+  place-items:center!important;
+  width:128px!important;
+  height:128px!important;
+  min-width:128px!important;
+  min-height:128px!important;
+  margin:0 auto 24px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+#root .portal .loading-insignia .loading-logo{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  transform-origin:center!important;
+  animation:loading-insignia-turn 24s linear infinite!important;
+}
+@keyframes loading-insignia-turn{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@media(max-width:640px){
+  #root .portal .loading-insignia{
+    width:104px!important;height:104px!important;
+    min-width:104px!important;min-height:104px!important;
+    margin-bottom:20px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #root .portal .loading-insignia .loading-logo{animation:none!important}
+}
