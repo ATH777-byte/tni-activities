@@ -1,0 +1,159 @@
+/* UI CONSISTENCY PASS — centralized layout, spacing, contrast and overflow safeguards */
+:root {
+  --ui-bg: #0d0f12;
+  --ui-surface: #15181d;
+  --ui-surface-raised: #1b1f25;
+  --ui-border: rgba(220,226,235,.12);
+  --ui-border-strong: rgba(220,226,235,.2);
+  --ui-text: #edf0f4;
+  --ui-muted: #a0a8b3;
+  --ui-subtle: #7f8996;
+  --ui-accent: #c7cdd5;
+  --ui-radius: 16px;
+  --ui-gap: 16px;
+}
+.portal, .portal * { box-sizing: border-box; }
+.portal { min-width: 320px; width: 100%; overflow-x: clip; color: var(--ui-text); }
+.portal :where(h1,h2,h3,h4,p,small,strong,b,span,label,button,a,td,th) {
+  overflow-wrap: anywhere;
+}
+.portal :where(img,svg,canvas,video) { max-width: 100%; }
+.portal :where(input,select,textarea) { min-width: 0; max-width: 100%; }
+.portal :where(button) { max-width: 100%; white-space: normal; line-height: 1.35; }
+.portal :where(p) { line-height: 1.65; }
+.portal :where(h1,h2,h3,h4) { line-height: 1.14; text-wrap: balance; }
+.portal :where(.staff-shell,.staff-main,.staff-content,.intelligence-content,.report-workspace,.report-layout,.report-main,.report-rail,.command-home,.command-hero,.command-hero-main,.command-side) {
+  min-width: 0;
+}
+.portal :where(.staff-shell) {
+  background: var(--ui-bg) !important;
+  color: var(--ui-text);
+}
+.portal :where(.staff-main,.intelligence-main) { min-width: 0; }
+.portal :where(.staff-content,.intelligence-content) {
+  width: 100%; min-width: 0; padding: clamp(16px, 2.2vw, 30px) !important;
+}
+.portal :where(.page-title,.intel-dashboard-heading,.report-main-header,.panel-heading,.list-toolbar,.table-summary,.report-section-head) {
+  min-width: 0; gap: 14px;
+}
+.portal :where(.page-title,.report-main-header,.panel-heading) > * { min-width: 0; }
+.portal :where(.panel-card,.settings-card,.notification-panel,.table-panel,.admin-form-panel,.personnel-options-card,.detail-modal,.login-modal) {
+  min-width: 0; border-color: var(--ui-border) !important;
+}
+.portal :where(.staff-content .panel-card,.staff-content .settings-card,.staff-content .notification-panel,.staff-content .table-panel,.staff-content .admin-form-panel,.staff-content .personnel-options-card) {
+  background: linear-gradient(145deg, #1a1e24, #121519) !important;
+  color: var(--ui-text);
+  border: 1px solid var(--ui-border) !important;
+  border-radius: var(--ui-radius) !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,.16);
+}
+.portal :where(.staff-content h1,.staff-content h2,.staff-content h3,.staff-content h4,.staff-content strong,.staff-content b) { color: #edf0f4; }
+.portal :where(.staff-content p,.staff-content small,.staff-content .eyebrow,.staff-content .cell-sub) { color: var(--ui-muted); }
+.portal :where(.staff-content input,.staff-content select,.staff-content textarea,.login-modal input,.report-workspace input,.report-workspace select,.report-workspace textarea) {
+  width: 100%; min-width: 0; max-width: 100%; min-height: 44px;
+  padding: 11px 13px; border-radius: 10px;
+  border: 1px solid var(--ui-border-strong);
+  background: #101317; color: #edf0f4;
+  line-height: 1.45; outline: none;
+}
+.portal :where(input,select,textarea):focus-visible {
+  border-color: rgba(205,214,225,.58);
+  box-shadow: 0 0 0 3px rgba(205,214,225,.10);
+}
+.portal :where(input,textarea)::placeholder { color: #77818d; opacity: 1; }
+.portal :where(.admin-form-grid,.report-fields,.report-identity-fields,.report-fields-detail,.settings-grid,.detail-grid,.attendance-summary-grid,.attendance-policy-row) {
+  min-width: 0; align-items: stretch;
+}
+.portal :where(.admin-form-grid > *, .report-fields > *, .report-identity-fields > *, .report-fields-detail > *, .settings-grid > *, .detail-grid > *) { min-width: 0; }
+.portal :where(.admin-form-panel,.table-panel,.notification-panel,.settings-card,.personnel-options-card) { padding: clamp(16px, 2vw, 24px); }
+.portal :where(.list-toolbar,.filter-panel,.attendance-filter-panel,.report-submit-row,.admin-form-actions,.pagination) {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+}
+.portal :where(.search-box) { flex: 1 1 260px; min-width: 0; }
+.portal :where(.search-box input) { width: 100%; }
+.portal :where(.table-wrap) { width: 100%; max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.portal table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.portal :where(th,td) { padding: 13px 14px; vertical-align: middle; line-height: 1.5; }
+.portal th { white-space: nowrap; }
+.portal td { min-width: 90px; }
+.portal :where(.person-cell,.person-cell > span:last-child) { min-width: 0; }
+.portal :where(.person-cell b,.person-cell small) { display: block; overflow-wrap: anywhere; }
+.portal :where(.row-open,.primary-button,.outline-button,.command-cta,.loading-continue) {
+  min-height: 42px; display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; padding: 10px 16px; border-radius: 10px; line-height: 1.3;
+}
+.portal :where(.notice-banner,.global-notice,.report-error,.admin-error,.form-error,.admin-success) {
+  max-width: 100%; min-width: 0; padding: 12px 15px; line-height: 1.55;
+  overflow-wrap: anywhere; border-radius: 10px;
+}
+.portal :where(.detail-backdrop,.modal-backdrop) {
+  padding: clamp(12px, 3vw, 28px); overflow-y: auto; overscroll-behavior: contain;
+}
+.portal :where(.detail-modal,.login-modal) {
+  width: min(100%, 760px); max-width: 100%; max-height: min(90dvh, 900px);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+.portal :where(.login-modal) { width: min(100%, 900px); }
+.portal :where(.login-access-panel,.login-intel-visual) { min-width: 0; }
+.portal :where(.report-workspace) { width: min(100% - 32px, 1240px); margin-inline: auto; padding-block: clamp(22px, 4vw, 48px); }
+.portal :where(.report-layout) { display: grid; grid-template-columns: minmax(250px,.72fr) minmax(0,1.55fr); gap: clamp(16px,2.5vw,30px); align-items: start; }
+.portal :where(.report-rail,.report-main) { min-width: 0; border-radius: var(--ui-radius); }
+.portal :where(.report-main) { padding: clamp(18px,3vw,34px); }
+.portal :where(.report-main-header) { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+.portal :where(.report-form-new) { min-width: 0; }
+.portal :where(.report-fields,.report-identity-fields,.report-fields-detail) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.portal :where(.report-section-head) { margin-block: 24px 14px; }
+.portal :where(.report-submit-row) { margin-top: 24px; padding-top: 18px; }
+.portal :where(.command-home) { width: min(100% - 40px, 1280px); margin-inline: auto; padding-block: clamp(22px,4vw,48px); }
+.portal :where(.command-hero) { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(260px,.8fr); gap: clamp(16px,2.4vw,28px); }
+.portal :where(.command-hero-main,.command-side) { min-width: 0; }
+.portal :where(.command-title-wrap h1) { font-size: clamp(38px,6vw,76px); line-height: .99; overflow-wrap: normal; }
+.portal :where(.command-title-wrap p,.command-side-desc) { max-width: 62ch; }
+.portal :where(.command-hero-foot) { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.portal :where(.public-nav) { min-width: 0; padding-inline: clamp(14px,3vw,36px); gap: 16px; }
+.portal :where(.public-nav nav) { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.portal :where(.public-nav nav button) { min-height: 42px; padding: 10px 13px; }
+.portal :where(.brand,.brand > span:last-child) { min-width: 0; }
+.portal :where(.top-strip) { gap: 8px 18px; flex-wrap: wrap; }
+.portal :where(.staff-topbar,.intelligence-topbar) { min-width: 0; flex-wrap: wrap; gap: 12px; }
+.portal :where(.topbar-right) { min-width: 0; flex-wrap: wrap; }
+.portal :where(.sidebar) { min-width: 0; }
+.portal :where(.sidebar .side-brand > span:last-child,.profile-identity) { min-width: 0; overflow-wrap: anywhere; }
+.portal :where(.stats-grid) { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
+.portal :where(.dashboard-grid) { min-width: 0; }
+.portal :where(.dashboard-grid > *) { min-width: 0; }
+.portal :where(.staff-footer,.public-footer) { gap: 10px 18px; flex-wrap: wrap; }
+@media (max-width: 1100px) {
+  .portal :where(.stats-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .portal :where(.report-layout) { grid-template-columns: minmax(0,1fr); }
+  .portal :where(.report-rail) { display: none; }
+  .portal :where(.command-hero) { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 780px) {
+  .portal :where(.staff-content,.intelligence-content) { padding: 16px 13px 26px !important; }
+  .portal :where(.public-nav) { align-items: center; flex-wrap: wrap; padding: 10px 14px; }
+  .portal :where(.public-nav nav) { width: 100%; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding: 2px 0 6px; }
+  .portal :where(.public-nav nav button) { flex: 0 0 auto; }
+  .portal :where(.report-workspace) { width: min(100% - 24px, 680px); padding-block: 18px 30px; }
+  .portal :where(.report-main) { padding: 18px 15px; }
+  .portal :where(.report-fields,.report-identity-fields,.report-fields-detail) { grid-template-columns: minmax(0,1fr); gap: 13px; }
+  .portal :where(.command-home) { width: min(100% - 24px, 680px); padding-block: 20px 32px; }
+  .portal :where(.command-title-wrap h1) { font-size: clamp(36px,11vw,58px); }
+  .portal :where(.intel-dashboard-heading) { gap: 13px; padding: 20px 17px !important; }
+  .portal :where(.stats-grid) { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  .portal :where(.stats-grid .stat-card) { min-width: 0; padding: 15px 13px !important; }
+  .portal :where(.stats-grid .stat-card strong) { font-size: clamp(25px,7vw,32px) !important; overflow-wrap: normal; }
+  .portal :where(.attendance-summary-grid,.attendance-policy-row) { grid-template-columns: minmax(0,1fr); }
+  .portal :where(.list-toolbar,.filter-panel,.attendance-filter-panel) { align-items: stretch; }
+  .portal :where(.list-toolbar > *, .filter-panel > *, .attendance-filter-panel > *) { min-width: 0; }
+  .portal :where(.table-panel) { padding: 12px !important; }
+  .portal :where(.detail-modal) { padding: 18px 15px; }
+}
+@media (max-width: 420px) {
+  .portal :where(.stats-grid) { grid-template-columns: minmax(0,1fr); }
+  .portal :where(.top-strip) { font-size: 9px; }
+  .portal :where(.command-breadcrumb,.report-breadcrumb) { flex-wrap: wrap; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal *, .portal *::before, .portal *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
