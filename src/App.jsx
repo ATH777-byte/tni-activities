@@ -318,7 +318,7 @@ function App() {
         <p>PORTAL PENCATATAN AKTIVITAS HARIAN</p>
         <div className="loading-progress-label"><span>{introReady ? 'INITIALIZATION COMPLETE' : 'MENYIAPKAN SISTEM'}</span><b>{introReady ? '100%' : introPct + '%'}</b></div>
         <div className="loading-progress"><i className={introReady ? 'complete' : ''} style={{ width: (introReady ? 100 : introPct) + '%' }}></i></div>
-        <button className="loading-continue" disabled={!introReady} onClick={() => setShowIntro(false)}>LANJUTKAN <b>→</b></button>
+        <button className="loading-continue" disabled={!introReady} onClick={() => setShowIntro(false)}>LANJUTKAN</button>
         {!introReady && <small className="loading-wait">MOHON TUNGGU, SISTEM SEDANG DISIAPKAN</small>}
       </div>
       <div className="loading-bottomline"><span>ACTIVITY REPORTING SYSTEM</span><span>EST. 2026</span><span>SYS / 001</span></div>
@@ -429,7 +429,7 @@ function DailyForm({ onSuccess }) {
           <label className="report-description">DESKRIPSI KEGIATAN<textarea required rows="6" maxLength={2000} value={form.description} onChange={e=>set('description',e.target.value)} placeholder="Tuliskan rincian aktivitas, lokasi kegiatan, dan hasil yang dicapai..."/><small className="field-counter" aria-live="polite">{form.description.length}/2000 KARAKTER</small></label>
         </div>
         {error&&<p className="report-error" role="alert">{error}</p>}
-        <div className="report-submit-row"><div className="report-submit-info"><div className="report-submit-copy"><strong>BATAS PENGIRIMAN</strong><span>Satu laporan untuk kombinasi nama Discord dan Roblox setiap periode 06.00–05.59 WIB. Reset otomatis pukul 06.00 WIB.</span></div></div><button disabled={busy||!form.discord_name.trim()||!form.roblox_name.trim()||!form.roblox_profile_url.trim()||!form.category||!form.description.trim()}>{busy?'MENGIRIM LAPORAN...':'KIRIM LAPORAN'}<span aria-hidden="true">→</span></button></div>
+        <div className="report-submit-row"><div className="report-submit-info"><div className="report-submit-copy"><strong>BATAS PENGIRIMAN</strong><span>Satu laporan untuk kombinasi nama Discord dan Roblox setiap periode 06.00–05.59 WIB. Reset otomatis pukul 06.00 WIB.</span></div></div><button disabled={busy||!form.discord_name.trim()||!form.roblox_name.trim()||!form.roblox_profile_url.trim()||!form.category||!form.description.trim()}>{busy?'MENGIRIM LAPORAN...':'KIRIM LAPORAN'}</button></div>
       </form>
     </section></div></main>
 }

@@ -155,7 +155,7 @@ export default function Recruitment({ mode = 'public', token }) {
         <div className="recruit-opening-list">
           <div className="recruit-section-heading"><div><span>OPEN CALL / 01</span><h2>Pendaftaran Tersedia</h2></div><small>{openings.length} PENDAFTARAN DIBUKA</small></div>
           {!openings.length ? <div className="recruit-empty">Saat ini belum ada gelombang pendaftaran yang dibuka. Silakan periksa kembali nanti.</div> : openings.map(item => <button type="button" key={item.id} className={'recruit-opening-card ' + (formOpening === item.id ? 'active' : '')} onClick={() => setFormOpening(item.id)}>
-            <span className="opening-type">{item.opening_type === 'promotion' ? 'PENINGKATAN PERAN' : 'PENDAFTARAN ANGGOTA'}</span><b>{item.title}</b><small>{item.unit_name}{item.target_rank ? ' / ' + item.target_rank : ''}</small><p>{item.description}</p><span className="opening-select">{formOpening === item.id ? 'DIPILIH' : 'PILIH PENDAFTARAN'} <i>→</i></span>
+            <span className="opening-type">{item.opening_type === 'promotion' ? 'PENINGKATAN PERAN' : 'PENDAFTARAN ANGGOTA'}</span><b>{item.title}</b><small>{item.unit_name}{item.target_rank ? ' / ' + item.target_rank : ''}</small><p>{item.description}</p><span className="opening-select">{formOpening === item.id ? 'DIPILIH' : 'PILIH PENDAFTARAN'}</span>
           </button>)}
         </div>
         <section className="recruit-form-panel">
@@ -167,7 +167,7 @@ export default function Recruitment({ mode = 'public', token }) {
               <label>USERNAME DISCORD<input required minLength="2" maxLength="64" value={form.discord_username} onChange={e=>setForm(v=>({...v,discord_username:e.target.value}))} placeholder="Nama pengguna Discord"/></label>
               <label>TAUTAN PROFIL ROBLOX<input required type="url" value={form.roblox_profile_url} onChange={e=>setForm(v=>({...v,roblox_profile_url:e.target.value}))} placeholder="https://www.roblox.com/users/123456/profile"/></label>
               <label>USIA (TAHUN)<input required type="number" min="1" max="99" value={form.real_age} onChange={e=>setForm(v=>({...v,real_age:e.target.value}))} placeholder="Umur saat ini"/></label>
-              <button className="recruit-submit" disabled={busy}>{busy ? 'MENGIRIM PENDAFTARAN...' : 'KIRIM PENDAFTARAN'} <span>→</span></button>
+              <button className="recruit-submit" disabled={busy}>{busy ? 'MENGIRIM PENDAFTARAN...' : 'KIRIM PENDAFTARAN'}</button>
               <p className="recruit-privacy">Data yang dikirim digunakan oleh tim Indonesian Activities untuk proses seleksi. Pastikan seluruh informasi sudah benar sebelum dikirim.</p>
             </form>
           </>}
@@ -207,7 +207,7 @@ export default function Recruitment({ mode = 'public', token }) {
           {draft.opening_type==='promotion'&&<label>JENJANG PERAN<select value={draft.target_rank} onChange={e=>setDraft(v=>({...v,target_rank:e.target.value}))}><option value="">Pilih jenjang</option><option>Junior</option><option>Madya</option><option>Senior</option></select></label>}
           <label>DESKRIPSI<textarea rows="3" value={draft.description} onChange={e=>setDraft(v=>({...v,description:e.target.value}))}/></label>
           <label>PERSYARATAN<textarea rows="3" value={draft.requirements} onChange={e=>setDraft(v=>({...v,requirements:e.target.value}))}/></label>
-          <button className="recruit-submit" disabled={busy}>SIMPAN GELOMBANG <span>→</span></button>
+          <button className="recruit-submit" disabled={busy}>SIMPAN GELOMBANG</button>
         </form>
       </div>
       <div className="recruit-admin-panel recruit-candidates-panel">
