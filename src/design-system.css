@@ -1,0 +1,229 @@
+/* INDONESIAN ACTIVITIES — unified graphite design system
+   Single visual contract for public pages, forms, recruitment and staff workspace.
+   Functional layout remains owned by App.css and Recruitment.css. */
+:root{
+  color-scheme:dark;
+  --ia-bg:#0b0d10;
+  --ia-surface:#12161b;
+  --ia-surface-raised:#171c22;
+  --ia-surface-soft:#1b2128;
+  --ia-line:rgba(220,228,236,.12);
+  --ia-line-strong:rgba(220,228,236,.2);
+  --ia-text:#edf1f5;
+  --ia-muted:#9ca6b1;
+  --ia-subtle:#737e89;
+  --ia-accent:#dce3e9;
+  --ia-accent-ink:#101419;
+  --ia-radius-xl:22px;
+  --ia-radius-lg:16px;
+  --ia-radius-md:12px;
+  --ia-shadow:0 18px 54px rgba(0,0,0,.28);
+  accent-color:#cbd3db;
+}
+html,body,#root{min-width:320px;min-height:100%;background:var(--ia-bg);color:var(--ia-text)}
+body{font-family:"DM Sans",Inter,system-ui,sans-serif}
+::selection{background:#cbd3db;color:#11161b}
+#root .portal{min-height:100vh;color:var(--ia-text);background:var(--ia-bg)}
+#root .portal :is(h1,h2,h3,h4,strong,b){color:inherit}
+#root .portal :is(p,small,.muted,.eyebrow){color:var(--ia-muted)}
+#root .portal :is(button,input,select,textarea){font:inherit}
+#root .portal :is(input,select,textarea){
+  color:var(--ia-text)!important;background:#0d1116!important;
+  border:1px solid var(--ia-line-strong)!important;border-radius:10px!important;
+  box-shadow:none!important;min-width:0;
+}
+#root .portal :is(input,select,textarea)::placeholder{color:#727d88!important;opacity:1}
+#root .portal :is(input,select,textarea):focus{
+  outline:none!important;border-color:#b7c1cb!important;
+  box-shadow:0 0 0 3px rgba(190,202,214,.12)!important;
+}
+#root .portal :is(button,a){transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .2s ease}
+#root .portal button:focus-visible,#root .portal a:focus-visible{
+  outline:2px solid #dce3e9!important;outline-offset:3px!important;
+}
+#root .portal :is(.panel-card,.stat-card,.glass-card,.chart-panel,.recent-panel,.status-panel,.table-panel,.notification-panel,.admin-form-panel,.settings-card,.report-main,.report-rail,.command-hero-main,.command-side,.recruit-hero,.recruit-form-panel,.recruit-admin-panel,.official-panel,.login-modal,.detail-modal){
+  color:var(--ia-text)!important;background:var(--ia-surface)!important;
+  border:1px solid var(--ia-line)!important;border-radius:var(--ia-radius-lg)!important;
+  box-shadow:var(--ia-shadow)!important;backdrop-filter:none!important;
+}
+#root .portal :is(.panel-card,.stat-card,.glass-card,.chart-panel,.recent-panel,.status-panel,.table-panel,.notification-panel,.admin-form-panel,.settings-card,.report-main,.report-rail,.command-hero-main,.command-side,.recruit-hero,.recruit-form-panel,.recruit-admin-panel,.official-panel){
+  background-image:none!important;
+}
+#root .portal :is(.panel-card,.stat-card,.glass-card,.settings-card,.recruit-card,.recruit-stage,.recruit-opening-card,.recruit-candidate,.recruit-managed-item,.official-panel):hover{
+  transform:translateY(-2px);border-color:var(--ia-line-strong)!important;
+  box-shadow:0 22px 60px rgba(0,0,0,.34)!important;
+}
+#root .portal :is(.primary-button,.command-cta,.recruit-submit,.login-submit,.nav-login,.loading-continue){
+  color:var(--ia-accent-ink)!important;background:var(--ia-accent)!important;
+  border:1px solid var(--ia-accent)!important;border-radius:10px!important;
+  box-shadow:none!important;font-weight:750;letter-spacing:.045em;
+}
+#root .portal :is(.primary-button,.command-cta,.recruit-submit,.login-submit,.nav-login,.loading-continue):hover:not(:disabled){
+  color:#080b0e!important;background:#fff!important;transform:translateY(-1px);
+}
+#root .portal :is(.outline-button,.filter-reset,.row-open,.recruit-refresh,.logout-link,.settings-action){
+  color:var(--ia-text)!important;background:#171c22!important;
+  border:1px solid var(--ia-line-strong)!important;border-radius:10px!important;
+  box-shadow:none!important;
+}
+#root .portal :is(.outline-button,.filter-reset,.row-open,.recruit-refresh,.logout-link,.settings-action):hover{
+  background:#222a33!important;border-color:rgba(220,228,236,.32)!important;
+}
+#root .portal .top-strip{background:#090b0e!important;color:var(--ia-muted)!important;border-color:var(--ia-line)!important}
+#root .portal .public-nav.intelligence-nav{
+  width:min(1240px,calc(100% - 40px));min-height:76px;margin:16px auto 0;
+  padding:10px 22px;border:1px solid var(--ia-line)!important;border-radius:15px!important;
+  background:rgba(17,21,26,.96)!important;box-shadow:0 12px 36px rgba(0,0,0,.24)!important;
+  backdrop-filter:blur(18px)!important;position:sticky;top:12px;z-index:50;
+}
+#root .portal .public-nav:before,#root .portal .public-nav:after{content:none!important;display:none!important}
+#root .portal .public-nav .brand{gap:12px}
+#root .portal .public-nav .brand strong,#root .portal .side-brand b{font-size:19px;letter-spacing:.12em}
+#root .portal .public-nav .brand small,#root .portal .side-brand small{color:var(--ia-muted)!important;letter-spacing:.12em}
+#root .portal .public-nav nav{gap:5px}
+#root .portal .public-nav nav button:not(.nav-login){
+  color:#aeb7c0!important;background:transparent!important;border:1px solid transparent!important;
+  border-radius:9px!important;padding:11px 13px;font-size:10px;font-weight:700;letter-spacing:.07em;
+}
+#root .portal .public-nav nav button:not(.nav-login):hover,
+#root .portal .public-nav nav button.active{
+  color:var(--ia-text)!important;background:#20262d!important;border-color:var(--ia-line)!important;
+}
+#root .portal .brand-mark,#root .portal .loading-insignia,#root .portal .command-seal,
+#root .portal .login-emblem,#root .portal .settings-avatar{
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+#root .portal .nav-mabes-logo{display:block;width:48px;height:48px;object-fit:contain;border:0!important;background:transparent!important}
+#root .portal .command-home{background:transparent!important;color:var(--ia-text)!important}
+#root .portal .command-breadcrumb,#root .portal .report-breadcrumb{color:var(--ia-subtle)!important}
+#root .portal .command-hero-main,#root .portal .command-side{background:var(--ia-surface)!important}
+#root .portal .command-title-wrap h1{color:var(--ia-text)!important;letter-spacing:-.055em}
+#root .portal .command-title-wrap h1 em,#root .portal .report-rail-title em{color:#aab5bf!important}
+#root .portal .command-overline,#root .portal .command-index small,#root .portal .command-side-head,
+#root .portal .command-protocol-heading,#root .portal .report-rail-tag,
+#root .portal .report-section-head>span{color:#aab4be!important}
+#root .portal .command-side-title{color:var(--ia-text)!important}
+#root .portal .command-side-desc,#root .portal .command-title-wrap p{color:var(--ia-muted)!important}
+#root .portal .command-metrics>div,#root .portal .command-protocol-list article{
+  background:#171c22!important;border:1px solid var(--ia-line)!important;border-radius:12px!important;
+}
+#root .portal .report-workspace{background:transparent!important}
+#root .portal .report-rail{background:#12171d!important}
+#root .portal .report-main{background:var(--ia-surface)!important}
+#root .portal .report-section-head{background:#171c22!important;border:1px solid var(--ia-line)!important;border-radius:11px!important}
+#root .portal .report-form-number{background:#202730!important;border:1px solid var(--ia-line-strong)!important;color:var(--ia-text)!important}
+#root .portal .report-fields label,#root .portal .report-identity-fields label,
+#root .portal .official-form label,#root .portal .recruit-form label,
+#root .portal .recruit-create-form label{color:#dce2e8!important}
+#root .portal .report-submit-row{border-color:var(--ia-line)!important}
+#root .portal .report-submit-row>div>small{color:var(--ia-muted)!important}
+#root .portal .identity-verified-panel,#root .portal .identity-message,
+#root .portal .report-step,#root .portal .official-preview{
+  background:#171c22!important;border:1px solid var(--ia-line)!important;color:var(--ia-text)!important;
+}
+#root .portal .staff-shell{background:var(--ia-bg)!important}
+#root .portal .sidebar.intelligence-sidebar{
+  background:#101419!important;border-right:1px solid var(--ia-line)!important;
+  box-shadow:none!important;backdrop-filter:none!important;
+}
+#root .portal .sidebar.intelligence-sidebar:before{content:none!important}
+#root .portal .sidebar-classification,#root .portal .side-caption{color:var(--ia-subtle)!important}
+#root .portal .sidebar-toggle{color:var(--ia-muted)!important;background:#171c22!important;border:1px solid var(--ia-line)!important}
+#root .portal .side-link{color:#aeb7c0!important;background:transparent!important;border:1px solid transparent!important;border-radius:9px!important}
+#root .portal .side-link:hover,#root .portal .side-link.active{
+  color:var(--ia-text)!important;background:#20262d!important;border-color:var(--ia-line)!important;
+}
+#root .portal .side-link.active:before{background:#dce3e9!important}
+#root .portal .staff-topbar.intelligence-topbar{
+  background:#101419!important;border-bottom:1px solid var(--ia-line)!important;backdrop-filter:none!important;
+}
+#root .portal .breadcrumb{color:var(--ia-muted)!important}
+#root .portal .breadcrumb span{color:var(--ia-subtle)!important}
+#root .portal .command-context,#root .portal .welcome-line,#root .portal .date-chip,#root .portal .intel-clock{
+  color:var(--ia-muted)!important;background:#14191f!important;border:1px solid var(--ia-line)!important;backdrop-filter:none!important;
+}
+#root .portal .staff-content{color:var(--ia-text)!important}
+#root .portal .staff-footer,#root .portal .public-footer{color:var(--ia-subtle)!important;border-color:var(--ia-line)!important}
+#root .portal .table-wrap th,#root .portal th{
+  color:#c4cdd6!important;background:#1a2027!important;border-color:var(--ia-line)!important;
+}
+#root .portal .table-wrap td,#root .portal td{color:#d8dfe6!important;border-color:var(--ia-line)!important}
+#root .portal tbody tr:hover,#root .portal .table-wrap tr:hover td{background:#1a2027!important}
+#root .portal .table-avatar,#root .portal .notification-icon,#root .portal .settings-action>span:first-child{
+  color:#dce3e9!important;background:#252d36!important;border:1px solid var(--ia-line)!important;
+}
+#root .portal .branch-tag,#root .portal .role-tag,#root .portal .status-badge{
+  color:#d5dde5!important;background:#202730!important;border:1px solid var(--ia-line)!important;
+}
+#root .portal .status-badge.approved,#root .portal .status-badge.rejected{
+  color:#d5dde5!important;background:#202730!important;
+}
+#root .portal .notice-banner,#root .portal .global-notice,#root .portal .recruit-alert,
+#root .portal .official-alert{color:#e3e8ed!important;background:#202730!important;border:1px solid var(--ia-line-strong)!important}
+#root .portal .recruit-public,#root .portal .recruit-staff,#root .portal .official-page{
+  color:var(--ia-text)!important;background:transparent!important;
+}
+#root .portal .recruit-hero,#root .portal .recruit-form-panel,#root .portal .recruit-admin-panel,
+#root .portal .recruit-opening-list,#root .portal .official-panel{background:var(--ia-surface)!important}
+#root .portal .recruit-opening-card,#root .portal .recruit-selected-opening,
+#root .portal .recruit-managed-item,#root .portal .recruit-candidate,
+#root .portal .recruit-step,#root .portal .recruit-stage,#root .portal .recruit-empty{
+  color:var(--ia-text)!important;background:#171c22!important;border:1px solid var(--ia-line)!important;
+}
+#root .portal .recruit-opening-card.active{border-color:#b8c3ce!important;background:#202730!important}
+#root .portal .recruit-overline,#root .portal .recruit-kicker,#root .portal .official-kicker{color:#aeb8c2!important}
+#root .portal .recruit-hero h1,#root .portal .recruit-staff-heading h1,#root .portal .official-head h1{color:var(--ia-text)!important}
+#root .portal .recruit-hero h1 em,#root .portal .official-head h1 em{color:#aab5bf!important}
+#root .portal .recruit-section-heading{border-color:var(--ia-line)!important}
+#root .portal .recruit-section-heading h2,#root .portal .official-head p{color:var(--ia-text)!important}
+#root .portal .recruit-privacy,#root .portal .official-steps{color:var(--ia-muted)!important}
+#root .portal .idx-board{background:#10151a!important;border:1px solid var(--ia-line)!important}
+#root .portal .idx-tile{background:#1a2027!important;border:1px solid var(--ia-line)!important}
+#root .portal .idx-head,#root .portal .idx-ratio{color:var(--ia-muted)!important}
+#root .portal .official-preview{white-space:pre-wrap;overflow-wrap:anywhere}
+#root .portal .official-trap{position:absolute!important;left:-10000px!important}
+#root .portal .military-loading-screen{
+  color:var(--ia-text)!important;background:#0b0e12!important;
+  background-image:radial-gradient(ellipse at 50% 42%,rgba(180,192,204,.08),transparent 58%)!important;
+}
+#root .portal .military-loading-screen:before,#root .portal .military-loading-screen:after{content:none!important}
+#root .portal .loading-center{background:#12171d!important;border:1px solid var(--ia-line)!important;box-shadow:var(--ia-shadow)!important}
+#root .portal .loading-kicker,#root .portal .loading-topline,#root .portal .loading-bottomline,
+#root .portal .loading-progress-label,#root .portal .loading-wait{color:var(--ia-muted)!important}
+#root .portal .loading-progress{background:#252d36!important}
+#root .portal .loading-progress i{background:#dce3e9!important;box-shadow:none!important}
+#root .portal .loading-continue:disabled{opacity:.35!important}
+#root .portal :is(.loading-insignia,.brand-mark,.command-seal,.login-emblem,.settings-avatar) img{
+  border:0!important;background:transparent!important;box-shadow:none!important;object-fit:contain;
+}
+#root .portal .holo-foil,#root .portal .holo-glare{display:none!important}
+#root .portal .global-notice{z-index:120}
+@media(max-width:1050px){
+  #root .portal .public-nav.intelligence-nav{width:calc(100% - 28px)}
+}
+@media(max-width:780px){
+  #root .portal .public-nav.intelligence-nav{
+    position:fixed!important;top:auto!important;bottom:12px!important;left:12px!important;right:12px!important;
+    width:auto!important;min-height:62px!important;margin:0!important;padding:7px 9px!important;
+    border-radius:14px!important;background:rgba(16,20,25,.97)!important;z-index:90;
+  }
+  #root .portal .public-nav.intelligence-nav .brand{display:none!important}
+  #root .portal .public-nav.intelligence-nav nav{width:100%;display:flex;gap:3px;overflow-x:auto;scrollbar-width:none}
+  #root .portal .public-nav.intelligence-nav nav::-webkit-scrollbar{display:none}
+  #root .portal .public-nav.intelligence-nav nav button{flex:1 0 auto;min-width:66px;padding:9px 8px;font-size:9px;white-space:nowrap}
+  #root .portal .command-home{padding:94px 14px 108px!important}
+  #root .portal .report-workspace{width:calc(100% - 20px);padding:94px 0 108px!important}
+  #root .portal .staff-content{padding-bottom:92px!important}
+  #root .portal .official-page,#root .portal .recruit-public,#root .portal .recruit-staff{padding-bottom:100px}
+}
+@media(max-width:480px){
+  #root .portal .command-title-wrap h1{font-size:clamp(42px,13vw,62px)!important}
+  #root .portal .loading-center{padding:24px 18px!important}
+  #root .portal .loading-topline,#root .portal .loading-bottomline{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  #root .portal *,#root .portal *:before,#root .portal *:after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
