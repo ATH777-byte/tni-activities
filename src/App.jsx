@@ -190,6 +190,7 @@ function App() {
           {
             autoAlpha: 1,
             y: 0,
+            clearProps: 'transform',
             duration: 0.64,
             delay: Math.min(index % 8, 7) * 0.035,
             ease: 'power3.out',
