@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
 import { cleanDeep } from './security'
-import './Recruitment.css'
 
 const SUPABASE_URL = 'https://ruxnqwkcjfxokzsdocns.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_7a6US-HslHxNxCp7c1hblQ_jswMgWUZ'

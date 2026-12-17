@@ -3,11 +3,9 @@ import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
-import './App.css'
 import Recruitment from './Recruitment'
 import OfficialRegistration from './OfficialRegistration'
 import { clean, cleanDeep, isEmail, loginGate, loginFail, loginOk, useSessionGuard } from './security'
-import './design.css'
 
 gsap.registerPlugin(ScrollTrigger)
 
