@@ -62,6 +62,14 @@ export async function openTicket(r: Reg, regId: string, env: Env, f: typeof fetc
   await discord(env, f, `/channels/${ch.id}/messages`, 'POST', {
     content: `<@&${staff}> ${applicantId ? `<@${applicantId}> ` : ''}tiket registrasi pejabat baru.`,
     allowed_mentions: { parse: [], roles: [staff], users: applicantId ? [applicantId] : [] },
+    components: [{
+      type: 1,
+      components: [
+        { type: 2, style: 3, label: 'Terima', custom_id: `reg:accept:${regId}` },
+        { type: 2, style: 4, label: 'Tolak', custom_id: `reg:reject:${regId}` },
+        { type: 2, style: 2, label: 'Tutup Tiket', custom_id: `reg:close:${regId}` }
+      ]
+    }],
     embeds: [{
       title: 'Registrasi Pejabat', color: 0xd7263d, timestamp: new Date().toISOString(),
       description: 'Berikut data yang diisi pendaftar melalui web Mabes TNI.\n```\n' + ticketFormat(r) + '\n```',
