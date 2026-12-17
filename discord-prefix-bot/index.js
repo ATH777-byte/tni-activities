@@ -38,7 +38,8 @@ client.on("messageCreate", async (message) => {
           .setTitle("MARKAS BESAR TENTARA NASIONAL INDONESIA")
           .setDescription(
             "Mabes TNI merupakan unsur pimpinan dan staf pembantu pimpinan di tingkat pusat dalam organisasi Tentara Nasional Indonesia.\n\n" +
-            "Mabes TNI mendukung pelaksanaan tugas pokok TNI serta koordinasi unsur TNI Angkatan Darat, Angkatan Laut, dan Angkatan Udara."
+            "Mabes TNI mendukung pelaksanaan tugas pokok TNI serta koordinasi unsur TNI Angkatan Darat, Angkatan Laut, dan Angkatan Udara.\n\n" +
+            "Gabung Discord Mabes TNI: https://discord.gg/pUqbRUKZB"
           )
           .setFooter({ text: "INDONESIAN ACTIVITIES" });
         await message.reply({ embeds: [embed], allowedMentions: { repliedUser: false } });
