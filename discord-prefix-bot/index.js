@@ -34,7 +34,7 @@ client.on("messageCreate", async (message) => {
     switch (command) {
       case "mabestni":
         await message.reply({
-          content: "Komunitas Mabes TNI:\nDiscord Tersedia",
+          content: "Komunitas Mabes TNI:\nhttps://discord.gg/pUqbRUKZB",
           allowedMentions: { repliedUser: false },
         });
         break;
