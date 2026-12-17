@@ -15,6 +15,7 @@ const STEPS = ['Isi format di samping dengan data akun Roblox Anda.', 'Bot Disco
 
 export default function OfficialRegistration({ options = {} }) {
   const ranks = options.rank || []
+  const displayRole = value => ({ Pama: 'Junior', Pamen: 'Madya', Pati: 'Senior' }[value] || value)
   const [f, setF] = useState({ roblox_username: '', roblox_rank: '', roblox_profile_url: '', position: '', discord_username: '' })
   const [trap, setTrap] = useState('')
   const [busy, setBusy] = useState(false)
@@ -62,7 +63,7 @@ export default function OfficialRegistration({ options = {} }) {
 
   const field = (k, label, props) => <label>{label}<input value={f[k]} onChange={set(k)} {...props} /></label>
   const pick = (k, label, list, ph) => list.length
-    ? <label>{label}<select required value={f[k]} onChange={set(k)}><option value="">{ph}</option>{list.map(o => <option key={o} value={o}>{o}</option>)}</select></label>
+    ? <label>{label}<select required value={f[k]} onChange={set(k)}><option value="">{ph}</option>{list.map(o => <option key={o} value={o}>{displayRole(o)}</option>)}</select></label>
     : field(k, label, { required: true, maxLength: 80, placeholder: ph })
 
   return (
