@@ -157,3 +157,94 @@ body{font-family:"DM Sans",Inter,system-ui,sans-serif}
 }
 @media(max-width:480px){#root .portal .command-title-wrap h1{font-size:clamp(42px,13vw,62px)!important}#root .portal .loading-center{padding:24px 18px!important}}
 @media(prefers-reduced-motion:reduce){#root .portal *,#root .portal *:before,#root .portal *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* GLOBAL UI REFINEMENT — rounded geometry, generous spacing, clean typography */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+#root .portal{
+  --ia-radius-xs:10px;--ia-radius-sm:14px;--ia-radius-md:20px;--ia-radius-lg:26px;--ia-radius-xl:32px;
+  --ia-space-1:8px;--ia-space-2:12px;--ia-space-3:16px;--ia-space-4:20px;--ia-space-5:24px;--ia-space-6:32px;--ia-space-7:40px;
+  font-family:'Manrope','DM Sans',sans-serif!important;
+  letter-spacing:0!important;line-height:1.6;
+}
+#root .portal :is(h1,h2,h3,h4,h5,h6){
+  font-family:'Manrope','DM Sans',sans-serif!important;
+  font-style:normal!important;letter-spacing:-.035em!important;line-height:1.18!important;
+  font-weight:800!important;text-transform:none!important;
+}
+#root .portal h1{font-size:clamp(2rem,4vw,3.25rem)!important}
+#root .portal h2{font-size:clamp(1.55rem,2.7vw,2.2rem)!important}
+#root .portal h3{font-size:1.2rem!important;letter-spacing:-.025em!important}
+#root .portal :is(p,li,td,th,label,small,span,button,input,select,textarea){
+  font-family:'Manrope','DM Sans',sans-serif!important;
+  text-transform:none;
+}
+#root .portal :is(p,.description,.command-side-desc,.command-title-wrap p,.report-main-header p,.recruit-hero p,.official-head p){
+  font-size:14px;line-height:1.8!important;letter-spacing:0!important;
+}
+#root .portal :is(.eyebrow,.command-overline,.command-index,.command-side-head,.report-rail-tag,.recruit-overline,.recruit-kicker,.official-kicker,.loading-kicker,.top-strip,.brand small,.side-brand small){
+  font-family:'Manrope','DM Sans',sans-serif!important;font-size:10px!important;font-weight:800!important;
+  letter-spacing:.09em!important;line-height:1.45!important;
+}
+#root .portal :is(.panel-card,.stat-card,.glass-card,.chart-panel,.recent-panel,.status-panel,.table-panel,.notification-panel,.admin-form-panel,.settings-card,.report-main,.report-rail,.command-hero,.command-hero-main,.command-side,.recruit-hero,.recruit-form-panel,.recruit-admin-panel,.recruit-opening-list,.official-panel,.login-modal,.detail-modal,.attendance-summary-card){
+  border-radius:var(--ia-radius-lg)!important;padding:clamp(20px,2.2vw,30px)!important;
+}
+#root .portal :is(.panel-card,.stat-card,.glass-card,.chart-panel,.recent-panel,.status-panel,.table-panel,.notification-panel,.admin-form-panel,.settings-card,.report-main,.report-rail,.command-hero,.command-hero-main,.command-side,.recruit-hero,.recruit-form-panel,.recruit-admin-panel,.recruit-opening-list,.official-panel,.attendance-summary-card){
+  margin-block:12px!important;
+}
+#root .portal :is(.command-metrics,.command-protocol-list,.report-workspace,.official-grid,.recruit-layout,.settings-grid,.personnel-options-grid,.detail-grid,.admin-form-grid){
+  gap:20px!important;
+}
+#root .portal :is(.command-home,.staff-content,.report-workspace,.recruit-public,.recruit-staff,.official-page){
+  line-height:1.7;
+}
+#root .portal :is(.public-nav.intelligence-nav,.sidebar.intelligence-sidebar,.staff-topbar.intelligence-topbar){
+  border-radius:var(--ia-radius-md)!important;
+}
+#root .portal .public-nav.intelligence-nav{padding:12px 24px!important;min-height:78px!important}
+#root .portal .public-nav nav{gap:8px!important}
+#root .portal .public-nav nav button:not(.nav-login){padding:12px 15px!important;border-radius:var(--ia-radius-xs)!important;font-size:12px!important;font-weight:700!important}
+#root .portal :is(.side-link,.sidebar-toggle,.nav-login){border-radius:var(--ia-radius-sm)!important}
+#root .portal :is(input,select,textarea){
+  min-height:48px!important;padding:12px 15px!important;border-radius:var(--ia-radius-sm)!important;
+  font-size:14px!important;font-weight:550!important;line-height:1.5!important;
+}
+#root .portal textarea{min-height:120px!important;resize:vertical}
+#root .portal :is(button,.primary-button,.outline-button,.command-cta,.recruit-submit,.login-submit,.row-open,.filter-reset,.settings-action,.pagination button){
+  min-height:44px;border-radius:var(--ia-radius-sm)!important;padding:11px 17px!important;
+  font-size:12px!important;font-weight:800!important;letter-spacing:.015em!important;line-height:1.35!important;
+}
+#root .portal :is(.official-form,.recruit-form,.report-fields,.report-identity-fields,.admin-form-grid,.login-access-panel form){
+  gap:18px!important;
+}
+#root .portal :is(.official-field,.report-fields label,.report-identity-fields label,.recruit-form label,.admin-form-grid label,.login-access-panel label){
+  gap:9px!important;font-size:12px!important;font-weight:750!important;line-height:1.5!important;
+}
+#root .portal :is(.table-panel,.table-wrap){border-radius:var(--ia-radius-md)!important;overflow:hidden}
+#root .portal table{border-collapse:separate!important;border-spacing:0!important;width:100%}
+#root .portal :is(th,td){padding:15px 16px!important;line-height:1.55!important;font-size:13px!important}
+#root .portal :is(.status-badge,.branch-tag,.role-tag,.attendance-present-badge,.recruit-status){border-radius:999px!important;padding:6px 11px!important;font-size:11px!important;font-weight:750!important}
+#root .portal :is(.report-section-head,.panel-heading,.personnel-option-title,.detail-top,.detail-status){
+  gap:14px!important;margin-bottom:18px!important;
+}
+#root .portal :is(.command-metrics>div,.command-protocol-list article,.report-step,.official-preview,.recruit-opening-card,.recruit-selected-opening,.recruit-managed-item,.recruit-candidate,.recruit-stage,.recruit-empty,.idx-tile,.settings-action,.notification-item){
+  border-radius:var(--ia-radius-md)!important;padding:16px 18px!important;
+}
+#root .portal :is(.command-title-wrap,.command-protocol-heading,.report-main-header,.official-head,.recruit-section-heading){
+  margin-bottom:24px!important;
+}
+#root .portal :is(.pagination,.table-summary,.report-submit-row,.admin-form-actions){
+  gap:12px!important;padding-top:18px!important;margin-top:18px!important;
+}
+#root .portal :is(.modal-backdrop,.detail-backdrop){padding:24px!important}
+#root .portal :is(.login-modal,.detail-modal){border-radius:var(--ia-radius-xl)!important;overflow:hidden}
+#root .portal :is(.brand-mark,.loading-insignia,.command-seal,.login-emblem,.settings-avatar){
+  border-radius:0!important;
+}
+#root .portal :is(.official-page,.recruit-public,.recruit-staff){padding-top:64px!important}
+@media(max-width:780px){
+  #root .portal :is(.panel-card,.stat-card,.glass-card,.chart-panel,.recent-panel,.status-panel,.table-panel,.notification-panel,.admin-form-panel,.settings-card,.report-main,.report-rail,.command-hero,.command-hero-main,.command-side,.recruit-hero,.recruit-form-panel,.recruit-admin-panel,.recruit-opening-list,.official-panel,.attendance-summary-card){padding:18px!important;border-radius:22px!important}
+  #root .portal :is(.command-metrics,.command-protocol-list,.report-workspace,.official-grid,.recruit-layout,.settings-grid,.personnel-options-grid,.detail-grid,.admin-form-grid){gap:14px!important}
+  #root .portal :is(.official-page,.recruit-public,.recruit-staff){padding-top:34px!important}
+  #root .portal :is(th,td){padding:12px!important}
+}
