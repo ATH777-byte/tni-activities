@@ -20,7 +20,7 @@ export default function StrategicHome({ onStart, onNavigate, onStaff }) {
             <p className="national-hero__lead">Portal terpadu untuk pelaporan aktivitas, pencatatan kehadiran, dan pengelolaan keanggotaan secara tertib, transparan, dan terintegrasi.</p>
             <div className="national-hero__actions">
               <button className="national-button national-button--primary" onClick={onStart}>JELAJAHI LAYANAN</button>
-              <button className="national-button national-button--quiet" onClick={onStaff}>PANEL PENGELOLA <span aria-hidden="true">↗</span></button>
+              <button className="national-button national-button--quiet" onClick={onStaff}>PANEL PENGELOLA <span aria-hidden="true"></span></button>
             </div>
           </div>
         </div>
@@ -33,7 +33,7 @@ export default function StrategicHome({ onStart, onNavigate, onStaff }) {
               <span className="national-service__top"><small>{service.title.toUpperCase()}</small><i aria-hidden="true" /></span>
               <span className="national-service__icon" aria-hidden="true">{service.icon}</span>
               <span className="national-service__body"><strong>{service.title}</strong><span>{service.description}</span></span>
-              <span className="national-service__action">{service.action} <b aria-hidden="true">↗</b></span>
+              <span className="national-service__action">{service.action} <b aria-hidden="true"></b></span>
             </motion.button>
           ))}
         </div>
