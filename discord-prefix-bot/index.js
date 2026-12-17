@@ -23,9 +23,8 @@ client.once("ready", async () => {
     const guildId = process.env.DISCORD_GUILD_ID || client.guilds.cache.first()?.id;
     if (!guildId) throw new Error("Bot belum berada di server untuk mendaftarkan slash command.");
     const commands = [
-      { name: "verify", description: "Verifikasi akun Roblox milik Anda", options: [
-        { type: 3, name: "username", description: "Username Roblox (opsional jika akun sudah tertaut)", required: false },
-        { type: 3, name: "code", description: "Kode dari deskripsi profil Roblox (isi pada langkah kedua)", required: false }
+      { name: "verify", description: "Tautkan akun Roblox dan sinkronkan role otomatis", options: [
+        { type: 3, name: "username", description: "Username Roblox", required: true }
       ] },
       { name: "update", description: "Perbarui sinkronisasi akun Roblox Anda", options: [
         { type: 3, name: "username", description: "Username Roblox yang sudah tertaut (opsional)", required: false }
