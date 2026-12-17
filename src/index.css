@@ -1378,9 +1378,9 @@ body::after {
   overflow:visible;
   background:transparent;
 }
-.portal:has(.national-home) .top-strip,
-.portal:has(.national-home) .intelligence-strip { display:none !important; }
-.portal:has(.national-home) .intelligence-nav {
+.portal .top-strip,
+.portal .intelligence-strip { display:none !important; }
+.portal .intelligence-nav {
   position:fixed !important;
   top:auto !important;
   top:clamp(18px,4vh,34px) !important;
@@ -1405,7 +1405,7 @@ body::after {
   backdrop-filter:blur(24px) saturate(155%) !important;
   -webkit-backdrop-filter:blur(24px) saturate(155%) !important;
 }
-.portal:has(.national-home) .intelligence-nav .brand {
+.portal .intelligence-nav .brand {
   position:relative !important;
   inset:auto !important;
   transform:none !important;
@@ -1426,15 +1426,15 @@ body::after {
   -webkit-backdrop-filter:none !important;
   color:#fff !important;
 }
-.portal:has(.national-home) .intelligence-nav .brand-mark,
-.portal:has(.national-home) .intelligence-nav .nav-mabes-logo {
+.portal .intelligence-nav .brand-mark,
+.portal .intelligence-nav .nav-mabes-logo {
   display:grid !important;
   width:38px !important;
   height:38px !important;
 }
-.portal:has(.national-home) .intelligence-nav .brand strong { color:#fff !important;font-size:10px !important; }
-.portal:has(.national-home) .intelligence-nav .brand small { color:rgba(255,255,255,.78) !important;font-size:8px !important; }
-.portal:has(.national-home) .intelligence-nav nav {
+.portal .intelligence-nav .brand strong { color:#fff !important;font-size:10px !important; }
+.portal .intelligence-nav .brand small { color:rgba(255,255,255,.78) !important;font-size:8px !important; }
+.portal .intelligence-nav nav {
   display:flex !important;
   flex:1 1 auto !important;
   width:auto !important;
@@ -1443,7 +1443,7 @@ body::after {
   gap:clamp(3px,1.1vw,16px) !important;
   padding:0 !important;
 }
-.portal:has(.national-home) .intelligence-nav nav button {
+.portal .intelligence-nav nav button {
   min-height:42px !important;
   padding:0 clamp(8px,1.3vw,18px) !important;
   border:1px solid transparent !important;
@@ -1455,18 +1455,18 @@ body::after {
   letter-spacing:.045em !important;
   white-space:nowrap !important;
 }
-.portal:has(.national-home) .intelligence-nav nav button:hover,
-.portal:has(.national-home) .intelligence-nav nav button.active {
+.portal .intelligence-nav nav button:hover,
+.portal .intelligence-nav nav button.active {
   border-color:rgba(255,255,255,.25) !important;
   background:rgba(255,255,255,.16) !important;
   color:#fff !important;
 }
-.portal:has(.national-home) .intelligence-nav nav button.nav-login {
+.portal .intelligence-nav nav button.nav-login {
   border-color:rgba(255,255,255,.7) !important;
   background:#fff !important;
   color:#991B1B !important;
 }
-.portal:has(.national-home) .intelligence-nav .mobile-nav-toggle { display:none !important; }
+.portal .intelligence-nav .mobile-nav-toggle { display:none !important; }
 
 .portal:has(.national-home) .national-home {
   position:relative;
@@ -1616,10 +1616,10 @@ body::after {
     width:calc(100% - 40px);height:auto;min-height:650px;margin-bottom:100px;
     padding:100px 28px 140px;border-radius:24px;
   }
-  .portal:has(.national-home) .intelligence-nav { width:calc(100% - 36px) !important;top:16px !important;
+  .portal .intelligence-nav { width:calc(100% - 36px) !important;top:16px !important;
     bottom:auto !important;padding:8px 12px !important; }
-  .portal:has(.national-home) .intelligence-nav nav { gap:2px !important; }
-  .portal:has(.national-home) .intelligence-nav nav button { padding:0 8px !important;font-size:8px !important; }
+  .portal .intelligence-nav nav { gap:2px !important; }
+  .portal .intelligence-nav nav button { padding:0 8px !important;font-size:8px !important; }
 }
 @media(max-width:620px) {
   .portal:has(.national-home) .national-home { padding:100px 0 110px; }
@@ -1628,17 +1628,17 @@ body::after {
   }
   .portal:has(.national-home) .national-hero--reference h1 { font-size:clamp(34px,10vw,54px); }
   .portal:has(.national-home) .national-hero__lead { font-size:clamp(13px,4vw,18px); }
-  .portal:has(.national-home) .intelligence-nav {
+  .portal .intelligence-nav {
     width:calc(100% - 24px) !important;min-height:62px !important;top:10px !important;
     bottom:auto !important;
     padding:7px 9px !important;gap:5px !important;
   }
-  .portal:has(.national-home) .intelligence-nav .brand { gap:0 !important;padding:0 !important; }
-  .portal:has(.national-home) .intelligence-nav .brand-mark,
-  .portal:has(.national-home) .intelligence-nav .nav-mabes-logo { width:30px !important;height:30px !important; }
-  .portal:has(.national-home) .intelligence-nav .brand>span:last-child { display:none !important; }
-  .portal:has(.national-home) .intelligence-nav nav { justify-content:space-between !important;gap:0 !important; }
-  .portal:has(.national-home) .intelligence-nav nav button { min-height:38px !important;padding:0 5px !important;font-size:7px !important;letter-spacing:0 !important; }
+  .portal .intelligence-nav .brand { gap:0 !important;padding:0 !important; }
+  .portal .intelligence-nav .brand-mark,
+  .portal .intelligence-nav .nav-mabes-logo { width:30px !important;height:30px !important; }
+  .portal .intelligence-nav .brand>span:last-child { display:none !important; }
+  .portal .intelligence-nav nav { justify-content:space-between !important;gap:0 !important; }
+  .portal .intelligence-nav nav button { min-height:38px !important;padding:0 5px !important;font-size:7px !important;letter-spacing:0 !important; }
 }
 @media(prefers-reduced-motion:reduce) {
   .portal:has(.national-home) .national-hero--reference::before,
@@ -1712,3 +1712,51 @@ body::after {
 .portal .login-access-panel p:not(.form-error) { color: rgba(255,255,255,.84); }
 
 .staff-shell .search-label { flex: 0 0 auto; white-space: nowrap; }
+
+/* === Panel login Staff (desain baru) === */
+.portal .auth-card { position: relative; width: min(900px, 100%); max-height: 92vh; overflow: auto; display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); border-radius: 26px; background: #fff; box-shadow: 0 40px 100px rgba(40,6,10,.45), 0 0 0 1px rgba(255,255,255,.14); color: #3b0a0e; }
+.portal .auth-brand { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 34px 32px; color: #fff; background: radial-gradient(120% 80% at 0% 0%, rgba(255,255,255,.14), transparent 55%), linear-gradient(155deg, #9b1f25 0%, #5f1015 62%, #3f0a0e 100%); overflow: hidden; }
+.portal .auth-brand::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 32px 32px; mask-image: linear-gradient(180deg, transparent, #000 55%, transparent); -webkit-mask-image: linear-gradient(180deg, transparent, #000 55%, transparent); pointer-events: none; }
+.portal .auth-brand > * { position: relative; z-index: 1; }
+.portal .auth-brand-tag { font-size: 10px; font-weight: 800; letter-spacing: .2em; color: rgba(255,255,255,.78); }
+.portal .auth-brand-body { display: grid; gap: 12px; }
+.portal .auth-logo { width: 92px; height: 92px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 14px 34px rgba(0,0,0,.35), 0 0 0 6px rgba(255,255,255,.14); }
+.portal .auth-logo img { width: 84px; height: 84px; object-fit: contain; }
+.portal .auth-brand h3 { margin: 10px 0 0; font-size: 28px; line-height: 1.15; font-weight: 800; color: #fff; letter-spacing: -.01em; }
+.portal .auth-brand p { margin: 0; max-width: 300px; font-size: 13px; line-height: 1.65; color: rgba(255,255,255,.8); }
+.portal .auth-points { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 12px; color: rgba(255,255,255,.88); }
+.portal .auth-points li { display: flex; align-items: center; gap: 10px; }
+.portal .auth-points i { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #fecaca; box-shadow: 0 0 0 4px rgba(254,202,202,.18); }
+.portal .auth-brand small { font-size: 9px; font-weight: 700; letter-spacing: .18em; color: rgba(255,255,255,.6); }
+.portal .auth-form { position: relative; display: grid; align-content: center; gap: 14px; padding: 44px 40px 34px; background: linear-gradient(180deg, #fff, #fff8f8); }
+.portal .auth-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid #f1d5d7; border-radius: 50%; background: #fff; color: #7f1d1d; cursor: pointer; transition: background .2s, color .2s; }
+.portal .auth-close:hover { background: #fee2e2; color: #991b1b; }
+.portal .auth-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: .2em; color: #b91c1c; }
+.portal .auth-form h2 { margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; color: #450a0a; }
+.portal .auth-lead { margin: 0 0 6px; font-size: 14px; line-height: 1.6; color: #6b5256; }
+.portal .auth-field { display: grid; gap: 7px; }
+.portal .auth-field > span { font-size: 12px; font-weight: 700; color: #5b1a1f; }
+.portal .auth-input { display: flex; align-items: center; gap: 10px; padding: 0 14px; min-height: 50px; border: 1.5px solid #ecd0d2; border-radius: 14px; background: #fff; color: #9a6b70; transition: border-color .2s, box-shadow .2s; }
+.portal .auth-input:focus-within { border-color: #dc2626; box-shadow: 0 0 0 4px rgba(220,38,38,.14); color: #b91c1c; }
+.portal .auth-card .auth-input input { flex: 1 1 auto; min-width: 0; width: 100%; height: 48px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; outline: none; color: #3b0a0e; font-size: 15px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.portal .auth-card .auth-input input::placeholder { color: #a8898d; }
+.portal .auth-toggle { flex: 0 0 auto; padding: 6px 8px; border: 0; border-radius: 8px; background: transparent; color: #b91c1c; font-size: 10px; font-weight: 800; letter-spacing: .1em; cursor: pointer; }
+.portal .auth-toggle:hover { background: #fee2e2; }
+.portal .auth-error { margin: 0; padding: 11px 14px; border: 1px solid #fecaca; border-left: 4px solid #dc2626; border-radius: 10px; background: #fef2f2; color: #991b1b; font-size: 13px; line-height: 1.5; }
+.portal .auth-submit { min-height: 52px; margin-top: 4px; border: 0; border-radius: 14px; background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .14em; cursor: pointer; box-shadow: 0 14px 28px rgba(185,28,28,.28); transition: transform .2s, box-shadow .2s, opacity .2s; }
+.portal .auth-submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 18px 34px rgba(185,28,28,.34); }
+.portal .auth-submit:disabled { opacity: .7; cursor: progress; }
+.portal .auth-note { margin: 0; text-align: center; font-size: 12px; color: #8a6f73; }
+@media (max-width: 760px) {
+  .portal .auth-card { grid-template-columns: 1fr; }
+  .portal .auth-brand { padding: 24px; gap: 16px; }
+  .portal .auth-brand-body { grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; }
+  .portal .auth-brand-body p, .portal .auth-points, .portal .auth-brand small { display: none; }
+  .portal .auth-logo { width: 64px; height: 64px; grid-row: span 2; }
+  .portal .auth-logo img { width: 58px; height: 58px; }
+  .portal .auth-brand h3 { margin: 0; font-size: 20px; }
+  .portal .auth-form { padding: 28px 22px 24px; }
+}
+
+/* === Navbar publik seragam di semua halaman (gaya pill Beranda) === */
+.portal:not(:has(.national-home)) .intelligence-nav { position: sticky !important; top: clamp(14px, 3vh, 28px) !important; left: auto !important; right: auto !important; transform: none !important; margin: clamp(14px, 3vh, 28px) auto 0 !important; }
