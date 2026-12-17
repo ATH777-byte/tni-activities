@@ -57,7 +57,7 @@ export async function openTicket(r: Reg, regId: string, env: Env, f: typeof fetc
     { id: botId, type: 1, allow: ALLOW },
     ...(applicantId ? [{ id: applicantId, type: 1, allow: ALLOW }] : [])
   ]
-  const name = ('pejabat-' + r.roblox_username.toLowerCase().replace(/[^a-z0-9_-]/g, '')).slice(0, 90)
+  const name = ('🎟️︱pejabat-' + r.roblox_username.toLowerCase().replace(/[^a-z0-9_-]/g, '')).slice(0, 90)
   const ch = await discord(env, f, `/guilds/${guild}/channels`, 'POST', { name, type: 0, topic: `Registrasi pejabat: ${r.position}`.slice(0, 1000), ...(cat ? { parent_id: cat } : {}), permission_overwrites: overwrites }) as { id: string }
   await discord(env, f, `/channels/${ch.id}/messages`, 'POST', {
     content: `<@&${staff}> ${applicantId ? `<@${applicantId}> ` : ''}tiket registrasi pejabat baru.`,
@@ -82,8 +82,8 @@ export async function openTicket(r: Reg, regId: string, env: Env, f: typeof fetc
         'Peninjauan belum diselesaikan.'
       ].join('\n'),
       fields: [
-        { name: 'DATA PERSONEL', value: '**Nama Roblox**\n' + esc(r.roblox_username) + '\n\n**Pangkat Saat Ini**\n' + esc(r.roblox_rank), inline: false },
-        { name: 'JABATAN YANG DIAJUKAN', value: esc(r.position), inline: false },
+        { name: 'DATA PERSONEL', value: '**NAMA ROBLOX**\n> **' + esc(r.roblox_username) + '**\n\n**PANGKAT SAAT INI**\n> **' + esc(r.roblox_rank) + '**', inline: false },
+        { name: 'JABATAN YANG DIAJUKAN', value: '> **' + esc(r.position) + '**', inline: false },
         { name: 'PROFIL ROBLOX', value: '[Lihat profil personel](<' + r.roblox_profile_url + '>)', inline: false },
         { name: 'KONTAK DISCORD', value: r.discord_username ? '@' + esc(r.discord_username) + (applicantId ? ' — akun ditemukan dan ditambahkan ke tiket.' : ' — akun belum ditemukan di server; verifikasi secara manual.') : 'Tidak dicantumkan oleh pendaftar.', inline: false },
         { name: 'PANDUAN PETUGAS', value: '1. Cocokkan identitas dan profil Roblox.\n2. Tinjau kelayakan jabatan yang diajukan.\n3. Pilih **Terima** atau **Tolak** untuk menetapkan keputusan.\n4. Gunakan **Tutup Tiket** setelah seluruh proses selesai.', inline: false },
