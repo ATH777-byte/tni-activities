@@ -24,8 +24,11 @@ client.once("ready", async () => {
     if (!guildId) throw new Error("Bot belum berada di server untuk mendaftarkan slash command.");
     const commands = [
       { name: "verify", description: "Verifikasi akun Roblox milik Anda", options: [
-        { type: 3, name: "username", description: "Username Roblox", required: true },
+        { type: 3, name: "username", description: "Username Roblox (opsional jika akun sudah tertaut)", required: false },
         { type: 3, name: "code", description: "Kode dari deskripsi profil Roblox (isi pada langkah kedua)", required: false }
+      ] },
+      { name: "update", description: "Perbarui sinkronisasi akun Roblox Anda", options: [
+        { type: 3, name: "username", description: "Username Roblox yang sudah tertaut (opsional)", required: false }
       ] },
       { name: "bindgroup", description: "Hubungkan Roblox Group ke server Discord", options: [
         { type: 3, name: "group_id", description: "ID Roblox Group", required: true }
@@ -44,9 +47,13 @@ client.once("ready", async () => {
     ];
     const existing = await client.application.commands.fetch({ guildId });
     for (const command of commands) {
-      if (!existing.some(item => item.name === command.name)) {
+      const current = existing.find(item => item.name === command.name);
+      if (!current) {
         await client.application.commands.create(command, guildId);
         console.log(`Registered slash command /${command.name}`);
+      } else {
+        await client.application.commands.edit(current.id, command, guildId);
+        console.log(`Updated slash command /${command.name}`);
       }
     }
   } catch (error) {
