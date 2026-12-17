@@ -47,8 +47,18 @@ Deno.serve(async (req: Request) => {
       const status = action === "accept" ? "done" : "rejected";
       const { error } = await admin.from("official_registrations").update({ status }).eq("id", regId).eq("discord_channel_id", channelId);
       if (error) throw error;
-      const embeds = (message.embeds ?? []).map((e: any) => ({ ...e, color: action === "accept" ? 0x238636 : 0xd7263d, footer: { ...(e.footer ?? {}), text: (e.footer?.text ?? "Registrasi") + " • " + (action === "accept" ? "DITERIMA" : "DITOLAK") } }));
-      const components = (message.components ?? []).map((row: any) => ({ ...row, components: (row.components ?? []).map((c: any) => ({ ...c, disabled: true })) }));
+      const decisionLabel = action === "accept" ? "DITERIMA" : "DITOLAK";
+      const embeds = (message.embeds ?? []).map((e: any) => ({
+        ...e,
+        color: action === "accept" ? 0x3f6b52 : 0x765252,
+        description: (e.description ?? "").replace(/\\*\\*STATUS\\s*\\/\\s*OPEN\\*\\*/, "**STATUS  /  " + decisionLabel + "**").replace("Peninjauan belum diselesaikan.", "Keputusan peninjauan telah ditetapkan."),
+        footer: { ...(e.footer ?? {}), text: (e.footer?.text ?? "PERSONNEL INTAKE") + "  |  " + decisionLabel }
+      }));
+      // Tombol keputusan dikunci, tetapi Tutup Tiket tetap aktif sampai petugas menutupnya.
+      const components = (message.components ?? []).map((row: any) => ({
+        ...row,
+        components: (row.components ?? []).map((c: any) => ({ ...c, disabled: !String(c.custom_id ?? "").startsWith("reg:close:") }))
+      }));
       return json({ type: 7, data: { embeds, components, allowed_mentions: { parse: [] } } });
     }
     const { error } = await admin.from("official_registrations").update({ status: "done" }).eq("id", regId).eq("discord_channel_id", channelId);
@@ -56,7 +66,13 @@ Deno.serve(async (req: Request) => {
     const perms = String(1024 + 65536 + 16384);
     await discord(`/channels/${channelId}/permissions/${staffRole}`, "PUT", { type: 0, allow: perms, deny: String(2048) });
     const channel = await discord(`/channels/${channelId}`, "PATCH", { name: ("closed-" + (i.channel?.name ?? "ticket")).slice(0, 100) }) as any;
-    const embeds = (message.embeds ?? []).map((e: any) => ({ ...e, color: 0x747f8d, footer: { ...(e.footer ?? {}), text: (e.footer?.text ?? "Registrasi") + " • TIKET DITUTUP" } }));
+    const embeds = (message.embeds ?? []).map((e: any) => ({
+      ...e,
+      color: 0x555b63,
+      description: (e.description ?? "").replace(/\\*\\*STATUS\\s*\\/\\s*(?:OPEN|DITERIMA|DITOLAK)\\*\\*/, "**STATUS  /  CLOSED**").replace("Peninjauan belum diselesaikan.", "Tiket telah ditutup oleh petugas."),
+      footer: { ...(e.footer ?? {}), text: (e.footer?.text ?? "PERSONNEL INTAKE") + "  |  TIKET DITUTUP" }
+    }));
+    // Tombol tetap ditampilkan pada tiket tertutup, tetapi seluruh aksi dinonaktifkan.
     const components = (message.components ?? []).map((row: any) => ({ ...row, components: (row.components ?? []).map((c: any) => ({ ...c, disabled: true })) }));
     return json({ type: 7, data: { embeds, components, allowed_mentions: { parse: [] } } });
   } catch (e) {
