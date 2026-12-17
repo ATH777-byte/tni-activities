@@ -246,3 +246,17 @@ input,select,textarea{color-scheme:light!important}
 @media(min-width:901px){
   #root#root#root#root .portal .staff-shell>.sidebar{position:sticky!important;top:0!important;align-self:start!important;height:100vh!important;height:100dvh!important;overflow-y:auto!important;overflow-x:hidden!important}
 }
+
+
+/* Restore original public navigation: transparent bar, centered links, no floating card. */
+#root .portal .public-nav{position:relative!important;top:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:82px!important;margin:0!important;padding:0 clamp(22px,5vw,76px)!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.10)!important;border-radius:0!important;background:rgba(12,13,16,.18)!important;box-shadow:none!important;-webkit-backdrop-filter:blur(10px)!important;backdrop-filter:blur(10px)!important}
+#root .portal .public-nav::before,#root .portal .public-nav::after{content:none!important;display:none!important}
+#root .portal .public-nav .brand{position:absolute!important;left:clamp(22px,5vw,76px)!important;top:50%!important;transform:translateY(-50%)!important}
+#root .portal .public-nav nav{position:static!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(2px,.5vw,8px)!important;transform:none!important}
+#root .portal .public-nav nav button:not(.nav-login){padding:12px 13px!important;border:0!important;border-radius:4px!important;background:transparent!important;color:#d2d2d5!important;font-size:10px!important;letter-spacing:.09em!important}
+#root .portal .public-nav nav button:not(.nav-login):hover{color:#fff!important;background:rgba(255,255,255,.06)!important}
+#root .portal .public-nav nav button.active{color:#fff!important;background:transparent!important;box-shadow:inset 0 -2px #D6283D!important}
+#root .portal .public-nav .nav-login{position:absolute!important;right:clamp(22px,5vw,76px)!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;padding:12px 19px!important;border-radius:3px!important;background:#D6283D!important;border:1px solid #D6283D!important;box-shadow:none!important;color:#fff!important}
+#root .portal .public-nav .nav-login:hover{background:#a91d30!important}
+@media(max-width:1050px){#root .portal .public-nav{height:auto!important;min-height:76px!important;padding:76px 14px 12px!important}#root .portal .public-nav .brand{top:38px!important;left:18px!important}#root .portal .public-nav nav{width:100%!important;flex-wrap:wrap!important;gap:2px!important}#root .portal .public-nav .nav-login{top:38px!important;right:18px!important}}
+@media(max-width:560px){#root .portal .public-nav{padding-top:82px!important}#root .portal .public-nav nav button:not(.nav-login){padding:9px 7px!important;font-size:8px!important}}
