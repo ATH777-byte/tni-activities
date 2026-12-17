@@ -81,11 +81,9 @@ function App() {
   const staffName = session?.user?.user_metadata?.full_name || session?.user?.email?.split('@')[0] || (role === 'admin' ? 'Administrator' : 'Staff')
 
   useEffect(() => {
-    const introTimer = window.setTimeout(() => setIntroReady(true), 7000)
-    const pctTimer = window.setInterval(() => setIntroPct(v => Math.min(99, v + 1)), 70)
     const onScroll = () => document.body.classList.toggle('is-scrolled', window.scrollY > 24)
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => { window.clearTimeout(introTimer); window.clearInterval(pctTimer); window.removeEventListener('scroll', onScroll) }
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
