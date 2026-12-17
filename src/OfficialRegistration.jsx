@@ -24,13 +24,13 @@ export default function OfficialRegistration({ options = {} }) {
   useEffect(() => { opened.current = Date.now() }, [])
   const set = k => e => setF(v => ({ ...v, [k]: e.target.value }))
   const val = v => clean(v, 200) || '-'
-  const preview = ['FORMAT PENDAFTARAN PENGELOLA', `Nama Roblox       : ${val(f.roblox_username)}`, `Pangkat Roblox    : ${val(f.roblox_rank)}`, `Link Akun Roblox  : ${val(f.roblox_profile_url)}`, `Jabatan Diajukan  : ${val(f.position)}`].join('\n')
+  const preview = ['FORMAT PENDAFTARAN PENGELOLA', `Nama Roblox       : ${val(f.roblox_username)}`, `Peran Roblox      : ${val(f.roblox_rank)}`, `Link Akun Roblox  : ${val(f.roblox_profile_url)}`, `Jabatan Diajukan  : ${val(f.position)}`].join('\n')
 
   async function submit(e) {
     e.preventDefault()
     const d = cleanDeep(f)
     if (!/^[A-Za-z0-9_]{3,20}$/.test(d.roblox_username)) return setErr('Nama Roblox harus 3-20 karakter: huruf, angka, atau garis bawah.')
-    if (!d.roblox_rank) return setErr('Pilih atau isi pangkat Roblox Anda.')
+    if (!d.roblox_rank) return setErr('Pilih atau isi peran Roblox Anda.')
     if (!ROBLOX_URL.test(d.roblox_profile_url)) return setErr('Link akun harus berbentuk https://www.roblox.com/users/123456/profile')
     if (!d.position.trim()) return setErr('Isi posisi yang ingin Anda isi.')
     if (d.discord_username && !/^@?[A-Za-z0-9._]{2,32}$/.test(d.discord_username)) return setErr('Username Discord tidak valid (tanpa tagar, contoh: budi.s).')
@@ -52,7 +52,7 @@ export default function OfficialRegistration({ options = {} }) {
   if (done) return (
     <main className="official-page">
       <section className="panel-card official-panel official-done">
-        <span className="official-kicker">PENDAFTARAN PENGURUS / TERKIRIM</span>
+        <span className="official-kicker">PENDAFTARAN PENGELOLA / TERKIRIM</span>
         <h1>{done.ticket ? 'Tiket Discord sudah dibuka.' : 'Pendaftaran tersimpan.'}</h1>
         <p>{done.ticket ? <>Bot Discord telah membuat tiket untuk <b>{done.name}</b> dan menuliskan format sesuai isian Anda. Staff akan menghubungi Anda di Discord. Pastikan Anda sudah bergabung di server Indonesian Activities.</> : <>Data <b>{done.name}</b> sudah kami terima, tetapi tiket Discord belum bisa dibuat otomatis. Panitia akan membukanya secara manual dan menghubungi Anda.</>}</p>
         <button className="recruit-submit" onClick={() => { setDone(null); setF({ roblox_username: '', roblox_rank: '', roblox_profile_url: '', position: '', discord_username: '' }) }}>DAFTARKAN AKUN LAIN <span>→</span></button>
@@ -76,7 +76,7 @@ export default function OfficialRegistration({ options = {} }) {
         <form className="panel-card official-panel official-form" onSubmit={submit} noValidate>
           <span className="official-kicker">FORMAT PENDAFTARAN</span>
           {field('roblox_username', 'NAMA ROBLOX', { required: true, maxLength: 20, autoComplete: 'off', placeholder: 'Username Roblox Anda' })}
-          {pick('roblox_rank', 'PANGKAT ROBLOX', ranks, 'Pilih peran saat ini')}
+          {pick('roblox_rank', 'PERAN ROBLOX', ranks, 'Pilih peran Roblox saat ini')}
           {field('roblox_profile_url', 'LINK AKUN ROBLOX', { required: true, type: 'url', maxLength: 200, placeholder: 'https://www.roblox.com/users/123456/profile' })}
           {field('position', 'POSISI YANG DIAJUKAN', { required: true, maxLength: 80, placeholder: 'Contoh: Admin, Moderator, Koordinator...' })}
           {field('discord_username', 'USERNAME DISCORD (OPSIONAL)', { maxLength: 33, autoComplete: 'off', placeholder: 'contoh: budi.s, agar ikut ditambahkan ke tiket' })}
