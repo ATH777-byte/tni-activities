@@ -16,15 +16,14 @@ export default function StrategicHome({ onStart, onNavigate, onStaff }) {
         <div className="national-hero__grid">
           <div className="national-hero__copy">
             <div className="national-eyebrow"><span className="national-eyebrow__line" /> PORTAL TERPADU INDONESIAN ACTIVITIES</div>
-            <h1 id="national-hero-title">MENGHUBUNGKAN INDONESIA<br/><em>DALAM SATU SISTEM.</em></h1>
-            <p className="national-hero__lead">Portal terpadu untuk pelaporan aktivitas, pencatatan kehadiran, dan pengelolaan keanggotaan secara tertib, transparan, dan terintegrasi.</p>
+            <h1 id="national-hero-title">INOVASI INDONESIA<br/><em>MENUJU DUNIA</em></h1>
+            <p className="national-hero__lead">PLATFORM DIGITAL GLOBAL UNTUK BANGSA</p>
             <div className="national-hero__actions">
-              <button className="national-button national-button--primary" onClick={onStart}>JELAJAHI LAYANAN</button>
-              <button className="national-button national-button--quiet" onClick={onStaff}>PANEL PENGELOLA <span aria-hidden="true"></span></button>
+              <button className="national-button national-button--primary" onClick={onStart}>LIHAT PROGRAM KAMI</button>
             </div>
           </div>
         </div>
-        <div className="national-hero__footer"><span>TERTIB / TRANSPARAN / TERDOKUMENTASI</span><span>GULIR UNTUK MENJELAJAH ↓</span></div>
+        <div className="national-hero__footer"><span>INDONESIAN ACTIVITIES</span><span>PLATFORM DIGITAL NASIONAL</span></div>
       </section>
       <section className="national-services national-services--floating" aria-label="Layanan utama">
         <div className="national-services__grid">
