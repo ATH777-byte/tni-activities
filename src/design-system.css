@@ -209,3 +209,124 @@ html,body,#root{font-family:"DM Sans",Inter,system-ui,-apple-system,BlinkMacSyst
   #root .portal .command-title-wrap h1{font-size:clamp(38px,11vw,56px)!important}
   #root .portal .public-nav.intelligence-nav{border-radius:18px!important}
 }
+
+
+/* GLOBAL LAYOUT SAFETY — prevent text escaping or touching component edges */
+#root, #root .portal, #root .portal * { box-sizing: border-box; }
+#root .portal { width: 100%; min-width: 0; overflow-x: clip; }
+#root .portal :is(main,section,article,aside,header,footer,nav,form,fieldset,div) { min-width: 0; }
+#root .portal :is(h1,h2,h3,h4,h5,h6,p,small,strong,b,span,label,a,button,td,th,li) {
+  overflow-wrap: anywhere;
+  word-break: normal;
+  text-wrap: pretty;
+}
+#root .portal :is(p,small,label) { line-height: 1.65; }
+#root .portal :is(h1,h2,h3,h4) { line-height: 1.16; max-width: 100%; }
+#root .portal :is(button,a) { max-width: 100%; white-space: normal; line-height: 1.45; }
+#root .portal :is(input,select,textarea) { max-width: 100%; min-width: 0; }
+#root .portal :is(.panel-card,.stat-card,.settings-card,.report-main,.report-rail,.staff-content,.staff-topbar,.notification-panel,.table-panel,.filter-panel,.dashboard-grid,.stats-grid,.settings-grid,.report-layout,.report-fields,.report-identity-fields,.admin-form-grid,.login-access-panel,.intel-dashboard-heading,.page-title,.list-toolbar,.table-summary,.pagination,.notice-banner,.global-notice,.empty-state) {
+  min-width: 0;
+}
+#root .portal :is(.panel-card,.stat-card,.settings-card,.notification-panel,.table-panel,.filter-panel,.report-main,.report-rail,.report-form-number,.identity-verified-panel,.identity-message,.notice-banner,.global-notice,.empty-state) {
+  border-radius: 20px;
+}
+#root .portal :is(.staff-topbar,.command-context,.list-toolbar,.table-summary,.report-main-header,.report-submit-row,.candidate-head,.candidate-footer) {
+  min-width: 0; flex-wrap: wrap; row-gap: 12px;
+}
+#root .portal :is(.dashboard-grid,.stats-grid,.settings-grid,.report-layout,.report-fields,.report-identity-fields,.identity-verified-grid,.admin-form-grid) > * {
+  min-width: 0; max-width: 100%;
+}
+#root .portal :is(.table-panel,.table-wrap,.data-table-wrap,.recruit-table-wrap) { max-width: 100%; overflow-x: auto; }
+#root .portal table { width: 100%; }
+#root .portal :is(.badge,.status-badge,.pill,.chip) { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+#root .portal :is(.brand,.side-brand,.profile-mini,.side-link,.report-step,.report-section-head) { min-width: 0; }
+#root .portal :is(.brand > span:last-child,.side-brand > span:last-child,.profile-identity,.report-step > div,.report-section-head > div) { min-width: 0; }
+
+/* Loading screen — inset rounded frame, generous spacing and wrapped metadata */
+#root .portal .military-loading-screen {
+  inset: clamp(10px, 1.8vw, 24px);
+  padding: clamp(18px, 3vw, 38px);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: clamp(22px, 3vw, 34px);
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 38%, #30202a 0%, #17171b 58%, #111216 100%);
+  box-shadow: 0 24px 90px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.12);
+}
+#root .portal .loading-grid { border-radius: inherit; }
+#root .portal .loading-topline,
+#root .portal .loading-bottomline {
+  width: 100%; max-width: 100%;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px 18px;
+  line-height: 1.6; font-size: clamp(8px, .72vw, 10px);
+}
+#root .portal .loading-topline > *,
+#root .portal .loading-bottomline > * { min-width: 0; overflow-wrap: anywhere; }
+#root .portal .loading-center {
+  width: min(100%, 560px);
+  max-width: 560px;
+  padding: clamp(22px, 4vw, 42px);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: clamp(22px, 3vw, 32px);
+  background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+  box-shadow: 0 22px 64px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+#root .portal .loading-insignia {
+  width: 116px; height: 116px; max-width: 100%;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.045);
+  overflow: hidden;
+  margin: 0 auto 26px;
+}
+#root .portal .loading-insignia > * { max-width: 100%; max-height: 100%; }
+#root .portal .loading-kicker {
+  line-height: 1.7; letter-spacing: .12em;
+  overflow-wrap: anywhere;
+}
+#root .portal .loading-center h1 {
+  font-size: clamp(42px, 8vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  margin: 18px 0;
+  overflow-wrap: normal;
+}
+#root .portal .loading-center > p {
+  max-width: 36ch; margin: 0 auto;
+  line-height: 1.75; font-size: clamp(10px, 1vw, 12px);
+  letter-spacing: .06em;
+}
+#root .portal .loading-progress-label {
+  gap: 12px; flex-wrap: wrap; line-height: 1.6;
+  margin: 30px 0 10px;
+}
+#root .portal .loading-progress { height: 6px; border-radius: 999px; overflow: hidden; }
+#root .portal .loading-progress i { border-radius: inherit; }
+#root .portal .loading-continue {
+  min-height: 52px; border-radius: 16px;
+  padding: 14px 20px; margin-top: 24px;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+}
+#root .portal .loading-continue b { margin-left: auto; }
+#root .portal .loading-wait { line-height: 1.7; white-space: normal; }
+@media (max-width: 640px) {
+  #root .portal .military-loading-screen {
+    inset: 8px; padding: 14px; border-radius: 22px;
+  }
+  #root .portal .loading-center { padding: 22px 17px; border-radius: 22px; }
+  #root .portal .loading-topline,
+  #root .portal .loading-bottomline { justify-content: center; text-align: center; }
+  #root .portal .loading-center h1 { font-size: clamp(38px, 12vw, 58px); }
+  #root .portal .loading-insignia { width: 96px; height: 96px; border-radius: 25px; }
+}
+@media (max-height: 680px) {
+  #root .portal .military-loading-screen { gap: 12px; }
+  #root .portal .loading-insignia { width: 76px; height: 76px; margin-bottom: 14px; }
+  #root .portal .loading-center { padding: 16px 20px; }
+  #root .portal .loading-center h1 { font-size: clamp(38px, 7vh, 58px); margin: 10px 0; }
+  #root .portal .loading-progress-label { margin-top: 16px; }
+  #root .portal .loading-continue { margin-top: 14px; min-height: 46px; }
+}
