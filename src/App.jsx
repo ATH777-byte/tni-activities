@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import './App.css'
 import Recruitment from './Recruitment'
+import OfficialRegistration from './OfficialRegistration'
 import './theme-red-white.css'
 import './glass-military.css'
 import './crimson-noir.css'
@@ -287,12 +288,13 @@ function App() {
       <div className="top-strip intelligence-strip"><span>INTELLIGENCE OPERATIONS / TNI DAILY ACTIVITIES</span><span><i className="signal-dot" /> SECURE PERSONNEL REPORTING NETWORK <b>SYS.01</b></span></div>
       <header className="public-nav intelligence-nav">
         <button className="brand" onClick={() => setPage('home')}><span className="brand-mark"><HoloCard image="https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Insignia_of_the_Indonesian_National_Armed_Forces.svg/960px-Insignia_of_the_Indonesian_National_Armed_Forces.svg.png" alt="Lambang MABES TNI" width={60} height={60} radius={0} tiltMax={14} idle shadow /></span><span><strong>TNI</strong><small>DAILY ACTIVITIES</small></span></button>
-        <nav><button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>{page === 'home' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}BERANDA</button><button className={page === 'daily' ? 'active' : ''} onClick={() => setPage('daily')}>{page === 'daily' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}DAILY ACTIVITIES</button><button className={page === 'recruitment' ? 'active' : ''} onClick={() => setPage('recruitment')}>{page === 'recruitment' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}REKRUTMEN</button><button className="nav-login" onClick={() => openStaff('dashboard')}>LOGIN STAFF </button></nav>
+        <nav><button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>{page === 'home' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}BERANDA</button><button className={page === 'daily' ? 'active' : ''} onClick={() => setPage('daily')}>{page === 'daily' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}DAILY ACTIVITIES</button><button className={page === 'recruitment' ? 'active' : ''} onClick={() => setPage('recruitment')}>{page === 'recruitment' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}REKRUTMEN</button><button className={page === 'official' ? 'active' : ''} onClick={() => setPage('official')}>{page === 'official' && <motion.i layoutId="nav-active" className="nav-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}REGISTRASI PEJABAT</button><button className="nav-login" onClick={() => openStaff('dashboard')}>LOGIN STAFF </button></nav>
       </header>
       <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 26, scale: 0.985, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -14, scale: 1.012, filter: 'blur(9px)' }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
         {page === 'home' && <PublicHome onStart={() => setPage('daily')} />}
         {page === 'daily' && <DailyForm onSuccess={message => { setNotice(message); setPage('home') }} />}
         {page === 'recruitment' && <Recruitment mode="public" />}
+        {page === 'official' && <OfficialRegistration options={fieldOptions} />}
       </motion.div></AnimatePresence>
       <footer className="public-footer"><strong>TNI / DAILY ACTIVITIES</strong><span>2026 / SISTEM PENCATATAN AKTIVITAS HARIAN</span></footer>
     </> : <div className={`staff-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
