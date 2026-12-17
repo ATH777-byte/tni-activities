@@ -1,7 +1,6 @@
 /* =====================================================================
-   INDONESIAN ACTIVITIES — GAGAH
-   Satu stylesheet, tanpa lapisan tumpang tindih.
-   Hitam pekat · merah tegas · putih bersih · huruf condensed besar
+   INDONESIAN ACTIVITIES — MODERN WHITE & RED
+   Sistem visual terang, glass surfaces, dan komponen responsif.
    ===================================================================== */
 :root{--ink:#172033;--steel:#ffffff;--graphite:#f1f5f9;--slate:#475569;--mute:#64748b;--fog:#f8fafc;--paper:#ffffff;--line:#e5e7eb;--red:#e11d48;--red-hot:#f43f5e;--red-deep:#be123c;--green:#15803d;--amber:#b45309;--head:'DM Sans',system-ui,Arial,sans-serif;--body:'DM Sans',system-ui,Arial,sans-serif;--r:18px;--lift:0 18px 55px rgba(15,23,42,.08);color-scheme:light;font-family:var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 *,*::before,*::after{box-sizing:border-box}
@@ -70,7 +69,7 @@ table{width:100%;border-collapse:collapse}
 .command-breadcrumb strong,.report-breadcrumb strong{color:var(--red)}
 .command-hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.7fr);gap:22px;align-items:stretch;min-height:min(690px,calc(100vh - 210px))}
 .command-hero-main{min-height:600px;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,5vw,72px);background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(255,255,255,.76));color:var(--ink);border:1px solid rgba(255,255,255,.9);border-radius:30px;box-shadow:0 24px 80px rgba(15,23,42,.07);position:relative;overflow:hidden;isolation:isolate}
-.command-hero-main::after{content:"";position:absolute;right:-8%;top:-22%;width:54%;aspect-ratio:1;border:1px solid rgba(225,29,72,.16);border-radius:50%;pointer-events:none;box-shadow:0 0 0 42px rgba(225,29,72,.025),0 0 0 88px rgba(225,29,72,.02);z-index:-1}
+.command-hero-main::after{content:"";position:absolute;right:-8%;top:-22%;width:54%;aspect-ratio:1;border:1px solid rgba(225,29,72,.16);border-radius:50%;pointer-events:none;box-shadow:0 0 0 42px rgba(225,29,72,.025),0 0 0 88px rgba(225,29,72,.02);z-index:0}
 .command-index{display:flex;align-items:center;gap:14px;font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--red)}
 .command-index i{width:56px;height:2px;background:var(--red)}
 .command-overline{color:#64748b}
