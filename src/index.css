@@ -131,10 +131,15 @@ table{width:100%;border-collapse:collapse}
 .report-main-header>div>span{display:block;margin-bottom:10px;font-size:11px;font-weight:800;letter-spacing:.2em;color:var(--red)}
 .report-main-header h1{font-size:clamp(40px,5vw,76px);line-height:.88;margin-bottom:12px}
 .report-fields,.report-identity-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.report-fields>.report-description{grid-column:1/-1;min-width:0}
 .report-fields>label,.official-field,.admin-form-grid label,.recruit-form label,.recruit-create-form label{display:flex;flex-direction:column;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
 .report-fields textarea,.official-field textarea{min-height:130px;resize:vertical}
 .report-submit-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:28px;padding-top:22px;border-top:2px solid var(--ink)}
 .report-submit-info p,.field-counter,.official-form-note,.recruit-privacy{font-size:12px;color:var(--mute);letter-spacing:0;text-transform:none;font-weight:500}
+.report-submit-copy{display:grid;gap:7px;min-width:0}
+.report-submit-copy>strong,.report-submit-copy>span{display:block;line-height:1.6;overflow-wrap:anywhere}
+.report-submit-copy>strong{font-size:13px;font-weight:800}
+.report-submit-copy>span{max-width:720px;font-size:13px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--slate)}
 .report-error,.form-error,.admin-error,.recruit-alert,.official-alert{padding:12px 14px;background:#fff1f2;border-left:5px solid var(--red);color:var(--red-deep);font-size:13px;font-weight:600;border-radius:var(--r)}
 .admin-success,.official-done{padding:12px 14px;background:#ecf8f1;border-left:5px solid var(--green);color:#075d33;font-size:13px;font-weight:600;border-radius:var(--r)}
 
@@ -223,7 +228,11 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 .cv-chip{fill:var(--ink)}
 .attendance-summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:20px}
 .attendance-live-indicator{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--green)}
-.attendance-policy-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.attendance-policy-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.attendance-policy-row>div{display:grid;align-content:start;gap:7px;min-width:0;padding:12px;background:var(--fog);border-left:3px solid var(--red)}
+.attendance-policy-row>div>span,.attendance-policy-row>div>strong{display:block;line-height:1.5;overflow-wrap:anywhere}
+.attendance-policy-row>div>span{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
+.attendance-policy-row>div>strong{font:800 18px/1.2 var(--head);color:var(--ink)}
 .attendance-present-badge{background:#ecf8f1;color:#075d33}
 
 /* ---------- Tabel ---------- */
@@ -314,7 +323,13 @@ tbody tr:last-child td{border-bottom:0}
 .recruit-section-heading h2{font-size:32px}
 .recruit-staff-heading h1{font-size:clamp(40px,5vw,72px);line-height:.85}
 .recruit-selected-opening,.recruit-opening-card,.recruit-managed-item,.recruit-candidate,.idx-tile,.idx-board{padding:16px;background:#fff;border:2px solid var(--line);border-radius:var(--r)}
-.recruit-opening-card{cursor:pointer;transition:border-color .15s,transform .15s}
+.recruit-opening-card{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;align-content:start;gap:9px;width:100%;min-width:0;max-width:100%;text-align:left;white-space:normal;line-height:1.55;cursor:pointer;transition:border-color .15s,transform .15s}
+.recruit-opening-card .opening-type{max-width:100%;white-space:normal;line-height:1.4}
+.recruit-opening-card>b,.recruit-opening-card>small,.recruit-opening-card>p,.recruit-opening-card>.opening-select{display:block;width:100%;min-width:0;margin:0;overflow-wrap:anywhere}
+.recruit-opening-card>b{font:800 24px/1.12 var(--head);color:var(--ink)}
+.recruit-opening-card>small{line-height:1.5;color:var(--mute)}
+.recruit-opening-card>p{font-size:13px;line-height:1.65;color:var(--slate)}
+.recruit-opening-card>.opening-select{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;padding-top:12px;border-top:1px solid var(--line);font:800 11px/1.4 var(--body);letter-spacing:.1em}
 .recruit-opening-card:hover,.recruit-opening-card.selected,.recruit-opening-card.active{border-color:var(--ink);border-left:8px solid var(--red)}
 .recruit-form{display:grid;gap:16px}
 .recruit-form textarea,.recruit-create-form textarea,.candidate-note{min-height:110px;resize:vertical}
@@ -375,6 +390,7 @@ html[data-mode3d=on] :is(.public-nav,.staff-topbar){box-shadow:0 22px 34px -24px
   .dashboard-grid{grid-template-columns:1fr}
 }
 @media(max-width:820px){
+  .attendance-policy-row{grid-template-columns:1fr}
   .command-hero{grid-template-columns:1fr}
   .command-hero-main{min-height:440px;border-radius:var(--r) var(--r) 0 0}
   .command-side{border-radius:0 0 var(--r) var(--r)}
@@ -391,6 +407,8 @@ html[data-mode3d=on] :is(.public-nav,.staff-topbar){box-shadow:0 22px 34px -24px
   html[data-mode3d=on] .portal::before{height:48vh}
 }
 @media(max-width:620px){
+  .report-submit-row{align-items:stretch}
+  .report-submit-row>button{width:100%}
   .top-strip,.intelligence-strip{flex-direction:column;align-items:flex-start;gap:4px;padding-block:6px}
   .command-home,.report-workspace,.attendance-workspace,.official-page,.recruit-public,.recruit-staff{padding:24px 14px 48px}
   .command-hero-main{min-height:400px;padding:24px 20px}
@@ -410,158 +428,4 @@ html[data-mode3d=on] :is(.public-nav,.staff-topbar){box-shadow:0 22px 34px -24px
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html[data-mode3d=on] :is(.stat-card,.command-hero-main,.command-side,.recruit-opening-card,.settings-card,.recruit-hero,.attendance-summary-card,.report-rail){transform:none}
-}
-
-
-/* =====================================================================
-   UI BUGFIX — spacing, card flow, form width and responsive layouts
-   ===================================================================== */
-
-/* Recruitment cards: button children must stack instead of flowing inline. */
-.recruit-opening-card{
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  justify-items:start;
-  align-content:start;
-  gap:10px;
-  width:100%;
-  min-width:0;
-  max-width:100%;
-  text-align:left;
-  white-space:normal;
-  line-height:1.55;
-}
-.recruit-opening-card .opening-type{
-  display:inline-flex;
-  width:max-content;
-  max-width:100%;
-  white-space:normal;
-  line-height:1.35;
-}
-.recruit-opening-card>b,
-.recruit-opening-card>small,
-.recruit-opening-card>p,
-.recruit-opening-card>.opening-select{
-  display:block;
-  width:100%;
-  min-width:0;
-  margin:0;
-  overflow-wrap:anywhere;
-}
-.recruit-opening-card>b{
-  font:800 24px/1.12 var(--head);
-  color:var(--ink);
-}
-.recruit-opening-card>small{color:var(--mute);line-height:1.5}
-.recruit-opening-card>p{font-size:13px;line-height:1.65;color:var(--slate)}
-.recruit-opening-card>.opening-select{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-top:4px;
-  padding-top:12px;
-  border-top:1px solid var(--line);
-  font:800 11px/1.4 var(--body);
-  letter-spacing:.1em;
-}
-.recruit-public-grid{
-  grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);
-}
-.recruit-form-panel{min-width:0;max-width:100%}
-.recruit-section-heading>div{min-width:0}
-.recruit-section-heading h2{line-height:1.08;overflow-wrap:anywhere}
-
-/* Attendance policy: separate each label/value pair with predictable spacing. */
-.attendance-policy-row{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px;
-  padding:16px 0;
-}
-.attendance-policy-row>div{
-  display:grid;
-  align-content:start;
-  gap:8px;
-  min-width:0;
-  padding:12px 14px;
-  background:var(--fog);
-  border-left:3px solid var(--red);
-}
-.attendance-policy-row>div>span{
-  display:block;
-  font-size:10px;
-  line-height:1.5;
-  font-weight:700;
-  letter-spacing:.08em;
-  color:var(--mute);
-  overflow-wrap:anywhere;
-}
-.attendance-policy-row>div>strong{
-  display:block;
-  font:800 18px/1.2 var(--head);
-  color:var(--ink);
-  overflow-wrap:anywhere;
-}
-
-/* Keep callout copy and submission controls from concatenating text. */
-.report-submit-info,.report-submit-copy{min-width:0;max-width:100%}
-.report-submit-copy{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
-.report-submit-copy>strong{
-  display:block;
-  font:800 13px/1.35 var(--body);
-  letter-spacing:.08em;
-}
-.report-submit-copy>span{
-  display:block;
-  max-width:720px;
-  font-size:13px;
-  line-height:1.65;
-  overflow-wrap:anywhere;
-}
-.report-submit-row>button{flex:0 0 auto;max-width:100%;white-space:normal;line-height:1.35}
-
-/* Description fields should use the full form width, including textareas. */
-.report-fields>.report-description,
-.report-fields-detail>.report-description{
-  grid-column:1/-1;
-  width:100%;
-  min-width:0;
-}
-.report-fields input,.report-fields select,.report-fields textarea,
-.report-form-new input,.report-form-new select,.report-form-new textarea{
-  display:block;
-  width:100%;
-  min-width:0;
-  max-width:100%;
-}
-.report-fields textarea,.report-form-new textarea{
-  min-height:150px;
-  line-height:1.55;
-}
-.report-fields>label,.report-form-new>label{min-width:0}
-.report-fields small{display:block;line-height:1.55}
-
-/* Prevent long headings and labels from forcing grid overflow. */
-.report-layout,.report-main,.report-rail,.report-form-new,
-.report-fields,.report-identity-fields,.report-fields-detail,
-.official-grid,.official-panel,.official-side{min-width:0}
-.report-main-header>div:first-child{min-width:0}
-.report-main-header h1,.report-section-head b{overflow-wrap:anywhere}
-.official-grid{grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr)}
-.official-field{min-width:0}
-.official-field input,.official-field select,.official-field textarea{width:100%;min-width:0;max-width:100%}
-
-@media(max-width:820px){
-  .recruit-public-grid{grid-template-columns:minmax(0,1fr)}
-  .attendance-policy-row{grid-template-columns:1fr}
-  .official-grid{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:620px){
-  .report-submit-row{align-items:stretch}
-  .report-submit-row>button{width:100%}
-  .report-section-head{align-items:flex-start}
-  .report-section-head>i{white-space:normal;text-align:right}
-  .recruit-section-heading{align-items:flex-start}
-  .recruit-opening-card{padding:14px}
 }
