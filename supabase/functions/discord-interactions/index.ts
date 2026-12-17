@@ -63,18 +63,9 @@ Deno.serve(async (req: Request) => {
     }
     const { error } = await admin.from("official_registrations").update({ status: "done" }).eq("id", regId).eq("discord_channel_id", channelId);
     if (error) throw error;
-    const perms = String(1024 + 65536 + 16384);
-    await discord(`/channels/${channelId}/permissions/${staffRole}`, "PUT", { type: 0, allow: perms, deny: String(2048) });
-    const channel = await discord(`/channels/${channelId}`, "PATCH", { name: ("closed-" + (i.channel?.name ?? "ticket")).slice(0, 100) }) as any;
-    const embeds = (message.embeds ?? []).map((e: any) => ({
-      ...e,
-      color: 0x555b63,
-      description: (e.description ?? "").replace("**STATUS  /  OPEN**", "**STATUS  /  CLOSED**").replace("**STATUS  /  DITERIMA**", "**STATUS  /  CLOSED**").replace("**STATUS  /  DITOLAK**", "**STATUS  /  CLOSED**").replace("Peninjauan belum diselesaikan.", "Tiket telah ditutup oleh petugas."),
-      footer: { ...(e.footer ?? {}), text: (e.footer?.text ?? "PERSONNEL INTAKE") + "  |  TIKET DITUTUP" }
-    }));
-    // Tombol tetap ditampilkan pada tiket tertutup, tetapi seluruh aksi dinonaktifkan.
-    const components = (message.components ?? []).map((row: any) => ({ ...row, components: (row.components ?? []).map((c: any) => ({ ...c, disabled: true })) }));
-    return json({ type: 7, data: { embeds, components, allowed_mentions: { parse: [] } } });
+    // Tutup Tiket berarti menghapus channel Discord setelah status tersimpan.
+    await discord(`/channels/${channelId}`, "DELETE", {});
+    return json({ type: 4, data: { content: "Tiket berhasil ditutup. Channel telah dihapus.", flags: 64 } });
   } catch (e) {
     console.error("discord-interactions:", (e as Error).message);
     return json({ type: 4, data: { content: "Aksi gagal diproses. Periksa izin bot dan coba lagi.", flags: 64 } });
