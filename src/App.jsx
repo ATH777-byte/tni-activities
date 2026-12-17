@@ -298,7 +298,7 @@ function App() {
     <AnimatePresence>{showIntro && <motion.section className="military-loading-screen" aria-label="Indonesian Activities loading screen" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, filter: 'blur(7px)', scale: 1.015 }} transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}>
       <div className="loading-grid"></div><div className="loading-topline"><span>INDONESIAN ACTIVITIES / DAILY ACTIVITIES</span><span>SYSTEM INITIALIZATION / 01</span></div>
       <div className="loading-center">
-        <div className="loading-insignia"><img className="loading-logo" src="/logo-mabes.png" alt="Lambang Indonesian Activities" draggable="false" /></div>
+        <div className="loading-insignia"><img className="loading-logo" src={`${import.meta.env.BASE_URL}logo-mabes.png`} alt="Lambang Indonesian Activities" draggable="false" /></div>
         <div className="loading-kicker">INDONESIAN ACTIVITIES MANAGEMENT SYSTEM</div>
         <h1>DAILY<br/><span>ACTIVITIES</span></h1>
         <p>PORTAL PENCATATAN AKTIVITAS HARIAN</p>
@@ -312,7 +312,7 @@ function App() {
     {!session || !['dashboard','members','activities','attendance-admin','notifications','settings','staff','audit','recruitment-admin'].includes(page) ? <>
       <div className="top-strip intelligence-strip"><span>INDONESIAN ACTIVITIES</span><span><i className="signal-dot" /> SISTEM PELAPORAN AKTIVITAS <b>SYS.01</b></span></div>
       <header className="public-nav intelligence-nav">
-        <button className="brand" onClick={() => setPage('home')} aria-label="INDONESIAN ACTIVITIES - Beranda"><span className="brand-mark"><img className="nav-mabes-logo" src="/logo-mabes.png" alt="Lambang" /></span><span><strong>IND</strong><small>DAILY ACTIVITIES</small></span></button>
+        <button className="brand" onClick={() => setPage('home')} aria-label="INDONESIAN ACTIVITIES - Beranda"><span className="brand-mark"><img className="nav-mabes-logo" src={`${import.meta.env.BASE_URL}logo-mabes.png`} alt="Lambang" /></span><span><strong>IND</strong><small>DAILY ACTIVITIES</small></span></button>
         <nav>
           <button className={page === 'home' ? 'active' : ''} onClick={() => setPage('home')}>BERANDA</button>
           <button className={page === 'attendance' ? 'active' : ''} onClick={() => setPage('attendance')}>CEK STATUS</button>
