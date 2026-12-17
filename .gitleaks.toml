@@ -1,0 +1,11 @@
+title = "TNI Daily Activities - gitleaks"
+
+[extend]
+useDefault = true
+
+# Kunci "publishable" Supabase memang publik (ikut terkirim ke browser, dilindungi RLS).
+# Kunci rahasia (sb_secret_..., service_role) TIDAK diizinkan di sini dan tetap terdeteksi.
+[[allowlists]]
+description = "Supabase publishable key"
+regexTarget = "line"
+regexes = ['''sb_publishable_[A-Za-z0-9_\-]{20,}''']
