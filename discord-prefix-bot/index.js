@@ -17,8 +17,41 @@ const client = new Client({
 const PREFIX = "?";
 const UNAVAILABLE = "Discord Belum Tersedia, Kami Developer sedang membuatnya";
 
-client.once("ready", () => {
+client.once("ready", async () => {
   console.log(`Prefix bot online as ${client.user.tag}`);
+  try {
+    const guildId = process.env.DISCORD_GUILD_ID || client.guilds.cache.first()?.id;
+    if (!guildId) throw new Error("Bot belum berada di server untuk mendaftarkan slash command.");
+    const commands = [
+      { name: "verify", description: "Verifikasi akun Roblox milik Anda", options: [
+        { type: 3, name: "username", description: "Username Roblox", required: true },
+        { type: 3, name: "code", description: "Kode dari deskripsi profil Roblox (isi pada langkah kedua)", required: false }
+      ] },
+      { name: "bindgroup", description: "Hubungkan Roblox Group ke server Discord", options: [
+        { type: 3, name: "group_id", description: "ID Roblox Group", required: true }
+      ] },
+      { name: "bindmode", description: "Atur mode sinkronisasi role Roblox", options: [
+        { type: 3, name: "mode", description: "Pilih mode binding", required: true, choices: [
+          { name: "Choose Specific Role", value: "choose_specific_role" },
+          { name: "Bind All Current and Future Group Roles", value: "bind_all_current_future_group_roles" }
+        ] }
+      ] },
+      { name: "bindrole", description: "Hubungkan rank Roblox tertentu ke role Discord", options: [
+        { type: 3, name: "roblox_role", description: "Pilih rank Roblox", required: true, autocomplete: true },
+        { type: 8, name: "discord_role", description: "Pilih role Discord", required: true }
+      ] },
+      { name: "bindsync", description: "Sinkronkan ulang role seluruh akun Roblox terverifikasi" }
+    ];
+    const existing = await client.application.commands.fetch({ guildId });
+    for (const command of commands) {
+      if (!existing.some(item => item.name === command.name)) {
+        await client.application.commands.create(command, guildId);
+        console.log(`Registered slash command /${command.name}`);
+      }
+    }
+  } catch (error) {
+    console.error("Failed to register Roblox binding slash commands:", error);
+  }
 });
 
 client.on("messageCreate", async (message) => {
