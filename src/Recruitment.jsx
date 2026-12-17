@@ -8,8 +8,8 @@ const STAGES = [
   { value: 'administrasi', label: 'Administrasi' },
   { value: 'interview', label: 'Interview' },
   { value: 'akademik', label: 'Akademik' },
-  { value: 'tes_kompetensi', label: 'Tes Kompetensi' },
-  { value: 'wawancara_akhir', label: 'Wawancara Akhir' },
+  { value: 'kesamaptaan', label: 'Tes Kompetensi' },
+  { value: 'pantukhir', label: 'Wawancara Akhir' },
 ]
 
 async function request(path, { method = 'GET', body, token } = {}) {
@@ -202,9 +202,9 @@ export default function Recruitment({ mode = 'public', token }) {
             <div className="idx-ratio"><span>RASIO TERBUKA</span><div className="idx-meter" style={{ '--r': idxRatio + '%' }}><i /></div><b>{idxRatio}%</b></div>
           </div>
           <h3>Buat gelombang baru</h3>
-          <label>JENIS PENDAFTARAN<select value={draft.opening_type} onChange={e=>setDraft(v=>({...v,opening_type:e.target.value}))}><option value="recruitment">Rekrutmen satuan</option><option value="promotion">Kenaikan peran</option></select></label>
-          <label>NAMA PENDAFTARAN<input required minLength="3" maxLength="120" value={draft.title} onChange={e=>setDraft(v=>({...v,title:e.target.value}))} placeholder="Contoh: Rekrutmen Pusat Penerangan TNI"/></label>
-          <label>SATUAN / UNIT<input required value={draft.unit_name} onChange={e=>setDraft(v=>({...v,unit_name:e.target.value}))} placeholder="Komunitas Indonesia"/></label>
+          <label>JENIS PENDAFTARAN<select value={draft.opening_type} onChange={e=>setDraft(v=>({...v,opening_type:e.target.value}))}><option value="recruitment">Penerimaan anggota</option><option value="promotion">Kenaikan peran</option></select></label>
+          <label>NAMA PENDAFTARAN<input required minLength="3" maxLength="120" value={draft.title} onChange={e=>setDraft(v=>({...v,title:e.target.value}))} placeholder="Contoh: Penerimaan Anggota Indonesia"/></label>
+          <label>KOMUNITAS / DIVISI<input required value={draft.unit_name} onChange={e=>setDraft(v=>({...v,unit_name:e.target.value}))} placeholder="Komunitas Indonesia"/></label>
           {draft.opening_type==='promotion'&&<label>JENJANG PERAN<select value={draft.target_rank} onChange={e=>setDraft(v=>({...v,target_rank:e.target.value}))}><option value="">Pilih jenjang</option><option>Pama</option><option>Pamen</option><option>Pati</option></select></label>}
           <label>DESKRIPSI<textarea rows="3" value={draft.description} onChange={e=>setDraft(v=>({...v,description:e.target.value}))}/></label>
           <label>PERSYARATAN<textarea rows="3" value={draft.requirements} onChange={e=>setDraft(v=>({...v,requirements:e.target.value}))}/></label>
