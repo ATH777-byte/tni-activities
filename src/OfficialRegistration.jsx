@@ -35,7 +35,7 @@ export default function OfficialRegistration({ options = {} }) {
     if (!d.position.trim()) return setErr('Isi jabatan yang ingin Anda duduki.')
     if (d.discord_username && !/^@?[A-Za-z0-9._]{2,32}$/.test(d.discord_username)) return setErr('Username Discord tidak valid (tanpa tagar, contoh: budi.s).')
     if (Date.now() - opened.current < 2500) return setErr('Periksa kembali data Anda, lalu kirim sekali lagi.')
-    let log = []; try { log = JSON.parse(localStorage.getItem(LOG) || '[]').filter(t => Date.now() - t < 3600_000) } catch { /* abaikan */ }
+    let log = []; try { log = JSON.parse(localStorage.getItem(LOG) || '[]').filter(t => Date.now() - t < 10 * 60_000) } catch { /* abaikan */ }
     if (log.length && Date.now() - log[log.length - 1] < 60_000) return setErr('Tunggu satu menit sebelum mengirim lagi.')
     if (log.length >= 3) return setErr('Batas pendaftaran dari perangkat ini tercapai. Coba lagi nanti.')
     setBusy(true); setErr('')
