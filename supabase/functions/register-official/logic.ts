@@ -71,7 +71,6 @@ export async function openTicket(r: Reg, regId: string, env: Env, f: typeof fetc
       ]
     }],
     embeds: [{
-      author: { name: 'MABES TNI  /  BIRO PERSONEL' },
       title: 'PERSONNEL INTAKE',
       color: 0x30343b,
       timestamp: new Date().toISOString(),
