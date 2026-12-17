@@ -1644,3 +1644,44 @@ body::after {
   .portal:has(.national-home) .national-hero--reference::before,
   .portal:has(.national-home) .national-hero--reference::after { animation:none !important; }
 }
+
+/* === Perapian UI: navbar, tanggal dashboard, sidebar, warna === */
+:root { --ia-900:#4c0d12; --ia-800:#6f141a; --ia-700:#951b22; --ia-600:#b91c1c; --ia-gold:#e8c27a; }
+
+/* Navbar solid agar teks halaman tidak tembus, dan tidak pecah jadi dua baris */
+.portal .public-nav, .portal .intelligence-nav,
+.portal:has(.national-home) .intelligence-nav {
+  background: linear-gradient(120deg,rgba(111,20,26,.97),rgba(149,27,34,.97)) !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  box-shadow: 0 14px 36px rgba(76,13,18,.24) !important;
+}
+@media (min-width:1181px) {
+  .portal .public-nav nav, .portal .intelligence-nav nav { flex-wrap: nowrap !important; gap: 4px; }
+  .portal .public-nav nav button { padding-inline: 14px !important; font-size: 11px !important; }
+}
+@media (min-width:921px) and (max-width:1180px) {
+  .portal .public-nav { flex-wrap: nowrap; gap: 10px; }
+  .portal .public-nav .brand > span:last-child { display: none !important; }
+  .portal .public-nav nav { flex-wrap: nowrap !important; gap: 0 !important; }
+  .portal .public-nav nav button { padding-inline: 8px !important; font-size: 10px !important; }
+}
+.portal .public-nav nav button.active { background: rgba(255,255,255,.16); box-shadow: inset 0 -2px 0 var(--ia-gold); }
+.portal .public-nav button:focus-visible, .staff-shell button:focus-visible { outline: 2px solid var(--ia-gold); outline-offset: 2px; }
+
+/* Tanggal di dashboard: sebelumnya putih di atas putih */
+.portal .intelligence-content .welcome-line span.date-chip { color: var(--ia-800) !important; background: #fff; font-size: 12px; font-weight: 700; }
+
+/* Sidebar: warna lebih pekat agar teks terbaca */
+.portal .intelligence-sidebar { background: linear-gradient(180deg,var(--ia-800),var(--ia-900)) !important; }
+.portal .intelligence-sidebar .side-caption { color: rgba(255,255,255,.72); }
+/* Logo selalu berukuran tetap, teks alt tidak bisa meluber */
+.staff-shell .side-brand .holo-card { display: block; width: 42px; height: 42px; overflow: hidden; }
+.staff-shell .side-brand .holo-card img { width: 42px; height: 42px; object-fit: contain; font-size: 0; }
+.staff-shell.sidebar-collapsed .side-brand { min-height: 64px; flex: 0 0 auto; }
+
+/* Kartu statistik dan panel: satu warna, angka rata */
+.portal .intelligence-content .stat-card { background: linear-gradient(160deg,var(--ia-700),var(--ia-800)) !important; }
+.portal .intelligence-content .stat-card strong { font-variant-numeric: tabular-nums; }
+.staff-shell.sidebar-collapsed .side-link { gap: 0 !important; }
+.portal .intelligence-content .welcome-line,
+.portal .intelligence-content .panel-card:has(h3) { background: linear-gradient(160deg,var(--ia-700),var(--ia-800)) !important; }
