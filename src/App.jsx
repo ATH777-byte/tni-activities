@@ -6,7 +6,6 @@ import Lenis from 'lenis'
 import './App.css'
 import Recruitment from './Recruitment'
 import OfficialRegistration from './OfficialRegistration'
-import './design-system.css'
 import { clean, cleanDeep, isEmail, loginGate, loginFail, loginOk, useSessionGuard } from './security'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -724,5 +723,3 @@ function LoginModal({ onClose, onLogin }) {
 export default App
 
 // Final visual layer: light white-and-crimson theme; presentation-only overrides.
-import './light-red-white.css'
-import './design-system.css'
