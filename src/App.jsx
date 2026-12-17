@@ -397,7 +397,7 @@ function PublicHome({ onStart }) {
       <aside className="command-side">
         <div className="command-side-head"><span>SYSTEM OVERVIEW</span><b>SYS / 001</b></div>
         <div className="command-seal"><HoloCard image="/logo-mabes.png" alt="Lambang Indonesian Activities" width={160} height={160} radius={0} intensity={0.85} tiltMax={14} hoverScale={1.04} idle shadow /></div>
-        <div className="command-side-title">COMMUNITY<br/>ACTIVITY RECORD</div>
+        <div className="command-side-title">ACTIVITY<br/>REPORT RECORD</div>
         <div className="command-side-desc">Satu sistem untuk pencatatan aktivitas harian dari seluruh wilayah Indonesia.</div>
         <div className="command-metrics"><div><small>WILAYAH</small><strong>SELURUH INDONESIA</strong></div><div><small>REPORT ACCESS</small><strong>OPEN</strong></div><div><small>REVIEW UNIT</small><strong>STAFF / ADMIN</strong></div></div>
       </aside>
@@ -444,7 +444,7 @@ function DailyForm({ onSuccess }) {
   }
   return <main className="report-workspace"><div className="report-breadcrumb"><span>INDONESIAN ACTIVITIES</span><b>/</b><span>DAILY ACTIVITIES</span><b>/</b><strong>FORMULIR LAPORAN</strong></div><div className="report-layout">
     <aside className="report-rail"><div className="report-rail-tag"><span>PUBLIC PORTAL</span><span>01-A</span></div><div className="report-rail-title">DAILY<br/>ACTIVITY<br/><em>REPORT.</em></div><p>Formulir terbuka untuk siapa saja yang ingin mengirim laporan aktivitas.</p><div className="report-steps"><div className="report-step active"><span>01</span><div><b>IDENTITAS PELAPOR</b><small>Isi identitas akun yang digunakan</small></div></div><div className="report-step active"><span>02</span><div><b>DETAIL AKTIVITAS</b><small>Tanggal dan uraian kegiatan</small></div></div><div className="report-step"><span>03</span><div><b>PENGIRIMAN</b><small>Laporan masuk ke Panel Staff</small></div></div></div><div className="report-rail-foot"><span>DOCUMENT TYPE</span><b>ACTIVITY REPORT</b><span>ACCESS LEVEL</span><b>PUBLIC SUBMISSION</b></div></aside>
-    <section className="report-main"><header className="report-main-header"><div><span>INDONESIAN ACTIVITIES / REPORTING</span><h1>Formulir aktivitas</h1><p>Siapa saja dapat mengirim laporan tanpa registrasi anggota terlebih dahulu.</p></div><div className="report-form-number"><small>FORM</small><b>01</b><span>DAILY</span></div></header>
+    <section className="report-main"><header className="report-main-header"><div><span>INDONESIAN ACTIVITIES / REPORTING</span><h1>Formulir aktivitas</h1><p>Siapa saja dapat mengirim laporan tanpa harus terdaftar sebagai pengguna terlebih dahulu.</p></div><div className="report-form-number"><small>FORM</small><b>01</b><span>DAILY</span></div></header>
       <form className="report-form-new" onSubmit={submit} noValidate>
         <div className="report-section-head"><span>01</span><div><b>IDENTITAS PELAPOR</b><small>Masukkan identitas akun yang digunakan</small></div><i>REQUIRED</i></div>
         <div className="report-fields report-identity-fields">
