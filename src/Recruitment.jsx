@@ -147,7 +147,7 @@ export default function Recruitment({ mode = 'public', token }) {
     return <main className="recruit-public">
       <div className="recruit-kicker">INDONESIAN ACTIVITIES / INFORMASI PENDAFTARAN / 2026</div>
       <section className="recruit-hero">
-        <div><span className="recruit-overline">PUSAT INFORMASI & PENDAFTARAN</span><h1>PENERIMAAN<br/><em>ANGGOTA</em></h1><p>Portal penerimaan anggota Indonesian Activities. Lihat gelombang yang tersedia, baca persyaratan, lalu kirim data melalui formulir pendaftaran.</p></div>
+        <div><span className="recruit-overline">PUSAT INFORMASI & PENDAFTARAN</span><h1>PENDAFTARAN<br/><em>ANGGOTA</em></h1><p>Portal pendaftaran anggota Indonesian Activities. Lihat gelombang yang tersedia, baca persyaratan, lalu kirim data melalui formulir pendaftaran.</p></div>
         <div className="recruit-hero-index"><b>01</b><span>PORTAL<br/>SELEKSI ANGGOTA</span><i>SYS / IND-ACT</i></div>
       </section>
       {error && <div className="recruit-alert error">{error}</div>}
@@ -156,7 +156,7 @@ export default function Recruitment({ mode = 'public', token }) {
         <div className="recruit-opening-list">
           <div className="recruit-section-heading"><div><span>OPEN CALL / 01</span><h2>Pendaftaran Tersedia</h2></div><small>{openings.length} PENDAFTARAN DIBUKA</small></div>
           {!openings.length ? <div className="recruit-empty">Saat ini belum ada gelombang pendaftaran yang dibuka. Silakan periksa kembali nanti.</div> : openings.map(item => <button type="button" key={item.id} className={'recruit-opening-card ' + (formOpening === item.id ? 'active' : '')} onClick={() => setFormOpening(item.id)}>
-            <span className="opening-type">{item.opening_type === 'promotion' ? 'PENINGKATAN PERAN' : 'PENERIMAAN ANGGOTA'}</span><b>{item.title}</b><small>{item.unit_name}{item.target_rank ? ' / ' + item.target_rank : ''}</small><p>{item.description}</p><span className="opening-select">{formOpening === item.id ? 'DIPILIH' : 'PILIH PENDAFTARAN'} <i>→</i></span>
+            <span className="opening-type">{item.opening_type === 'promotion' ? 'PENINGKATAN PERAN' : 'PENDAFTARAN ANGGOTA'}</span><b>{item.title}</b><small>{item.unit_name}{item.target_rank ? ' / ' + item.target_rank : ''}</small><p>{item.description}</p><span className="opening-select">{formOpening === item.id ? 'DIPILIH' : 'PILIH PENDAFTARAN'} <i>→</i></span>
           </button>)}
         </div>
         <section className="recruit-form-panel">
@@ -169,7 +169,7 @@ export default function Recruitment({ mode = 'public', token }) {
               <label>TAUTAN PROFIL ROBLOX<input required type="url" value={form.roblox_profile_url} onChange={e=>setForm(v=>({...v,roblox_profile_url:e.target.value}))} placeholder="https://www.roblox.com/users/123456/profile"/></label>
               <label>USIA (TAHUN)<input required type="number" min="1" max="99" value={form.real_age} onChange={e=>setForm(v=>({...v,real_age:e.target.value}))} placeholder="Umur saat ini"/></label>
               <button className="recruit-submit" disabled={busy}>{busy ? 'MENGIRIM PENDAFTARAN...' : 'KIRIM PENDAFTARAN'} <span>→</span></button>
-              <p className="recruit-privacy">Data digunakan tim Indonesian Activities untuk proses seleksi. Pastikan seluruh informasi yang dikirim benar. Pastikan seluruh informasi yang dikirim benar.</p>
+              <p className="recruit-privacy">Data yang dikirim digunakan oleh tim Indonesian Activities untuk proses seleksi. Pastikan seluruh informasi sudah benar sebelum dikirim.</p>
             </form>
           </>}
         </section>
@@ -192,7 +192,7 @@ export default function Recruitment({ mode = 'public', token }) {
         <div className="recruit-managed-list">{openings.map(item=><article key={item.id} className="recruit-managed-item"><div><span className="opening-type">{item.opening_type === 'promotion' ? 'PENINGKATAN PERAN' : 'REKRUTMEN'}</span><b>{item.title}</b><small>{item.unit_name}{item.target_rank ? ' / ' + item.target_rank : ''}</small></div><button disabled={busy} className={item.is_open?'recruit-close':'recruit-open'} onClick={()=>toggleOpening(item)}>{item.is_open?'TUTUP PENDAFTARAN':'BUKA PENDAFTARAN'}</button></article>)}</div>
         <form className="recruit-create-form" onSubmit={createOpening}>
           <div className="idx-board">
-            <div className="idx-head"><span>INDEKS REKRUTMEN / INDONESIA</span><span className="idx-live"><i />LIVE</span></div>
+            <div className="idx-head"><span>INDEKS REKRUTMEN / INDONESIAN ACTIVITIES</span><span className="idx-live"><i />LIVE</span></div>
             <div className="idx-tiles">
               <div className="idx-tile"><small>GELOMBANG</small><b>{idxTotal}</b></div>
               <div className="idx-tile up"><small>DIBUKA</small><b><em>▲</em>{idxOpen}</b></div>
@@ -202,9 +202,9 @@ export default function Recruitment({ mode = 'public', token }) {
             <div className="idx-ratio"><span>RASIO TERBUKA</span><div className="idx-meter" style={{ '--r': idxRatio + '%' }}><i /></div><b>{idxRatio}%</b></div>
           </div>
           <h3>Buat gelombang baru</h3>
-          <label>JENIS PENDAFTARAN<select value={draft.opening_type} onChange={e=>setDraft(v=>({...v,opening_type:e.target.value}))}><option value="recruitment">Penerimaan anggota</option><option value="promotion">Kenaikan peran</option></select></label>
-          <label>NAMA PENDAFTARAN<input required minLength="3" maxLength="120" value={draft.title} onChange={e=>setDraft(v=>({...v,title:e.target.value}))} placeholder="Contoh: Penerimaan Anggota Indonesia"/></label>
-          <label>KOMUNITAS / DIVISI<input required value={draft.unit_name} onChange={e=>setDraft(v=>({...v,unit_name:e.target.value}))} placeholder="Indonesian Activities"/></label>
+          <label>JENIS PENDAFTARAN<select value={draft.opening_type} onChange={e=>setDraft(v=>({...v,opening_type:e.target.value}))}><option value="recruitment">Pendaftaran anggota</option><option value="promotion">Kenaikan peran</option></select></label>
+          <label>NAMA PENDAFTARAN<input required minLength="3" maxLength="120" value={draft.title} onChange={e=>setDraft(v=>({...v,title:e.target.value}))} placeholder="Contoh: Pendaftaran Anggota Indonesian Activities"/></label>
+          <label>UNIT / DIVISI<input required value={draft.unit_name} onChange={e=>setDraft(v=>({...v,unit_name:e.target.value}))} placeholder="Indonesian Activities"/></label>
           {draft.opening_type==='promotion'&&<label>JENJANG PERAN<select value={draft.target_rank} onChange={e=>setDraft(v=>({...v,target_rank:e.target.value}))}><option value="">Pilih jenjang</option><option>Junior</option><option>Madya</option><option>Senior</option></select></label>}
           <label>DESKRIPSI<textarea rows="3" value={draft.description} onChange={e=>setDraft(v=>({...v,description:e.target.value}))}/></label>
           <label>PERSYARATAN<textarea rows="3" value={draft.requirements} onChange={e=>setDraft(v=>({...v,requirements:e.target.value}))}/></label>
