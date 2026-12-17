@@ -36,11 +36,11 @@ async function api(path, { method = 'GET', body, token } = {}) {
 
 function App() {
   const [page, setPage] = useState('home')
-  const [showIntro, setShowIntro] = useState(true)
+  const [showIntro, setShowIntro] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [introReady, setIntroReady] = useState(false)
   const [introPct, setIntroPct] = useState(0)
-  const [mode3d, setMode3d] = useState(() => { try { return localStorage.getItem('ia-mode3d') !== 'off' } catch { return true } })
+  const [mode3d, setMode3d] = useState(() => { try { return localStorage.getItem('ia-mode3d') === 'on' } catch { return false } })
   useEffect(() => {
     document.documentElement.dataset.mode3d = mode3d ? 'on' : 'off'
     try { localStorage.setItem('ia-mode3d', mode3d ? 'on' : 'off') } catch { /* penyimpanan tidak tersedia */ }
@@ -81,11 +81,9 @@ function App() {
   const staffName = session?.user?.user_metadata?.full_name || session?.user?.email?.split('@')[0] || (role === 'admin' ? 'Administrator' : 'Staff')
 
   useEffect(() => {
-    const introTimer = window.setTimeout(() => setIntroReady(true), 7000)
-    const pctTimer = window.setInterval(() => setIntroPct(v => Math.min(99, v + 1)), 70)
     const onScroll = () => document.body.classList.toggle('is-scrolled', window.scrollY > 24)
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => { window.clearTimeout(introTimer); window.clearInterval(pctTimer); window.removeEventListener('scroll', onScroll) }
+    return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   useEffect(() => {
@@ -172,13 +170,13 @@ function App() {
       document.documentElement.removeEventListener('pointerleave', reset)
       gsap.killTweensOf(surfaces)
     }
-  }, [page])
+  }, [page, mode3d])
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const ctx = gsap.context(() => {
       const targets = document.querySelectorAll(
-        '.top-strip, .public-nav, .public-nav .brand, .public-nav nav button, .public-footer > *, .command-breadcrumb, .command-index, .command-title-wrap > *, .command-hero-foot > *, .command-side-head, .command-side-title, .command-side-desc, .command-metrics > div, .command-protocol-heading > *, .command-protocol-list > article, .command-bottom > *, .report-breadcrumb > *, .report-rail > *, .report-main-header > *, .report-section-head, .report-fields > label, .report-submit-row > *, .report-error, .staff-topbar, .command-context > *, .notice-banner, .page-title > *, .intel-dashboard-heading > *, .welcome-line > *, .stats-grid > .stat-card, .dashboard-grid > .panel-card, .list-toolbar, .filter-panel > *, .table-summary > *, .table-panel, .pagination > *, .notification-panel, .notification-item, .settings-grid > .settings-card, .settings-action, .staff-footer > *, .public-footer > *, .empty-state, .global-notice'
+        '.top-strip, .public-nav, .public-nav .brand, .public-nav nav button, .public-footer > *, .home-hero-copy > *, .home-hero-visual, .home-section-heading > *, .home-service-card, .process-intro > *, .process-steps > *, .home-contact-strip > *, .command-breadcrumb, .command-index, .command-title-wrap > *, .command-hero-foot > *, .command-side-head, .command-side-title, .command-side-desc, .command-metrics > div, .command-protocol-heading > *, .command-protocol-list > article, .command-bottom > *, .report-breadcrumb > *, .report-rail > *, .report-main-header > *, .report-section-head, .report-fields > label, .report-submit-row > *, .report-error, .staff-topbar, .command-context > *, .notice-banner, .page-title > *, .intel-dashboard-heading > *, .welcome-line > *, .stats-grid > .stat-card, .dashboard-grid > .panel-card, .list-toolbar, .filter-panel > *, .table-summary > *, .table-panel, .pagination > *, .notification-panel, .notification-item, .settings-grid > .settings-card, .settings-action, .staff-footer > *, .public-footer > *, .empty-state, .global-notice'
       )
       targets.forEach((element, index) => {
         gsap.fromTo(element,
@@ -339,7 +337,7 @@ function App() {
         </nav>
       </header>
       <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 26, scale: 0.985, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -14, scale: 1.012, filter: 'blur(9px)' }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
-        {page === 'home' && <PublicHome onStart={() => setPage('daily')} />}
+        {page === 'home' && <PublicHome onStart={() => setPage('daily')} onNavigate={setPage} onStaff={() => openStaff('dashboard')} />}
         {page === 'attendance' && <AttendanceForm onSuccess={message => { setNotice(message); setPage('home') }} />}
          {page === 'daily' && <DailyForm onSuccess={message => { setNotice(message); setPage('home') }} />}
         {page === 'recruitment' && <Recruitment mode="public" />}
@@ -386,49 +384,59 @@ function App() {
   </motion.main></MotionConfig>
 }
 
-function PublicHome({ onStart }) {
-  const trackHomePointer = event => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(pointer: coarse)').matches) return
-    const bounds = event.currentTarget.getBoundingClientRect()
-    const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 2
-    const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * 2
-    event.currentTarget.style.setProperty('--home-pointer-x', x.toFixed(3))
-    event.currentTarget.style.setProperty('--home-pointer-y', y.toFixed(3))
-  }
-  const resetHomePointer = event => {
-    event.currentTarget.style.setProperty('--home-pointer-x', '0')
-    event.currentTarget.style.setProperty('--home-pointer-y', '0')
-  }
-  return <main className="command-home" onPointerMove={trackHomePointer} onPointerLeave={resetHomePointer}>
-    <div className="command-breadcrumb"><span>INDONESIAN ACTIVITIES</span><b>/</b><span>DAILY ACTIVITIES</span><b>/</b><strong>REPORTING PORTAL</strong></div>
-    <section className="command-hero">
-      <div className="command-hero-main">
-        <div className="command-index"><span>01</span><i></i><small>PUBLIC PORTAL</small></div>
-        <div className="command-title-wrap"><span className="command-overline">INDONESIAN ACTIVITIES / OFFICIAL PORTAL</span><h1>DISCIPLINE<br/><em>IN EVERY</em><br/>ACTIVITY.</h1><p>Sistem pencatatan aktivitas harian untuk seluruh pengguna Indonesian Activities. Kirim laporan kegiatan agar dapat ditinjau oleh Staff dan Admin.</p>
-          <button className="command-cta" onClick={onStart}><span>BUAT LAPORAN AKTIVITAS</span></button>
+function PublicHome({ onStart, onNavigate, onStaff }) {
+  const services = [
+    { number: '01', title: 'Daily activities', description: 'Catat dan kirim laporan kegiatan harian secara terstruktur.', action: () => onNavigate('daily'), label: 'BUAT LAPORAN', tone: 'red' },
+    { number: '02', title: 'Cek kehadiran', description: 'Kirim absensi dan pastikan kehadiran tercatat dalam sistem.', action: () => onNavigate('attendance'), label: 'ISI ABSENSI', tone: 'light' },
+    { number: '03', title: 'Rekrutmen anggota', description: 'Lihat gelombang yang tersedia dan ajukan pendaftaran.', action: () => onNavigate('recruitment'), label: 'LIHAT REKRUTMEN', tone: 'light' },
+    { number: '04', title: 'Pendaftaran pengelola', description: 'Ajukan diri untuk membantu pengelolaan Indonesian Activities.', action: () => onNavigate('official'), label: 'AJUKAN DIRI', tone: 'light' }
+  ]
+  return <main className="command-home">
+    <section className="home-hero" aria-labelledby="home-title">
+      <div className="home-hero-copy">
+        <div className="home-eyebrow"><span className="home-eyebrow-dot" /> PORTAL RESMI <span className="home-eyebrow-divider">/</span> INDONESIAN ACTIVITIES</div>
+        <h1 id="home-title">Aktivitas tertata.<br/><em>Kontribusi tercatat.</em></h1>
+        <p className="home-lead">Satu pusat layanan untuk pelaporan aktivitas, absensi, dan pendaftaran anggota Indonesian Activities. Semua proses dalam satu alur yang jelas dan mudah diakses.</p>
+        <div className="home-actions">
+          <button className="command-cta" onClick={onStart}><span>BUAT LAPORAN AKTIVITAS</span><b aria-hidden="true">↗</b></button>
+          <button className="home-secondary-action" onClick={() => onNavigate('attendance')}>ISI ABSENSI <span aria-hidden="true">→</span></button>
         </div>
-        <div className="command-hero-foot"><span>01 — IDENTITAS PENGGUNA</span><span>02 — RINCIAN KEGIATAN</span><span>03 — KIRIM LAPORAN</span></div>
+        <div className="home-trust-line"><span><i /> LAYANAN PUBLIK AKTIF</span><span>AKSES TERBUKA</span><span>SYS. / 2026</span></div>
       </div>
-      <aside className="command-side">
-        <div className="command-side-head"><span>SYSTEM OVERVIEW</span><b>SYS / 001</b></div>
-        <div className="command-seal"><HoloCard image="/logo-mabes.png" alt="Lambang Indonesian Activities" width={160} height={160} radius={0} intensity={0.85} tiltMax={14} hoverScale={1.04} idle shadow /></div>
-        <div className="command-side-title">ACTIVITY<br/>REPORT RECORD</div>
-        <div className="command-side-desc">Satu sistem untuk pencatatan aktivitas harian dari seluruh wilayah Indonesia.</div>
-        <div className="command-metrics"><div><small>WILAYAH</small><strong>SELURUH INDONESIA</strong></div><div><small>REPORT ACCESS</small><strong>OPEN</strong></div><div><small>REVIEW UNIT</small><strong>STAFF / ADMIN</strong></div></div>
+      <aside className="home-hero-visual" aria-label="Identitas Indonesian Activities">
+        <div className="hero-visual-orbit hero-orbit-one" />
+        <div className="hero-visual-orbit hero-orbit-two" />
+        <div className="hero-visual-top"><span>INDONESIAN ACTIVITIES</span><span>IA / 001</span></div>
+        <div className="hero-emblem-wrap"><img src={import.meta.env.BASE_URL + 'logo-mabes.png'} alt="Lambang Indonesian Activities" /></div>
+        <div className="hero-visual-caption"><span className="hero-caption-index">01 — 04</span><div><b>ONE CENTRAL PORTAL</b><small>PELAYANAN DIGITAL TERPADU</small></div></div>
+        <div className="hero-visual-stamp">IA</div>
       </aside>
+      <div className="home-hero-bottom"><span>TERTIB <b>·</b> TERUKUR <b>·</b> TERDOKUMENTASI</span><span>GULIR UNTUK MENJELAJAH <i aria-hidden="true">↓</i></span></div>
     </section>
-    <section className="command-protocol">
-      <div className="command-protocol-heading"><span>REPORTING PROCEDURE</span><h2>PROSEDUR PELAPORAN</h2><p>Pastikan informasi yang disampaikan lengkap dan sesuai kegiatan.</p></div>
-      <div className="command-protocol-list">
-        <article><span>01</span><div><h3>IDENTITAS</h3><p>Isi nama Discord, Roblox, peran, jabatan, dan wilayah.</p></div><b>→</b></article>
-        <article><span>02</span><div><h3>AKTIVITAS</h3><p>Tentukan tanggal, kategori, dan uraian kegiatan.</p></div><b>→</b></article>
-        <article><span>03</span><div><h3>VERIFIKASI</h3><p>Kirim laporan untuk diperiksa oleh Staff atau Admin.</p></div><b>→</b></article>
+    <section className="home-services" aria-labelledby="services-title">
+      <div className="home-section-heading">
+        <div><span className="eyebrow">PUSAT LAYANAN</span><h2 id="services-title">Apa yang ingin kamu lakukan?</h2></div>
+        <p>Pilih layanan untuk melanjutkan ke proses yang sesuai. Setiap langkah dirancang agar informasi mudah ditemukan dan dikirim dengan benar.</p>
+      </div>
+      <div className="home-service-grid">
+        {services.map(service => <button key={service.number} type="button" className={'home-service-card home-service-' + service.tone} onClick={service.action}>
+          <span className="service-card-top"><small>{service.number} / 04</small><i aria-hidden="true">↗</i></span>
+          <span className="service-card-content"><b>{service.title}</b><span>{service.description}</span></span>
+          <span className="service-card-link">{service.label} <b aria-hidden="true">→</b></span>
+        </button>)}
       </div>
     </section>
-    <div className="command-bottom"><span>INDONESIAN ACTIVITIES / DAILY ACTIVITIES</span><span>TERTIB | TERUKUR | TERDOKUMENTASI</span><button onClick={onStart}>MULAI PELAPORAN</button></div>
+    <section className="home-process" aria-labelledby="process-title">
+      <div className="process-intro"><span className="eyebrow">ALUR YANG SEDERHANA</span><h2 id="process-title">Dari pengajuan<br/>hingga tercatat.</h2><p>Gunakan layanan sesuai kebutuhan. Pastikan data yang dikirim benar agar proses pencatatan dan peninjauan berjalan lancar.</p><button className="process-staff-link" onClick={onStaff}>AKSES PANEL STAFF <span aria-hidden="true">↗</span></button></div>
+      <div className="process-steps">
+        <article><span>01</span><div><b>Pilih layanan</b><p>Tentukan pelaporan, absensi, atau pendaftaran yang ingin dilakukan.</p></div></article>
+        <article><span>02</span><div><b>Lengkapi informasi</b><p>Isi data dengan jelas dan gunakan identitas akun yang sesuai.</p></div></article>
+        <article><span>03</span><div><b>Kirim dan pantau</b><p>Data diteruskan ke sistem untuk dicatat atau ditinjau oleh petugas.</p></div></article>
+      </div>
+    </section>
+    <section className="home-contact-strip"><div><span className="eyebrow">INDONESIAN ACTIVITIES</span><h2>Semua layanan, satu tempat.</h2></div><button onClick={onStart}>MULAI SEKARANG <span aria-hidden="true">↗</span></button></section>
   </main>
 }
-
 
 function HoloCard({ image, alt, width = 148, height = width }) {
   return <span className="holo-card mabes-logo" style={{ '--holo-width': `${width}px`, '--holo-height': `${height}px` }}>
