@@ -69,7 +69,7 @@ export default function OfficialRegistration({ options = {} }) {
     <main className="official-page">
       <header className="official-head">
         <span className="official-kicker">INDONESIA COMMUNITY / PENDAFTARAN PENGURUS</span>
-        <h1>REGISTRASI<em>PEJABAT</em></h1>
+        <h1>PENDAFTARAN<em>PENGURUS</em></h1>
         <p>Isi format pendaftaran di bawah. Setelah dikirim, bot Discord membuka tiket khusus untuk Anda dan menuliskan data yang Anda isi, sehingga staff bisa langsung memprosesnya.</p>
       </header>
       <div className="official-grid">
