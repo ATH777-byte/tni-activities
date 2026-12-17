@@ -32,7 +32,7 @@ export default function OfficialRegistration({ options = {} }) {
     if (!/^[A-Za-z0-9_]{3,20}$/.test(d.roblox_username)) return setErr('Nama Roblox harus 3-20 karakter: huruf, angka, atau garis bawah.')
     if (!d.roblox_rank) return setErr('Pilih atau isi pangkat Roblox Anda.')
     if (!ROBLOX_URL.test(d.roblox_profile_url)) return setErr('Link akun harus berbentuk https://www.roblox.com/users/123456/profile')
-    if (!d.position) return setErr('Pilih atau isi jabatan yang ingin diisi.')
+    if (!d.position.trim()) return setErr('Isi jabatan yang ingin Anda duduki.')
     if (d.discord_username && !/^@?[A-Za-z0-9._]{2,32}$/.test(d.discord_username)) return setErr('Username Discord tidak valid (tanpa tagar, contoh: budi.s).')
     if (Date.now() - opened.current < 2500) return setErr('Periksa kembali data Anda, lalu kirim sekali lagi.')
     let log = []; try { log = JSON.parse(localStorage.getItem(LOG) || '[]').filter(t => Date.now() - t < 3600_000) } catch { /* abaikan */ }
@@ -78,7 +78,7 @@ export default function OfficialRegistration({ options = {} }) {
           {field('roblox_username', 'NAMA ROBLOX', { required: true, maxLength: 20, autoComplete: 'off', placeholder: 'Username Roblox Anda' })}
           {pick('roblox_rank', 'PANGKAT ROBLOX', ranks, 'Pilih pangkat saat ini')}
           {field('roblox_profile_url', 'LINK AKUN ROBLOX', { required: true, type: 'url', maxLength: 200, placeholder: 'https://www.roblox.com/users/123456/profile' })}
-          {pick('position', 'JABATAN YANG INGIN DIISI', positions, 'Pilih jabatan yang diajukan')}
+          {field('position', 'JABATAN YANG INGIN DIISI', { required: true, maxLength: 80, placeholder: 'Contoh: Panglima, Kepala Staf, Komandan...' })}
           {field('discord_username', 'USERNAME DISCORD (OPSIONAL)', { maxLength: 33, autoComplete: 'off', placeholder: 'contoh: budi.s, agar ikut ditambahkan ke tiket' })}
           <div className="official-trap" aria-hidden="true"><label>Situs web<input tabIndex={-1} autoComplete="off" value={trap} onChange={e => setTrap(e.target.value)} /></label></div>
           {err && <p className="official-alert" role="alert">{err}</p>}
