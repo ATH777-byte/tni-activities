@@ -140,26 +140,26 @@ input,select,textarea{color-scheme:light!important}
 /* =====================================================================
    TEGAS: merah pekat, garis hitam, bayangan hitam di belakang elemen
    ===================================================================== */
-:root{--w-black:#0d0809;--w-offset:6px 6px 0 #0d0809}
+:root{--w-black:#0d0809;--sh-card:0 18px 40px -10px rgba(0,0,0,.45),0 8px 16px -6px rgba(0,0,0,.22);--sh-hover:0 28px 52px -12px rgba(0,0,0,.55),0 12px 22px -6px rgba(0,0,0,.28);--sh-btn:0 10px 18px -5px rgba(0,0,0,.42);--sh-btn-hover:0 16px 26px -6px rgba(0,0,0,.5);--sh-press:0 2px 5px rgba(0,0,0,.4);--sh-sm:0 8px 14px -4px rgba(0,0,0,.35)}
 #root#root#root#root .portal :is(.panel-card,.stat-card,.glass-card,.chart-panel,.status-panel,.recent-panel,.admin-form-panel,.table-panel,.filter-panel,.notification-panel,.settings-card,.personnel-options-card,.detail-modal,.login-modal,.command-hero-main,.command-side,.report-rail,.report-main,.recruit-hero,.recruit-form-panel,.recruit-admin-panel,.recruit-opening-list,.recruit-card,.recruit-opening-card,.intel-dashboard-heading,.public-nav){
-  border:2px solid var(--w-black)!important;border-radius:12px!important;box-shadow:var(--w-offset)!important}
+  border:1px solid var(--w-line2)!important;border-radius:14px!important;box-shadow:var(--sh-card)!important}
 #root#root#root#root .portal :is(.stat-card,.panel-card,.settings-card,.recruit-opening-card):hover{
-  transform:translate(-2px,-2px)!important;box-shadow:8px 8px 0 var(--w-black)!important;border-color:var(--w-black)!important}
+  transform:translateY(-3px)!important;box-shadow:var(--sh-hover)!important;border-color:var(--w-line2)!important}
 #root#root#root#root .portal :is(.command-hero-main,.report-rail,.recruit-hero){border-top:8px solid var(--w-red)!important}
 #root#root#root#root .portal .top-strip{background:var(--w-black)!important;border-bottom:3px solid var(--w-red)!important}
 #root#root#root#root .portal .top-strip,#root#root#root#root .portal .top-strip *{color:#fff!important}
 
 /* Tombol */
 #root#root#root#root .portal :is(.primary-button,.command-cta,.recruit-submit,.login-submit,.nav-login,.identity-verify-button,.personnel-option-save,.loading-continue,.report-submit-row>button){
-  background:var(--w-red)!important;border:2px solid var(--w-black)!important;border-radius:10px!important;
-  box-shadow:4px 4px 0 var(--w-black)!important;font-weight:800!important;transition:transform .12s,box-shadow .12s!important}
+  background:var(--w-red)!important;border:1px solid var(--w-red-deep)!important;border-radius:10px!important;
+  box-shadow:var(--sh-btn)!important;font-weight:800!important;transition:transform .12s,box-shadow .12s!important}
 #root#root#root#root .portal :is(.primary-button,.command-cta,.recruit-submit,.login-submit,.nav-login,.identity-verify-button,.personnel-option-save,.loading-continue,.report-submit-row>button):hover:not(:disabled){
-  background:var(--w-red-hot)!important;transform:translate(-2px,-2px)!important;box-shadow:6px 6px 0 var(--w-black)!important}
+  background:var(--w-red-hot)!important;transform:translateY(-3px)!important;box-shadow:var(--sh-btn-hover)!important}
 #root#root#root#root .portal :is(.primary-button,.command-cta,.recruit-submit,.login-submit,.nav-login,.identity-verify-button,.personnel-option-save,.loading-continue,.report-submit-row>button):active:not(:disabled){
-  transform:translate(3px,3px)!important;box-shadow:1px 1px 0 var(--w-black)!important}
+  transform:translateY(2px)!important;box-shadow:var(--sh-press)!important}
 #root#root#root#root .portal :is(.outline-button,.row-open,.filter-reset,.recruit-refresh,.logout-link,.pagination button){
-  background:#fff!important;color:var(--w-black)!important;border:2px solid var(--w-black)!important;border-radius:10px!important;
-  box-shadow:3px 3px 0 var(--w-black)!important;font-weight:700!important}
+  background:#fff!important;color:var(--w-black)!important;border:1px solid var(--w-line2)!important;border-radius:10px!important;
+  box-shadow:var(--sh-sm)!important;font-weight:700!important}
 #root#root#root#root .portal :is(.outline-button,.row-open,.filter-reset,.recruit-refresh,.logout-link,.pagination button) *{color:var(--w-black)!important}
 #root#root#root#root .portal :is(.outline-button,.row-open,.filter-reset,.recruit-refresh,.logout-link,.pagination button):hover{
   background:var(--w-red)!important;color:#fff!important}
@@ -169,13 +169,13 @@ input,select,textarea{color-scheme:light!important}
 #root#root#root#root .portal .public-nav nav button{font-weight:800!important;border-radius:8px!important}
 #root#root#root#root .portal .public-nav nav button:hover{background:var(--w-black)!important;color:#fff!important}
 #root#root#root#root .portal .public-nav nav button.active,#root#root#root#root .portal .public-nav nav button[aria-current]{
-  background:var(--w-red)!important;color:#fff!important;box-shadow:3px 3px 0 var(--w-black)!important;border:2px solid var(--w-black)!important}
+  background:var(--w-red)!important;color:#fff!important;box-shadow:var(--sh-sm)!important;border:2px solid var(--w-black)!important}
 
 /* Form */
-#root#root#root#root .portal :is(input,select,textarea,.filter-control,.search-box){border:2px solid var(--w-black)!important;border-radius:10px!important}
+#root#root#root#root .portal :is(input,select,textarea,.filter-control,.search-box){border:1.5px solid #cfb0b5!important;box-shadow:inset 0 2px 4px rgba(0,0,0,.06)!important;border-radius:10px!important}
 #root#root#root#root .portal :is(input,select,textarea):focus,#root#root#root#root .portal .search-box:focus-within{
-  border-color:var(--w-red)!important;box-shadow:4px 4px 0 var(--w-red)!important}
-#root#root#root#root .portal .report-section-head{border:2px solid var(--w-black)!important;background:#fff!important;box-shadow:3px 3px 0 var(--w-black)!important}
+  border-color:var(--w-red)!important;box-shadow:0 0 0 3px rgba(220,10,31,.25),0 10px 18px -6px rgba(0,0,0,.35)!important}
+#root#root#root#root .portal .report-section-head{border:1px solid var(--w-line2)!important;background:#fff!important;box-shadow:var(--sh-sm)!important}
 #root#root#root#root .portal .report-section-head>span{background:var(--w-red)!important;color:#fff!important}
 #root#root#root#root .portal .report-section-head>span *{color:#fff!important}
 
@@ -184,8 +184,8 @@ input,select,textarea{color-scheme:light!important}
 #root#root#root .portal td{border-color:#d9c9cb!important}
 
 /* Sidebar */
-#root#root#root#root .portal .sidebar{background:linear-gradient(180deg,#e00b20,#a80014)!important;border-right:4px solid var(--w-black)!important;box-shadow:6px 0 0 var(--w-black)!important}
-#root#root#root#root .portal .sidebar .side-link.active{border:2px solid var(--w-black)!important;box-shadow:3px 3px 0 var(--w-black)!important}
+#root#root#root#root .portal .sidebar{background:linear-gradient(180deg,#e00b20,#a80014)!important;border-right:0!important;box-shadow:12px 0 32px -10px rgba(0,0,0,.55)!important}
+#root#root#root#root .portal .sidebar .side-link.active{border:0!important;box-shadow:var(--sh-sm)!important}
 
 /* Teks */
 #root#root .portal :is(h1,h2,h3){font-weight:900!important;color:var(--w-black)!important}
@@ -193,7 +193,7 @@ input,select,textarea{color-scheme:light!important}
 #root#root#root .portal :is(.command-title-wrap h1 span,.loading-center h1 span){color:var(--w-red)!important}
 
 /* Perapihan navigasi */
-#root#root#root#root .portal .public-nav .nav-active-bg{background:var(--w-red)!important;border:2px solid var(--w-black)!important;border-radius:8px!important;box-shadow:3px 3px 0 var(--w-black)!important;filter:none!important}
+#root#root#root#root .portal .public-nav .nav-active-bg{background:var(--w-red)!important;border:1px solid var(--w-red-deep)!important;border-radius:8px!important;box-shadow:var(--sh-sm)!important;filter:none!important}
 #root#root#root#root .portal .public-nav nav button.active{background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important}
 #root#root#root#root .portal .public-nav nav button.active *{color:#fff!important}
 #root#root#root#root .portal .public-nav nav button.nav-login,#root#root#root#root .portal .public-nav nav button.nav-login *{color:#fff!important}
