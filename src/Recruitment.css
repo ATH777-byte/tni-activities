@@ -197,3 +197,31 @@
 .portal .recruit-hero-index,.portal .recruit-opening-list,.portal .recruit-form-panel,.portal .recruit-admin-panel,.portal .recruit-step,.portal .recruit-card,.portal .recruit-stage,.portal .recruit-form,.portal .recruit-staff-card,.portal .recruit-table-wrap,.portal .recruit-candidate,.portal .recruit-opening-card,.portal .recruit-managed-item,.portal .recruit-alert,.portal .recruit-empty,.portal .recruit-selected-opening,.portal .recruit-status{border-radius:20px!important}
 .portal .recruit-form input,.portal .recruit-form select,.portal .recruit-form textarea,.portal .recruit-staff input,.portal .recruit-staff select,.portal .recruit-staff textarea{border-radius:13px!important}
 .portal .recruit-form button,.portal .recruit-staff button{border-radius:14px!important}
+
+
+/* FINAL CONSISTENCY PASS — recruitment surfaces use the same light interface. */
+#root .portal :is(.recruit-public,.recruit-staff){color:#202127!important;background:#fff!important;background-image:none!important;font-family:'DM Sans',sans-serif!important}
+#root .portal .recruit-public{padding:clamp(96px,8vw,120px) clamp(16px,4vw,56px) 72px!important}
+#root .portal :is(.recruit-hero,.recruit-opening-list,.recruit-form-panel,.recruit-admin-panel,.recruit-staff-card,.recruit-step,.recruit-card,.recruit-stage,.recruit-form,.recruit-table-wrap){background:#fff!important;background-image:none!important;border:1px solid #e6e6e9!important;border-radius:18px!important;box-shadow:0 8px 28px rgba(20,20,24,.055)!important;color:#202127!important}
+#root .portal .recruit-hero{padding:clamp(28px,4vw,52px)!important;margin-bottom:22px!important}
+#root .portal :is(.recruit-hero h1,.recruit-section-heading h2,.recruit-staff h1,.recruit-staff h2,.recruit-step h3,.recruit-card h3,.recruit-stage h3,.recruit-opening-card>b,.recruit-selected-opening>b,.recruit-hero-index b){color:#202127!important;font-family:'DM Sans',sans-serif!important;line-height:1.2!important;letter-spacing:-.035em!important}
+#root .portal :is(.recruit-hero p,.recruit-section-heading p,.recruit-step p,.recruit-card p,.recruit-stage p,.recruit-staff-heading p,.recruit-managed-item small,.candidate-head small,.recruit-privacy,.recruit-opening-card>small,.recruit-opening-card>p,.recruit-selected-opening>small){color:#666873!important;line-height:1.7!important}
+#root .portal :is(.recruit-kicker,.recruit-overline,.recruit-section-heading>div>span,.recruit-steps>span,.opening-type,.recruit-selected-opening>span){color:#b0182d!important}
+#root .portal :is(.recruit-opening-card,.recruit-candidate,.recruit-managed-item,.recruit-empty,.recruit-selected-opening,.recruit-step,.recruit-stage){background:#f8f8f9!important;color:#202127!important;border:1px solid #e7e7ea!important;border-radius:13px!important;box-shadow:none!important}
+#root .portal .recruit-opening-card.active{background:#fff1f3!important;border-color:#e7b7bf!important;box-shadow:inset 3px 0 #c82036!important}
+#root .portal :is(.recruit-form label,.recruit-create-form label,.candidate-review-grid label,.candidate-note){color:#34353c!important;font-size:12px!important;line-height:1.5!important}
+#root .portal :is(.recruit-form input,.recruit-form select,.recruit-form textarea,.recruit-staff input,.recruit-staff select,.recruit-staff textarea,.recruit-create-form input,.recruit-create-form select,.recruit-create-form textarea,.candidate-review-grid input,.candidate-review-grid select,.candidate-note textarea,.recruit-filter select,.recruit-search){width:100%!important;min-width:0!important;min-height:44px!important;padding:11px 13px!important;background:#fff!important;color:#202127!important;border:1px solid #d9d9df!important;border-radius:10px!important;box-shadow:none!important;font:500 13px/1.5 'DM Sans',sans-serif!important}
+#root .portal :is(.recruit-form input,.recruit-form select,.recruit-form textarea,.recruit-staff input,.recruit-staff select,.recruit-staff textarea)::placeholder{color:#85858d!important}
+#root .portal :is(.recruit-form input,.recruit-form select,.recruit-form textarea,.recruit-staff input,.recruit-staff select,.recruit-staff textarea):focus{outline:0!important;border-color:#c82036!important;box-shadow:0 0 0 3px rgba(200,32,54,.10)!important}
+#root .portal :is(.recruit-form button,.recruit-staff button,.recruit-refresh,.recruit-form .recruit-submit,.recruit-create-form .recruit-submit){min-height:44px!important;padding:12px 17px!important;border:1px solid #c82036!important;border-radius:10px!important;background:#c82036!important;color:#fff!important;font:700 12px/1.4 'DM Sans',sans-serif!important;letter-spacing:.02em!important;white-space:normal!important}
+#root .portal .recruit-table-wrap{overflow:auto!important}
+#root .portal .recruit-table-wrap th{background:#f4f4f6!important;color:#44454d!important;border-bottom:1px solid #e6e6e9!important;padding:13px!important}
+#root .portal .recruit-table-wrap td{background:#fff!important;color:#34353c!important;border-top:1px solid #ededf0!important;padding:13px!important}
+#root .portal .recruit-status{background:#fff0f2!important;color:#a8172b!important;border:1px solid #f1d1d6!important}
+#root .portal :is(.recruit-alert,.recruit-alert.error){background:#fff4f5!important;color:#a8172b!important;border:1px solid #f0cbd1!important}
+#root .portal .recruit-public-grid{gap:20px!important}
+#root .portal :is(.recruit-opening-list,.recruit-form-panel,.recruit-admin-panel){padding:clamp(16px,2.2vw,26px)!important}
+#root .portal :is(.recruit-section-heading,.recruit-staff-heading){gap:14px!important}
+#root .portal .recruit-form{gap:8px 15px!important}
+#root .portal :is(.recruit-form label,.recruit-create-form label){margin:7px 0 10px!important}
+@media(max-width:760px){#root .portal .recruit-public{padding:94px 14px 100px!important}#root .portal .recruit-form{grid-template-columns:minmax(0,1fr)!important}#root .portal .recruit-public-grid{grid-template-columns:minmax(0,1fr)!important}}
