@@ -729,3 +729,6 @@ function LoginModal({ onClose, onLogin }) {
 }
 
 export default App
+
+// Final visual layer: light white-and-crimson theme; presentation-only overrides.
+import './light-red-white.css'
