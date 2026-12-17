@@ -14,7 +14,7 @@ const ERRORS = {
 const STEPS = ['Isi format di samping dengan data akun Roblox Anda.', 'Bot Discord otomatis membuka tiket dan menuliskan format sesuai isian Anda.', 'Staff memeriksa tiket dan menghubungi Anda di Discord.']
 
 export default function OfficialRegistration({ options = {} }) {
-  const ranks = options.rank || [], positions = options.position || []
+  const ranks = options.rank || []
   const [f, setF] = useState({ roblox_username: '', roblox_rank: '', roblox_profile_url: '', position: '', discord_username: '' })
   const [trap, setTrap] = useState('')
   const [busy, setBusy] = useState(false)
