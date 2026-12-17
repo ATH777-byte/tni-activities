@@ -81,13 +81,13 @@ export async function openTicket(r: Reg, regId: string, env: Env, f: typeof fetc
         '',
         '**STATUS  /  OPEN**',
         'Peninjauan belum diselesaikan.'
-      ].join('\\n'),
+      ].join('\n'),
       fields: [
-        { name: 'DATA PERSONEL', value: '**Nama Roblox**\\n' + esc(r.roblox_username) + '\\n\\n**Pangkat Saat Ini**\\n' + esc(r.roblox_rank), inline: false },
+        { name: 'DATA PERSONEL', value: '**Nama Roblox**\n' + esc(r.roblox_username) + '\n\n**Pangkat Saat Ini**\n' + esc(r.roblox_rank), inline: false },
         { name: 'JABATAN YANG DIAJUKAN', value: esc(r.position), inline: false },
         { name: 'PROFIL ROBLOX', value: '[Lihat profil personel](<' + r.roblox_profile_url + '>)', inline: false },
         { name: 'KONTAK DISCORD', value: r.discord_username ? '@' + esc(r.discord_username) + (applicantId ? ' — akun ditemukan dan ditambahkan ke tiket.' : ' — akun belum ditemukan di server; verifikasi secara manual.') : 'Tidak dicantumkan oleh pendaftar.', inline: false },
-        { name: 'PANDUAN PETUGAS', value: '1. Cocokkan identitas dan profil Roblox.\\n2. Tinjau kelayakan jabatan yang diajukan.\\n3. Pilih **Terima** atau **Tolak** untuk menetapkan keputusan.\\n4. Gunakan **Tutup Tiket** setelah seluruh proses selesai.', inline: false },
+        { name: 'PANDUAN PETUGAS', value: '1. Cocokkan identitas dan profil Roblox.\n2. Tinjau kelayakan jabatan yang diajukan.\n3. Pilih **Terima** atau **Tolak** untuk menetapkan keputusan.\n4. Gunakan **Tutup Tiket** setelah seluruh proses selesai.', inline: false },
         { name: 'KETENTUAN PENANGANAN', value: 'Jaga kerahasiaan informasi pendaftar. Setiap keputusan harus berdasarkan hasil peninjauan dan dilaksanakan secara bertanggung jawab.', inline: false }
       ],
       footer: { text: 'PERSONNEL INTAKE  |  REFERENCE ' + regId }
