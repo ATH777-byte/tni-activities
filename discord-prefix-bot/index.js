@@ -30,18 +30,13 @@ client.once("ready", async () => {
       { name: "update", description: "Perbarui sinkronisasi akun Roblox Anda", options: [
         { type: 3, name: "username", description: "Username Roblox yang sudah tertaut (opsional)", required: false }
       ] },
-      { name: "bindgroup", description: "Hubungkan Roblox Group ke server Discord", options: [
-        { type: 3, name: "group_id", description: "ID Roblox Group", required: true }
-      ] },
-      { name: "bindmode", description: "Atur mode sinkronisasi role Roblox", options: [
-        { type: 3, name: "mode", description: "Pilih mode binding", required: true, choices: [
+      { name: "bind", description: "Hubungkan Roblox Group dengan role Discord", options: [
+        { type: 3, name: "group_id", description: "ID Roblox Group", required: true },
+        { type: 3, name: "mode", description: "Pilih metode binding", required: true, choices: [
           { name: "Choose Specific Role", value: "choose_specific_role" },
           { name: "Bind All Current and Future Group Roles", value: "bind_all_current_future_group_roles" }
-        ] }
-      ] },
-      { name: "bindrole", description: "Hubungkan rank Roblox tertentu ke role Discord", options: [
-        { type: 3, name: "roblox_role", description: "Pilih rank Roblox", required: true, autocomplete: true },
-        { type: 8, name: "discord_role", description: "Pilih role Discord", required: true }
+        ] },
+        { type: 8, name: "discord_role", description: "Role Discord untuk semua anggota group (khusus Choose Specific Role)", required: false }
       ] },
       { name: "bindsync", description: "Sinkronkan ulang role seluruh akun Roblox terverifikasi" }
     ];
@@ -54,6 +49,13 @@ client.once("ready", async () => {
       } else {
         await client.application.commands.edit(current.id, command, guildId);
         console.log(`Updated slash command /${command.name}`);
+      }
+    }
+    for (const legacyName of ["bindgroup", "bindmode", "bindrole"]) {
+      const legacy = existing.find(item => item.name === legacyName);
+      if (legacy) {
+        await client.application.commands.delete(legacy.id, guildId);
+        console.log(`Removed legacy slash command /${legacyName}`);
       }
     }
   } catch (error) {
