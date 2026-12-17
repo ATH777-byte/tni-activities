@@ -289,3 +289,39 @@ input,select,textarea{color-scheme:light!important}
 #root .portal header.public-nav.intelligence-nav .brand strong,#root .portal header.public-nav.intelligence-nav .brand small,#root .portal header.public-nav.intelligence-nav nav button{color:#171014!important}
 #root .portal header.public-nav.intelligence-nav nav button:hover,#root .portal header.public-nav.intelligence-nav nav button.active{background:#fff0f2!important;color:#c8102e!important}
 #root .portal header.public-nav.intelligence-nav nav .nav-login{background:#c8102e!important;color:#fff!important;border:1px solid #a20b24!important}
+
+
+/* FINAL OVERRIDE: prevent the old top-strip from showing through the floating nav. */
+#root#root#root#root#root .portal>.top-strip.intelligence-strip{
+  display:none!important;height:0!important;min-height:0!important;
+  padding:0!important;margin:0!important;border:0!important;visibility:hidden!important;
+}
+#root#root#root#root#root .portal>header.public-nav.intelligence-nav{
+  position:relative!important;top:auto!important;z-index:50!important;
+  margin:14px auto 0!important;width:calc(100% - clamp(24px,6vw,100px))!important;
+  height:auto!important;min-height:76px!important;
+  background:#fff!important;background-color:#fff!important;background-image:none!important;
+  opacity:1!important;filter:none!important;
+  border:1px solid #ead5d9!important;border-radius:18px!important;
+  box-shadow:0 12px 28px rgba(25,12,15,.14)!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+#root#root#root#root#root .portal>header.public-nav.intelligence-nav:before,
+#root#root#root#root#root .portal>header.public-nav.intelligence-nav:after{
+  display:none!important;content:none!important;opacity:0!important;
+}
+#root#root#root#root#root .portal>header.public-nav.intelligence-nav>.brand,
+#root#root#root#root#root .portal>header.public-nav.intelligence-nav>.brand strong,
+#root#root#root#root#root .portal>header.public-nav.intelligence-nav>.brand small{
+  color:#171014!important;opacity:1!important;
+}
+#root#root#root#root#root .portal>header.public-nav.intelligence-nav>nav>button{
+  color:#171014!important;opacity:1!important;
+}
+#root#root#root#root#root .portal>header.public-nav.intelligence-nav>nav>button.active,
+#root#root#root#root#root .portal>header.public-nav.intelligence-nav>nav>button:hover{
+  background:#fff0f2!important;color:#bd102e!important;
+}
+#root#root#root#root#root .portal>header.public-nav.intelligence-nav>nav>button.nav-login{
+  background:#c8102e!important;color:#fff!important;
+}
