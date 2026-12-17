@@ -9,7 +9,7 @@ const services = [
 
 export default function StrategicHome({ onStart, onNavigate, onStaff }) {
   return (
-    <main className="national-home">
+    <div className="national-home">
       <section className="national-hero" aria-labelledby="national-hero-title">
         <div className="national-hero__ambient" aria-hidden="true"><span /><span /><span /></div>
         <div className="national-hero__topline">
@@ -89,6 +89,6 @@ export default function StrategicHome({ onStart, onNavigate, onStaff }) {
         <div><span className="national-section-kicker">INDONESIAN ACTIVITIES</span><h2>Administrasi yang tertata dimulai dari satu langkah.</h2></div>
         <button className="national-button national-button--primary" onClick={onStart}>BUAT LAPORAN AKTIVITAS</button>
       </section>
-    </main>
+    </div>
   )
 }
