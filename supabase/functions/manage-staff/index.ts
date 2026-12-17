@@ -54,8 +54,8 @@ Deno.serve(async (req: Request) => {
       if (!["staff", "head_of_division", "operator"].includes(role)) {
         return new Response(JSON.stringify({ error: "Role yang dipilih tidak valid." }), { status: 400, headers: cors });
       }
-      if (role === "head_of_division" && !["TNI AD", "TNI AL", "TNI AU"].includes(branch || "")) {
-        return new Response(JSON.stringify({ error: "Kepala Divisi harus memiliki divisi yang valid." }), { status: 400, headers: cors });
+      if (role === "head_of_division" && (!branch || branch.length > 100)) {
+        return new Response(JSON.stringify({ error: "Koordinator Wilayah harus memiliki wilayah yang valid." }), { status: 400, headers: cors });
       }
 
       const { data: invited, error: inviteError } = await adminClient.auth.admin.inviteUserByEmail(email, {
