@@ -1630,3 +1630,35 @@ body::after {
   .portal:has(.national-home) .national-hero--reference::before,
   .portal:has(.national-home) .national-hero--reference::after { animation:none !important; }
 }
+
+
+/* Recruitment route: keep the shared public navbar full-width and centered.
+   This scoped rule prevents homepage-only floating-nav sizing from leaking
+   into the recruitment page during route transitions. */
+.portal:has(.recruit-public) > .intelligence-nav {
+  position: sticky;
+  top: 14px;
+  left: auto;
+  right: auto;
+  transform: none;
+  width: min(1440px, calc(100% - 48px));
+  max-width: 1440px;
+  min-height: 76px;
+  margin: 14px auto 0;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+}
+.portal:has(.recruit-public) > .intelligence-nav nav {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  justify-content: flex-end;
+}
+@media (max-width: 680px) {
+  .portal:has(.recruit-public) > .intelligence-nav {
+    top: 8px;
+    width: calc(100% - 24px);
+    min-height: 64px;
+    margin-top: 8px;
+  }
+}
