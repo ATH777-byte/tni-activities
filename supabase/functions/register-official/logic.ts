@@ -71,28 +71,26 @@ export async function openTicket(r: Reg, regId: string, env: Env, f: typeof fetc
       ]
     }],
     embeds: [{
-      author: { name: 'MABES TNI  /  PERSONNEL INTAKE' },
-      title: 'PERSONNEL SUPPORT CENTER',
-      color: 0x292d33,
+      author: { name: 'MABES TNI  /  BIRO PERSONEL' },
+      title: 'PERSONNEL INTAKE',
+      color: 0x30343b,
       timestamp: new Date().toISOString(),
       description: [
-        '**PERMOHONAN PERSONEL BARU**',
-        'Tiket ini dibuat otomatis melalui portal. Staf yang bertugas dapat meninjau informasi berikut sebelum mengambil keputusan.',
+        '**PUSAT PENERIMAAN DAN PENINJAUAN PERSONEL**',
+        'Permohonan penempatan jabatan telah diterima melalui portal resmi komunitas. Periksa data berikut sebelum memberikan keputusan.',
         '',
-        '**STATUS: OPEN**  |  **PRIORITAS: REVIEW PERSONNEL**'
-      ].join('\n'),
+        '**STATUS  /  OPEN**',
+        'Peninjauan belum diselesaikan.'
+      ].join('\\n'),
       fields: [
-        { name: '01  /  IDENTITAS PERSONEL', value: [
-          '**Nama Roblox**\n' + esc(r.roblox_username),
-          '**Pangkat Roblox**\n' + esc(r.roblox_rank)
-        ].join('\n\n'), inline: true },
-        { name: '02  /  POSISI DIAJUKAN', value: esc(r.position), inline: true },
-        { name: '03  /  PROFIL ROBLOX', value: '[Buka profil personel](<' + r.roblox_profile_url + '>)', inline: false },
-        { name: '04  /  KONTAK DISCORD', value: r.discord_username ? '@' + esc(r.discord_username) + (applicantId ? '  •  sudah ditambahkan ke tiket' : '  •  belum ditemukan di server, undang manual') : 'Tidak dicantumkan', inline: false },
-        { name: 'PROSEDUR PENINJAUAN', value: 'Periksa kecocokan identitas dan kelengkapan data. Pilih **Terima** atau **Tolak** setelah peninjauan selesai. Gunakan **Tutup Tiket** setelah proses dinyatakan selesai.', inline: false },
-        { name: 'KETENTUAN', value: 'Jaga kerahasiaan data pendaftar. Keputusan harus berdasarkan informasi yang tersedia dan tidak boleh disalahgunakan.', inline: false }
+        { name: 'DATA PERSONEL', value: '**Nama Roblox**\\n' + esc(r.roblox_username) + '\\n\\n**Pangkat Saat Ini**\\n' + esc(r.roblox_rank), inline: false },
+        { name: 'JABATAN YANG DIAJUKAN', value: esc(r.position), inline: false },
+        { name: 'PROFIL ROBLOX', value: '[Lihat profil personel](<' + r.roblox_profile_url + '>)', inline: false },
+        { name: 'KONTAK DISCORD', value: r.discord_username ? '@' + esc(r.discord_username) + (applicantId ? ' — akun ditemukan dan ditambahkan ke tiket.' : ' — akun belum ditemukan di server; verifikasi secara manual.') : 'Tidak dicantumkan oleh pendaftar.', inline: false },
+        { name: 'PANDUAN PETUGAS', value: '1. Cocokkan identitas dan profil Roblox.\\n2. Tinjau kelayakan jabatan yang diajukan.\\n3. Pilih **Terima** atau **Tolak** untuk menetapkan keputusan.\\n4. Gunakan **Tutup Tiket** setelah seluruh proses selesai.', inline: false },
+        { name: 'KETENTUAN PENANGANAN', value: 'Jaga kerahasiaan informasi pendaftar. Setiap keputusan harus berdasarkan hasil peninjauan dan dilaksanakan secara bertanggung jawab.', inline: false }
       ],
-      footer: { text: 'PERSONNEL INTAKE  •  ID ' + regId }
+      footer: { text: 'PERSONNEL INTAKE  |  REFERENCE ' + regId }
     }]
   })
   return { channelId: ch.id, channelName: name, applicantAdded: !!applicantId }
