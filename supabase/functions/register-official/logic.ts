@@ -71,16 +71,28 @@ export async function openTicket(r: Reg, regId: string, env: Env, f: typeof fetc
       ]
     }],
     embeds: [{
-      title: 'Registrasi Pejabat', color: 0xd7263d, timestamp: new Date().toISOString(),
-      description: 'Berikut data yang diisi pendaftar melalui web Mabes TNI.\n```\n' + ticketFormat(r) + '\n```',
+      author: { name: 'MABES TNI  /  PERSONNEL INTAKE' },
+      title: 'PERSONNEL SUPPORT CENTER',
+      color: 0x292d33,
+      timestamp: new Date().toISOString(),
+      description: [
+        '**PERMOHONAN PERSONEL BARU**',
+        'Tiket ini dibuat otomatis melalui portal. Staf yang bertugas dapat meninjau informasi berikut sebelum mengambil keputusan.',
+        '',
+        '**STATUS: OPEN**  |  **PRIORITAS: REVIEW PERSONNEL**'
+      ].join('\n'),
       fields: [
-        { name: 'Nama Roblox', value: esc(r.roblox_username), inline: true },
-        { name: 'Pangkat Roblox', value: esc(r.roblox_rank), inline: true },
-        { name: 'Jabatan yang diajukan', value: esc(r.position), inline: false },
-        { name: 'Link akun Roblox', value: r.roblox_profile_url, inline: false },
-        { name: 'Discord pendaftar', value: r.discord_username ? esc(r.discord_username) + (applicantId ? ' (ditambahkan ke tiket)' : ' (belum ditemukan di server, undang manual)') : 'Tidak diisi', inline: false }
+        { name: '01  /  IDENTITAS PERSONEL', value: [
+          '**Nama Roblox**\n' + esc(r.roblox_username),
+          '**Pangkat Roblox**\n' + esc(r.roblox_rank)
+        ].join('\n\n'), inline: true },
+        { name: '02  /  POSISI DIAJUKAN', value: esc(r.position), inline: true },
+        { name: '03  /  PROFIL ROBLOX', value: '[Buka profil personel](<' + r.roblox_profile_url + '>)', inline: false },
+        { name: '04  /  KONTAK DISCORD', value: r.discord_username ? '@' + esc(r.discord_username) + (applicantId ? '  •  sudah ditambahkan ke tiket' : '  •  belum ditemukan di server, undang manual') : 'Tidak dicantumkan', inline: false },
+        { name: 'PROSEDUR PENINJAUAN', value: 'Periksa kecocokan identitas dan kelengkapan data. Pilih **Terima** atau **Tolak** setelah peninjauan selesai. Gunakan **Tutup Tiket** setelah proses dinyatakan selesai.', inline: false },
+        { name: 'KETENTUAN', value: 'Jaga kerahasiaan data pendaftar. Keputusan harus berdasarkan informasi yang tersedia dan tidak boleh disalahgunakan.', inline: false }
       ],
-      footer: { text: `ID registrasi ${regId}` }
+      footer: { text: 'PERSONNEL INTAKE  •  ID ' + regId }
     }]
   })
   return { channelId: ch.id, channelName: name, applicantAdded: !!applicantId }
