@@ -99,7 +99,8 @@ client.once("ready", async () => {
         ] },
         { type: 8, name: "discord_role", description: "Role Discord untuk semua anggota group (khusus Choose Specific Role)", required: false }
       ] },
-      { name: "bindsync", description: "Sinkronkan ulang role seluruh akun Roblox terverifikasi" },\n      { name: "ticket-panel", description: "Kirim panel pembukaan tiket di channel ini", default_member_permissions: "32" }
+      { name: "bindsync", description: "Sinkronkan ulang role seluruh akun Roblox terverifikasi" },
+      { name: "ticket-panel", description: "Kirim panel pembukaan tiket di channel ini", default_member_permissions: "32" }
     ];
     const existing = await client.application.commands.fetch({ guildId });
     for (const command of commands) {
@@ -139,7 +140,7 @@ client.on("interactionCreate", async interaction => {
       const embed = new EmbedBuilder().setColor(0x5865f2)
         .setTitle("INDONESIAN ACTIVITIES | PUSAT BANTUAN")
         .setDescription("Pilih kategori untuk membuka tiket privat. Hanya kamu dan High Rank yang dapat melihat channel tiket.")
-        .addFields({ name: "Kategori tersedia", value: TICKET_CATEGORIES.map((x, i) => (i + 1) + ". " + x.label).join("\\n") })
+        .addFields({ name: "Kategori tersedia", value: TICKET_CATEGORIES.map((x, i) => (i + 1) + ". " + x.label).join("\n") })
         .setFooter({ text: "Satu anggota hanya dapat memiliki satu tiket aktif." });
       const menu = new StringSelectMenuBuilder().setCustomId("ticket:create").setPlaceholder("Pilih kategori tiket").addOptions(TICKET_CATEGORIES);
       return interaction.reply({ embeds: [embed], components: [new ActionRowBuilder().addComponents(menu)] });
