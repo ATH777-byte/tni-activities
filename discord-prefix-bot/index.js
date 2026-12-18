@@ -137,11 +137,11 @@ client.on("interactionCreate", async interaction => {
     if (interaction.isChatInputCommand() && interaction.commandName === "ticket-panel") {
       if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild))
         return interaction.reply({ content: "Kamu tidak memiliki izin memasang panel tiket.", ephemeral: true });
-      const embed = new EmbedBuilder().setColor(0x5865f2)
-        .setTitle("INDONESIAN ACTIVITIES | PUSAT BANTUAN")
-        .setDescription("Pilih kategori untuk membuka tiket privat. Hanya kamu dan High Rank yang dapat melihat channel tiket.")
-        .addFields({ name: "Kategori tersedia", value: TICKET_CATEGORIES.map((x, i) => (i + 1) + ". " + x.label).join("\n") })
-        .setFooter({ text: "Satu anggota hanya dapat memiliki satu tiket aktif." });
+      const embed = new EmbedBuilder().setColor(0x2b2d31)
+        .setTitle("WELCOME TO INDONESIAN ACTIVITIES SUPPORT")
+        .setDescription("Choose a category according to your needs.\n\nPlease select the ticket category that suits your needs below. A private ticket channel will be created and handled by the High Rank team.")
+        .setImage("https://tickettool.xyz/images/footer.png")
+        .setFooter({ text: "INDONESIAN ACTIVITIES • TICKET SUPPORT" });
       const menu = new StringSelectMenuBuilder().setCustomId("ticket:create").setPlaceholder("Pilih kategori tiket").addOptions(TICKET_CATEGORIES);
       return interaction.reply({ embeds: [embed], components: [new ActionRowBuilder().addComponents(menu)] });
     }
