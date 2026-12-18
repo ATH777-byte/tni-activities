@@ -37,7 +37,8 @@ async function api(path, { method = 'GET', body, token } = {}) {
 }
 
 function App() {
-  const [page, setPage] = useState('home')
+  const isRobloxVerificationHost = window.location.hostname === 'indonesian-roblox-verify.vercel.app'
+  const [page, setPage] = useState(() => isRobloxVerificationHost ? 'roblox-verification' : 'home')
   const [showIntro, setShowIntro] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [introReady, setIntroReady] = useState(false)
@@ -87,6 +88,9 @@ function App() {
     document.title = 'INDONESIAN ACTIVITIES — ' + (titles[page] || 'Panel')
   }, [page])
   const role = session?.user?.app_metadata?.role
+  useEffect(() => {
+    if (isRobloxVerificationHost && !session) setLoginOpen(true)
+  }, [isRobloxVerificationHost, session?.access_token])
   const staffName = session?.user?.user_metadata?.full_name || session?.user?.email?.split('@')[0] || (role === 'admin' ? 'Administrator' : 'Staff')
 
   useEffect(() => {
