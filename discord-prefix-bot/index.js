@@ -154,8 +154,10 @@ function hasHighRank(member) {
   return member.roles?.cache?.has(HIGH_RANK_ROLE_ID) || member.permissions?.has(PermissionFlagsBits.Administrator);
 }
 client.on("interactionCreate", async interaction => {
+  console.log("[INTERACTION RECEIVED]", interaction.isChatInputCommand() ? "/" + interaction.commandName : interaction.customId || "other", "guild:", interaction.guildId);
   try {
     if (interaction.isChatInputCommand() && interaction.commandName === "ticket-panel") {
+      console.log("[TICKET PANEL] Handler matched for", interaction.user.tag);
       if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild))
         return interaction.reply({ content: "Kamu tidak memiliki izin memasang panel tiket.", ephemeral: true });
       const embed = new EmbedBuilder().setColor(0x2b2d31)
