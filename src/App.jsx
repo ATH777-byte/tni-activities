@@ -39,10 +39,29 @@ async function api(path, { method = 'GET', body, token } = {}) {
 function App() {
   const isRobloxVerificationHost = window.location.hostname === 'indonesian-roblox-verify.vercel.app'
   const [page, setPage] = useState(() => isRobloxVerificationHost ? 'roblox-verification' : 'home')
-  const [showIntro, setShowIntro] = useState(false)
+  const [showIntro, setShowIntro] = useState(() => { try { return sessionStorage.getItem('ia-intro') !== '1' } catch { return true } })
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [introReady, setIntroReady] = useState(false)
   const [introPct, setIntroPct] = useState(0)
+  useEffect(() => {
+    if (!showIntro) return
+    try { sessionStorage.setItem('ia-intro', '1') } catch { /* penyimpanan tidak tersedia */ }
+    const total = window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 500 : 2000
+    const start = performance.now()
+    const lock = document.body.style.overflow
+    let raf = 0
+    let closer = 0
+    const tick = () => {
+      const t = Math.min(1, Math.max(0, (performance.now() - start) / total))
+      setIntroPct(Math.round((1 - Math.pow(1 - t, 3)) * 100))
+      if (t < 1) { raf = requestAnimationFrame(tick); return }
+      setIntroReady(true)
+      closer = window.setTimeout(() => setShowIntro(false), 500)
+    }
+    document.body.style.overflow = 'hidden'
+    raf = requestAnimationFrame(tick)
+    return () => { cancelAnimationFrame(raf); clearTimeout(closer); document.body.style.overflow = lock }
+  }, [showIntro])
   const [mode3d, setMode3d] = useState(() => { try { return localStorage.getItem('ia-mode3d') === 'on' } catch { return false } })
   useEffect(() => {
     document.documentElement.dataset.mode3d = mode3d ? 'on' : 'off'
@@ -352,7 +371,7 @@ function App() {
         <p>PORTAL PENCATATAN AKTIVITAS HARIAN</p>
         <div className="loading-progress-label"><span>{introReady ? 'INITIALIZATION COMPLETE' : 'MENYIAPKAN SISTEM'}</span><b>{introReady ? '100%' : introPct + '%'}</b></div>
         <div className="loading-progress"><i className={introReady ? 'complete' : ''} style={{ width: (introReady ? 100 : introPct) + '%' }}></i></div>
-        <button className="loading-continue" disabled={!introReady} onClick={() => setShowIntro(false)}>LANJUTKAN</button>
+        <button className="loading-continue" onClick={() => setShowIntro(false)}>{introReady ? 'MASUK' : 'LEWATI'}</button>
         {!introReady && <small className="loading-wait">MOHON TUNGGU, SISTEM SEDANG DISIAPKAN</small>}
       </div>
       <div className="loading-bottomline"><span>ACTIVITY REPORTING SYSTEM</span><span>EST. 2026</span><span>SYS / 001</span></div>
