@@ -1777,3 +1777,102 @@ body::after {
 /* Select disamakan dengan input */
 .official-field select { font-family: inherit; font-size: inherit; font-weight: 400; }
 .portal .official-side .official-kicker, .portal .official-side .panel-card > span:first-child { color: #fecaca; }
+
+/* === Animasi buka/tutup sidebar === */
+.portal .staff-shell { --ia-ease: cubic-bezier(.22,1,.36,1); transition: grid-template-columns .45s var(--ia-ease); }
+.portal .staff-shell .intelligence-sidebar { transition: padding .45s var(--ia-ease); }
+/* Posisi ikon tetap sama di dua keadaan (tidak lompat ke tengah): lebar dalam sidebar tertutup = 48px */
+.portal .staff-shell .side-link, .portal .staff-shell.sidebar-collapsed .side-link { justify-content: flex-start !important; padding: 0 10px 0 16.5px !important; transition: background .2s, color .2s; }
+.portal .staff-shell .side-brand, .portal .staff-shell.sidebar-collapsed .side-brand { justify-content: flex-start !important; align-self: stretch; width: 100%; padding-inline: 6px 0 !important; transition: gap .45s var(--ia-ease); }
+.portal .staff-shell.sidebar-collapsed .side-brand { gap: 0 !important; }
+.portal .staff-shell .side-brand .brand-mark { flex: 0 0 auto; }
+.portal .staff-shell .profile-mini, .portal .staff-shell.sidebar-collapsed .profile-mini { justify-content: flex-start !important; align-self: stretch; padding-inline-start: 10px !important; }
+/* Label memudar sambil menyempit, bukan hilang mendadak */
+.portal .staff-shell .side-link > span:not(.side-icon),
+.portal .staff-shell .side-brand > span:last-child,
+.portal .staff-shell .classification-full,
+.portal .staff-shell .profile-identity,
+.portal .staff-shell .logout-full-label {
+  display: block !important; max-width: 220px; overflow: hidden; white-space: nowrap; opacity: 1; transform: none;
+  transition: max-width .45s var(--ia-ease), opacity .26s ease .14s, transform .45s var(--ia-ease);
+}
+.portal .staff-shell.sidebar-collapsed .side-link > span:not(.side-icon),
+.portal .staff-shell.sidebar-collapsed .side-brand > span:last-child,
+.portal .staff-shell.sidebar-collapsed .classification-full,
+.portal .staff-shell.sidebar-collapsed .profile-identity,
+.portal .staff-shell.sidebar-collapsed .logout-full-label {
+  max-width: 0; opacity: 0; transform: translateX(-10px); pointer-events: none;
+  transition: max-width .45s var(--ia-ease), opacity .16s ease, transform .45s var(--ia-ease);
+}
+.portal .staff-shell .side-caption { display: block !important; max-height: 28px; overflow: hidden; white-space: nowrap; opacity: 1; transition: max-height .45s var(--ia-ease), opacity .26s ease .14s, margin .45s var(--ia-ease), padding .45s var(--ia-ease); }
+.portal .staff-shell.sidebar-collapsed .side-caption { max-height: 0; margin-block: 0; padding-block: 0; opacity: 0; transition: max-height .45s var(--ia-ease), opacity .16s ease, margin .45s var(--ia-ease), padding .45s var(--ia-ease); }
+.portal .staff-shell .online-dot { transition: opacity .2s ease, transform .3s var(--ia-ease); }
+.portal .staff-shell.sidebar-collapsed .online-dot { display: block !important; position: absolute; opacity: 0; transform: scale(0); pointer-events: none; }
+.portal .staff-shell .profile-mini { position: relative; }
+.portal .staff-shell .classification-status { transition: margin .45s var(--ia-ease); }
+.portal .staff-shell.sidebar-collapsed .sidebar-classification { justify-content: space-between !important; }
+.portal .staff-shell.sidebar-collapsed .classification-status { margin-inline: auto; }
+/* Tombol toggle: panah berputar */
+.portal .staff-shell .sidebar-toggle-symbol { display: inline-block; transition: transform .45s var(--ia-ease); }
+.portal .staff-shell.sidebar-collapsed .sidebar-toggle-symbol { transform: rotate(180deg); }
+/* Label singkat "KELUAR" muncul dengan fade */
+@keyframes ia-fade-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.portal .staff-shell.sidebar-collapsed .logout-short-label { animation: ia-fade-in .32s ease .18s both; }
+@media (prefers-reduced-motion: reduce) {
+  .portal .staff-shell, .portal .staff-shell * { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
+}
+.portal .staff-shell .profile-mini .avatar { flex: 0 0 auto; }
+
+/* === Tema putih glassy: sidebar staff + navbar publik === */
+.portal .staff-shell .intelligence-sidebar {
+  background: linear-gradient(165deg, rgba(255,255,255,.86), rgba(255,246,246,.6)) !important;
+  border: 1px solid rgba(255,255,255,.92) !important;
+  box-shadow: 0 22px 58px rgba(127,29,29,.16), 0 0 0 1px rgba(185,28,28,.07), inset 0 1px 0 #fff !important;
+  backdrop-filter: blur(26px) saturate(180%) !important; -webkit-backdrop-filter: blur(26px) saturate(180%) !important;
+  color: #5b1a1f !important;
+}
+.portal .staff-shell .intelligence-sidebar::before { opacity: .55; background: radial-gradient(ellipse at 15% 0%, rgba(239,68,68,.14), transparent 46%), linear-gradient(180deg, rgba(255,255,255,.5), transparent 40%); }
+.portal .staff-shell .intelligence-sidebar .sidebar-classification { color: #9a6b70; }
+.portal .staff-shell .intelligence-sidebar .classification-status { color: #b91c1c; }
+.portal .staff-shell .intelligence-sidebar .sidebar-toggle { background: rgba(185,28,28,.07); border-color: rgba(185,28,28,.2); color: #991b1b; }
+.portal .staff-shell .intelligence-sidebar .sidebar-toggle:hover { background: rgba(185,28,28,.14); }
+.portal .staff-shell .intelligence-sidebar .side-brand { color: #450a0a; border-bottom-color: rgba(185,28,28,.16); }
+.portal .staff-shell .intelligence-sidebar .side-brand b { color: #450a0a; }
+.portal .staff-shell .intelligence-sidebar .side-brand small { color: #9a6b70; }
+.portal .staff-shell .intelligence-sidebar .side-caption { color: #a07a7e; }
+.portal .staff-shell .intelligence-sidebar .side-link { color: #5b1a1f; }
+.portal .staff-shell .intelligence-sidebar .side-link:hover { background: rgba(185,28,28,.09); color: #991b1b; }
+.portal .staff-shell .intelligence-sidebar .side-link.active, .portal .staff-shell .intelligence-sidebar .side-link.selected { background: linear-gradient(135deg, #c0242b, #7f1d1d); color: #fff; box-shadow: 0 10px 22px rgba(153,27,27,.3), inset 0 1px 0 rgba(255,255,255,.28); }
+.portal .staff-shell .intelligence-sidebar .side-link.active .side-icon, .portal .staff-shell .intelligence-sidebar .side-link.selected .side-icon { color: #fff; }
+.portal .staff-shell .intelligence-sidebar .side-link small { background: #dc2626; color: #fff; }
+.portal .staff-shell .intelligence-sidebar .sidebar-bottom { border-top-color: rgba(185,28,28,.14); }
+.portal .staff-shell .intelligence-sidebar .profile-identity b { color: #450a0a; }
+.portal .staff-shell .intelligence-sidebar .profile-identity small { color: #9a6b70; }
+.portal .staff-shell .intelligence-sidebar .logout-link { color: #991b1b; border-color: rgba(185,28,28,.22); background: rgba(185,28,28,.06); }
+.portal .staff-shell .intelligence-sidebar .logout-link:hover { background: rgba(185,28,28,.14); }
+
+.portal .public-nav.intelligence-nav, .portal:has(.national-home) .public-nav.intelligence-nav {
+  background: linear-gradient(120deg, rgba(255,255,255,.84), rgba(255,246,246,.62)) !important;
+  border: 1px solid rgba(255,255,255,.95) !important;
+  box-shadow: 0 16px 40px rgba(127,29,29,.18), 0 0 0 1px rgba(185,28,28,.08), inset 0 1px 0 #fff !important;
+  backdrop-filter: blur(26px) saturate(180%) !important; -webkit-backdrop-filter: blur(26px) saturate(180%) !important;
+  color: #450a0a !important;
+}
+.portal .public-nav.intelligence-nav .brand strong, .portal .public-nav.intelligence-nav .brand b { color: #450a0a !important; }
+.portal .public-nav.intelligence-nav .brand small { color: #9a6b70 !important; }
+.portal .public-nav.intelligence-nav nav button { color: #5b1a1f !important; }
+.portal .public-nav.intelligence-nav nav button:hover, .portal .public-nav.intelligence-nav nav button.active { background: rgba(185,28,28,.1) !important; border-color: rgba(185,28,28,.24) !important; color: #991b1b !important; }
+.portal .public-nav.intelligence-nav nav button.nav-login { background: linear-gradient(135deg, #ef4444, #b91c1c) !important; border-color: transparent !important; color: #fff !important; box-shadow: 0 8px 20px rgba(185,28,28,.3); }
+.portal .public-nav.intelligence-nav nav button.nav-login:hover { filter: brightness(1.06); }
+.portal .public-nav.intelligence-nav .mobile-nav-toggle { color: #991b1b; }
+.portal .staff-shell .profile-identity { display: grid !important; }
+.portal .staff-shell .sidebar-toggle-symbol { font-size: 20px; line-height: 1; font-weight: 600; }
+/* Label yang menyempit tidak boleh dipecah per huruf saat lebarnya menuju 0 */
+.portal .staff-shell .side-link > span:not(.side-icon),
+.portal .staff-shell .side-brand > span:last-child,
+.portal .staff-shell .side-brand > span:last-child *,
+.portal .staff-shell .classification-full,
+.portal .staff-shell .profile-identity,
+.portal .staff-shell .profile-identity *,
+.portal .staff-shell .logout-full-label,
+.portal .staff-shell .side-caption { overflow-wrap: normal !important; word-break: normal !important; white-space: nowrap; }
