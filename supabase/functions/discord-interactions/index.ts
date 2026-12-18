@@ -1172,7 +1172,7 @@ async function handleHighRankCommand(i: any) {
       if (announcementText.length > 2000) return commandReply("Pengumuman terlalu panjang. Format pesan biasa Discord maksimal 2.000 karakter termasuk judul dan ping.");
       const payload: any = {
         content: announcementText,
-        allowed_mentions: { parse: ping === "none" ? [] : ["everyone"] }
+        allowed_mentions: { parse: ping === "none" ? [] : ["everyone", "here"] }
       };
       let sent: any;
       if (proofBlob) {
