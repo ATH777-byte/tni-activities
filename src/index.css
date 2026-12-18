@@ -2328,3 +2328,18 @@ body::after {
 /* LIHAT SEMUA & tombol teks di panel merah: tidak pernah putih di atas putih */
 .portal .staff-shell .panel-heading .text-link { background: rgba(255,255,255,.14) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.6) !important; }
 .portal .staff-shell .panel-heading .text-link:hover { background: #fff !important; color: #951b22 !important; }
+
+/* ===== Navbar HP: hamburger terlihat, menu tertutup sampai dibuka ===== */
+@media (max-width: 920px) {
+  .portal .public-nav.intelligence-nav { display: flex !important; flex-wrap: nowrap !important; align-items: center; gap: 10px; background-color: #fff !important; background-image: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .portal .public-nav.intelligence-nav .brand { min-width: 0; }
+  .portal .public-nav.intelligence-nav .brand > span:last-child { display: block !important; }
+  .portal .public-nav.intelligence-nav .mobile-nav-toggle { display: flex !important; flex: 0 0 auto; margin-left: auto; width: 46px; height: 46px; background: #fff !important; border: 2px solid #951b22 !important; border-radius: 12px; box-shadow: 0 6px 16px rgba(76,13,18,.25); backdrop-filter: none !important; }
+  .portal .public-nav.intelligence-nav .mobile-nav-toggle span { background: #951b22 !important; }
+  .portal .public-nav.intelligence-nav nav { display: none !important; position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 80; flex-direction: column; align-items: stretch; flex-wrap: nowrap !important; gap: 4px !important; padding: 12px; max-height: calc(100dvh - 100px); overflow-y: auto; background: #7f1d1d !important; border: 1px solid rgba(255,255,255,.25) !important; border-radius: 16px; box-shadow: 0 24px 50px rgba(0,0,0,.4) !important; }
+  .portal .public-nav.intelligence-nav nav.is-open { display: flex !important; }
+  .portal .public-nav.intelligence-nav nav button { width: 100%; min-height: 48px; justify-content: flex-start; text-align: left; padding-inline: 14px !important; font-size: 12px !important; color: #fff !important; background: transparent; box-shadow: none; }
+  .portal .public-nav.intelligence-nav nav button:hover,
+  .portal .public-nav.intelligence-nav nav button.active { background: rgba(255,255,255,.18) !important; }
+  .portal .public-nav.intelligence-nav nav button.nav-login { justify-content: center; margin: 6px 0 0 !important; background: #fff !important; color: #7f1d1d !important; font-weight: 800; }
+}
