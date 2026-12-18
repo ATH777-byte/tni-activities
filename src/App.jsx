@@ -75,6 +75,9 @@ function App() {
   const [staffAccounts,setStaffAccounts]=useState([])
   const [fieldOptions,setFieldOptions]=useState({branch:REGION_OPTIONS,division:[],rank:[],position:[]})
   const [auditLogs,setAuditLogs]=useState([])
+  const [verificationData,setVerificationData]=useState({summary:{},accounts:[]})
+  const [verificationLoading,setVerificationLoading]=useState(false)
+  const [verificationBusy,setVerificationBusy]=useState('')
   const [loading,setLoading]=useState(false)
   const [notice, setNotice] = useState('')
   const [detail, setDetail] = useState(null)
@@ -225,6 +228,7 @@ function App() {
   useEffect(()=>{
     if(!session?.access_token)return
     if(['dashboard','activities','notifications'].includes(page))loadReports()
+    if(page==='roblox-verification')loadRobloxVerification()
     if(role==='admin'&&page==='members')loadMembers()
     if(role==='admin'&&page==='staff')loadStaffAccounts()
     if(role==='admin'&&page==='audit')loadAuditLogs()
@@ -261,6 +265,26 @@ function App() {
   async function saveFieldOptions(fieldKey,options){await api('/rest/v1/personnel_field_options?field_key=eq.'+encodeURIComponent(fieldKey),{method:'PATCH',token:session.access_token,body:{options}});setFieldOptions(old=>({...old,[fieldKey]:options}));setNotice('Pilihan '+({branch:'Wilayah',division:'Divisi',rank:'Peran',position:'Jabatan'}[fieldKey])+' berhasil diperbarui.')}
   async function loadStaffAccounts(){try{setStaffAccounts(await api('/rest/v1/staff_accounts?select=id,user_id,staff_name,role,branch,created_at&order=created_at.desc',{token:session.access_token})||[])}catch(e){setNotice(e.message)}}
   async function loadAuditLogs(){try{setAuditLogs(await api('/rest/v1/audit_logs?select=*&order=created_at.desc&limit=150',{token:session.access_token})||[])}catch(e){setNotice(e.message)}}
+  async function loadRobloxVerification(){
+    if(!session?.access_token)return
+    setVerificationLoading(true)
+    try{
+      const response=await fetch(SUPABASE_URL+'/functions/v1/roblox-verification-dashboard',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token}})
+      const data=await response.json().catch(()=>null)
+      if(!response.ok)throw new Error(data?.error||'Data Roblox Verification gagal dimuat.')
+      setVerificationData(data||{summary:{},accounts:[]})
+    }catch(e){setNotice(e.message)}finally{setVerificationLoading(false)}
+  }
+  async function syncRobloxAccount(discordUserId){
+    setVerificationBusy(discordUserId);setNotice('')
+    try{
+      const response=await fetch(SUPABASE_URL+'/functions/v1/roblox-verification-dashboard',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({action:'sync',discord_user_id:discordUserId})})
+      const data=await response.json().catch(()=>null)
+      if(!response.ok)throw new Error(data?.error||'Sinkronisasi role gagal.')
+      setNotice('Role Discord berhasil diperiksa dan disinkronkan.')
+      await loadRobloxVerification()
+    }catch(e){setNotice(e.message)}finally{setVerificationBusy('')}
+  }
   async function saveMember(member,id){await api(id?'/rest/v1/members?id=eq.'+id:'/rest/v1/members',{method:id?'PATCH':'POST',token:session.access_token,body:member});await loadMembers();setNotice(id?'Data pengguna diperbarui.':'Pengguna berhasil ditambahkan.')}
   async function removeMember(id){if(!window.confirm('Hapus data pengguna ini?'))return;try{await api('/rest/v1/members?id=eq.'+id,{method:'DELETE',token:session.access_token});await loadMembers();setNotice('Data pengguna dihapus.')}catch(e){setNotice(e.message)}}
   async function manageStaff(payload){const response=await fetch(SUPABASE_URL+'/functions/v1/manage-staff',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await response.json().catch(()=>null);if(!response.ok)throw new Error(data?.error||'Pengelolaan akun Staff gagal.');await loadStaffAccounts();await loadAuditLogs();return data}
@@ -329,7 +353,7 @@ function App() {
       </div>
       <div className="loading-bottomline"><span>ACTIVITY REPORTING SYSTEM</span><span>EST. 2026</span><span>SYS / 001</span></div>
     </motion.section>}</AnimatePresence>
-    {!session || !['dashboard','members','activities','attendance-admin','notifications','settings','staff','audit','recruitment-admin'].includes(page) ? <>
+    {!session || !['dashboard','members','activities','attendance-admin','notifications','settings','staff','audit','recruitment-admin','roblox-verification'].includes(page) ? <>
       <div className="top-strip intelligence-strip"><span>INDONESIAN ACTIVITIES</span><span><i className="signal-dot" /> SISTEM PELAPORAN AKTIVITAS <b>SYS.01</b></span></div>
       <header className="public-nav intelligence-nav">
         <button className="brand" onClick={() => { setPage('home'); setMobileMenuOpen(false) }} aria-label="INDONESIAN ACTIVITIES - Beranda"><span className="brand-mark"><img className="nav-mabes-logo" src={logoUrl} alt="Lambang" /></span><span><strong>INDONESIAN</strong><small>ACTIVITIES</small></span></button>
@@ -358,7 +382,8 @@ function App() {
         <div className="side-caption">WORKSPACE</div>
         {role!=='operator'&&<><SideLink icon="dashboard" label="Dashboard" active={page==='dashboard'} onClick={()=>setPage('dashboard')}/>
         <SideLink icon="activity" label="Daily Activities" active={page==='activities'} onClick={()=>setPage('activities')}/>
-         <SideLink icon="audit" label="Absensi Website" active={page==='attendance-admin'} onClick={()=>setPage('attendance-admin')}/></>}
+         <SideLink icon="audit" label="Absensi Website" active={page==='attendance-admin'} onClick={()=>setPage('attendance-admin')}/>
+         <SideLink icon="users" label="Roblox Verification" active={page==='roblox-verification'} onClick={()=>setPage('roblox-verification')}/></>}
         {(role==='admin'||role==='operator')&&<SideLink icon="staff" label="Rekrutmen" active={page==='recruitment-admin'} onClick={()=>setPage('recruitment-admin')}/> }
         {role!=='operator'&&<SideLink icon="bell" label="Notifikasi" active={page==='notifications'} count={reports.filter(x=>role==='head_of_division'?x.status==='pending_division':role==='admin'?['pending_division','pending_admin'].includes(x.status):false).length} onClick={()=>setPage('notifications')}/>}
         {role==='admin'&&<><div className="side-caption">ADMINISTRASI</div><SideLink icon="staff" label="Kelola Staff" active={page==='staff'} onClick={()=>setPage('staff')}/><SideLink icon="audit" label="Audit Log" active={page==='audit'} onClick={()=>setPage('audit')}/></>}
@@ -366,12 +391,13 @@ function App() {
         <div className="sidebar-bottom"><div className="profile-mini"><span className="avatar">{staffName.slice(0,1).toUpperCase()}</span><span className="profile-identity"><b title={staffName}>{staffName}</b><small>{role==='admin'?'Administrator':role==='operator'?'Pengelola Rekrutmen':role==='head_of_division'?'Koordinator Area':'Staff'}</small></span><span className="online-dot" aria-label="Status online" /></div><button className="logout-link" onClick={logout}><span className="logout-full-label">Keluar dari panel</span><span className="logout-short-label">KELUAR</span></button></div>
       </aside>
       <section className="staff-main intelligence-main">
-        <header className="staff-topbar intelligence-topbar"><div className="breadcrumb">INDONESIAN ACTIVITIES <span>/</span> {page==='dashboard'?'Dashboard':page==='members'?'Data Pengguna':page==='activities'?'Daily Activities':page==='attendance-admin'?'Absensi Website':page==='notifications'?'Notifikasi':page==='staff'?'Kelola Staff':page==='audit'?'Audit Log':page==='recruitment-admin'?'Rekrutmen':'Pengaturan'}</div><div className="topbar-right"><span className="system-status"><i /> SISTEM AKTIF</span><span className="top-avatar">{staffName.slice(0,1).toUpperCase()}</span></div></header>
+        <header className="staff-topbar intelligence-topbar"><div className="breadcrumb">INDONESIAN ACTIVITIES <span>/</span> {page==='dashboard'?'Dashboard':page==='members'?'Data Pengguna':page==='activities'?'Daily Activities':page==='attendance-admin'?'Absensi Website':page==='notifications'?'Notifikasi':page==='staff'?'Kelola Staff':page==='audit'?'Audit Log':page==='roblox-verification'?'Roblox Verification':page==='recruitment-admin'?'Rekrutmen':'Pengaturan'}</div><div className="topbar-right"><span className="system-status"><i /> SISTEM AKTIF</span><span className="top-avatar">{staffName.slice(0,1).toUpperCase()}</span></div></header>
         <div className="staff-content intelligence-content"><div className="command-context"><span>AKTIVITAS TERKINI</span><span>PELAPORAN AKTIVITAS</span><span>SISTEM AKTIF</span></div>
           {notice && <div className="notice-banner" role="status" aria-live="polite"><span>{notice}</span><button onClick={() => setNotice('')} aria-label="Tutup">×</button></div>}
           {loading && <div className="data-skeleton" role="status" aria-label="Memuat data"><div className="skeleton-stat-row"><i/><i/><i/><i/></div><div className="skeleton-table"><i/><i/><i/><i/></div></div>}
           <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 26, scale: 0.985, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -14, scale: 1.012, filter: 'blur(9px)' }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
             {page === 'dashboard' && <Dashboard reports={reports} onNavigate={setPage} onOpen={setDetail} onRefresh={loadReports} />}
+            {page==='roblox-verification'&&role!=='operator'&&<RobloxVerificationDashboard data={verificationData} loading={verificationLoading} busy={verificationBusy} role={role} onRefresh={loadRobloxVerification} onSync={syncRobloxAccount}/>}
             {page==='members'&&role==='admin'&&<Members members={members} fieldOptions={fieldOptions} onSave={saveMember} onDelete={removeMember} onRefresh={loadMembers}/>}
             {page==='staff'&&role==='admin'&&<StaffManagement accounts={staffAccounts} onCreate={payload=>manageStaff({action:'create',...payload})} onRemove={user_id=>manageStaff({action:'remove',user_id})} onRefresh={loadStaffAccounts}/>}
             {page==='audit'&&role==='admin'&&<AuditLogs logs={auditLogs} onRefresh={loadAuditLogs}/>}
@@ -508,6 +534,55 @@ function SideLink({ icon, label, active, count, onClick }) {
 
 function PageTitle({ eyebrow, title, description, action }) {
   return <motion.div className="page-title" initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}><div><div className="eyebrow">{eyebrow}</div><h1>{title}</h1><p>{description}</p></div>{action}</motion.div>
+}
+
+
+function RobloxVerificationDashboard({data,loading,busy,role,onRefresh,onSync}) {
+  const [query,setQuery]=useState('')
+  const [filter,setFilter]=useState('all')
+  const accounts=data?.accounts||[]
+  const summary=data?.summary||{}
+  const statusLabel={
+    synced:'Sesuai',
+    role_mismatch:'Role berbeda',
+    not_in_bound_group:'Tidak di group terikat',
+    discord_member_missing:'Tidak di server Discord',
+    roblox_profile_unavailable:'Profil Roblox tidak tersedia'
+  }
+  const filtered=accounts.filter(account=>{
+    const haystack=[account.discord_username,account.discord_display_name,account.discord_user_id,account.roblox_username,account.roblox_display_name,account.roblox_user_id,...(account.groups||[]).map(group=>group.rank_name+' '+group.group_name)].join(' ').toLowerCase()
+    const matchQuery=haystack.includes(query.trim().toLowerCase())
+    const matchFilter=filter==='all'||(filter==='synced'&&account.status==='synced')||(filter==='issues'&&account.status!=='synced')
+    return matchQuery&&matchFilter
+  })
+  return <div className="roblox-verification-page">
+    <PageTitle eyebrow="IDENTITAS / GROUP SYNCHRONIZATION" title="Roblox Verification" description="Pantau akun Discord yang tertaut, identitas Roblox, pangkat grup, serta kecocokan role Discord." action={<button className="outline-button" onClick={onRefresh} disabled={loading}>{loading?'MEMERIKSA...':'PERBARUI DATA'}</button>}/>
+    <div className="roblox-verification-stats">
+      <div className="roblox-v-stat"><span>AKUN TERTAUT</span><b>{summary.total??accounts.length}</b><small>Terdaftar melalui /verify</small></div>
+      <div className="roblox-v-stat"><span>ROLE SESUAI</span><b>{summary.synced??0}</b><small>Role Discord cocok dengan rank grup</small></div>
+      <div className="roblox-v-stat"><span>PERLU DIPERIKSA</span><b>{(summary.mismatch??0)+(summary.unavailable??0)+(summary.not_in_group??0)}</b><small>Perbedaan atau data tidak tersedia</small></div>
+      <div className="roblox-v-stat"><span>ROLE BERBEDA</span><b>{summary.mismatch??0}</b><small>Perlu sinkronisasi</small></div>
+    </div>
+    <section className="roblox-v-panel">
+      <div className="roblox-v-toolbar">
+        <div><span className="roblox-v-kicker">DATABASE AKUN</span><h3>Daftar akun terhubung</h3><p>Identitas diambil dari ID akun yang tersimpan saat /verify, bukan pencocokan nama saja.</p></div>
+        <div className="roblox-v-controls"><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Cari Discord, Roblox, ID, atau pangkat..."/><select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">Semua akun</option><option value="synced">Role sesuai</option><option value="issues">Perlu diperiksa</option></select></div>
+      </div>
+      {loading&&!accounts.length?<div className="roblox-v-empty">Mengambil data akun Discord dan Roblox...</div>:filtered.length===0?<div className="roblox-v-empty">{accounts.length?'Tidak ada akun yang cocok dengan pencarian.':'Belum ada akun Roblox yang tertaut melalui /verify.'}</div>:
+      <div className="roblox-v-table-wrap"><table className="roblox-v-table"><thead><tr><th>AKUN DISCORD</th><th>AKUN ROBLOX</th><th>PANGKAT GRUP</th><th>ROLE DISCORD</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody>
+        {filtered.map(account=><tr key={account.discord_user_id}>
+          <td><div className="roblox-v-identity">{account.discord_avatar_url?<img src={account.discord_avatar_url} alt="" loading="lazy"/>:<span className="roblox-v-avatar">{(account.discord_display_name||'D').slice(0,1).toUpperCase()}</span>}<span><b>{account.discord_display_name}</b><small>{account.discord_username} · {account.discord_user_id}</small></span></div></td>
+          <td><a className="roblox-v-identity roblox-v-link" href={account.roblox_profile_url} target="_blank" rel="noreferrer">{account.roblox_avatar_url?<img src={account.roblox_avatar_url} alt="" loading="lazy"/>:<span className="roblox-v-avatar">R</span>}<span><b>{account.roblox_display_name}</b><small>@{account.roblox_username} · {account.roblox_user_id}</small></span></a></td>
+          <td><div className="roblox-v-role-list">{(account.groups||[]).length?(account.groups||[]).map(group=><span key={group.group_id}><b>{group.rank_name}</b><small>{group.group_name} · Rank {group.rank}</small></span>):<small>Belum terdeteksi</small>}</div></td>
+          <td><div className="roblox-v-role-list">{(account.actual_roles||[]).length?(account.actual_roles||[]).map(item=><span key={item.id}>{item.name}</span>):<small>Tidak ada role terikat</small>}<small className="roblox-v-expected">Target: {(account.expected_roles||[]).map(item=>item.name).join(', ')||'Belum tersedia'}</small></div></td>
+          <td><span className={'roblox-v-status '+(account.status==='synced'?'is-good':'is-alert')}>{statusLabel[account.status]||'Perlu diperiksa'}</span><small className="roblox-v-date">Sinkron: {account.last_synced_at?new Date(account.last_synced_at).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'}):'Belum pernah'}</small></td>
+          <td>{role==='admin'?<button className="roblox-v-sync" disabled={!!busy} onClick={()=>onSync(account.discord_user_id)}>{busy===account.discord_user_id?'MENYINKRONKAN...':'SYNC ROLE'}</button>:<span className="roblox-v-readonly">READ ONLY</span>}</td>
+        </tr>)}
+      </tbody></table></div>}
+      <div className="roblox-v-footer"><span>MENAMPILKAN {filtered.length} DARI {accounts.length} AKUN</span><span>DATA DARI DISCORD API · ROBLOX GROUPS API</span></div>
+    </section>
+    <p className="roblox-v-note">Dashboard membaca akun yang sudah ditautkan oleh /verify. Pemeriksaan ini membandingkan keanggotaan grup dan role server saat ini; bukan bukti kepemilikan akun di luar proses /verify yang tersedia.</p>
+  </div>
 }
 
 function Dashboard({ reports, onNavigate, onOpen, onRefresh }) {
