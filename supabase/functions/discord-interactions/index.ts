@@ -1334,11 +1334,11 @@ async function finishDeferredBindingCommand(i: any) {
 
 
 const TICKET_CATEGORIES = [
-  { label: "Bantuan / Support", value: "support", description: "Bantuan terkait server atau layanan" },
-  { label: "Pengaduan", value: "pengaduan", description: "Sampaikan pengaduan kepada High Rank" },
-  { label: "Pelaporan Anggota", value: "pelaporan", description: "Laporkan masalah terkait anggota" },
-  { label: "Permintaan Kerja Sama", value: "kerja-sama", description: "Ajukan permintaan kerja sama" },
-  { label: "Lainnya", value: "lainnya", description: "Keperluan lain" }
+  { label: "Bantuan / Support", value: "support", description: "Bantuan terkait server atau layanan", emoji: { name: "🛠️" } },
+  { label: "Pengaduan", value: "pengaduan", description: "Sampaikan pengaduan kepada High Rank", emoji: { name: "📣" } },
+  { label: "Pelaporan Anggota", value: "pelaporan", description: "Laporkan masalah terkait anggota", emoji: { name: "📋" } },
+  { label: "Permintaan Kerja Sama", value: "kerja-sama", description: "Ajukan permintaan kerja sama", emoji: { name: "🤝" } },
+  { label: "Lainnya", value: "lainnya", description: "Keperluan lain", emoji: { name: "🗂️" } }
 ];
 const TICKET_VIEW = 1024, TICKET_SEND = 2048, TICKET_ATTACH = 32768, TICKET_HISTORY = 65536;
 const TICKET_STAFF_ALLOW = String(TICKET_VIEW + TICKET_SEND + TICKET_ATTACH + TICKET_HISTORY + 8192);
@@ -1371,14 +1371,14 @@ async function createTicketPanel(i: any) {
     embeds: [{
       color: 0x8B1E24,
       author: { name: "PERSONNEL SUPPORT CENTER  /  INDONESIAN ACTIVITIES" },
-      title: "TICKET SUPPORT",
-      description: "Pilih kategori sesuai kebutuhan. Sistem akan membuat channel privat yang hanya dapat diakses oleh pembuat tiket dan tim High Rank.\n\n**PANDUAN**\n1. Pilih kategori yang sesuai.\n2. Jelaskan kebutuhan secara jelas di channel tiket.\n3. Tunggu tanggapan tim High Rank.",
+      title: "🎫 TICKET SUPPORT",
+      description: "Pilih kategori sesuai kebutuhan. Sistem akan membuat channel privat yang hanya dapat diakses oleh pembuat tiket dan tim High Rank.\n\n📌 **PANDUAN**\n1. Pilih kategori yang sesuai.\n2. Jelaskan kebutuhan secara jelas di channel tiket.\n3. Tunggu tanggapan tim High Rank.",
       footer: { text: "PERSONNEL SUPPORT CENTER  |  TICKET SERVICES" }
     }],
     components: [{
       type: 1,
       components: [{
-        type: 3, custom_id: "ticket:create", placeholder: "Pilih kategori tiket", min_values: 1, max_values: 1,
+        type: 3, custom_id: "ticket:create", placeholder: "🎫 Pilih kategori tiket", min_values: 1, max_values: 1,
         options: TICKET_CATEGORIES.map(x => ({ label: x.label, value: x.value, description: x.description }))
       }]
     }]
@@ -1418,9 +1418,9 @@ async function createMemberTicket(i: any) {
   const buttons = {
     type: 1,
     components: [
-      { type: 2, style: 1, label: "Claim Ticket", custom_id: "ticket:claim" },
-      { type: 2, style: 2, label: "Close Ticket", custom_id: "ticket:close" },
-      { type: 2, style: 4, label: "Delete Ticket", custom_id: "ticket:delete" }
+      { type: 2, style: 1, label: "Claim Ticket", emoji: { name: "🙋" }, custom_id: "ticket:claim" },
+      { type: 2, style: 2, label: "Close Ticket", emoji: { name: "🔒" }, custom_id: "ticket:close" },
+      { type: 2, style: 4, label: "Delete Ticket", emoji: { name: "🗑️" }, custom_id: "ticket:delete" }
     ]
   };
   await discord("/channels/" + channel.id + "/messages", "POST", {
@@ -1429,8 +1429,8 @@ async function createMemberTicket(i: any) {
     embeds: [{
       color: 0x30343B,
       author: { name: "PERSONNEL SUPPORT CENTER  /  BIRO PERSONEL" },
-      title: "TIKET BARU  /  " + selected.label.toUpperCase(),
-      description: "Halo <@" + userId + ">, silakan jelaskan kebutuhanmu. Tim High Rank akan membantu.\n\n**KATEGORI**\n" + selected.label + "\n\n**STATUS  /  OPEN**\nMenunggu penanganan High Rank.",
+      title: "🎫 TIKET BARU  /  " + selected.label.toUpperCase(),
+      description: "Halo <@" + userId + ">, silakan jelaskan kebutuhanmu. Tim High Rank akan membantu.\n\n📂 **KATEGORI**\n" + selected.label + "\n\n🟢 **STATUS  /  OPEN**\nMenunggu penanganan tim High Rank.",
       footer: { text: "PERSONNEL SUPPORT CENTER  |  TICKET SUPPORT" },
       timestamp: new Date().toISOString()
     }],
@@ -1467,7 +1467,7 @@ async function handleMemberTicketButton(i: any) {
     await discord("/channels/" + channelId + "/messages", "POST", {
       embeds: [{
         color: 0x8B1E24, title: "TIKET DITUTUP",
-        description: "Ditutup oleh <@" + userId + ">. Riwayat tiket tetap tersimpan di category Recruitment.",
+        description: "Ditutup oleh <@" + userId + ">. Riwayat tiket tetap tersimpan di kategori tiket.",
         timestamp: new Date().toISOString()
       }],
       allowed_mentions: { parse: [] }
