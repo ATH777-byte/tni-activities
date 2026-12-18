@@ -1778,51 +1778,6 @@ body::after {
 .official-field select { font-family: inherit; font-size: inherit; font-weight: 400; }
 .portal .official-side .official-kicker, .portal .official-side .panel-card > span:first-child { color: #fecaca; }
 
-/* === Animasi buka/tutup sidebar === */
-.portal .staff-shell { --ia-ease: cubic-bezier(.22,1,.36,1); transition: grid-template-columns .45s var(--ia-ease); }
-.portal .staff-shell .intelligence-sidebar { transition: padding .45s var(--ia-ease); }
-/* Posisi ikon tetap sama di dua keadaan (tidak lompat ke tengah): lebar dalam sidebar tertutup = 48px */
-.portal .staff-shell .side-link, .portal .staff-shell.sidebar-collapsed .side-link { justify-content: flex-start !important; padding: 0 10px 0 16.5px !important; transition: background .2s, color .2s; }
-.portal .staff-shell .side-brand, .portal .staff-shell.sidebar-collapsed .side-brand { justify-content: flex-start !important; align-self: stretch; width: 100%; padding-inline: 6px 0 !important; transition: gap .45s var(--ia-ease); }
-.portal .staff-shell.sidebar-collapsed .side-brand { gap: 0 !important; }
-.portal .staff-shell .side-brand .brand-mark { flex: 0 0 auto; }
-.portal .staff-shell .profile-mini, .portal .staff-shell.sidebar-collapsed .profile-mini { justify-content: flex-start !important; align-self: stretch; padding-inline-start: 10px !important; }
-/* Label memudar sambil menyempit, bukan hilang mendadak */
-.portal .staff-shell .side-link > span:not(.side-icon),
-.portal .staff-shell .side-brand > span:last-child,
-.portal .staff-shell .classification-full,
-.portal .staff-shell .profile-identity,
-.portal .staff-shell .logout-full-label {
-  display: block !important; max-width: 220px; overflow: hidden; white-space: nowrap; opacity: 1; transform: none;
-  transition: max-width .45s var(--ia-ease), opacity .26s ease .14s, transform .45s var(--ia-ease);
-}
-.portal .staff-shell.sidebar-collapsed .side-link > span:not(.side-icon),
-.portal .staff-shell.sidebar-collapsed .side-brand > span:last-child,
-.portal .staff-shell.sidebar-collapsed .classification-full,
-.portal .staff-shell.sidebar-collapsed .profile-identity,
-.portal .staff-shell.sidebar-collapsed .logout-full-label {
-  max-width: 0; opacity: 0; transform: translateX(-10px); pointer-events: none;
-  transition: max-width .45s var(--ia-ease), opacity .16s ease, transform .45s var(--ia-ease);
-}
-.portal .staff-shell .side-caption { display: block !important; max-height: 28px; overflow: hidden; white-space: nowrap; opacity: 1; transition: max-height .45s var(--ia-ease), opacity .26s ease .14s, margin .45s var(--ia-ease), padding .45s var(--ia-ease); }
-.portal .staff-shell.sidebar-collapsed .side-caption { max-height: 0; margin-block: 0; padding-block: 0; opacity: 0; transition: max-height .45s var(--ia-ease), opacity .16s ease, margin .45s var(--ia-ease), padding .45s var(--ia-ease); }
-.portal .staff-shell .online-dot { transition: opacity .2s ease, transform .3s var(--ia-ease); }
-.portal .staff-shell.sidebar-collapsed .online-dot { display: block !important; position: absolute; opacity: 0; transform: scale(0); pointer-events: none; }
-.portal .staff-shell .profile-mini { position: relative; }
-.portal .staff-shell .classification-status { transition: margin .45s var(--ia-ease); }
-.portal .staff-shell.sidebar-collapsed .sidebar-classification { justify-content: space-between !important; }
-.portal .staff-shell.sidebar-collapsed .classification-status { margin-inline: auto; }
-/* Tombol toggle: panah berputar */
-.portal .staff-shell .sidebar-toggle-symbol { display: inline-block; transition: transform .45s var(--ia-ease); }
-.portal .staff-shell.sidebar-collapsed .sidebar-toggle-symbol { transform: rotate(180deg); }
-/* Label singkat "KELUAR" muncul dengan fade */
-@keyframes ia-fade-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
-.portal .staff-shell.sidebar-collapsed .logout-short-label { animation: ia-fade-in .32s ease .18s both; }
-@media (prefers-reduced-motion: reduce) {
-  .portal .staff-shell, .portal .staff-shell * { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
-}
-.portal .staff-shell .profile-mini .avatar { flex: 0 0 auto; }
-
 /* === Tema putih glassy: sidebar staff + navbar publik === */
 .portal .staff-shell .intelligence-sidebar {
   background: linear-gradient(165deg, rgba(255,255,255,.86), rgba(255,246,246,.6)) !important;
@@ -1865,17 +1820,7 @@ body::after {
 .portal .public-nav.intelligence-nav nav button.nav-login { background: linear-gradient(135deg, #ef4444, #b91c1c) !important; border-color: transparent !important; color: #fff !important; box-shadow: 0 8px 20px rgba(185,28,28,.3); }
 .portal .public-nav.intelligence-nav nav button.nav-login:hover { filter: brightness(1.06); }
 .portal .public-nav.intelligence-nav .mobile-nav-toggle { color: #991b1b; }
-.portal .staff-shell .profile-identity { display: grid !important; }
 .portal .staff-shell .sidebar-toggle-symbol { font-size: 20px; line-height: 1; font-weight: 600; }
-/* Label yang menyempit tidak boleh dipecah per huruf saat lebarnya menuju 0 */
-.portal .staff-shell .side-link > span:not(.side-icon),
-.portal .staff-shell .side-brand > span:last-child,
-.portal .staff-shell .side-brand > span:last-child *,
-.portal .staff-shell .classification-full,
-.portal .staff-shell .profile-identity,
-.portal .staff-shell .profile-identity *,
-.portal .staff-shell .logout-full-label,
-.portal .staff-shell .side-caption { overflow-wrap: normal !important; word-break: normal !important; white-space: nowrap; }
 
 
 /* Roblox verification workspace */
@@ -1940,3 +1885,148 @@ body::after {
   .roblox-v-footer { flex-direction:column; }
   .roblox-verification-page .page-title { align-items:flex-start; flex-direction:column; }
 }
+
+/* ============================================================
+   Sidebar: tata letak baru (animasi dikendalikan oleh motion)
+   ============================================================ */
+.portal .staff-shell .intelligence-sidebar { display: flex; flex-direction: column; overflow: hidden; }
+.portal .staff-shell .sidebar-nav { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(153,27,27,.32) transparent; }
+.portal .staff-shell .sidebar-nav::-webkit-scrollbar { width: 5px; }
+.portal .staff-shell .sidebar-nav::-webkit-scrollbar-thumb { border-radius: 8px; background: rgba(153,27,27,.3); }
+.portal .staff-shell .sidebar-bottom { flex: 0 0 auto; margin-top: 8px !important; padding-top: 12px; }
+.portal .staff-shell .side-caption { display: block !important; }
+.portal .staff-shell .intelligence-sidebar .side-link { min-height: 44px; margin: 2px 0; }
+/* Ikon/logo/avatar tetap di posisi yang sama saat sidebar menyempit */
+.portal .staff-shell .side-link, .portal .staff-shell.sidebar-collapsed .side-link { justify-content: flex-start !important; padding: 0 10px 0 16.5px !important; }
+.portal .staff-shell .side-brand, .portal .staff-shell.sidebar-collapsed .side-brand { justify-content: flex-start !important; align-self: stretch; width: 100%; padding-inline: 6px 0 !important; }
+.portal .staff-shell.sidebar-collapsed .side-brand { gap: 0 !important; }
+.portal .staff-shell .side-brand .brand-mark { flex: 0 0 auto; }
+.portal .staff-shell .profile-mini, .portal .staff-shell.sidebar-collapsed .profile-mini { position: relative; justify-content: flex-start !important; align-self: stretch; padding-inline-start: 10px !important; }
+.portal .staff-shell.sidebar-collapsed .online-dot { position: absolute; pointer-events: none; }
+.portal .staff-shell.sidebar-collapsed .sidebar-classification { justify-content: space-between !important; }
+.portal .staff-shell.sidebar-collapsed .classification-status { margin-inline: auto; }
+.portal .staff-shell .sidebar-toggle-symbol { display: inline-block; font-size: 20px; line-height: 1; font-weight: 600; }
+@keyframes ia-fade-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.portal .staff-shell.sidebar-collapsed .logout-short-label { animation: ia-fade-in .32s ease .12s both; }
+/* Tombol keluar: tidak lagi menempel/terpotong di tepi sidebar */
+.portal .staff-shell .intelligence-sidebar .logout-link { width: 100%; min-height: 42px; margin: 6px 0 0; border-radius: 14px; justify-content: center; }
+@media (min-width: 1101px) {
+  .portal .staff-shell, .portal .staff-shell:not(.sidebar-collapsed), .portal .staff-shell.sidebar-collapsed { grid-template-columns: auto minmax(0, 1fr) !important; transition: none !important; }
+}
+@media (max-width: 1100px) {
+  .portal .staff-shell .sidebar-nav { display: contents; }
+  .portal .staff-shell .side-caption-wrap { height: auto !important; opacity: 1 !important; }
+}
+@media (prefers-reduced-motion: reduce) { .portal .staff-shell.sidebar-collapsed .logout-short-label { animation: none; } }
+
+/* ============================================================
+   Tema merah seragam (mengikuti Dashboard)
+   ============================================================ */
+.portal .staff-shell { --ia-card: linear-gradient(160deg, #951b22, #6f141a); --ia-hero: linear-gradient(125deg, #7f1d1d, #b91c1c); --ia-line: rgba(255,255,255,.16); }
+/* Topbar: kaca putih, teks gelap (serasi dengan sidebar) */
+.portal .staff-shell .intelligence-topbar { background: linear-gradient(120deg, rgba(255,255,255,.7), rgba(255,246,246,.46)) !important; border: 1px solid rgba(255,255,255,.9) !important; box-shadow: 0 14px 34px rgba(127,29,29,.14), inset 0 1px 0 #fff !important; backdrop-filter: blur(24px) saturate(180%) !important; -webkit-backdrop-filter: blur(24px) saturate(180%) !important; }
+.portal .staff-shell .intelligence-topbar .breadcrumb { color: #5b1a1f; }
+.portal .staff-shell .intelligence-topbar .breadcrumb span { color: #b91c1c; }
+.portal .staff-shell .intelligence-topbar .system-status { color: #7f1d1d; }
+.portal .staff-shell .intelligence-topbar .system-status i { background: #dc2626; box-shadow: 0 0 10px rgba(220,38,38,.55); }
+.portal .staff-shell .intelligence-topbar .top-avatar { background: linear-gradient(135deg, #c0242b, #7f1d1d); color: #fff; border: 2px solid #fff; }
+/* Semua kartu/hero memakai gradasi merah yang sama dengan Dashboard */
+.portal .staff-shell .intelligence-content .page-title { background: var(--ia-hero) !important; border: 1px solid rgba(255,255,255,.3) !important; box-shadow: 0 18px 44px rgba(69,10,10,.2), inset 0 1px 0 rgba(255,255,255,.24) !important; backdrop-filter: none !important; color: #fff; }
+.portal .staff-shell .intelligence-content :is(.panel-card, .table-panel, .attendance-summary-card, .filter-panel, .table-summary, .settings-card, .recruit-admin-panel, .roblox-v-stat, .roblox-v-panel) { background: var(--ia-card) !important; border: 1px solid var(--ia-line) !important; box-shadow: 0 18px 40px rgba(111,20,26,.22) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; color: #fff; }
+.portal .staff-shell .intelligence-content :is(.empty-state, .empty-inline, .recruit-empty, .settings-action, .recruit-managed-item, .recruit-candidate) { background: rgba(0,0,0,.2) !important; border: 1px dashed rgba(255,255,255,.32) !important; color: rgba(255,255,255,.9) !important; box-shadow: none !important; }
+.portal .staff-shell .intelligence-content :is(.recruit-managed-item, .recruit-candidate, .settings-action) { border-style: solid !important; border-color: rgba(255,255,255,.18) !important; }
+/* Teks di dalam kartu merah */
+.portal .staff-shell .intelligence-content :is(.eyebrow, .roblox-v-kicker, .recruit-overline) { color: rgba(255,255,255,.8) !important; }
+.portal .staff-shell .intelligence-content .page-title h1 { color: #fff !important; }
+.portal .staff-shell .intelligence-content .page-title p { color: rgba(255,255,255,.86) !important; }
+.portal .staff-shell .intelligence-content .attendance-summary-card :is(span, small, p) { color: rgba(255,255,255,.8) !important; }
+.portal .staff-shell .intelligence-content .attendance-summary-card :is(b, strong) { color: #fff !important; }
+.portal .staff-shell .intelligence-content :is(.settings-card, .empty-state, .empty-inline, .table-summary) :is(h2, h3, b, strong) { color: #fff; }
+.portal .staff-shell .intelligence-content :is(.settings-card, .table-summary) :is(p, small, span) { color: rgba(255,255,255,.82); }
+.portal .staff-shell .intelligence-content :is(.panel-card, .table-panel, .filter-panel, .recruit-admin-panel) :is(h2, h3) { color: #fff; }
+.portal .staff-shell .intelligence-content a:not(.outline-button):not(.primary-button) { color: #fecaca; text-decoration-color: rgba(254,202,202,.5); }
+/* Isian di dalam kartu merah */
+.portal .staff-shell .intelligence-content :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]) { background: rgba(40,4,8,.34) !important; border: 1px solid rgba(255,255,255,.24) !important; color: #fff !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.portal .staff-shell .intelligence-content :is(input, textarea)::placeholder { color: rgba(255,255,255,.62) !important; }
+.portal .staff-shell .intelligence-content select option { background: #fff; color: #3b0a0e; }
+.portal .staff-shell .intelligence-content :is(input, select, textarea):focus { border-color: rgba(255,255,255,.7) !important; box-shadow: 0 0 0 3px rgba(255,255,255,.16) !important; outline: none; }
+.portal .staff-shell .intelligence-content .search-box { background: rgba(40,4,8,.34) !important; border: 1px solid rgba(255,255,255,.24) !important; }
+.portal .staff-shell .intelligence-content .search-box input, .portal .staff-shell .intelligence-content .roblox-v-controls input { background: transparent !important; border: 0 !important; }
+.portal .staff-shell .intelligence-content :is(.recruit-create-form label, .recruit-filter, .admin-form-grid label, .report-fields > label) { color: rgba(255,255,255,.9) !important; }
+/* Tabel */
+.portal .staff-shell .intelligence-content table :is(th) { background: rgba(0,0,0,.26) !important; color: rgba(255,255,255,.88) !important; }
+.portal .staff-shell .intelligence-content table td { color: #fff; border-color: rgba(255,255,255,.12) !important; background: transparent; }
+.portal .staff-shell .intelligence-content table tbody tr:hover td { background: rgba(255,255,255,.06); }
+/* Rekrutmen (admin): header pindah ke kartu hero, papan indeks tetap putih */
+.portal .staff-shell .recruit-staff-heading { padding: 24px 26px; margin-bottom: 16px; border: 1px solid rgba(255,255,255,.3); border-radius: 20px; background: var(--ia-hero); box-shadow: 0 18px 44px rgba(69,10,10,.2), inset 0 1px 0 rgba(255,255,255,.24); color: #fff; }
+.portal .staff-shell .recruit-staff-heading :is(h1) { color: #fff !important; }
+.portal .staff-shell .recruit-staff-heading :is(p, .recruit-overline) { color: rgba(255,255,255,.86) !important; }
+.portal .staff-shell .recruit-admin-panel :is(span, small, p, em, b) { color: rgba(255,255,255,.88); }
+.portal .staff-shell .recruit-admin-panel .recruit-section-heading :is(h2) { color: #fff; }
+.portal .staff-shell .recruit-admin-panel .idx-board :is(span, small, b, em, i) { color: #4a1d21; }
+.portal .staff-shell .recruit-admin-panel .idx-board .idx-tile.up em, .portal .staff-shell .recruit-admin-panel .idx-board .idx-live { color: #b91c1c; }
+.portal .staff-shell .recruit-admin-panel .idx-board .idx-tile small { color: #7a5a5e; }
+/* Pengaturan: logo akun tidak lagi raksasa */
+.portal .staff-shell .settings-avatar { width: 84px; height: 84px; margin-bottom: 10px; display: grid; place-items: center; border-radius: 50%; background: #fff; box-shadow: 0 12px 28px rgba(0,0,0,.28), 0 0 0 5px rgba(255,255,255,.14); overflow: hidden; }
+.portal .staff-shell .settings-avatar img, .portal .staff-shell .settings-avatar .holo-card { width: 72px !important; height: 72px !important; object-fit: contain; }
+.portal .staff-shell .settings-action > span:last-child { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.portal .staff-shell .settings-action small { color: rgba(255,255,255,.74); }
+.portal .staff-shell .settings-info span { color: rgba(255,255,255,.78); }
+/* Roblox Verification mengikuti tema merah */
+.portal .staff-shell .roblox-v-stat :is(span) { color: rgba(255,255,255,.78); }
+.portal .staff-shell .roblox-v-stat b, .portal .staff-shell .roblox-v-toolbar h3 { color: #fff; }
+.portal .staff-shell .roblox-v-stat small, .portal .staff-shell .roblox-v-toolbar p, .portal .staff-shell .roblox-v-footer, .portal .staff-shell .roblox-v-date, .portal .staff-shell .roblox-v-identity small, .portal .staff-shell .roblox-v-role-list small, .portal .staff-shell .roblox-v-readonly, .portal .staff-shell .roblox-v-empty { color: rgba(255,255,255,.76); }
+.portal .staff-shell .roblox-v-toolbar, .portal .staff-shell .roblox-v-footer { border-color: rgba(255,255,255,.14); }
+.portal .staff-shell .roblox-v-identity b, .portal .staff-shell .roblox-v-role-list b, .portal .staff-shell .roblox-v-role-list span { color: #fff; }
+.portal .staff-shell .roblox-v-avatar, .portal .staff-shell .roblox-v-identity img { background: rgba(255,255,255,.18); color: #fff; }
+.portal .staff-shell .roblox-v-role-list .roblox-v-expected { border-top-color: rgba(255,255,255,.2); color: rgba(255,255,255,.84); }
+.portal .staff-shell .roblox-v-status { border-color: rgba(255,255,255,.3); color: #fff; }
+.portal .staff-shell .roblox-v-status.is-good { background: rgba(34,197,94,.2); border-color: rgba(134,239,172,.55); color: #bbf7d0; }
+.portal .staff-shell .roblox-v-status.is-alert { background: rgba(251,191,36,.18); border-color: rgba(253,230,138,.55); color: #fde68a; }
+.portal .staff-shell .roblox-v-sync { border: 0; background: #fff; color: #991b1b; box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+.portal .staff-shell .roblox-v-sync:hover:not(:disabled) { background: #fee2e2; border: 0; }
+.portal .staff-shell .roblox-v-note { color: #7a5a5e; }
+
+/* ============================================================
+   Halaman Rekrutmen publik: formulir, tabrakan teks/UI
+   ============================================================ */
+.portal .recruit-public .recruit-hero-index i { color: rgba(255,255,255,.72); }
+.portal .recruit-public .recruit-alert { margin: 16px 0 0; border-radius: 14px; }
+.portal .recruit-public .recruit-public-grid { margin-top: 26px; gap: 26px; }
+.portal .recruit-public .recruit-opening-card .opening-type { justify-self: start; }
+.portal .recruit-public .recruit-opening-card > p:empty { display: none; }
+.portal .recruit-public .recruit-form-panel { padding: 24px; border: 1px solid rgba(185,28,28,.14); border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,246,246,.64)); box-shadow: 0 22px 54px rgba(127,29,29,.12), inset 0 1px 0 #fff; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+.portal .recruit-public .recruit-form-panel .recruit-section-heading { margin-bottom: 18px; }
+.portal .recruit-public .recruit-selected-opening { margin-bottom: 20px; }
+.portal .recruit-public .recruit-form { gap: 18px; }
+.portal .recruit-public .recruit-form label { gap: 9px; color: #5b1a1f; font-size: 10px; letter-spacing: .1em; }
+.portal .recruit-public .recruit-form input { min-height: 50px; padding: 12px 15px; border: 1.5px solid #ecd0d2; border-radius: 13px; background: #fff; color: #3b0a0e; font-size: 14px; box-shadow: none; transition: border-color .2s, box-shadow .2s; }
+.portal .recruit-public .recruit-form input::placeholder { color: #a8898d; }
+.portal .recruit-public .recruit-form input:focus { border-color: #dc2626; box-shadow: 0 0 0 4px rgba(220,38,38,.14); outline: none; }
+.portal .recruit-public .recruit-submit { min-height: 54px; margin-top: 4px; border: 0; border-radius: 14px; background: linear-gradient(135deg, #ef4444, #b91c1c); color: #fff; letter-spacing: .14em; box-shadow: 0 14px 28px rgba(185,28,28,.28); }
+.portal .recruit-public .recruit-submit:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 18px 34px rgba(185,28,28,.34); }
+.portal .recruit-public .recruit-privacy { margin: 0; font-size: 12px; line-height: 1.7; color: #7a5a5e; }
+
+/* ============================================================
+   Blur latar: navbar & sidebar kaca putih
+   ============================================================ */
+.portal .public-nav.intelligence-nav, .portal:has(.national-home) .public-nav.intelligence-nav {
+  background: linear-gradient(120deg, rgba(255,255,255,.56), rgba(255,246,246,.34)) !important;
+  border: 1px solid rgba(255,255,255,.78) !important;
+  box-shadow: 0 16px 40px rgba(127,29,29,.16), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  backdrop-filter: blur(22px) saturate(190%) !important; -webkit-backdrop-filter: blur(22px) saturate(190%) !important;
+}
+.portal .staff-shell .intelligence-sidebar { background: linear-gradient(165deg, rgba(255,255,255,.74), rgba(255,246,246,.5)) !important; backdrop-filter: blur(24px) saturate(190%) !important; -webkit-backdrop-filter: blur(24px) saturate(190%) !important; }
+
+/* --- Perbaikan lanjutan --- */
+.portal .staff-shell .intelligence-content .search-box input:not([type="checkbox"]):not([type="radio"]) { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+.portal .staff-shell .intelligence-content .search-box:focus-within { border-color: rgba(255,255,255,.7) !important; box-shadow: 0 0 0 3px rgba(255,255,255,.14) !important; }
+.portal .staff-shell .intelligence-content .page-title { gap: 12px; align-items: flex-end; }
+.portal .staff-shell .intelligence-content .page-title > .outline-button:first-of-type { margin-left: auto; }
+.portal .staff-shell .intelligence-sidebar .side-caption { color: #86575c; }
+.portal .staff-shell .settings-card .role-tag { color: #7f1d1d !important; }
+.portal .staff-shell .settings-card .settings-action-icon { color: #991b1b !important; }
+
+.portal .staff-shell .roblox-v-table { min-width: 980px; }
+.portal .staff-shell .roblox-v-controls input { height: 42px; border-radius: 10px; padding: 0 14px; }
+.portal .staff-shell .roblox-v-note { margin-top: 14px; }

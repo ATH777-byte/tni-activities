@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, createContext, useContext } from 'react'
 import logoUrl from './assets/logo-mabes.png'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import gsap from 'gsap'
@@ -82,6 +82,8 @@ function App() {
   const [notice, setNotice] = useState('')
   const [detail, setDetail] = useState(null)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const isDesktop = useMediaQuery('(min-width: 1101px)')
+  const sidebarShut = sidebarCollapsed && isDesktop
   useEffect(() => {
     const titles = { home: 'Beranda', attendance: 'Cek Status', daily: 'Daily Activities', recruitment: 'Rekrutmen', official: 'Pendaftaran Pengelola', dashboard: 'Dashboard Staff', activities: 'Daily Activities', notifications: 'Notifikasi', staff: 'Kelola Staff', audit: 'Audit Log', settings: 'Pengaturan', 'attendance-admin': 'Absensi Website', members: 'Data Pengguna', 'roblox-verification': 'Roblox Verification' }
     document.title = 'INDONESIAN ACTIVITIES — ' + (titles[page] || 'Panel')
@@ -375,21 +377,21 @@ function App() {
         {page === 'official' && <OfficialRegistration options={fieldOptions} />}
       </motion.div></AnimatePresence>
       <footer className="public-footer"><strong>INDONESIAN ACTIVITIES / DAILY ACTIVITIES</strong><span>2026 / SISTEM PENCATATAN AKTIVITAS HARIAN</span></footer>
-    </> : <div className={`staff-shell${sidebarCollapsed ? " sidebar-collapsed" : ""}`}>
-      <aside className="sidebar intelligence-sidebar"><div className="sidebar-classification"><span className="classification-full">INDONESIAN ACTIVITIES</span><span className="classification-status">{sidebarCollapsed ? "ON" : "ONLINE"}</span></div>
-        <button className="sidebar-toggle" type="button" aria-label={sidebarCollapsed ? "Buka sidebar" : "Sembunyikan sidebar"} aria-expanded={!sidebarCollapsed} onClick={() => setSidebarCollapsed(value => !value)}><span className="sidebar-toggle-symbol" aria-hidden="true">‹</span><span className="sidebar-toggle-label">{sidebarCollapsed ? "BUKA MENU" : "SEMBUNYIKAN MENU"}</span></button>
-        <button className="side-brand" onClick={() => setPage(role==='operator'?'recruitment-admin':'dashboard')}><span className="brand-mark"><HoloCard image={logoUrl} alt="Lambang Indonesian Activities" width={40} height={40} radius={0} tiltMax={14} idle shadow /></span><span><b>INDONESIAN</b><small>ACTIVITY CENTER</small></span></button>
-        <div className="side-caption">WORKSPACE</div>
+    </> : <div className={`staff-shell${sidebarShut ? " sidebar-collapsed" : ""}`}>
+      <SidebarCtx.Provider value={sidebarShut}><motion.aside className="sidebar intelligence-sidebar" initial={false} animate={isDesktop ? { width: sidebarShut ? 76 : 250 } : undefined} transition={SIDEBAR_SPRING}><div className="sidebar-classification"><SideText collapsed={sidebarShut} className="classification-full">INDONESIAN ACTIVITIES</SideText><span className="classification-status">{sidebarShut ? "ON" : "ONLINE"}</span></div>
+        <button className="sidebar-toggle" type="button" aria-label={sidebarShut ? "Buka sidebar" : "Sembunyikan sidebar"} aria-expanded={!sidebarShut} onClick={() => setSidebarCollapsed(value => !value)}><motion.span className="sidebar-toggle-symbol" aria-hidden="true" initial={false} animate={{ rotate: sidebarShut ? 180 : 0 }} transition={SIDEBAR_SPRING}>‹</motion.span><span className="sidebar-toggle-label">{sidebarShut ? "BUKA MENU" : "SEMBUNYIKAN MENU"}</span></button>
+        <button className="side-brand" onClick={() => setPage(role==='operator'?'recruitment-admin':'dashboard')}><span className="brand-mark"><HoloCard image={logoUrl} alt="Lambang Indonesian Activities" width={40} height={40} radius={0} tiltMax={14} idle shadow /></span><SideText collapsed={sidebarShut} className="side-brand-text"><b>INDONESIAN</b><small>ACTIVITY CENTER</small></SideText></button>
+        <nav className="sidebar-nav" aria-label="Menu panel"><SideCaption>WORKSPACE</SideCaption>
         {role!=='operator'&&<><SideLink icon="dashboard" label="Dashboard" active={page==='dashboard'} onClick={()=>setPage('dashboard')}/>
         <SideLink icon="activity" label="Daily Activities" active={page==='activities'} onClick={()=>setPage('activities')}/>
          <SideLink icon="audit" label="Absensi Website" active={page==='attendance-admin'} onClick={()=>setPage('attendance-admin')}/>
          <SideLink icon="users" label="Roblox Verification" active={page==='roblox-verification'} onClick={()=>setPage('roblox-verification')}/></>}
         {(role==='admin'||role==='operator')&&<SideLink icon="staff" label="Rekrutmen" active={page==='recruitment-admin'} onClick={()=>setPage('recruitment-admin')}/> }
         {role!=='operator'&&<SideLink icon="bell" label="Notifikasi" active={page==='notifications'} count={reports.filter(x=>role==='head_of_division'?x.status==='pending_division':role==='admin'?['pending_division','pending_admin'].includes(x.status):false).length} onClick={()=>setPage('notifications')}/>}
-        {role==='admin'&&<><div className="side-caption">ADMINISTRASI</div><SideLink icon="staff" label="Kelola Staff" active={page==='staff'} onClick={()=>setPage('staff')}/><SideLink icon="audit" label="Audit Log" active={page==='audit'} onClick={()=>setPage('audit')}/></>}
-        <div className="side-caption side-caption-bottom">PREFERENSI</div><SideLink icon="settings" label="Pengaturan" active={page==='settings'} onClick={()=>setPage('settings')}/>
-        <div className="sidebar-bottom"><div className="profile-mini"><span className="avatar">{staffName.slice(0,1).toUpperCase()}</span><span className="profile-identity"><b title={staffName}>{staffName}</b><small>{role==='admin'?'Administrator':role==='operator'?'Pengelola Rekrutmen':role==='head_of_division'?'Koordinator Area':'Staff'}</small></span><span className="online-dot" aria-label="Status online" /></div><button className="logout-link" onClick={logout}><span className="logout-full-label">Keluar dari panel</span><span className="logout-short-label">KELUAR</span></button></div>
-      </aside>
+        {role==='admin'&&<><SideCaption>ADMINISTRASI</SideCaption><SideLink icon="staff" label="Kelola Staff" active={page==='staff'} onClick={()=>setPage('staff')}/><SideLink icon="audit" label="Audit Log" active={page==='audit'} onClick={()=>setPage('audit')}/></>}
+        <SideCaption bottom>PREFERENSI</SideCaption><SideLink icon="settings" label="Pengaturan" active={page==='settings'} onClick={()=>setPage('settings')}/>
+        </nav><div className="sidebar-bottom"><div className="profile-mini"><span className="avatar">{staffName.slice(0,1).toUpperCase()}</span><SideText collapsed={sidebarShut} display="grid" className="profile-identity"><b title={staffName}>{staffName}</b><small>{role==='admin'?'Administrator':role==='operator'?'Pengelola Rekrutmen':role==='head_of_division'?'Koordinator Area':'Staff'}</small></SideText><motion.span className="online-dot" aria-label="Status online" initial={false} animate={sidebarShut ? { opacity: 0, scale: 0 } : { opacity: 1, scale: 1 }} transition={LABEL_SPRING} /></div><button className="logout-link" onClick={logout}><SideText collapsed={sidebarShut} className="logout-full-label">Keluar dari panel</SideText><span className="logout-short-label">KELUAR</span></button></div>
+      </motion.aside></SidebarCtx.Provider>
       <section className="staff-main intelligence-main">
         <header className="staff-topbar intelligence-topbar"><div className="breadcrumb">INDONESIAN ACTIVITIES <span>/</span> {page==='dashboard'?'Dashboard':page==='members'?'Data Pengguna':page==='activities'?'Daily Activities':page==='attendance-admin'?'Absensi Website':page==='notifications'?'Notifikasi':page==='staff'?'Kelola Staff':page==='audit'?'Audit Log':page==='roblox-verification'?'Roblox Verification':page==='recruitment-admin'?'Rekrutmen':'Pengaturan'}</div><div className="topbar-right"><span className="system-status"><i /> SISTEM AKTIF</span><span className="top-avatar">{staffName.slice(0,1).toUpperCase()}</span></div></header>
         <div className="staff-content intelligence-content"><div className="command-context"><span>AKTIVITAS TERKINI</span><span>PELAPORAN AKTIVITAS</span><span>SISTEM AKTIF</span></div>
@@ -415,6 +417,32 @@ function App() {
     {notice && !session && <div className="global-notice" role="status" aria-live="polite">{notice}<button onClick={() => setNotice('')} aria-label="Tutup">×</button></div>}
     <AnimatePresence>{loginOpen && <LoginModal onClose={() => setLoginOpen(false)} onLogin={signIn} />}</AnimatePresence>
   </motion.main></MotionConfig>
+}
+
+const SIDEBAR_SPRING = { type: 'spring', stiffness: 260, damping: 30, mass: 0.9 }
+const LABEL_SPRING = { type: 'spring', stiffness: 320, damping: 34 }
+const SidebarCtx = createContext(false)
+
+function useMediaQuery(query) {
+  const [matches, setMatches] = useState(() => typeof window !== 'undefined' && window.matchMedia(query).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(query)
+    const onChange = event => setMatches(event.matches)
+    setMatches(mq.matches)
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [query])
+  return matches
+}
+
+// Teks sidebar: menyempit + memudar dengan spring saat sidebar ditutup
+function SideText({ collapsed, className, display = 'block', children }) {
+  return <motion.span className={className} initial={false} animate={collapsed ? { opacity: 0, maxWidth: 0, x: -10 } : { opacity: 1, maxWidth: 220, x: 0 }} transition={LABEL_SPRING} style={{ display, overflow: 'hidden', whiteSpace: 'nowrap' }}>{children}</motion.span>
+}
+
+function SideCaption({ bottom, children }) {
+  const collapsed = useContext(SidebarCtx)
+  return <motion.div className="side-caption-wrap" initial={false} animate={collapsed ? { height: 0, opacity: 0 } : { height: 'auto', opacity: 1 }} transition={LABEL_SPRING} style={{ overflow: 'hidden' }}><div className={'side-caption' + (bottom ? ' side-caption-bottom' : '')}>{children}</div></motion.div>
 }
 
 // Aset hasil bundling Vite sudah memuat base (mis. /tni-activities/assets/..); jangan ditambah dua kali.
@@ -520,6 +548,7 @@ function AttendanceForm({ onSuccess }) {
 }
 
 function SideLink({ icon, label, active, count, onClick }) {
+  const collapsed = useContext(SidebarCtx)
   const paths = {
     dashboard: <><rect x="3" y="3" width="7" height="7" rx="1.4" /><rect x="14" y="3" width="7" height="7" rx="1.4" /><rect x="3" y="14" width="7" height="7" rx="1.4" /><rect x="14" y="14" width="7" height="7" rx="1.4" /></>,
     users: <><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20" /><circle cx="9.5" cy="7" r="3.5" /><path d="M17 11a3.5 3.5 0 0 0 0-7M21 20v-1.5a4 4 0 0 0-3-3.87" /></>,
@@ -529,7 +558,7 @@ function SideLink({ icon, label, active, count, onClick }) {
     audit: <><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="10" cy="19" r="1"/></>,
     settings: <><circle cx="13" cy="13" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.09-.03a1.7 1.7 0 0 0-1.83.34 1.7 1.7 0 0 0-.58 1.3V22h-3.4v-.1a1.7 1.7 0 0 0-1.13-1.6 1.7 1.7 0 0 0-1.83.34l-.08.06-2.95-1.7.04-.1a1.7 1.7 0 0 0-.34-1.82 1.7 1.7 0 0 0-1.3-.58H4.5v-3.4h.1a1.7 1.7 0 0 0 1.6-1.13 1.7 1.7 0 0 0-.34-1.83l-.06-.08 1.7-2.95.1.04a1.7 1.7 0 0 0 1.82-.34 1.7 1.7 0 0 0 .58-1.3V5.5h3.4v.1a1.7 1.7 0 0 0 1.13 1.6 1.7 1.7 0 0 0 1.83-.34l.08-.06 2.95 1.7-.04.1a1.7 1.7 0 0 0 .34 1.82 1.7 1.7 0 0 0 1.3.58h.1v3.4h-.1a1.7 1.7 0 0 0-1.6 1.13Z" /></>
   }
-  return <motion.button title={label} whileTap={{ scale: 0.985 }} transition={{ type: "spring", stiffness: 360, damping: 26 }} className={'side-link ' + (active ? 'active selected' : '')} onClick={onClick} aria-current={active ? 'page' : undefined}>{active && <motion.i layoutId="side-active" className="side-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}<span className={"side-icon " + (icon === "settings" ? "settings-side-icon" : "")} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{paths[icon]}</svg></span><span>{label}</span>{count > 0 && <small>{count > 99 ? '99+' : count}</small>}</motion.button>
+  return <motion.button title={label} whileTap={{ scale: 0.985 }} transition={{ type: "spring", stiffness: 360, damping: 26 }} className={'side-link ' + (active ? 'active selected' : '')} onClick={onClick} aria-current={active ? 'page' : undefined}>{active && <motion.i layoutId="side-active" className="side-active-bg" aria-hidden="true" transition={{ type: 'spring', stiffness: 380, damping: 34 }} />}<span className={"side-icon " + (icon === "settings" ? "settings-side-icon" : "")} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">{paths[icon]}</svg></span><SideText collapsed={collapsed} className="side-label">{label}</SideText>{count > 0 && <small>{count > 99 ? '99+' : count}</small>}</motion.button>
 }
 
 function PageTitle({ eyebrow, title, description, action }) {
