@@ -97,6 +97,14 @@ Deno.serve(async (req: Request) => {
         content: `<@&${staff}> ${applicantId ? `<@${applicantId}> ` : ""}ada pendaftaran rekrutmen baru untuk ditinjau.`,
         allowed_mentions: { parse: [], roles: [staff], users: applicantId ? [applicantId] : [] },
         embeds: [{ title: "PENDAFTARAN REKRUTMEN BARU", color: 0x555555, fields, timestamp: new Date().toISOString(), footer: { text: "INDONESIA ACTIVITIES / REKRUTMEN" } }],
+        components: [{
+          type: 1,
+          components: [
+            { type: 2, style: 3, label: "Terima", custom_id: "recruit:accept:${row.id}" },
+            { type: 2, style: 4, label: "Tolak", custom_id: "recruit:reject:${row.id}" },
+            { type: 2, style: 2, label: "Hapus Tiket", custom_id: "recruit:delete:${row.id}" }
+          ]
+        }]
       });
       await admin.from("recruitment_applications").update({ discord_channel_id: channel.id }).eq("id", row.id);
       return reply(200, { code: "OK", application_id: row.id, ticket: true });
