@@ -83,7 +83,7 @@ function App() {
   const [detail, setDetail] = useState(null)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   useEffect(() => {
-    const titles = { home: 'Beranda', attendance: 'Cek Status', daily: 'Daily Activities', recruitment: 'Rekrutmen', official: 'Pendaftaran Pengelola', dashboard: 'Dashboard Staff', activities: 'Daily Activities', notifications: 'Notifikasi', staff: 'Kelola Staff', audit: 'Audit Log', settings: 'Pengaturan', 'attendance-admin': 'Absensi Website', members: 'Data Pengguna' }
+    const titles = { home: 'Beranda', attendance: 'Cek Status', daily: 'Daily Activities', recruitment: 'Rekrutmen', official: 'Pendaftaran Pengelola', dashboard: 'Dashboard Staff', activities: 'Daily Activities', notifications: 'Notifikasi', staff: 'Kelola Staff', audit: 'Audit Log', settings: 'Pengaturan', 'attendance-admin': 'Absensi Website', members: 'Data Pengguna', 'roblox-verification': 'Roblox Verification' }
     document.title = 'INDONESIAN ACTIVITIES — ' + (titles[page] || 'Panel')
   }, [page])
   const role = session?.user?.app_metadata?.role
