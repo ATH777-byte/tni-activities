@@ -819,7 +819,16 @@ async function syncVerifiedRobloxMember(guildId: string, discordUserId: string, 
   let nicknameStatus = "Tidak ada perubahan";
   let warning = "";
   if (firstDesired) {
-    const rolePrefix = String(firstDesired.roblox_role_name || "").match(/^\\s*(\\[[^\\]]+\\])/);
+    // Nickname prefix must come from the actual Discord role name, not the Roblox rank name.
+    // Prefer the [WNI] Main Group role when it is among the member's active mapped roles.
+    const activeMappedRoleNames = desiredMappings
+      .map((mapping: any) => String(roleById.get(String(mapping.discord_role_id))?.name || ""))
+      .filter((name: string) => name.length > 0);
+    const mainGroupRoleName =
+      activeMappedRoleNames.find((name: string) => /^\\s*\\[WNI\\]/i.test(name)) ||
+      activeMappedRoleNames.find((name: string) => /^\\s*\\[[^\\]]+\\]/.test(name)) ||
+      String(roleById.get(String(firstDesired.discord_role_id))?.name || "");
+    const rolePrefix = mainGroupRoleName.match(/^\\s*(\\[[^\\]]+\\])/);
     const prefix = rolePrefix?.[1] || "";
     const proposed = (prefix ? prefix + " " : "") + robloxUsername;
     const clipped = proposed.slice(0, 32);
