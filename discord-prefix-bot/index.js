@@ -205,7 +205,7 @@ client.on("interactionCreate", async interaction => {
     if (interaction.isButton() && interaction.customId.startsWith("ticket:")) {
       const channel = interaction.channel;
       if (!channel?.topic?.includes("ticket-owner:")) return interaction.reply({ content: "Tombol hanya berlaku di channel tiket.", ephemeral: true });
-      const ownerId = channel.topic.match(/ticket-owner:(\\d+)/)?.[1];
+      const ownerId = channel.topic.match(/ticket-owner:(\d+)/)?.[1];
       const status = channel.topic.match(/ticket-status:([^|]+)/)?.[1]?.trim();
       const highRank = hasHighRank(interaction.member);
 
