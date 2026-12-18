@@ -391,9 +391,15 @@ function App() {
   </motion.main></MotionConfig>
 }
 
+// Aset hasil bundling Vite sudah memuat base (mis. /tni-activities/assets/..); jangan ditambah dua kali.
+function assetUrl(image) {
+  const base = import.meta.env.BASE_URL
+  return image.startsWith('/') && !image.startsWith(base) ? `${base}${image.slice(1)}` : image
+}
+
 function HoloCard({ image, alt, width = 148, height = width }) {
   return <span className="holo-card mabes-logo" style={{ '--holo-width': `${width}px`, '--holo-height': `${height}px` }}>
-    <img className="mabes-logo-spin" src={image.startsWith("/") ? `${import.meta.env.BASE_URL}${image.slice(1)}` : image} alt={alt} draggable="false" onError={event => { event.currentTarget.style.display = "none" }} />
+    <img className="mabes-logo-spin" src={assetUrl(image)} alt={alt} draggable="false" onError={event => { event.currentTarget.style.display = "none" }} />
   </span>
 }
 
@@ -700,9 +706,44 @@ function DetailField({label,value}) { return <div className="detail-field"><span
 function EmptyState({title,text}) { return <div className="empty-state"><b>{title}</b><p>{text}</p></div> }
 
 function LoginModal({ onClose, onLogin }) {
-  const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [busy,setBusy]=useState(false); const [error,setError]=useState('')
+  const [email,setEmail]=useState(''); const [password,setPassword]=useState(''); const [busy,setBusy]=useState(false); const [error,setError]=useState(''); const [showPassword,setShowPassword]=useState(false)
   async function submit(e) { e.preventDefault(); setBusy(true); setError(''); try { await onLogin(email,password) } catch(err) { setError(err.message) } finally { setBusy(false) } }
-  return <motion.div className="modal-backdrop" onMouseDown={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.24 }}><form className="login-modal intelligence-login" role="dialog" aria-modal="true" aria-labelledby="login-title" onSubmit={submit} onMouseDown={e=>e.stopPropagation()}><div className="login-intel-visual"><span className="login-classification">INDONESIAN ACTIVITIES / PENGELOLAAN AKTIVITAS</span><div className="login-emblem"><HoloCard image={logoUrl} alt="Lambang Indonesian Activities" width={96} height={96} radius={0} tiltMax={14} idle shadow /></div><b>INDONESIAN<br/>ACTIVITIES SYSTEM</b><small>AUTHORIZED STAFF ACCESS / SYS.01</small></div><div className="login-access-panel"><button type="button" className="close-modal" onClick={onClose} aria-label="Tutup">×</button><div className="eyebrow">STAFF ACCESS</div><h2 id="login-title">Masuk ke panel.</h2><p>Gunakan akun resmi Staff atau Administrator.</p><label>EMAIL<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email akun" /></label><label>KATA SANDI<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Kata sandi" /></label>{error&&<p className="form-error" role="alert">{error}</p>}<button className="primary-button" disabled={busy}>{busy?'MEMERIKSA...':'MASUK KE PANEL'}</button></div></form></motion.div>
+  useEffect(() => { const onKey = e => { if (e.key === 'Escape') onClose() }; window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey) }, [onClose])
+  const icon = { stroke: 'currentColor', fill: 'none', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round' }
+  return <motion.div className="modal-backdrop" onMouseDown={onClose} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.24 }}>
+    <motion.form className="auth-card" role="dialog" aria-modal="true" aria-labelledby="login-title" onSubmit={submit} onMouseDown={e=>e.stopPropagation()} initial={{ opacity: 0, y: 18, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.32, ease: 'easeOut' }}>
+      <aside className="auth-brand">
+        <span className="auth-brand-tag">INDONESIAN ACTIVITIES</span>
+        <div className="auth-brand-body">
+          <span className="auth-logo"><img src={assetUrl(logoUrl)} alt="Lambang Indonesian Activities" draggable="false" /></span>
+          <h3>Pusat Pengelolaan<br/>Aktivitas</h3>
+          <p>Tinjau laporan, kelola rekrutmen, dan pantau aktivitas dari satu panel.</p>
+        </div>
+        <ul className="auth-points">
+          <li><i aria-hidden="true"/>Khusus Staff dan Administrator</li>
+          <li><i aria-hidden="true"/>Setiap tindakan tercatat di Audit Log</li>
+          <li><i aria-hidden="true"/>Sesi berakhir saat Anda keluar</li>
+        </ul>
+        <small>AUTHORIZED STAFF ACCESS / SYS.01</small>
+      </aside>
+      <section className="auth-form">
+        <button type="button" className="auth-close" onClick={onClose} aria-label="Tutup"><svg viewBox="0 0 24 24" width="16" height="16" {...icon}><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <span className="auth-eyebrow">STAFF ACCESS</span>
+        <h2 id="login-title">Selamat datang kembali</h2>
+        <p className="auth-lead">Masuk dengan akun resmi Staff atau Administrator.</p>
+        <label className="auth-field"><span>Email</span>
+          <div className="auth-input"><svg viewBox="0 0 24 24" width="18" height="18" {...icon} aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg>
+            <input type="email" required autoFocus autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} placeholder="nama@email.com" /></div></label>
+        <label className="auth-field"><span>Kata sandi</span>
+          <div className="auth-input"><svg viewBox="0 0 24 24" width="18" height="18" {...icon} aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg>
+            <input type={showPassword?'text':'password'} required autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Masukkan kata sandi" />
+            <button type="button" className="auth-toggle" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?'Sembunyikan kata sandi':'Tampilkan kata sandi'}>{showPassword?'SEMBUNYIKAN':'LIHAT'}</button></div></label>
+        {error&&<p className="auth-error" role="alert">{error}</p>}
+        <button className="auth-submit" disabled={busy}>{busy?'MEMERIKSA...':'MASUK KE PANEL'}</button>
+        <p className="auth-note">Lupa kata sandi? Hubungi Administrator.</p>
+      </section>
+    </motion.form>
+  </motion.div>
 }
 
 export default App
