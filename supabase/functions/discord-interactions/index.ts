@@ -1430,7 +1430,7 @@ async function createMemberTicket(i: any) {
       color: 0x30343B,
       author: { name: "PERSONNEL SUPPORT CENTER  /  BIRO PERSONEL" },
       title: "🎫 TIKET BARU  /  " + selected.label.toUpperCase(),
-      description: "Halo <@" + userId + ">, silakan jelaskan kebutuhanmu. Tim High Rank akan membantu.\n\n📂 **KATEGORI**\n" + selected.label + "\n\n🟢 **STATUS  /  OPEN**\nMenunggu penanganan tim High Rank.",
+      description: "Halo <@" + userId + ">, silakan jelaskan kebutuhanmu. Tim High Rank akan membantu.\n\n📂 **KATEGORI**\n**" + selected.label + "**\n\n🟢 **STATUS  /  OPEN**\nMenunggu penanganan tim High Rank.",
       footer: { text: "PERSONNEL SUPPORT CENTER  |  TICKET SUPPORT" },
       timestamp: new Date().toISOString()
     }],
