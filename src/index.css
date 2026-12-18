@@ -2621,7 +2621,7 @@ body::after {
 }
 .portal .official-page .official-head .official-kicker { color:#ffc6cb; }
 .portal .official-page .official-head h1 { position:relative; z-index:1; color:#fff; font-size:clamp(38px,6vw,72px); }
-.portal .official-page .official-head h1 em { color:#ffc6cb; }
+.portal .official-page .official-head h1 em { color:#ffb9bf; }
 .portal .official-page .official-head p { position:relative; z-index:1; max-width:700px; color:rgba(255,255,255,.76); font-size:13px; line-height:1.8; }
 .portal .official-page .official-grid { grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr); gap:22px; }
 .portal .official-page .official-form {
