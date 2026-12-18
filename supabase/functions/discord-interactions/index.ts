@@ -22,6 +22,1465 @@ async function discord(path: string, method: string, body: unknown) {
   if (!res.ok) throw new Error("Discord API returned " + res.status);
   return res.status === 204 ? null : await res.json();
 }
+
+const HIGH_RANK_ROLE_ID = "1546156082034901133";
+function jakartaDate() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const v = Object.fromEntries(parts.map(p => [p.type, p.value]));
+  return `${v.year}-${v.month}-${v.day}`;
+}
+async function refreshReactionSnapshot(date: string, channelId: string, messageId: string) {
+  const token = Deno.env.get("DISCORD_BOT_TOKEN");
+  if (!token) throw new Error("Bot token is not configured");
+  const users: any[] = [];
+  let after = "";
+  for (let page = 0; page < 100; page++) {
+    const query = new URLSearchParams({ limit: "100" });
+    if (after) query.set("after", after);
+    const res = await fetch("https://discord.com/api/v10/channels/" + channelId + "/messages/" + messageId + "/reactions/%E2%9C%85?" + query.toString(), {
+      headers: { Authorization: "Bot " + token }
+    });
+    if (!res.ok) throw new Error("Discord reaction refresh failed: " + res.status);
+    const batch = await res.json();
+    if (!Array.isArray(batch) || batch.length === 0) break;
+    users.push(...batch.filter((u: any) => !u.bot));
+    if (batch.length < 100) break;
+    after = String(batch[batch.length - 1].id);
+  }
+  const previous = await admin.from("discord_daily_check_reactions")
+    .select("discord_user_id,reacted_at").eq("activity_date", date);
+  if (previous.error) throw previous.error;
+  const old = new Map((previous.data ?? []).map((r: any) => [String(r.discord_user_id), r]));
+  const rows = users.map((u: any) => ({
+    activity_date: date,
+    discord_user_id: String(u.id),
+    username: String(u.username ?? u.id),
+    display_name: String(u.global_name ?? u.username ?? u.id),
+    reacted_at: old.get(String(u.id))?.reacted_at ?? new Date().toISOString()
+  }));
+  const active = new Set(rows.map((r: any) => r.discord_user_id));
+  const removed = [...old.keys()].filter((id: string) => !active.has(id));
+  for (const id of removed) {
+    const result = await admin.from("discord_daily_check_reactions").delete()
+      .eq("activity_date", date).eq("discord_user_id", id);
+    if (result.error) throw result.error;
+  }
+  if (rows.length) {
+    const saved = await admin.from("discord_daily_check_reactions").upsert(rows, { onConflict: "activity_date,discord_user_id" });
+    if (saved.error) throw saved.error;
+  }
+  const updated = await admin.from("discord_daily_checks")
+    .update({ last_synced_at: new Date().toISOString() }).eq("activity_date", date);
+  if (updated.error) throw updated.error;
+  return users.length;
+}
+
+async function getGuildMembers(guildId: string) {
+  const all: any[] = [];
+  let after = "";
+  for (let page = 0; page < 100; page++) {
+    const query = new URLSearchParams({ limit: "1000" });
+    if (after) query.set("after", after);
+    const batch = await discord(`/guilds/${guildId}/members?${query.toString()}`, "GET", undefined);
+    if (!Array.isArray(batch) || batch.length === 0) break;
+    all.push(...batch);
+    if (batch.length < 1000) break;
+    after = batch[batch.length - 1].user.id;
+  }
+  return all.filter(m => m.user && !m.user.bot);
+}
+
+
+function commandAudit(i: any, action: string, target?: string, details: any = {}) {
+  const u = i.member?.user || i.user || {};
+  EdgeRuntime.waitUntil((async () => {
+    const r = await admin.from("discord_command_audit").insert({ guild_id: String(i.guild_id), actor_user_id: String(u.id || ""), actor_tag: String(u.global_name || u.username || u.id || "Unknown"), action, target_user_id: target || null, details: { ...details, actor_roles: i.member?.roles || [] } });
+    if (r.error) console.error("command audit:", r.error.message);
+  })());
+}
+function commandOption(i: any, name: string) { return i.data?.options?.find((x: any) => x.name === name)?.value; }
+
+async function resolveBanTarget(input: string, guildId: string) {
+  const value = input.trim().replace(/^@/, "");
+  if (!value) throw new Error("Masukkan Discord ID atau username Discord.");
+  if (/^\d{17,20}$/.test(value)) {
+    let user: any = { id: value, username: value };
+    try { user = await discord("/users/" + value, "GET", undefined); } catch {}
+    return { id: value, user };
+  }
+  const members = await getGuildMembers(guildId);
+  const matches = members.filter((m: any) => String(m.user?.username || "").toLowerCase() === value.toLowerCase());
+  if (matches.length === 0) throw new Error("Username Discord asli tidak ditemukan di server. Gunakan Discord ID jika anggota sudah tidak berada di server.");
+  if (matches.length > 1) throw new Error("Username cocok lebih dari satu akun. Gunakan Discord ID agar tidak salah sasaran.");
+  return { id: String(matches[0].user.id), user: matches[0].user };
+}
+
+
+async function isProtectedByHighRank(targetId: string, guildId: string) {
+  const guildRoles = await discord("/guilds/" + guildId + "/roles", "GET", undefined);
+  if (!Array.isArray(guildRoles)) throw new Error("Gagal memeriksa hierarki role server.");
+  const highRankRole = guildRoles.find((role: any) => String(role.id) === HIGH_RANK_ROLE_ID);
+  if (!highRankRole) throw new Error("Role High Rank tidak ditemukan. Proses ban dibatalkan demi keamanan.");
+
+  let member: any;
+  try {
+    member = await discord("/guilds/" + guildId + "/members/" + targetId, "GET", undefined);
+  } catch (error) {
+    if (String((error as Error).message || error).includes("404")) return false;
+    throw new Error("Gagal memeriksa role target. Proses ban dibatalkan demi keamanan.");
+  }
+
+  const memberRoleIds: string[] = Array.isArray(member?.roles) ? member.roles.map((id: any) => String(id)) : [];
+  const protectedRoleIds = guildRoles
+    .filter((role: any) => Number(role.position) >= Number(highRankRole.position))
+    .map((role: any) => String(role.id));
+  return memberRoleIds.some((id: string) => protectedRoleIds.includes(id));
+}
+
+
+async function resolveUnbanTarget(input: string, guildId: string) {
+  const value = input.trim().replace(/^@/, "");
+  if (!value) throw new Error("Masukkan Discord ID atau username Discord.");
+  if (/^\\d{17,20}$/.test(value)) {
+    let user: any = { id: value, username: value };
+    try { user = await discord("/users/" + value, "GET", undefined); } catch {}
+    return { id: value, user };
+  }
+  const matches: any[] = [];
+  let after = "";
+  for (let page = 0; page < 20; page++) {
+    const query = new URLSearchParams({ limit: "1000" });
+    if (after) query.set("after", after);
+    const batch = await discord("/guilds/" + guildId + "/bans?" + query.toString(), "GET", undefined);
+    if (!Array.isArray(batch) || batch.length === 0) break;
+    for (const entry of batch) {
+      if (String(entry.user?.username || "").toLowerCase() === value.toLowerCase()) matches.push(entry.user);
+    }
+    if (batch.length < 1000) break;
+    after = String(batch[batch.length - 1].user?.id || "");
+    if (!after) break;
+  }
+  if (matches.length === 0) throw new Error("Username Discord asli tidak ditemukan pada daftar ban. Gunakan Discord ID jika tersedia.");
+  if (matches.length > 1) throw new Error("Username cocok dengan lebih dari satu akun yang diban. Gunakan Discord ID.");
+  return { id: String(matches[0].id), user: matches[0] };
+}
+
+function commandReply(message: string) {
+  const raw = String(message || "Tidak ada informasi.").trim().slice(0, 3800);
+  const lines = raw.split("\n");
+  const first = (lines[0] || "").trim();
+  const hasHeading = first.length > 0 && first.length <= 90 && (/^[A-Z0-9 /—–|•_-]+$/.test(first) || /^(ATTENDANCE|MEMBER|STAFF|SERVER|ACTIVITY|MODERATION|TICKET|WARNING|SYSTEM|LEADERBOARD|DAILY)/i.test(first));
+  const title = (hasHeading ? first : "INDONESIAN ACTIVITIES").replace(/^[#*_\s]+|[#*_\s]+$/g, "").slice(0, 240);
+  const description = (hasHeading ? lines.slice(1).join("\n").trim() : raw).slice(0, 3900) || "Informasi berhasil dimuat.";
+  const lower = raw.toLowerCase();
+  const failed = /gagal|ditolak|tidak dapat|tidak ditemukan|belum tersedia|akses ditolak|kendala|error|invalid/.test(lower);
+  const success = /berhasil|sukses|dibersihkan|dihapus|diperbarui|diterima|terkirim/.test(lower);
+  const warning = /peringatan|warning|belum|batas penggunaan|tidak aktif|pending/.test(lower);
+  const color = failed ? 0xD94F55 : success ? 0x35A477 : warning ? 0xD9A441 : 0x5865F2;
+  const icon = failed ? "⛔" : success ? "✅" : warning ? "⚠️" : "📋";
+  const embed = {
+    color,
+    title: icon + "  " + title,
+    description,
+    footer: { text: "INDONESIAN ACTIVITIES  •  COMMAND CENTER" },
+    timestamp: new Date().toISOString()
+  };
+  return json({ type: 4, data: { embeds: [embed], flags: 64, allowed_mentions: { parse: [] } } });
+}
+
+function commandFileReply(filename: string, content: string) {
+  const form = new FormData();
+  form.append("payload_json", JSON.stringify({ type: 4, data: { content: "📎 **Activity Check berhasil diekspor**\\nFile: `" + filename + "`", flags: 64, attachments: [{ id: 0, filename }] } }));
+  form.append("files[0]", new Blob([content], { type: "text/csv;charset=utf-8" }), filename);
+  return new Response(form, { headers: { "Cache-Control": "no-store" } });
+}
+
+function commandTag(u: any) { return String(u?.global_name || u?.username || u?.id || "Unknown").slice(0, 80); }
+function commandTime(v: any) { return new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", dateStyle: "short", timeStyle: "short", hour12: false }).format(new Date(v)) + " WIB"; }
+
+const askRate = new Map<string, number[]>();
+async function processAsk(i: any) {
+  const token = (Deno.env.get("GROQ_API_KEY") || "").replace(/\s+/g, "");
+  const userId = String(i.member?.user?.id || i.user?.id || "unknown");
+  const question = String(i.data?.options?.find((x: any) => x.name === "pertanyaan")?.value || "").trim();
+  const followup = async (content: string) => {
+    const appId = String(i.application_id || "");
+    const interactionToken = String(i.token || "");
+    if (!appId || !interactionToken) return;
+    const res = await fetch("https://discord.com/api/v10/webhooks/" + appId + "/" + interactionToken, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        embeds: [{
+          color: 0x5865F2,
+          title: "🤖  JAWABAN AI",
+          description: content.slice(0, 3900),
+          footer: { text: "INDONESIAN ACTIVITIES  •  AI ASSISTANT" },
+          timestamp: new Date().toISOString()
+        }],
+        allowed_mentions: { parse: [] }
+      })
+    });
+    if (!res.ok) console.error("AI answer follow-up failed:", res.status, (await res.text()).slice(0, 300));
+  };
+  try {
+    if (!question || question.length < 2) return await followup("Tuliskan pertanyaan yang ingin diajukan.");
+    if (question.length > 1200) return await followup("Pertanyaan terlalu panjang. Batas maksimal 1.200 karakter.");
+    const now = Date.now();
+    const recent = (askRate.get(userId) || []).filter(t => now - t < 60_000);
+    if (recent.length >= 5) return await followup("Batas penggunaan tercapai. Coba lagi dalam satu menit (maksimal 5 pertanyaan per menit).");
+    recent.push(now);
+    askRate.set(userId, recent);
+    if (!token) return await followup("Fitur AI belum aktif karena API key belum dikonfigurasi oleh pengelola server.");
+    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + token, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "openai/gpt-oss-120b",
+        messages: [
+          { role: "system", content: "Kamu adalah asisten AI untuk komunitas Indonesian Activities. Jawab pertanyaan dengan akurat, jelas, sopan, dan ringkas dalam bahasa yang digunakan penanya (utamakan bahasa Indonesia). Untuk pertanyaan pengetahuan umum, jelaskan konteks seperlunya. Jika tidak yakin atau informasi dapat berubah, nyatakan keterbatasan dan jangan mengarang fakta. Jangan mengaku memiliki akses ke data privat server atau informasi real-time yang tidak diberikan. Tolak permintaan yang berbahaya atau melanggar hukum secara aman. Maksimal sekitar 1.700 karakter." },
+          { role: "user", content: question }
+        ],
+        max_completion_tokens: 650,
+        temperature: 0.4
+      })
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      console.error("Groq API error:", response.status, JSON.stringify(data).slice(0, 500));
+      return await followup("Maaf, layanan AI sedang tidak dapat menjawab. Coba lagi beberapa saat.");
+    }
+    const answer = String(data.choices?.[0]?.message?.content || "").trim();
+    return await followup(answer || "Maaf, AI belum menghasilkan jawaban. Silakan coba pertanyaan lain.");
+  } catch (e) {
+    console.error("AI question handler:", (e as Error).message);
+    return await followup("Terjadi kendala saat memproses pertanyaan. Silakan coba lagi.");
+  }
+}
+
+
+const ROBLOX_GROUP_ID = "361147369";
+async function robloxRequest(path: string, method = "GET", body?: unknown) {
+  const key = Deno.env.get("ROBLOX_API_KEY");
+  if (!key) throw new Error("ROBLOX_API_KEY belum tersedia pada Edge Function.");
+  const response = await fetch("https://apis.roblox.com" + path, {
+    method,
+    headers: { "x-api-key": key, "Content-Type": "application/json" },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) })
+  });
+  const raw = await response.text();
+  let data: any = {};
+  try { data = raw ? JSON.parse(raw) : {}; } catch { data = { message: raw.slice(0, 300) }; }
+  if (!response.ok) throw new Error("Roblox API " + response.status + ": " + String(data.message || data.error || "permintaan ditolak").slice(0, 240));
+  return data;
+}
+async function getRobloxGroupRoles() {
+  const all: any[] = [];
+  let pageToken = "";
+  for (let page = 0; page < 20; page++) {
+    const query = new URLSearchParams({ maxPageSize: "20" });
+    if (pageToken) query.set("pageToken", pageToken);
+    const data = await robloxRequest("/cloud/v2/groups/" + ROBLOX_GROUP_ID + "/roles?" + query.toString());
+    all.push(...(Array.isArray(data.groupRoles) ? data.groupRoles : []));
+    pageToken = String(data.nextPageToken || "");
+    if (!pageToken) break;
+  }
+  return all;
+}
+async function handleRobloxAutocomplete(i: any) {
+  const guildId = Deno.env.get("DISCORD_GUILD_ID");
+  const roles: string[] = i.member?.roles ?? [];
+  if (!guildId || i.guild_id !== guildId || !roles.includes(HIGH_RANK_ROLE_ID)) return json({ type: 8, data: { choices: [] } });
+  const command = String(i.data?.name || "");
+  const focused = (i.data?.options || []).find((o: any) => o.focused);
+
+  if (command === "__legacy_bindrole_removed__" && focused?.name === "roblox_role") {
+    try {
+      const binding = await admin.from("roblox_group_bindings").select("group_id").eq("guild_id", guildId).maybeSingle();
+      if (binding.error || !binding.data) return json({ type: 8, data: { choices: [] } });
+      const term = String(focused.value || "").toLowerCase();
+      const groupRoles = await getRobloxGroupRolesFor(String(binding.data.group_id));
+      const choices = groupRoles.filter((role: any) => role && role.id && String(role.displayName || role.name || "").toLowerCase().includes(term))
+        .slice(0, 25).map((role: any) => ({ name: (String(role.displayName || role.name) + " (Rank " + String(role.rank ?? "?") + ")").slice(0, 100), value: String(role.id) }));
+      return json({ type: 8, data: { choices } });
+    } catch (e) { console.error("Roblox bind autocomplete:", (e as Error).message); return json({ type: 8, data: { choices: [] } }); }
+  }
+  if (!["promote", "unpromote"].includes(command) || focused?.name !== "role_tujuan") return json({ type: 8, data: { choices: [] } });
+  try {
+    const term = String(focused.value || "").toLowerCase();
+    const groupRoles = await getRobloxGroupRoles();
+    const choices = groupRoles
+      .filter((role: any) => role && role.id && role.name && String(role.name).toLowerCase().includes(term))
+      .slice(0, 25)
+      .map((role: any) => ({ name: (String(role.name) + " (Rank " + String(role.rank ?? "?") + ")").slice(0, 100), value: String(role.id) }));
+    return json({ type: 8, data: { choices } });
+  } catch (e) {
+    console.error("Roblox role autocomplete:", (e as Error).message);
+    return json({ type: 8, data: { choices: [] } });
+  }
+}
+async function resolveRobloxMember(username: string) {
+  const clean = username.trim().replace(/^@/, "");
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(clean)) throw new Error("Username Roblox tidak valid. Masukkan username, bukan display name.");
+  const userResponse = await fetch("https://users.roblox.com/v1/usernames/users", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ usernames: [clean], excludeBannedUsers: false })
+  });
+  const userData: any = await userResponse.json().catch(() => ({}));
+  if (!userResponse.ok) throw new Error("Gagal mencari username Roblox.");
+  const user = userData.data?.[0];
+  if (!user?.id) throw new Error("Username Roblox tidak ditemukan.");
+  const filter = "user == 'users/" + String(user.id) + "'";
+  const query = new URLSearchParams({ maxPageSize: "10", filter });
+  const membershipData = await robloxRequest("/cloud/v2/groups/" + ROBLOX_GROUP_ID + "/memberships?" + query.toString());
+  const membership = (membershipData.groupMemberships || [])[0];
+  if (!membership) throw new Error("Akun Roblox tersebut bukan anggota Group " + ROBLOX_GROUP_ID + ".");
+  return { userId: String(user.id), username: String(user.name || clean), membership };
+}
+async function changeRobloxRank(i: any, command: "promote" | "unpromote") {
+  const username = String(commandOption(i, "username_roblox") || "").trim();
+  const targetRoleId = String(commandOption(i, "role_tujuan") || "").trim();
+  if (!username || !targetRoleId) return commandReply("Username Roblox dan role tujuan wajib diisi.");
+  const [member, groupRoles] = await Promise.all([resolveRobloxMember(username), getRobloxGroupRoles()]);
+  const targetRole = groupRoles.find((role: any) => String(role.id) === targetRoleId);
+  if (!targetRole) return commandReply("Role tujuan tidak ditemukan. Buka ulang pilihan role dan pilih dari daftar terbaru.");
+  const currentRolePath = String(member.membership.role || "");
+  const currentRoleId = currentRolePath.split("/").pop() || "";
+  const currentRole = groupRoles.find((role: any) => String(role.id) === currentRoleId);
+  if (!currentRole) throw new Error("Role anggota saat ini tidak dapat dicocokkan dengan daftar role grup.");
+  if (currentRoleId === targetRoleId) return commandReply("Tidak ada perubahan. " + member.username + " sudah memiliki role " + String(currentRole.name) + ".");
+  const currentRank = Number(currentRole.rank);
+  const targetRank = Number(targetRole.rank);
+  if (!Number.isFinite(currentRank) || !Number.isFinite(targetRank)) throw new Error("Data rank Roblox tidak valid.");
+  if (command === "promote" && targetRank <= currentRank) return commandReply("Promote ditolak. Role tujuan harus lebih tinggi dari pangkat anggota saat ini.");
+  if (command === "unpromote" && targetRank >= currentRank) return commandReply("Unpromote ditolak. Role tujuan harus lebih rendah dari pangkat anggota saat ini.");
+  const membershipPath = String(member.membership.path || "");
+  const membershipId = membershipPath.split("/").pop() || "";
+  if (!membershipId) throw new Error("Membership ID Roblox tidak ditemukan.");
+  await robloxRequest("/cloud/v2/groups/" + ROBLOX_GROUP_ID + "/memberships/" + encodeURIComponent(membershipId) + ":assignRole", "POST", {
+    role: "groups/" + ROBLOX_GROUP_ID + "/roles/" + targetRoleId
+  });
+  await commandAudit(i, command, undefined, {
+    platform: "Roblox", group_id: ROBLOX_GROUP_ID, roblox_user_id: member.userId,
+    roblox_username: member.username, previous_role: currentRole.name, previous_rank: currentRank,
+    new_role: targetRole.name, new_rank: targetRank
+  });
+  return commandReply((command === "promote" ? "PROMOTE BERHASIL" : "UNPROMOTE BERHASIL") +
+    "\nUsername Roblox: " + member.username +
+    "\nRoblox User ID: " + member.userId +
+    "\nPangkat sebelumnya: " + currentRole.name + " (" + currentRank + ")" +
+    "\nPangkat baru: " + targetRole.name + " (" + targetRank + ")" +
+    "\nGroup ID: " + ROBLOX_GROUP_ID);
+}
+
+
+async function getRobloxGroupRolesFor(groupId: string) {
+  // Use Roblox's public group-role endpoint so every current rank is included,
+  // independent of Open Cloud pagination/role response differences.
+  const response = await fetch("https://groups.roblox.com/v1/groups/" + encodeURIComponent(groupId) + "/roles");
+  const data: any = await response.json().catch(() => ({}));
+  if (response.ok && Array.isArray(data.roles) && data.roles.length) {
+    return data.roles.map((role: any) => ({
+      id: String(role.id || ""),
+      displayName: String(role.name || ""),
+      rank: Number(role.rank)
+    })).filter((role: any) => role.id && role.displayName && Number.isInteger(role.rank));
+  }
+  // Keep Open Cloud as a fallback if Roblox's public endpoint is unavailable.
+  const all: any[] = [];
+  let pageToken = "";
+  for (let page = 0; page < 20; page++) {
+    const query = new URLSearchParams({ maxPageSize: "20" });
+    if (pageToken) query.set("pageToken", pageToken);
+    const cloud = await robloxRequest("/cloud/v2/groups/" + encodeURIComponent(groupId) + "/roles?" + query.toString());
+    all.push(...(Array.isArray(cloud.groupRoles) ? cloud.groupRoles : []));
+    pageToken = String(cloud.nextPageToken || "");
+    if (!pageToken) break;
+  }
+  const normalized = all.map((role: any) => ({
+    id: String(role.id || ""),
+    displayName: String(role.displayName || role.name || ""),
+    rank: Number(role.rank)
+  })).filter((role: any) => role.id && role.displayName && Number.isInteger(role.rank));
+  if (!normalized.length) throw new Error("Daftar role Roblox Group tidak berhasil dibaca.");
+  return normalized;
+}
+async function refreshAutomaticRoleMappings(guildId: string, groupId: string) {
+  const binding = await admin.from("roblox_group_bindings").select("bind_mode").eq("guild_id", guildId).eq("group_id", groupId).maybeSingle();
+  if (binding.error) throw binding.error;
+  if (binding.data?.bind_mode !== "bind_all_current_future_group_roles") return 0;
+
+  const [groupRoles, discordRoles, existingMappings] = await Promise.all([
+    getRobloxGroupRolesFor(groupId),
+    discord("/guilds/" + guildId + "/roles", "GET", undefined),
+    admin.from("roblox_role_mappings")
+      .select("roblox_role_id,discord_role_id")
+      .eq("guild_id", guildId)
+      .eq("group_id", groupId)
+  ]);
+  if (!Array.isArray(discordRoles)) throw new Error("Daftar role Discord tidak dapat dibaca.");
+  if (existingMappings.error) throw existingMappings.error;
+
+  const mappingByRobloxId = new Map((existingMappings.data || []).map((m: any) => [String(m.roblox_role_id), String(m.discord_role_id)]));
+  const normalizeRoleName = (value: string) => String(value || "")
+    .normalize("NFKC")
+    .trim()
+    // Roblox role labels such as "[WNI] Warga Negara Indonesia" should
+    // reuse an existing Discord role named "Warga Negara Indonesia".
+    .replace(/^\[[^\]]+\]\s*/, "")
+    .replace(/\s+/g, " ")
+    .toLocaleLowerCase("id-ID");
+  let created = 0;
+  for (const role of groupRoles) {
+    const rid = String(role.id || "");
+    const roleName = String(role.displayName || role.name || "").trim();
+    const rank = Number(role.rank);
+    if (!rid || !roleName || !Number.isInteger(rank)) continue;
+
+    // Prefer an existing Discord role with the same normalized name.
+    // When both a plain name and a prefixed duplicate exist, prefer the
+    // plain existing role (for example Warga Negara Indonesia over [WNI]...).
+    const normalizedName = normalizeRoleName(roleName);
+    const nameMatches = discordRoles.filter((x: any) =>
+      normalizeRoleName(String(x.name || "")) === normalizedName
+    );
+    nameMatches.sort((a: any, b: any) => {
+      const aPrefixed = /^\s*\[[^\]]+\]/.test(String(a.name || "")) ? 1 : 0;
+      const bPrefixed = /^\s*\[[^\]]+\]/.test(String(b.name || "")) ? 1 : 0;
+      return aPrefixed - bPrefixed;
+    });
+
+    const mappedDiscordId = mappingByRobloxId.get(rid);
+    let dr = nameMatches[0] ||
+      (mappedDiscordId
+        ? discordRoles.find((x: any) => String(x.id) === mappedDiscordId)
+        : undefined);
+
+    if (!dr) {
+      dr = await discord("/guilds/" + guildId + "/roles", "POST", {
+        name: roleName.slice(0, 100),
+        permissions: "0",
+        mentionable: false,
+        hoist: false
+      });
+      discordRoles.push(dr);
+      created++;
+    }
+
+    const saved = await admin.from("roblox_role_mappings").upsert({
+      guild_id: guildId,
+      group_id: groupId,
+      roblox_role_id: rid,
+      roblox_role_name: roleName,
+      roblox_rank: rank,
+      discord_role_id: String(dr.id),
+      mapping_source: "automatic",
+      updated_at: new Date().toISOString()
+    }, { onConflict: "guild_id,group_id,roblox_role_id" });
+    if (saved.error) throw saved.error;
+  }
+  console.log("Roblox automatic role sync:", { groupId, groupRoleCount: groupRoles.length, created });
+  return created;
+}
+async function syncVerifiedRobloxMember(guildId: string, discordUserId: string, robloxUserId: string) {
+  const br = await admin.from("roblox_group_bindings").select("group_id,bind_mode").eq("guild_id", guildId);
+  if (br.error) throw br.error;
+  const bindings = br.data || [];
+  if (!bindings.length) throw new Error("Group Roblox belum diatur oleh High Rank.");
+
+  // Refresh independent group mappings concurrently instead of waiting for each group in sequence.
+  await Promise.all(bindings
+    .filter((binding: any) => binding.bind_mode === "bind_all_current_future_group_roles")
+    .map((binding: any) => refreshAutomaticRoleMappings(guildId, String(binding.group_id))));
+
+  const [groupsResponse, mappingsResponse, dm, roleData, profileResponse] = await Promise.all([
+    fetch("https://groups.roblox.com/v2/users/" + encodeURIComponent(robloxUserId) + "/groups/roles").then(async r => {
+      if (!r.ok) throw new Error("Gagal memeriksa keanggotaan Roblox.");
+      return await r.json();
+    }),
+    admin.from("roblox_role_mappings").select("group_id,roblox_role_id,discord_role_id,roblox_role_name,roblox_rank").eq("guild_id", guildId),
+    discord("/guilds/" + guildId + "/members/" + discordUserId, "GET", undefined),
+    discord("/guilds/" + guildId + "/roles", "GET", undefined),
+    fetch("https://users.roblox.com/v1/users/" + encodeURIComponent(robloxUserId))
+  ]);
+  if (mappingsResponse.error) throw mappingsResponse.error;
+  const memberships = groupsResponse.data || [];
+  const membershipByGroup = new Map(memberships.map((x: any) => [String(x.group?.id), x]));
+  const mappings = mappingsResponse.data || [];
+  const configuredGroupIds = new Set(bindings.map((x: any) => String(x.group_id)));
+  const memberBindings = bindings.filter((b: any) => membershipByGroup.has(String(b.group_id)));
+  if (!memberBindings.length) throw new Error("Akun Roblox tidak tergabung dalam satu pun group yang dihubungkan.");
+
+  const desiredMappings: any[] = [];
+  for (const binding of memberBindings) {
+    const groupId = String(binding.group_id);
+    const membership: any = membershipByGroup.get(groupId);
+    const groupMappings = mappings.filter((m: any) => String(m.group_id) === groupId);
+    if (binding.bind_mode === "choose_specific_role") {
+      // Every rank in this group maps to the same selected Discord role.
+      const chosen = groupMappings[0];
+      if (chosen) desiredMappings.push(chosen);
+    } else {
+      const currentRoleId = String(membership.role?.id || "");
+      const match = groupMappings.find((m: any) => String(m.roblox_role_id) === currentRoleId);
+      if (match) desiredMappings.push(match);
+    }
+  }
+
+  // A Discord role may be shared by multiple Roblox groups; deduplicate it.
+  const desiredByDiscordId = new Map<string, any>();
+  for (const mapping of desiredMappings) desiredByDiscordId.set(String(mapping.discord_role_id), mapping);
+  const managedMappings = mappings.filter((m: any) => configuredGroupIds.has(String(m.group_id)));
+  const managedIds = [...new Set(managedMappings.map((m: any) => String(m.discord_role_id)))];
+  const existing = new Set<string>((dm.roles || []).map((id: any) => String(id)));
+  const roleById = new Map<string, any>((roleData || []).map((r: any) => [String(r.id), r]));
+  const mappingByDiscordId = new Map<string, any>();
+  for (const mapping of managedMappings) {
+    if (!mappingByDiscordId.has(String(mapping.discord_role_id))) mappingByDiscordId.set(String(mapping.discord_role_id), mapping);
+  }
+  const addedRoles: { id: string; name: string }[] = [];
+  const removedRoles: { id: string; name: string }[] = [];
+  const roleOperations: Promise<unknown>[] = [];
+  for (const rid of managedIds) {
+    const desired = desiredByDiscordId.has(rid);
+    const has = existing.has(rid);
+    const role = roleById.get(rid);
+    const roleName = String(role?.name || mappingByDiscordId.get(rid)?.roblox_role_name || rid);
+    if (desired) {
+      if (!has) roleOperations.push(discord("/guilds/" + guildId + "/members/" + discordUserId + "/roles/" + rid, "PUT", undefined));
+      addedRoles.push({ id: rid, name: roleName });
+    } else if (has) {
+      roleOperations.push(discord("/guilds/" + guildId + "/members/" + discordUserId + "/roles/" + rid, "DELETE", undefined));
+      removedRoles.push({ id: rid, name: roleName });
+    }
+  }
+  // Apply independent role changes concurrently; Discord.js/REST rate limits are handled by the API.
+  await Promise.all(roleOperations);
+
+  const profile: any = await profileResponse.json().catch(() => ({}));
+  const robloxUsername = String(profile.name || "Roblox Member");
+  const discordUsername = String(dm.user?.username || discordUserId);
+  const currentNickname = String(dm.nick || dm.user?.global_name || dm.user?.username || "");
+  const firstDesired = desiredMappings[0];
+  let nickname = currentNickname;
+  let nicknameStatus = "Tidak ada perubahan";
+  let warning = "";
+  if (firstDesired) {
+    const rolePrefix = String(firstDesired.roblox_role_name || "").match(/^\\s*(\\[[^\\]]+\\])/);
+    const prefix = rolePrefix?.[1] || "";
+    const proposed = (prefix ? prefix + " " : "") + robloxUsername;
+    const clipped = proposed.slice(0, 32);
+    if (currentNickname !== clipped) {
+      try {
+        await discord("/guilds/" + guildId + "/members/" + discordUserId, "PATCH", { nick: clipped });
+        nickname = clipped;
+        nicknameStatus = "Berhasil diperbarui";
+      } catch (_e) {
+        warning = "Bot tidak memiliki izin untuk mengubah nickname anggota.";
+        nicknameStatus = "Gagal diperbarui";
+      }
+    } else {
+      nicknameStatus = "Sudah sesuai";
+    }
+  } else {
+    nicknameStatus = "Tidak ada role mapping untuk rank pada group yang diikuti";
+  }
+  const up = await admin.from("roblox_verified_accounts").update({ last_synced_at: new Date().toISOString() }).eq("guild_id", guildId).eq("discord_user_id", discordUserId);
+  if (up.error) throw up.error;
+  const firstMembership: any = membershipByGroup.get(String(memberBindings[0].group_id));
+  return {
+    roleName: String(firstMembership?.role?.name || "Multiple Groups"),
+    rank: Number(firstMembership?.role?.rank || 0),
+    discordRoleName: firstDesired ? String(firstDesired.roblox_role_name) : "",
+    addedRoles, removedRoles, nickname, nicknameStatus, warning, robloxUsername, discordUsername,
+    matchedGroupCount: memberBindings.length,
+    groupNames: memberBindings.map((b: any) => String((membershipByGroup.get(String(b.group_id)) as any)?.group?.name || b.group_id))
+  };
+}
+function publicRobloxVerifyReply(title: string, description: string, fields: any[] = [], color = 0x5865F2) {
+  return json({ type: 4, data: { embeds: [{
+    color, title, description, fields,
+    footer: { text: "INDONESIAN ACTIVITIES  |  ROBLOX GROUP SYNC" },
+    timestamp: new Date().toISOString()
+  }], allowed_mentions: { parse: [] } } });
+}
+async function handleRobloxVerify(i: any) {
+  const guildId = Deno.env.get("DISCORD_GUILD_ID"), discordUserId = String(i.member?.user?.id || i.user?.id || "");
+  if (!guildId || i.guild_id !== guildId || !discordUserId) return publicRobloxVerifyReply("VERIFIKASI ROBLOX GAGAL", "Command ini hanya dapat digunakan di server resmi.", [], 0xD94F55);
+  const username = String(commandOption(i, "username") || "").trim().replace(/^@/, "");
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) return publicRobloxVerifyReply("VERIFIKASI ROBLOX GAGAL", "Masukkan username Roblox yang valid.", [], 0xD94F55);
+  const binding = await admin.from("roblox_group_bindings").select("group_id").eq("guild_id", guildId);
+  if (binding.error) throw binding.error;
+  if (!binding.data?.length) return publicRobloxVerifyReply("VERIFIKASI ROBLOX GAGAL", "Sistem Roblox belum dikonfigurasi. Hubungi High Rank.", [], 0xD94F55);
+
+  const lookup = await fetch("https://users.roblox.com/v1/usernames/users", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ usernames: [username], excludeBannedUsers: false })
+  });
+  const lookupData: any = await lookup.json().catch(() => ({}));
+  const user = lookupData.data?.[0];
+  if (!lookup.ok || !user?.id) return publicRobloxVerifyReply("VERIFIKASI ROBLOX GAGAL", "Username Roblox tidak ditemukan. Periksa kembali username.", [], 0xD94F55);
+
+  const groupsResponse = await fetch("https://groups.roblox.com/v2/users/" + encodeURIComponent(String(user.id)) + "/groups/roles");
+  const groupsData: any = await groupsResponse.json().catch(() => ({}));
+  if (!groupsResponse.ok) return publicRobloxVerifyReply("VERIFIKASI ROBLOX GAGAL", "Daftar group Roblox tidak dapat dibaca. Coba lagi nanti.", [], 0xD94F55);
+  const configuredIds = new Set(binding.data.map((x: any) => String(x.group_id)));
+  const memberships = (groupsData.data || []).filter((entry: any) => configuredIds.has(String(entry.group?.id)));
+  if (!memberships.length) return publicRobloxVerifyReply("VERIFIKASI ROBLOX GAGAL", "Akun Roblox tersebut tidak tergabung dalam satu pun group yang dihubungkan.", [], 0xD94F55);
+  const membership = memberships[0];
+
+  const saved = await admin.from("roblox_verified_accounts").upsert({
+    guild_id: guildId,
+    discord_user_id: discordUserId,
+    roblox_user_id: String(user.id),
+    roblox_username: String(user.name || username),
+    verified_at: new Date().toISOString(),
+    last_synced_at: new Date().toISOString()
+  }, { onConflict: "guild_id,discord_user_id" });
+  if (saved.error) {
+    if (String(saved.error.code || "") === "23505") return publicRobloxVerifyReply("VERIFIKASI ROBLOX GAGAL", "Akun Roblox ini sudah tertaut ke akun Discord lain.", [], 0xD94F55);
+    throw saved.error;
+  }
+
+  await admin.from("roblox_verification_pending").delete().eq("guild_id", guildId).eq("discord_user_id", discordUserId);
+  const synced = await syncVerifiedRobloxMember(guildId, discordUserId, String(user.id));
+  const avatarResponse = await fetch("https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=" + encodeURIComponent(String(user.id)) + "&size=150x150&format=Png&isCircular=false");
+  const avatarData: any = await avatarResponse.json().catch(() => ({}));
+  const avatarUrl = String(avatarData.data?.[0]?.imageUrl || "");
+  const roleMentionLines = (roles: { id: string; name: string }[]) => roles.map((r) => "<@&" + r.id + ">");
+  const roleFields = (label: string, roles: { id: string; name: string }[]) => {
+    if (!roles.length) return [{ name: label, value: "Tidak ada", inline: false }];
+    return [{
+      name: label,
+      value: roles.map((role) => "<@&" + role.id + ">").join("\n").slice(0, 1024),
+      inline: false
+    }];
+  };
+  const fields: any[] = [
+    { name: "Nama Roblox", value: "**" + synced.robloxUsername + "**", inline: true },
+    { name: "Nama Discord", value: "<@" + discordUserId + "> (\u0060" + synced.discordUsername + "\u0060)", inline: true },
+    ...roleFields("Role Ditambahkan", synced.addedRoles),
+    ...roleFields("Role Dicabut", synced.removedRoles),
+    { name: "Status Nickname", value: "**" + synced.nicknameStatus + "**\n" + (synced.nickname || "Tidak tersedia"), inline: false }
+  ];
+  if (synced.warning) fields.push({ name: "Keterangan", value: synced.warning, inline: false });
+  return json({ type: 4, data: { embeds: [{
+    color: 0x35A477,
+    author: { name: String(user.name || username), url: "https://www.roblox.com/users/" + String(user.id) + "/profile", ...(avatarUrl ? { icon_url: avatarUrl } : {}) },
+    title: "ROBLOX MEMBER VERIFIED",
+    description: "Akun Roblox berhasil ditautkan dan sinkronisasi Discord selesai.",
+    fields,
+    ...(avatarUrl ? { thumbnail: { url: avatarUrl } } : {}),
+    footer: { text: "ROBLOX GROUP BINDING  |  " + (synced.groupNames || []).join(" • ").slice(0, 180) },
+    timestamp: new Date().toISOString()
+  }], allowed_mentions: { parse: [] } } });
+}
+async function handleRobloxUpdate(i: any) {
+  const guildId = Deno.env.get("DISCORD_GUILD_ID"), discordUserId = String(i.member?.user?.id || i.user?.id || "");
+  if (!guildId || i.guild_id !== guildId || !discordUserId) return commandReply("Command ini hanya dapat digunakan di server resmi.");
+  const username = String(commandOption(i, "username") || "").trim().replace(/^@/, "");
+  const linked = await admin.from("roblox_verified_accounts").select("roblox_user_id,roblox_username").eq("guild_id", guildId).eq("discord_user_id", discordUserId).maybeSingle();
+  if (linked.error) throw linked.error;
+  if (!linked.data) return commandReply("Akun Roblox belum tertaut. Jalankan /verify terlebih dahulu.");
+  if (username && username.toLowerCase() !== String(linked.data.roblox_username || "").toLowerCase()) {
+    return commandReply("Username tersebut bukan akun Roblox yang tertaut ke Discord Anda. Gunakan /verify untuk menautkan akun lain.");
+  }
+  const profileResponse = await fetch("https://users.roblox.com/v1/users/" + encodeURIComponent(String(linked.data.roblox_user_id)));
+  const profile: any = await profileResponse.json().catch(() => ({}));
+  if (!profileResponse.ok || !profile?.id) return commandReply("Profil Roblox tidak dapat diperbarui. Coba lagi nanti.");
+  const latestUsername = String(profile.name || linked.data.roblox_username);
+  const saved = await admin.from("roblox_verified_accounts").update({ roblox_username: latestUsername }).eq("guild_id", guildId).eq("discord_user_id", discordUserId);
+  if (saved.error) throw saved.error;
+  const synced = await syncVerifiedRobloxMember(guildId, discordUserId, String(linked.data.roblox_user_id));
+  const avatarResponse = await fetch("https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=" + encodeURIComponent(String(linked.data.roblox_user_id)) + "&size=150x150&format=Png&isCircular=false");
+  const avatarData: any = await avatarResponse.json().catch(() => ({}));
+  const avatarUrl = String(avatarData.data?.[0]?.imageUrl || "");
+  const roleFields = (label: string, roles: { id: string; name: string }[]) => [{
+    name: label,
+    value: roles.length ? roles.map((role) => "<@&" + role.id + ">").join("\n").slice(0, 1024) : "Tidak ada",
+    inline: false
+  }];
+  const fields: any[] = [
+    { name: "Nama Roblox", value: "**" + synced.robloxUsername + "**", inline: true },
+    { name: "Nama Discord", value: "<@" + discordUserId + "> (`" + synced.discordUsername + "`)", inline: true },
+    ...roleFields("Role Ditambahkan", synced.addedRoles),
+    ...roleFields("Role Dicabut", synced.removedRoles),
+    { name: "Status Nickname", value: "**" + synced.nicknameStatus + "**\n" + (synced.nickname || "Tidak tersedia"), inline: false }
+  ];
+  if (synced.warning) fields.push({ name: "Keterangan", value: synced.warning, inline: false });
+  return json({ type: 4, data: { embeds: [{
+    color: 0x3688C8,
+    author: { name: synced.robloxUsername, url: "https://www.roblox.com/users/" + String(linked.data.roblox_user_id) + "/profile", ...(avatarUrl ? { icon_url: avatarUrl } : {}) },
+    title: "ROBLOX MEMBER UPDATED",
+    description: "Data nama Roblox dan role Discord berhasil diperbarui.",
+    fields,
+    ...(avatarUrl ? { thumbnail: { url: avatarUrl } } : {}),
+    footer: { text: "ROBLOX GROUP BINDING  |  " + (synced.groupNames || []).join(" • ").slice(0, 180) },
+    timestamp: new Date().toISOString()
+  }], allowed_mentions: { parse: [] } } });
+}
+async function executeAutomaticGroupBind(guildId: string, groupId: string) {
+  const groupRoles = await getRobloxGroupRolesFor(groupId);
+  if (!groupRoles.length) throw new Error("Daftar rank Roblox tidak dapat dibaca.");
+  const saved = await admin.from("roblox_group_bindings").upsert({
+    guild_id: guildId, group_id: groupId, bind_mode: "bind_all_current_future_group_roles",
+    updated_at: new Date().toISOString()
+  }, { onConflict: "guild_id,group_id" });
+  if (saved.error) throw saved.error;
+  // Keep existing mappings so the refresh can reuse the Discord roles already linked.
+  const created = await refreshAutomaticRoleMappings(guildId, groupId);
+  const accounts = await admin.from("roblox_verified_accounts").select("discord_user_id,roblox_user_id").eq("guild_id", guildId);
+  if (accounts.error) throw accounts.error;
+  for (const account of accounts.data || []) await syncVerifiedRobloxMember(guildId, String(account.discord_user_id), String(account.roblox_user_id));
+  return { rankCount: groupRoles.length, created, synced: (accounts.data || []).length };
+}
+async function handleRobloxBindingCommand(i: any, name: string) {
+  const guildId = Deno.env.get("DISCORD_GUILD_ID"), roles: string[] = i.member?.roles ?? [];
+  if (!guildId || i.guild_id !== guildId) return commandReply("Command hanya dapat digunakan di server resmi.");
+  if (!roles.includes(HIGH_RANK_ROLE_ID)) return commandReply("Akses ditolak. Khusus High Rank.");
+  if (name === "bind") {
+    const groupId = String(commandOption(i, "group_id") || "").trim();
+    const mode = String(commandOption(i, "mode") || "");
+    const discordRoleId = String(commandOption(i, "discord_role") || "").trim();
+    if (!/^[0-9]{1,20}$/.test(groupId)) return commandReply("Group ID harus berupa angka.");
+    if (!["choose_specific_role", "bind_all_current_future_group_roles"].includes(mode)) return commandReply("Mode binding tidak valid.");
+    if (mode === "choose_specific_role" && !discordRoleId) return commandReply("Pilih discord_role jika menggunakan Choose Specific Role.");
+    if (mode === "bind_all_current_future_group_roles" && discordRoleId) return commandReply("discord_role tidak perlu diisi untuk Bind All Current and Future Group Roles.");
+    const groupRoles = await getRobloxGroupRolesFor(groupId);
+    if (!groupRoles.length) return commandReply("Group tidak ditemukan atau daftar rank tidak dapat dibaca.");
+    if (mode === "bind_all_current_future_group_roles") {
+      const [groupResponse, iconResponse] = await Promise.all([
+        fetch("https://groups.roblox.com/v1/groups/" + encodeURIComponent(groupId)),
+        fetch("https://thumbnails.roblox.com/v1/groups/icons?groupIds=" + encodeURIComponent(groupId) + "&size=150x150&format=Png&isCircular=false")
+      ]);
+      const groupInfo: any = await groupResponse.json().catch(() => ({}));
+      const iconInfo: any = await iconResponse.json().catch(() => ({}));
+      if (!groupResponse.ok || !groupInfo?.id) return commandReply("Informasi group Roblox tidak dapat dimuat.");
+      const iconUrl = String(iconInfo.data?.[0]?.imageUrl || "");
+      const actorId = String(i.member?.user?.id || "");
+      return json({ type: 4, data: {
+        embeds: [{
+          color: 0x5865F2,
+          title: "Role Creation Confirmation",
+          description: "Would you like the bot to create Discord roles for each of this group's roles?\n\nPlease note, even if you choose **Tolak**, the bind will not be created.",
+          fields: [
+            { name: "Group", value: "[" + String(groupInfo.name) + "](https://www.roblox.com/groups/" + groupId + ")" },
+            { name: "Group ID", value: groupId, inline: true },
+            { name: "Mode", value: "Bind All Current and Future Group Roles", inline: true },
+            { name: "Rank ditemukan", value: String(groupRoles.length), inline: true }
+          ],
+          ...(iconUrl ? { thumbnail: { url: iconUrl } } : {}),
+          footer: { text: "Konfirmasi diperlukan sebelum role dibuat." }
+        }],
+        components: [{
+          type: 1,
+          components: [
+            { type: 2, style: 3, label: "Terima", custom_id: "bind:accept:" + groupId + ":" + actorId },
+            { type: 2, style: 4, label: "Tolak", custom_id: "bind:reject:" + groupId + ":" + actorId },
+            { type: 2, style: 2, label: "Tutup", custom_id: "bind:close:" + groupId + ":" + actorId }
+          ]
+        }],
+        allowed_mentions: { parse: [] }
+      } });
+    }
+    let selectedDiscordRole: any = null;
+    if (mode === "choose_specific_role") {
+      const discordRoles = await discord("/guilds/" + guildId + "/roles", "GET", undefined);
+      selectedDiscordRole = (discordRoles || []).find((role: any) => String(role.id) === discordRoleId);
+      if (!selectedDiscordRole || String(selectedDiscordRole.id) === guildId) return commandReply("Role Discord yang dipilih tidak ditemukan atau tidak valid.");
+    }
+    const saved = await admin.from("roblox_group_bindings").upsert({
+      guild_id: guildId, group_id: groupId, bind_mode: mode,
+      created_by: String(i.member?.user?.id || ""), updated_at: new Date().toISOString()
+    }, { onConflict: "guild_id,group_id" });
+    if (saved.error) throw saved.error;
+    const cleared = await admin.from("roblox_role_mappings").delete().eq("guild_id", guildId).eq("group_id", groupId);
+    if (cleared.error) throw cleared.error;
+    if (mode === "bind_all_current_future_group_roles") return commandReply("Konfirmasi pembuatan role diperlukan.");
+    const mappings = groupRoles.filter((role: any) => role?.id && Number.isInteger(Number(role.rank))).map((role: any) => ({
+      guild_id: guildId, group_id: groupId, roblox_role_id: String(role.id),
+      roblox_role_name: String(selectedDiscordRole.name), roblox_rank: Number(role.rank),
+      discord_role_id: discordRoleId, mapping_source: "manual", updated_at: new Date().toISOString()
+    }));
+    if (!mappings.length) throw new Error("Daftar rank Roblox tidak valid.");
+    const mapped = await admin.from("roblox_role_mappings").upsert(mappings, { onConflict: "guild_id,group_id,roblox_role_id" });
+    if (mapped.error) throw mapped.error;
+    const accounts = await admin.from("roblox_verified_accounts").select("discord_user_id,roblox_user_id").eq("guild_id", guildId);
+    if (accounts.error) throw accounts.error;
+    for (const account of accounts.data || []) await syncVerifiedRobloxMember(guildId, String(account.discord_user_id), String(account.roblox_user_id));
+    return commandReply("BIND BERHASIL\nGroup ID: " + groupId + "\nMode: Choose Specific Role\nRole Discord: " + String(selectedDiscordRole.name) + "\nRank group terhubung: " + mappings.length + "\nAkun disinkronkan: " + (accounts.data || []).length);
+  }
+  if (name === "bindsync") {
+    const binding = await admin.from("roblox_group_bindings").select("group_id,bind_mode").eq("guild_id", guildId);
+    if (binding.error) throw binding.error;
+    if (!binding.data?.length) return commandReply("Gunakan /bind terlebih dahulu untuk mengatur Group ID dan mode binding.");
+    for (const item of binding.data) if (item.bind_mode === "bind_all_current_future_group_roles") await refreshAutomaticRoleMappings(guildId, String(item.group_id));
+    const accounts = await admin.from("roblox_verified_accounts").select("discord_user_id,roblox_user_id").eq("guild_id", guildId);
+    if (accounts.error) throw accounts.error;
+    let count = 0;
+    for (const a of accounts.data || []) { await syncVerifiedRobloxMember(guildId, String(a.discord_user_id), String(a.roblox_user_id)); count++; }
+    return commandReply("BIND SYNC SELESAI\nAkun diproses: " + count);
+  }
+  return commandReply("Command binding tidak dikenali.");
+}
+
+async function handleHighRankCommand(i: any) {
+  const guildId = Deno.env.get("DISCORD_GUILD_ID");
+  const roles: string[] = i.member?.roles ?? [];
+  if (!guildId || i.guild_id !== guildId) return commandReply("Command hanya dapat digunakan di server resmi.");
+  if (!roles.includes(HIGH_RANK_ROLE_ID)) return commandReply("Akses ditolak. Command ini khusus role High Rank.");
+  const name = String(i.data?.name || "");
+  const target = String(commandOption(i, "target") || commandOption(i, "anggota") || "");
+  const targetUser = i.data?.resolved?.users?.[target] || { id: target };
+  const date = String(commandOption(i, "tanggal") || jakartaDate());
+  if (["attendance", "activityexport"].includes(name) && !/^\d{4}-\d{2}-\d{2}$/.test(date)) return commandReply("Format tanggal harus YYYY-MM-DD.");
+  try {
+    if (name === "dailyactivities") return null;
+    if (["bind", "bindsync"].includes(name)) return await handleRobloxBindingCommand(i, name);
+    if (name === "attendance" || name === "activityexport") {
+      const c = await admin.from("discord_daily_checks").select("*").eq("activity_date", date).maybeSingle();
+      if (c.error) throw c.error;
+      const r = await admin.from("discord_daily_check_reactions").select("discord_user_id,username,display_name,reacted_at").eq("activity_date", date).order("reacted_at", { ascending: true });
+      if (r.error) throw r.error;
+      const rows = r.data || [];
+      await commandAudit(i, name, undefined, { date: date, count: rows.length });
+      if (!c.data) return commandReply("Belum ada data Activity Check untuk " + date + ".");
+      if (name === "attendance") {
+        const members = await getGuildMembers(guildId);
+        const memberMap = new Map(members.map((m: any) => [String(m.user.id), m.user]));
+        const lines = rows.filter((x: any) => memberMap.has(String(x.discord_user_id))).slice(0, 35).map((x: any, n: number) => (n + 1) + ". " + commandTag(memberMap.get(String(x.discord_user_id))) + " — " + commandTime(x.reacted_at));
+        return commandReply("ATTENDANCE — " + date + " WIB\nStatus: " + c.data.status + "\nTotal konfirmasi: " + rows.length + "\n\n" + (lines.join("\n") || "Belum ada konfirmasi."));
+      }
+      const csv = ["date,discord_user_id,display_name,username,reacted_at"].concat(rows.map((x: any) => [date, x.discord_user_id, x.display_name, x.username, x.reacted_at].map((v: any) => '"' + String(v ?? "").replace(/"/g, '""') + '"').join(","))).join("\n");
+      return commandFileReply("activity-check-" + date + ".csv", csv);
+    }
+    if (name === "inactive") {
+      const days = Math.min(90, Math.max(1, Number(commandOption(i, "hari") || 7)));
+      const since = new Date(Date.now() - days * 86400000);
+      const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(since);
+      const sv = Object.fromEntries(parts.map((p: any) => [p.type, p.value]));
+      const sinceDate = String(sv.year) + "-" + String(sv.month) + "-" + String(sv.day);
+      const [members, activity] = await Promise.all([
+        getGuildMembers(guildId),
+        admin.from("discord_daily_check_reactions").select("discord_user_id,activity_date").gte("activity_date", sinceDate).limit(20000)
+      ]);
+      if (activity.error) throw activity.error;
+      const active = new Set((activity.data || []).map((x: any) => String(x.discord_user_id)));
+      const rows = members.filter((m: any) => !active.has(String(m.user.id)));
+      await commandAudit(i, name, undefined, { days, count: rows.length });
+      const lines = rows.slice(0, 25).map((m: any, n: number) => (n + 1) + ". " + commandTag(m.user));
+      return commandReply("INACTIVE MEMBERS — " + days + " HARI TERAKHIR\nTidak ada konfirmasi dalam periode sejak " + sinceDate + " WIB.\nTotal tidak aktif: " + rows.length + "\n\n" + (lines.join("\n") || "Semua anggota memiliki konfirmasi dalam periode tersebut.") + (rows.length > 25 ? "\nDan " + (rows.length - 25) + " anggota lainnya." : ""));
+    }
+    if (name === "attendancehistory") {
+      if (!target) return commandReply("Pilih anggota terlebih dahulu.");
+      const r = await admin.from("discord_daily_check_reactions").select("activity_date,reacted_at").eq("discord_user_id", target).order("activity_date", { ascending: false }).limit(30);
+      if (r.error) throw r.error;
+      await commandAudit(i, name, target, { count: r.data?.length || 0 });
+      const lines = (r.data || []).slice(0, 15).map((x: any, n: number) => (n + 1) + ". " + x.activity_date + " — " + commandTime(x.reacted_at));
+      return commandReply("ATTENDANCE HISTORY — " + commandTag(targetUser) + "\nTotal tercatat (maks. 30): " + (r.data?.length || 0) + "\n\n" + (lines.join("\n") || "Belum ada riwayat absensi."));
+    }
+    if (name === "memberstats") {
+      if (!target) return commandReply("Pilih anggota terlebih dahulu.");
+      const [r, member] = await Promise.all([
+        admin.from("discord_daily_check_reactions").select("activity_date,reacted_at").eq("discord_user_id", target).order("activity_date", { ascending: false }).limit(10000),
+        discord("/guilds/" + guildId + "/members/" + target, "GET", undefined).catch(() => null)
+      ]);
+      if (r.error) throw r.error;
+      const rows = r.data || [];
+      const jakartaDateOffset = (days: number) => {
+        const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date(Date.now() - days * 86400000));
+        const v = Object.fromEntries(parts.map((p: any) => [p.type, p.value]));
+        return String(v.year) + "-" + String(v.month) + "-" + String(v.day);
+      };
+      const since7 = jakartaDateOffset(7);
+      const since30 = jakartaDateOffset(30);
+      const last = rows[0];
+      await commandAudit(i, name, target, { total: rows.length });
+      return commandReply("MEMBER STATISTICS — " + commandTag(member?.user || targetUser) + "\nDiscord ID: " + target + "\nTotal konfirmasi: " + rows.length + "\n7 hari terakhir: " + rows.filter((x: any) => x.activity_date >= since7).length + "\n30 hari terakhir: " + rows.filter((x: any) => x.activity_date >= since30).length + "\nKonfirmasi terakhir: " + (last ? last.activity_date + " — " + commandTime(last.reacted_at) : "Belum ada") + "\nBergabung: " + (member?.joined_at ? commandTime(member.joined_at) : "Tidak tersedia"));
+    }
+    if (name === "modlogs") {
+      const q = admin.from("discord_command_audit").select("action,actor_tag,target_user_id,details,created_at").eq("guild_id", guildId).in("action", ["warn", "clearwarn", "timeout", "ban", "baneverytime", "unban"]).order("created_at", { ascending: false }).limit(30);
+      const r = target ? await q.eq("target_user_id", target) : await q;
+      if (r.error) throw r.error;
+      await commandAudit(i, name, target || undefined, { count: r.data?.length || 0 });
+      const lines = (r.data || []).slice(0, 15).map((x: any, n: number) => {
+        const action = x.action === "warn" ? "WARNING" : x.action === "clearwarn" ? "CLEAR WARNING" : x.action === "timeout" ? "TIMEOUT" : x.action === "ban" ? "BAN SEMENTARA" : x.action === "baneverytime" ? "BAN PERMANEN" : "UNBAN";
+        const reason = String(x.details?.reason || (x.details?.minutes ? x.details.minutes + " menit" : "")).slice(0, 100);
+        return (n + 1) + ". " + action + " — " + (x.target_user_id ? "<@" + x.target_user_id + ">" : "—") + "\nOleh: " + x.actor_tag + (reason ? "\nDetail: " + reason : "") + "\n" + commandTime(x.created_at);
+      });
+      return commandReply("MODERATION LOGS — " + (target ? commandTag(targetUser) : "SERVER") + "\n" + (lines.join("\n\n") || "Belum ada tindakan moderasi tercatat."));
+    }
+    if (name === "systemstatus") {
+      const started = Date.now();
+      const [db, bot, check] = await Promise.all([
+        admin.from("discord_daily_checks").select("activity_date").limit(1),
+        discord("/users/@me", "GET", undefined),
+        admin.from("discord_daily_checks").select("activity_date,status").order("activity_date", { ascending: false }).limit(1)
+      ]);
+      if (db.error) throw db.error;
+      if (check.error) throw check.error;
+      const latency = Date.now() - started;
+      await commandAudit(i, name, undefined, { latency_ms: latency });
+      return commandReply("SYSTEM STATUS — INDONESIAN ACTIVITIES\nBot Discord: ONLINE (" + String(bot.username || "connected") + ")\nDatabase: ONLINE\nAPI response: " + latency + " ms\nDaily Activity Check: " + (check.data?.[0] ? check.data[0].activity_date + " — " + check.data[0].status : "Belum ada data") + "\nZona waktu: Asia/Jakarta (WIB)\nAkses command: High Rank only");
+    }
+    if (name === "activityprofile") {
+      if (!target) return commandReply("Pilih anggota terlebih dahulu.");
+      const r = await admin.from("discord_daily_check_reactions").select("activity_date,reacted_at").eq("discord_user_id", target).order("activity_date", { ascending: false }).limit(500);
+      if (r.error) throw r.error;
+      await commandAudit(i, name, target);
+      const latest = r.data?.[0];
+      return commandReply("ACTIVITY PROFILE — " + commandTag(targetUser) + "\nDiscord ID: " + target + "\nTotal konfirmasi: " + (r.data?.length || 0) + "\nTanggal terakhir: " + (latest?.activity_date || "—") + "\nKonfirmasi terakhir: " + (latest?.reacted_at ? commandTime(latest.reacted_at) : "Belum ada"));
+    }
+    if (name === "leaderboard") {
+      const r = await admin.from("discord_daily_check_reactions").select("discord_user_id,display_name,username").limit(10000);
+      if (r.error) throw r.error;
+      const counts = new Map<string, any>();
+      for (const x of r.data || []) { const id = String(x.discord_user_id); const v = counts.get(id) || { name: x.display_name || x.username || id, count: 0 }; v.count++; counts.set(id, v); }
+      const lines = [...counts.entries()].sort((a, b) => b[1].count - a[1].count).slice(0, 15).map((x, n) => (n + 1) + ". " + String(x[1].name).slice(0, 80) + " — " + x[1].count);
+      await commandAudit(i, name);
+      return commandReply("ACTIVITY LEADERBOARD — TOTAL KONFIRMASI\n" + (lines.join("\n") || "Belum ada data."));
+    }
+    if (name === "activityreset") {
+      if (commandOption(i, "konfirmasi") !== true) return commandReply("Reset memerlukan konfirmasi Ya. Ini menghapus reaksi dan rekap hari ini.");
+      const r = await admin.from("discord_daily_checks").select("*").eq("activity_date", jakartaDate()).maybeSingle();
+      if (r.error) throw r.error;
+      const check = r.data;
+      if (!check?.message_id || check.status !== "open") return commandReply("Tidak ada Activity Check yang sedang terbuka untuk direset.");
+      await discord("/channels/" + check.channel_id + "/messages/" + check.message_id + "/reactions/%E2%9C%85", "DELETE", undefined);
+      const del = await admin.from("discord_daily_check_reactions").delete().eq("activity_date", check.activity_date);
+      if (del.error) throw del.error;
+      await commandAudit(i, name, undefined, { date: check.activity_date });
+      return commandReply("Rekap " + check.activity_date + " berhasil direset. Pesan tetap terbuka.");
+    }
+
+
+    if (name === "unban") {
+      const targetInput = String(commandOption(i, "target") || "").trim();
+      const reason = String(commandOption(i, "alasan") || "Unban oleh High Rank").trim().slice(0, 900);
+      if (!targetInput) return commandReply("Masukkan Discord ID atau username Discord asli.");
+      const resolved = await resolveUnbanTarget(targetInput, guildId);
+      const targetId = resolved.id;
+      const targetUsername = String(resolved.user?.username || targetId);
+      await discord("/guilds/" + guildId + "/bans/" + targetId, "DELETE", undefined);
+      const actor = i.member?.user || i.user || {};
+      const updated = await admin.from("discord_ban_records")
+        .update({ status: "revoked", expired_at: new Date().toISOString() })
+        .eq("guild_id", guildId).eq("target_user_id", targetId).eq("status", "active")
+        .select("id,ban_type");
+      if (updated.error) throw updated.error;
+      await commandAudit(i, name, targetId, {
+        target_username: targetUsername,
+        reason,
+        records_revoked: updated.data?.length || 0,
+        actor_username: String(actor.username || actor.id || "Unknown")
+      });
+      return commandReply(
+        "UNBAN BERHASIL" +
+        "\\nUsername Discord: @" + targetUsername +
+        "\\nDiscord ID: " + targetId +
+        "\\nCatatan ban aktif yang dinonaktifkan: " + (updated.data?.length || 0) +
+        "\\nKeterangan: " + reason
+      );
+    }
+    if (name === "ban" || name === "baneverytime") {
+      const targetInput = String(commandOption(i, "target") || "").trim();
+      const reason = String(commandOption(i, "alasan") || "").trim().slice(0, 900);
+      if (!targetInput || reason.length < 3) return commandReply("Discord ID/username dan alasan minimal 3 karakter wajib diisi.");
+      const resolved = await resolveBanTarget(targetInput, guildId);
+      const targetId = resolved.id;
+      const targetUsername = String(resolved.user?.username || targetId);
+      if (await isProtectedByHighRank(targetId, guildId)) {
+        return commandReply("BAN DITOLAK\nAnggota ini memiliki role High Rank atau role yang posisinya setara/lebih tinggi. Role tersebut tidak dapat dikenai /ban maupun /baneverytime.");
+      }
+      const permanent = name === "baneverytime";
+      const days = permanent ? null : Number(commandOption(i, "hari"));
+      if (!permanent && (!Number.isInteger(days) || days < 1 || days > 3650)) {
+        return commandReply("Durasi ban harus 1–3650 hari.");
+      }
+      const expiresAt = permanent ? null : new Date(Date.now() + days! * 86400000).toISOString();
+      await discord("/guilds/" + guildId + "/bans/" + targetId, "PUT", { delete_message_seconds: 0 });
+      const existing = await admin.from("discord_ban_records").select("id")
+        .eq("guild_id", guildId).eq("target_user_id", targetId).eq("status", "active").maybeSingle();
+      if (existing.error) throw existing.error;
+      const actor = i.member?.user || i.user || {};
+      const record = {
+        guild_id: guildId,
+        target_user_id: targetId,
+        target_username: targetUsername,
+        ban_type: permanent ? "permanent" : "temporary",
+        reason,
+        actor_user_id: String(actor.id || ""),
+        actor_username: String(actor.username || actor.id || "Unknown"),
+        expires_at: expiresAt,
+        expired_at: null,
+        status: "active"
+      };
+      const saved = existing.data
+        ? await admin.from("discord_ban_records").update(record).eq("id", existing.data.id)
+        : await admin.from("discord_ban_records").insert(record);
+      if (saved.error) throw saved.error;
+      await commandAudit(i, name, targetId, {
+        target_username: targetUsername, ban_type: permanent ? "permanent" : "temporary",
+        days, expires_at: expiresAt, reason
+      });
+      const banActorUsername = String(actor.username || "Tidak tersedia");
+      const banActorDisplay = String(actor.global_name || actor.username || actor.id || "Tidak diketahui");
+      const banTargetDisplay = String(resolved.user?.global_name || resolved.user?.username || targetId);
+      const banIssuedAt = new Date().toISOString();
+      let banDmSent = false;
+      try {
+        const dm = await discord("/users/@me/channels", "POST", { recipient_id: targetId });
+        await discord("/channels/" + dm.id + "/messages", "POST", {
+          embeds: [{
+            color: permanent ? 0x992D22 : 0xC27C2C,
+            title: permanent ? "PEMBERITAHUAN BAN PERMANEN" : "PEMBERITAHUAN BAN SEMENTARA",
+            description: permanent
+              ? "Anda telah menerima ban permanen dari server Indonesian Activities."
+              : "Anda telah menerima ban sementara dari server Indonesian Activities.",
+            fields: [
+              { name: "DATA ANGGOTA", value: "**Nama tampilan:** " + banTargetDisplay.slice(0, 100) + "\\n**Username Discord:** " + targetUsername.slice(0, 100) + "\\n**Discord ID:** " + targetId, inline: false },
+              { name: "ALASAN BAN", value: reason.slice(0, 1000), inline: false },
+              { name: "DURASI BAN", value: permanent ? "Permanen (tidak ada masa kedaluwarsa)" : days + " hari\\nBerakhir: " + commandTime(expiresAt), inline: false },
+              { name: "DIBERIKAN OLEH", value: "**Nama tampilan:** " + banActorDisplay.slice(0, 100) + "\\n**Username Discord:** " + banActorUsername.slice(0, 100) + "\\n**Discord ID:** " + String(actor.id || "—"), inline: false },
+              { name: "WAKTU", value: commandTime(banIssuedAt), inline: true }
+            ],
+            footer: { text: "INDONESIAN ACTIVITIES | MODERATION NOTICE" },
+            timestamp: banIssuedAt
+          }],
+          allowed_mentions: { parse: [] }
+        });
+        banDmSent = true;
+      } catch (e) {
+        console.error("ban notification DM failed:", (e as Error).message);
+      }
+      return commandReply(
+        (permanent ? "BAN PERMANEN BERHASIL DITERAPKAN" : "BAN SEMENTARA BERHASIL DITERAPKAN") +
+        "\nUsername Discord: @" + targetUsername +
+        "\nDiscord ID: " + targetId +
+        (permanent ? "\nDurasi: Selamanya (tidak ada masa kedaluwarsa)\nBanding: Tidak tersedia sesuai kebijakan server." :
+          "\nDurasi: " + days + " hari\nBerakhir: " + commandTime(expiresAt)) +
+        "\nAlasan: " + reason
+      );
+    }
+    if (name === "warn") {
+      const reason = String(commandOption(i, "alasan") || "").trim().slice(0, 1000);
+      if (!target || reason.length < 3) return commandReply("Anggota dan alasan minimal 3 karakter wajib diisi.");
+      const u = i.member?.user || i.user || {};
+      const r = await admin.from("discord_warnings").insert({ guild_id: guildId, target_user_id: target, target_tag: commandTag(targetUser), actor_user_id: String(u.id), actor_tag: commandTag(u), reason }).select("id,created_at").single();
+      if (r.error) throw r.error;
+      await commandAudit(i, name, target, { reason: reason, warning_id: r.data?.id });
+      const warningTime = commandTime(r.data?.created_at || new Date().toISOString());
+      const targetUsername = String(targetUser.username || "Tidak tersedia");
+      const targetDisplay = String(targetUser.global_name || targetUser.username || target);
+      const actorUsername = String(u.username || "Tidak tersedia");
+      const actorDisplay = String(u.global_name || u.username || u.id || "Tidak diketahui");
+      let dmSent = false;
+      try {
+        const dm = await discord("/users/@me/channels", "POST", { recipient_id: target });
+        await discord("/channels/" + dm.id + "/messages", "POST", {
+          embeds: [{
+            color: 0xB7791F,
+            title: "PEMBERITAHUAN WARNING",
+            description: "Anda telah menerima peringatan resmi (Warning) di server Indonesian Activities.",
+            fields: [
+              { name: "DATA ANGGOTA", value: "**Nama tampilan:** " + targetDisplay.slice(0, 100) + "\n**Username Discord:** " + targetUsername.slice(0, 100) + "\n**Discord ID:** " + target, inline: false },
+              { name: "ALASAN WARNING", value: reason.slice(0, 1000), inline: false },
+              { name: "DIBERIKAN OLEH", value: "**Nama tampilan:** " + actorDisplay.slice(0, 100) + "\n**Username Discord:** " + actorUsername.slice(0, 100) + "\n**Discord ID:** " + String(u.id || "—"), inline: false },
+              { name: "ID PERINGATAN", value: String(r.data?.id || "—").slice(0, 100), inline: false }
+            ],
+            footer: { text: "INDONESIAN ACTIVITIES | MODERATION NOTICE" },
+            timestamp: r.data?.created_at || new Date().toISOString()
+          }],
+          allowed_mentions: { parse: [] }
+        });
+        dmSent = true;
+      } catch (e) {
+        console.error("warning DM failed:", (e as Error).message);
+      }
+      return commandReply("Peringatan tercatat untuk " + commandTag(targetUser) + ".\nAlasan: " + reason + (dmSent ? "\nDM pemberitahuan berhasil dikirim." : "\nWarning tetap tercatat, tetapi DM gagal dikirim. Periksa pengaturan privasi DM anggota tersebut."));
+    }
+    if (name === "warnings") {
+      if (!target) return commandReply("Pilih anggota terlebih dahulu.");
+      const r = await admin.from("discord_warnings").select("reason,actor_tag,created_at").eq("guild_id", guildId).eq("target_user_id", target).is("cleared_at", null).order("created_at", { ascending: false }).limit(15);
+      if (r.error) throw r.error;
+      await commandAudit(i, name, target);
+      return commandReply("ACTIVE WARNINGS — " + commandTag(targetUser) + "\n" + ((r.data || []).map((x: any, n: number) => (n + 1) + ". " + String(x.reason).slice(0, 230) + "\nOleh " + x.actor_tag + " • " + commandTime(x.created_at)).join("\n") || "Tidak ada peringatan aktif."));
+    }
+    if (name === "clearwarn") {
+      if (!target) return commandReply("Pilih anggota terlebih dahulu.");
+      if (commandOption(i, "konfirmasi") !== true) return commandReply("Jalankan kembali dengan konfirmasi Ya untuk menonaktifkan peringatan aktif.");
+      const u = i.member?.user || i.user || {};
+      const r = await admin.from("discord_warnings").update({ cleared_at: new Date().toISOString(), cleared_by_user_id: String(u.id), cleared_by_tag: commandTag(u) }).eq("guild_id", guildId).eq("target_user_id", target).is("cleared_at", null).select("id");
+      if (r.error) throw r.error;
+      await commandAudit(i, name, target, { count: r.data?.length || 0 });
+      return commandReply((r.data?.length || 0) + " peringatan aktif dinonaktifkan. Riwayat tetap tersimpan.");
+    }
+    if (name === "timeout") {
+      if (!target) return commandReply("Pilih anggota terlebih dahulu.");
+      const mins = Number(commandOption(i, "durasi_menit") || 0);
+      const reason = String(commandOption(i, "alasan") || "Moderasi oleh High Rank").slice(0, 450);
+      if (!Number.isInteger(mins) || mins < 1 || mins > 40320) return commandReply("Durasi harus 1–40320 menit (maksimal 28 hari).");
+      const until = new Date(Date.now() + mins * 60000).toISOString();
+      await discord("/guilds/" + guildId + "/members/" + target, "PATCH", { communication_disabled_until: until });
+      await commandAudit(i, name, target, { minutes: mins, reason: reason, until: until });
+      return commandReply("Timeout diterapkan kepada " + commandTag(targetUser) + " selama " + mins + " menit.\nAlasan: " + reason + "\nBerakhir: " + commandTime(until));
+    }
+    if (name === "userinfo") {
+      if (!target) return commandReply("Pilih anggota terlebih dahulu.");
+      const m = await discord("/guilds/" + guildId + "/members/" + target, "GET", undefined);
+      const u = m.user || targetUser;
+      const created = (() => { try { return new Date(Number((BigInt(target) >> 22n) + 1420070400000n)); } catch { return null; } })();
+      const rs = await discord("/guilds/" + guildId + "/roles", "GET", undefined);
+      const roleNames = (rs || []).filter((x: any) => (m.roles || []).includes(x.id)).map((x: any) => x.name).slice(0, 15);
+      await commandAudit(i, name, target);
+      return commandReply("USER INFORMATION — " + commandTag(u) + "\nID: " + target + "\nUsername: " + u.username + "\nNickname: " + (m.nick || "—") + "\nBot: " + (u.bot ? "Ya" : "Tidak") + "\nBergabung: " + (m.joined_at ? commandTime(m.joined_at) : "—") + "\nAkun dibuat: " + (created ? commandTime(created) : "—") + "\nRole: " + (roleNames.join(", ") || "—"));
+    }
+    if (name === "promote" || name === "unpromote") {
+      try { return await changeRobloxRank(i, name); }
+      catch (e) {
+        console.error(name + " Roblox rank change:", (e as Error).message);
+        return commandReply("Perubahan pangkat gagal. " + String((e as Error).message || "Periksa izin Roblox Open Cloud dan coba lagi.").slice(0, 500));
+      }
+    }
+    if (name === "announcement") {
+      const channel = String(commandOption(i, "channel") || "");
+      const title = String(commandOption(i, "judul") || "PENGUMUMAN RESMI").trim().slice(0, 240);
+      const message = String(commandOption(i, "pesan") || "").trim().slice(0, 3800);
+      const ping = String(commandOption(i, "ping") || "none");
+      const proofId = commandOption(i, "proof");
+      if (!channel || !message) return commandReply("Channel dan isi pengumuman wajib diisi.");
+      if (!["none", "everyone", "here"].includes(ping)) return commandReply("Pilihan ping tidak valid.");
+      const attachment = proofId ? i.data?.resolved?.attachments?.[String(proofId)] : null;
+      if (proofId && !attachment?.url) return commandReply("File proof tidak dapat dibaca. Silakan lampirkan ulang.");
+      let proofBlob: Blob | null = null;
+      let proofName = "";
+      let proofType = "";
+      if (attachment) {
+        const fileResponse = await fetch(String(attachment.url));
+        if (!fileResponse.ok) throw new Error("Proof attachment could not be fetched: " + fileResponse.status);
+        proofBlob = await fileResponse.blob();
+        if (proofBlob.size > 8 * 1024 * 1024) return commandReply("Ukuran proof maksimal 8 MB.");
+        proofName = String(attachment.filename || "proof").replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 100) || "proof";
+        proofType = String(attachment.content_type || proofBlob.type || "");
+      }
+      const pingText = ping === "everyone" ? "@everyone" : ping === "here" ? "@here" : "";
+      const announcementText = [pingText, "**" + title + "**", message].filter(Boolean).join("\n\n");
+      if (announcementText.length > 2000) return commandReply("Pengumuman terlalu panjang. Format pesan biasa Discord maksimal 2.000 karakter termasuk judul dan ping.");
+      const payload: any = {
+        content: announcementText,
+        allowed_mentions: { parse: ping === "none" ? [] : ["everyone"] }
+      };
+      let sent: any;
+      if (proofBlob) {
+        const form = new FormData();
+        form.append("payload_json", JSON.stringify(payload));
+        form.append("files[0]", proofBlob, proofName);
+        const token = Deno.env.get("DISCORD_BOT_TOKEN");
+        if (!token) throw new Error("Bot token is not configured");
+        const response = await fetch("https://discord.com/api/v10/channels/" + channel + "/messages", {
+          method: "POST",
+          headers: { Authorization: "Bot " + token },
+          body: form
+        });
+        if (!response.ok) throw new Error("Announcement upload failed: " + response.status + " " + (await response.text()).slice(0, 250));
+        sent = await response.json();
+      } else {
+        sent = await discord("/channels/" + channel + "/messages", "POST", payload);
+      }
+      await commandAudit(i, name, undefined, { channel_id: channel, message_id: sent.id, ping, proof: proofName || null, title });
+      return commandReply("Pengumuman berhasil dikirim ke kanal <#" + channel + ">." + (proofName ? "\\nProof: " + proofName : "") + "\\nPing: " + (ping === "none" ? "Tidak ada" : ping === "here" ? "@here" : "@everyone"));
+    }
+    if (name === "rules") {
+      await commandAudit(i, name);
+      return commandReply("COMMUNITY CODE OF CONDUCT\n1. Hormati seluruh anggota dan jaga komunikasi yang sopan.\n2. Dilarang spam, provokasi, pelecehan, atau diskriminasi.\n3. Jangan menyebarkan data pribadi atau informasi internal tanpa izin.\n4. Gunakan kanal sesuai fungsinya dan ikuti arahan moderator.\n5. Dilarang menyalahgunakan bot, command, atau sistem laporan.\n6. Berikan laporan aktivitas yang jujur dan dapat dipertanggungjawabkan.\n7. Pelanggaran dapat ditindak sesuai tingkat dan riwayat pelanggaran.");
+    }
+    if (name === "help") {
+      await commandAudit(i, name);
+      return commandReply("HIGH RANK COMMAND CENTER\nAKTIVITAS: /dailyactivities, /attendance, /activityprofile, /leaderboard, /activityreset, /activityexport, /activitylog\nMODERASI: /warn, /warnings, /clearwarn, /timeout, /ban, /baneverytime, /unban, /userinfo\nINFORMASI: /announcement, /rules, /help, /serverinfo, /stafflist\nEVALUASI: /staffevaluation, /ticketstats\nPERSONEL: /inactive, /attendancehistory, /memberstats\nAUDIT & SISTEM: /modlogs, /systemstatus\nSeluruh command hanya dapat dijalankan oleh role High Rank.");
+    }
+    if (name === "serverinfo") {
+      const [g, channels] = await Promise.all([
+        discord("/guilds/" + guildId + "?with_counts=true", "GET", undefined),
+        discord("/guilds/" + guildId + "/channels", "GET", undefined)
+      ]);
+      const created = new Date(Number((BigInt(guildId) >> 22n) + 1420070400000n));
+      const owner = await discord("/users/" + g.owner_id, "GET", undefined).catch(() => null);
+      const channelList = Array.isArray(channels) ? channels : [];
+      const countType = (types: number[]) => channelList.filter((c: any) => types.includes(c.type)).length;
+      const textChannels = countType([0, 5, 10, 11, 12]);
+      const voiceChannels = countType([2, 13]);
+      const categories = countType([4]);
+      const forums = countType([15, 16]);
+      const roles = Array.isArray(g.roles) ? g.roles : [];
+      const emojis = Array.isArray(g.emojis) ? g.emojis : [];
+      const stickers = Array.isArray(g.stickers) ? g.stickers : [];
+      const memberCount = g.approximate_member_count ?? "Tidak tersedia";
+      const onlineCount = g.approximate_presence_count ?? "Tidak tersedia";
+      const icon = g.icon ? "https://cdn.discordapp.com/icons/" + guildId + "/" + g.icon + ".png?size=256" : null;
+      const embed: any = {
+        color: 0x5865F2,
+        title: "SERVER INFORMATION",
+        description: "**" + String(g.name || "Discord Server").slice(0, 180) + "**\nInformasi lengkap server komunitas.",
+        fields: [
+          { name: "👑 SERVER OWNER", value: owner ? String(owner.global_name || owner.username || "Unknown") + "\n<@" + g.owner_id + ">" : "<@" + g.owner_id + ">", inline: true },
+          { name: "🆔 SERVER ID", value: "`" + guildId + "`", inline: true },
+          { name: "📅 CREATED ON", value: commandTime(created), inline: true },
+          { name: "👥 MEMBERS", value: "Total: **" + memberCount + "**\nOnline: **" + onlineCount + "**", inline: true },
+          { name: "💬 CHANNELS", value: "Text: **" + textChannels + "**\nVoice: **" + voiceChannels + "**\nForum: **" + forums + "**\nCategory: **" + categories + "**", inline: true },
+          { name: "🎨 SERVER ASSETS", value: "Roles: **" + roles.length + "**\nEmojis: **" + emojis.length + "**\nStickers: **" + stickers.length + "**", inline: true },
+          { name: "🚀 BOOST STATUS", value: "Level: **" + (g.premium_tier ?? 0) + "**\nBoosts: **" + (g.premium_subscription_count ?? 0) + "**", inline: true },
+          { name: "⚙️ SERVER SETTINGS", value: "Verification: **" + (g.verification_level ?? "—") + "**\nContent filter: **" + (g.explicit_content_filter ?? "—") + "**\nMFA: **" + (g.mfa_level ?? "—") + "**", inline: true },
+          { name: "🌐 REGION / LOCALE", value: String(g.preferred_locale || "id").toUpperCase(), inline: true }
+        ],
+        footer: { text: "INDONESIAN ACTIVITIES • SERVER OVERVIEW" },
+        timestamp: new Date().toISOString()
+      };
+      if (icon) embed.thumbnail = { url: icon };
+      if (g.description) embed.fields.splice(3, 0, { name: "📝 DESCRIPTION", value: String(g.description).slice(0, 1024), inline: false });
+      await commandAudit(i, name);
+      return json({ type: 4, data: { embeds: [embed], flags: 64, allowed_mentions: { parse: [] } } });
+    }
+    if (name === "stafflist") {
+      const members = await getGuildMembers(guildId);
+      const staffRole = Deno.env.get("DISCORD_STAFF_ROLE_ID");
+      const staff = members.filter((x: any) => (x.roles || []).includes(HIGH_RANK_ROLE_ID) || (staffRole && (x.roles || []).includes(staffRole))).slice(0, 40);
+      await commandAudit(i, name);
+      return commandReply("STAFF DIRECTORY — " + staff.length + " ditampilkan\n" + (staff.map((x: any, n: number) => (n + 1) + ". " + commandTag(x.user) + ((x.roles || []).includes(HIGH_RANK_ROLE_ID) ? " — High Rank" : " — Staff")).join("\n") || "Tidak ditemukan anggota dengan role staff."));
+    }
+    if (name === "activitylog") {
+      const r = await admin.from("discord_daily_check_reactions").select("activity_date,discord_user_id,display_name,username,reacted_at").order("reacted_at", { ascending: false }).limit(20);
+      if (r.error) throw r.error;
+      await commandAudit(i, name);
+      return commandReply("LIVE ACTIVITY LOG — 20 TERAKHIR\n" + ((r.data || []).map((x: any, n: number) => (n + 1) + ". " + String(x.display_name || x.username) + " (<@" + x.discord_user_id + ">) — " + x.activity_date + " • " + commandTime(x.reacted_at)).join("\n") || "Belum ada log."));
+    }
+    if (name === "staffevaluation") {
+      const r = await admin.from("discord_command_audit").select("actor_user_id,actor_tag,action,details").eq("guild_id", guildId).gte("created_at", new Date(Date.now() - 30 * 86400000).toISOString()).limit(5000);
+      if (r.error) throw r.error;
+      const staffRole = Deno.env.get("DISCORD_STAFF_ROLE_ID");
+      const staffRows = (r.data || []).filter((x: any) => {
+        const actorRoles = x.details?.actor_roles || [];
+        return actorRoles.includes(HIGH_RANK_ROLE_ID) || (staffRole && actorRoles.includes(staffRole));
+      });
+      const map = new Map<string, any>();
+      for (const x of staffRows) { const v = map.get(x.actor_user_id) || { tag: x.actor_tag, count: 0, actions: new Set<string>() }; v.count++; v.actions.add(x.action); map.set(x.actor_user_id, v); }
+      const lines = [...map.entries()].sort((a, b) => b[1].count - a[1].count).slice(0, 15).map((x, n) => (n + 1) + ". " + x[1].tag + " (<@" + x[0] + ">) — " + x[1].count + " aktivitas, " + x[1].actions.size + " jenis tindakan");
+      await commandAudit(i, name);
+      return commandReply("STAFF ACTIVITY REVIEW — 30 HARI\nBerdasarkan jumlah tindakan tercatat, bukan kualitas keputusan.\n" + (lines.join("\n") || "Belum ada aktivitas staf tercatat."));
+    }
+    if (name === "ticketstats") {
+      const r = await admin.from("official_registrations").select("status").limit(10000);
+      if (r.error) throw r.error;
+      const counts = new Map<string, number>(); for (const x of r.data || []) counts.set(x.status, (counts.get(x.status) || 0) + 1);
+      await commandAudit(i, name);
+      return commandReply("TICKET STATISTICS\nTotal tiket: " + (r.data?.length || 0) + "\n" + [...counts.entries()].map((x) => x[0] + ": " + x[1]).join("\n"));
+    }
+    return commandReply("Command tidak dikenali.");
+  } catch (e) {
+    console.error("High Rank command " + name + ":", (e as Error).message);
+    return commandReply("Command /" + name + " gagal diproses. Periksa izin bot, kanal, atau database.");
+  }
+}
+
+async function finishDeferredHighRankCommand(i: any) {
+  const appId = String(i.application_id || "");
+  const interactionToken = String(i.token || "");
+  if (!appId || !interactionToken) return;
+  try {
+    const response = await handleHighRankCommand(i);
+    const result = await response.json();
+    const data = result?.data ?? { content: "Perintah selesai diproses.", flags: 64 };
+    const followup = await fetch("https://discord.com/api/v10/webhooks/" + appId + "/" + interactionToken, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    if (!followup.ok) throw new Error("Discord follow-up returned " + followup.status);
+  } catch (e) {
+    console.error("Deferred High Rank command:", (e as Error).message);
+    try {
+      await fetch("https://discord.com/api/v10/webhooks/" + appId + "/" + interactionToken, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "Command gagal diproses. Silakan coba kembali.", flags: 64 })
+      });
+    } catch (followupError) {
+      console.error("High Rank command error follow-up:", (followupError as Error).message);
+    }
+  }
+}
+
+async function finishDeferredBindingCommand(i: any) {
+  try {
+    const response = await handleHighRankCommand(i);
+    const result = await response.json();
+    const data = result?.data ?? { content: "Perintah selesai diproses.", flags: 64 };
+    const appId = String(i.application_id || "");
+    const interactionToken = String(i.token || "");
+    if (!appId || !interactionToken) throw new Error("Interaction follow-up credentials missing");
+    const followup = await fetch("https://discord.com/api/v10/webhooks/" + appId + "/" + interactionToken, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+    if (!followup.ok) throw new Error("Discord follow-up returned " + followup.status);
+  } catch (e) {
+    console.error("Deferred binding command:", (e as Error).message);
+  }
+}
+
+
+const TICKET_CATEGORIES = [
+  { label: "Bantuan / Support", value: "support", description: "Bantuan terkait server atau layanan" },
+  { label: "Pengaduan", value: "pengaduan", description: "Sampaikan pengaduan kepada High Rank" },
+  { label: "Pelaporan Anggota", value: "pelaporan", description: "Laporkan masalah terkait anggota" },
+  { label: "Permintaan Kerja Sama", value: "kerja-sama", description: "Ajukan permintaan kerja sama" },
+  { label: "Lainnya", value: "lainnya", description: "Keperluan lain" }
+];
+const TICKET_VIEW = 1024, TICKET_SEND = 2048, TICKET_ATTACH = 32768, TICKET_HISTORY = 65536;
+const TICKET_STAFF_ALLOW = String(TICKET_VIEW + TICKET_SEND + TICKET_ATTACH + TICKET_HISTORY + 8192);
+const TICKET_BOT_ALLOW = String(TICKET_VIEW + TICKET_SEND + TICKET_ATTACH + TICKET_HISTORY + 16 + 8192);
+
+function hasTicketStaffAccess(i: any) {
+  const roles: string[] = i.member?.roles ?? [];
+  let permissions = 0n;
+  try { permissions = BigInt(String(i.member?.permissions || "0")); } catch {}
+  const administrator = (permissions & 8n) === 8n;
+  const manageGuild = (permissions & 32n) === 32n;
+  return roles.includes(HIGH_RANK_ROLE_ID) || administrator || manageGuild;
+}
+
+async function sendInteractionFollowup(i: any, payload: any) {
+  const appId = String(i.application_id || ""), token = String(i.token || "");
+  if (!appId || !token) throw new Error("Interaction token tidak tersedia.");
+  const response = await fetch("https://discord.com/api/v10/webhooks/" + appId + "/" + token, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+  });
+  if (!response.ok) throw new Error("Discord follow-up returned " + response.status + ": " + (await response.text()).slice(0, 300));
+}
+
+async function createTicketPanel(i: any) {
+  const guildId = String(i.guild_id || ""), channelId = String(i.channel_id || "");
+  if (!guildId || guildId !== Deno.env.get("DISCORD_GUILD_ID")) throw new Error("Panel hanya dapat dipasang di server resmi.");
+  if (!channelId) throw new Error("Channel tujuan tidak ditemukan.");
+  if (!hasTicketStaffAccess(i)) throw new Error("Hanya High Rank atau administrator yang dapat memasang panel tiket.");
+  const payload = {
+    embeds: [{
+      color: 0x8B1E24,
+      author: { name: "PERSONNEL SUPPORT CENTER  /  INDONESIAN ACTIVITIES" },
+      title: "TICKET SUPPORT",
+      description: "Pilih kategori sesuai kebutuhan. Sistem akan membuat channel privat yang hanya dapat diakses oleh pembuat tiket dan tim High Rank.\n\n**PANDUAN**\n1. Pilih kategori yang sesuai.\n2. Jelaskan kebutuhan secara jelas di channel tiket.\n3. Tunggu tanggapan tim High Rank.",
+      footer: { text: "PERSONNEL SUPPORT CENTER  |  TICKET SERVICES" }
+    }],
+    components: [{
+      type: 1,
+      components: [{
+        type: 3, custom_id: "ticket:create", placeholder: "Pilih kategori tiket", min_values: 1, max_values: 1,
+        options: TICKET_CATEGORIES.map(x => ({ label: x.label, value: x.value, description: x.description }))
+      }]
+    }]
+  };
+  await discord("/channels/" + channelId + "/messages", "POST", payload);
+}
+
+async function createMemberTicket(i: any) {
+  const guildId = String(i.guild_id || ""), userId = String(i.member?.user?.id || i.user?.id || "");
+  if (!guildId || guildId !== Deno.env.get("DISCORD_GUILD_ID") || !userId) throw new Error("Tiket hanya dapat dibuat di server resmi.");
+  const categoryValue = String(i.data?.values?.[0] || "");
+  const selected = TICKET_CATEGORIES.find(x => x.value === categoryValue);
+  if (!selected) throw new Error("Kategori tiket tidak valid.");
+  const channels = await discord("/guilds/" + guildId + "/channels", "GET", undefined);
+  const category = Array.isArray(channels) ? channels.find((x: any) => x.type === 4 && String(x.name || "").toLowerCase() === "recruitment") : null;
+  if (!category) throw new Error("Category **Recruitment** belum ditemukan. Buat category bernama Recruitment terlebih dahulu.");
+  const active = channels.find((x: any) => x.type === 0 && x.parent_id === category.id &&
+    String(x.topic || "").includes("ticket-owner:" + userId) && String(x.topic || "").includes("ticket-status:open"));
+  if (active) return { content: "Kamu masih memiliki tiket aktif: <#" + active.id + ">.", flags: 64 };
+
+  const token = Deno.env.get("DISCORD_BOT_TOKEN") || "";
+  const botId = atob(token.split(".")[0]);
+  const username = String(i.member?.user?.username || i.user?.username || "member");
+  const safeName = username.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 16) || "member";
+  const channel = await discord("/guilds/" + guildId + "/channels", "POST", {
+    name: ("ticket-" + safeName).slice(0, 90),
+    type: 0,
+    parent_id: category.id,
+    topic: "ticket-owner:" + userId + " | ticket-type:" + selected.value + " | ticket-status:open | ticket-claimed:none",
+    permission_overwrites: [
+      { id: guildId, type: 0, deny: String(TICKET_VIEW), allow: "0" },
+      { id: userId, type: 1, allow: String(TICKET_VIEW + TICKET_SEND + TICKET_HISTORY + TICKET_ATTACH), deny: "0" },
+      { id: HIGH_RANK_ROLE_ID, type: 0, allow: TICKET_STAFF_ALLOW, deny: "0" },
+      { id: botId, type: 1, allow: TICKET_BOT_ALLOW, deny: "0" }
+    ]
+  });
+  const buttons = {
+    type: 1,
+    components: [
+      { type: 2, style: 1, label: "Claim Ticket", custom_id: "ticket:claim" },
+      { type: 2, style: 2, label: "Close Ticket", custom_id: "ticket:close" },
+      { type: 2, style: 4, label: "Delete Ticket", custom_id: "ticket:delete" }
+    ]
+  };
+  await discord("/channels/" + channel.id + "/messages", "POST", {
+    content: "<@" + userId + "> <@&" + HIGH_RANK_ROLE_ID + ">",
+    allowed_mentions: { parse: [], users: [userId], roles: [HIGH_RANK_ROLE_ID] },
+    embeds: [{
+      color: 0x30343B,
+      author: { name: "PERSONNEL SUPPORT CENTER  /  BIRO PERSONEL" },
+      title: "TIKET BARU  /  " + selected.label.toUpperCase(),
+      description: "Halo <@" + userId + ">, silakan jelaskan kebutuhanmu. Tim High Rank akan membantu.\n\n**KATEGORI**\n" + selected.label + "\n\n**STATUS  /  OPEN**\nMenunggu penanganan High Rank.",
+      footer: { text: "PERSONNEL SUPPORT CENTER  |  TICKET SUPPORT" },
+      timestamp: new Date().toISOString()
+    }],
+    components: [buttons]
+  });
+  return { content: "Tiket berhasil dibuat: <#" + channel.id + ">.", flags: 64 };
+}
+
+async function handleMemberTicketButton(i: any) {
+  const channelId = String(i.channel_id || ""), guildId = String(i.guild_id || "");
+  if (!channelId || guildId !== Deno.env.get("DISCORD_GUILD_ID")) return { content: "Tombol hanya berlaku di tiket server resmi.", flags: 64 };
+  const channel = await discord("/channels/" + channelId, "GET", undefined);
+  const topic = String(channel?.topic || "");
+  const ownerId = topic.match(/ticket-owner:(\d{17,20})/)?.[1];
+  const status = topic.match(/ticket-status:([^|]+)/)?.[1]?.trim();
+  if (!ownerId) return { content: "Channel ini bukan tiket yang valid.", flags: 64 };
+  const userId = String(i.member?.user?.id || i.user?.id || "");
+  const roles: string[] = i.member?.roles ?? [];
+  const highRank = roles.includes(HIGH_RANK_ROLE_ID) || hasTicketStaffAccess(i);
+
+  if (i.data.custom_id === "ticket:claim") {
+    if (!highRank) return { content: "Hanya High Rank yang dapat claim tiket.", flags: 64 };
+    if (status !== "open") return { content: "Tiket sudah ditutup.", flags: 64 };
+    const claimed = topic.match(/ticket-claimed:([^|]+)/)?.[1]?.trim();
+    if (claimed && claimed !== "none") return { content: "Tiket sudah di-claim oleh <@" + claimed + ">.", flags: 64 };
+    await discord("/channels/" + channelId, "PATCH", { topic: topic.replace("ticket-claimed:none", "ticket-claimed:" + userId) });
+    return { content: "Tiket berhasil di-claim oleh <@" + userId + ">.", flags: 64 };
+  }
+  if (i.data.custom_id === "ticket:close") {
+    if (!highRank && userId !== ownerId) return { content: "Hanya pemilik tiket atau High Rank yang dapat menutup tiket.", flags: 64 };
+    if (status === "closed") return { content: "Tiket sudah ditutup.", flags: 64 };
+    await discord("/channels/" + channelId, "PATCH", { topic: topic.replace("ticket-status:open", "ticket-status:closed") });
+    await discord("/channels/" + channelId + "/permissions/" + ownerId, "PUT", { type: 1, allow: "0", deny: String(TICKET_SEND) });
+    await discord("/channels/" + channelId + "/messages", "POST", {
+      embeds: [{
+        color: 0x8B1E24, title: "TIKET DITUTUP",
+        description: "Ditutup oleh <@" + userId + ">. Riwayat tiket tetap tersimpan di category Recruitment.",
+        timestamp: new Date().toISOString()
+      }],
+      allowed_mentions: { parse: [] }
+    });
+    return { content: "Tiket ditutup. Channel tetap disimpan untuk dokumentasi.", flags: 64 };
+  }
+  if (i.data.custom_id === "ticket:delete") {
+    if (!highRank) return { content: "Hanya High Rank yang dapat menghapus tiket.", flags: 64 };
+    await discord("/channels/" + channelId, "DELETE", undefined);
+    return { content: "Tiket berhasil dihapus.", flags: 64 };
+  }
+  return { content: "Aksi tiket tidak dikenali.", flags: 64 };
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "METHOD_NOT_ALLOWED" }, 405);
   const raw = await req.text();
@@ -29,6 +1488,250 @@ Deno.serve(async (req: Request) => {
   let i: any;
   try { i = JSON.parse(raw); } catch { return json({ error: "INVALID_JSON" }, 400); }
   if (i.type === 1) return json({ type: 1 });
+  if (i.type === 4) return await handleRobloxAutocomplete(i);
+  if (i.type === 2 && i.data?.name === "verify") {
+    EdgeRuntime.waitUntil((async () => {
+      try {
+        const response = await handleRobloxVerify(i);
+        const result = await response.json();
+        const appId = String(i.application_id || ""), interactionToken = String(i.token || "");
+        const followup = await fetch("https://discord.com/api/v10/webhooks/" + appId + "/" + interactionToken, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(result?.data ?? { content: "Verifikasi selesai.", flags: 64 })
+        });
+        if (!followup.ok) throw new Error("Discord follow-up returned " + followup.status);
+      } catch (e) {
+        console.error("Roblox verification:", (e as Error).message);
+        const appId = String(i.application_id || ""), interactionToken = String(i.token || "");
+        if (appId && interactionToken) await fetch("https://discord.com/api/v10/webhooks/" + appId + "/" + interactionToken, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: "Verifikasi gagal diproses. Coba lagi atau hubungi Staff." })
+        });
+      }
+    })());
+    return json({ type: 5 });
+  }
+  if (i.type === 2 && i.data?.name === "update") {
+    EdgeRuntime.waitUntil((async () => {
+      const appId = String(i.application_id || ""), interactionToken = String(i.token || "");
+      try {
+        const response = await handleRobloxUpdate(i);
+        const result = await response.json();
+        const followup = await fetch("https://discord.com/api/v10/webhooks/" + appId + "/" + interactionToken, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(result?.data ?? { content: "Pembaruan akun selesai.", flags: 64 })
+        });
+        if (!followup.ok) throw new Error("Discord follow-up returned " + followup.status);
+      } catch (e) {
+        console.error("Roblox account update:", (e as Error).message);
+        if (appId && interactionToken) await fetch("https://discord.com/api/v10/webhooks/" + appId + "/" + interactionToken, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: "Pembaruan akun gagal diproses. Coba lagi atau hubungi Staff.", flags: 64 })
+        });
+      }
+    })());
+    return json({ type: 5 });
+  }
+  if (i.type === 2 && i.data?.name === "ticket-panel") {
+    EdgeRuntime.waitUntil((async () => {
+      try {
+        await createTicketPanel(i);
+        await sendInteractionFollowup(i, { content: "Panel tiket berhasil dikirim ke channel ini.", flags: 64 });
+      } catch (e) {
+        console.error("ticket-panel:", (e as Error).message);
+        await sendInteractionFollowup(i, { content: "Gagal mengirim panel tiket: " + (e as Error).message, flags: 64 }).catch(() => {});
+      }
+    })());
+    return json({ type: 5, data: { flags: 64 } });
+  }
+  if (i.type === 2 && i.data?.name === "bertanya") { EdgeRuntime.waitUntil(processAsk(i)); return json({ type: 5 }); }
+  if (i.type === 2 && ["bind", "bindsync"].includes(String(i.data?.name || ""))) {
+    EdgeRuntime.waitUntil(finishDeferredBindingCommand(i));
+    return json({ type: 5, data: { flags: 64 } });
+  }
+  if (i.type === 2 && i.data?.name !== "dailyactivities") {
+    EdgeRuntime.waitUntil(finishDeferredHighRankCommand(i));
+    return json({ type: 5, data: { flags: 64 } });
+  }
+  if (i.type === 2 && i.data?.name === "dailyactivities") {
+    const roles: string[] = i.member?.roles ?? [];
+    if (!roles.includes(HIGH_RANK_ROLE_ID)) {
+      return json({ type: 4, data: { content: "Command ini hanya dapat digunakan oleh pemegang role High Rank.", flags: 64 } });
+    }
+    const guildId = Deno.env.get("DISCORD_GUILD_ID");
+    if (!guildId || i.guild_id !== guildId) {
+      return json({ type: 4, data: { content: "Command hanya dapat digunakan di server resmi.", flags: 64 } });
+    }
+    try {
+      const date = jakartaDate();
+      const { data: check, error: checkError } = await admin.from("discord_daily_checks")
+        .select("*").eq("activity_date", date).maybeSingle();
+      if (checkError) throw checkError;
+      if (!check || !check.message_id) {
+        return json({ type: 4, data: { content: "Activity Check hari ini belum dibuka. Jadwal pembukaan pukul 06.00 WIB.", flags: 64 } });
+      }
+      // Refresh directly from Discord whenever the report command is requested, so the report does not rely only on the one-minute cron snapshot.
+      await refreshReactionSnapshot(date, check.channel_id, check.message_id);
+      const [{ data: reactions, error: reactionError }, members] = await Promise.all([
+        admin.from("discord_daily_check_reactions").select("discord_user_id,username,display_name,reacted_at").eq("activity_date", date),
+        getGuildMembers(guildId)
+      ]);
+      if (reactionError) throw reactionError;
+      const currentMemberIds = new Set(members.map((m: any) => String(m.user.id)));
+      // Only count reactions from current, non-bot guild members.
+      // This prevents stale reactions from former members appearing in the log.
+      const uniqueReactions = [...new Map((reactions ?? [])
+        .filter((r: any) => currentMemberIds.has(String(r.discord_user_id)))
+        .map((r: any) => [String(r.discord_user_id), r])).values()]
+        .sort((a: any, b: any) => new Date(a.reacted_at).getTime() - new Date(b.reacted_at).getTime());
+      const reacted = new Set(uniqueReactions.map((r: any) => String(r.discord_user_id)));
+      const respondedMembers = members.filter((m: any) => reacted.has(String(m.user.id)));
+      const missing = members.filter((m: any) => !reacted.has(String(m.user.id)));
+      const status = check.status === "closed" ? "REKAP FINAL" : "REKAP SEMENTARA";
+      const formatName = (member: any, fallback: string) =>
+        String(member?.nick || member?.user?.global_name || member?.user?.username || fallback)
+          .replace(/\s+/g, " ").trim();
+      // Exclude display names beginning with U+0674; keep member IDs in summary totals.
+      const isReportableName = (name: string) => name.length > 0 && !name.startsWith("\u0674");
+      const confirmedRows = uniqueReactions.map((reaction: any) => {
+        const member = members.find((m: any) => String(m.user.id) === String(reaction.discord_user_id));
+        const name = formatName(member, String(reaction.display_name || reaction.username || reaction.discord_user_id));
+        return { reaction, name };
+      }).filter((row: any) => isReportableName(row.name));
+      const skippedConfirmed = uniqueReactions.length - confirmedRows.length;
+      const confirmedLines: string[] = [];
+      for (const [index, row] of confirmedRows.entries()) {
+        if (confirmedLines.length >= 25) break;
+        const { reaction, name } = row;
+        const time = reaction.reacted_at
+          ? new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(reaction.reacted_at))
+          : "--:--";
+        const line = "``" + String(index + 1).padStart(2, "0") + "``  " + name + "  |  " + time + " WIB";
+        if ((confirmedLines.join("\n") + "\n" + line).length > 2600) break;
+        confirmedLines.push(line);
+      }
+      const confirmedRemaining = confirmedRows.length - confirmedLines.length;
+      if (!confirmedLines.length) confirmedLines.push("Tidak ada nama personel yang dapat ditampilkan.");
+      if (confirmedRemaining > 0) confirmedLines.push("Dan " + confirmedRemaining + " personel lainnya.");
+      if (skippedConfirmed > 0) confirmedLines.push(skippedConfirmed + " nama dilewati karena format nama.");
+
+      const missingRows = missing.map((member: any) => ({
+        name: formatName(member, String(member.user.id))
+      })).filter((row: any) => isReportableName(row.name));
+      const skippedMissing = missing.length - missingRows.length;
+      const missingLines: string[] = [];
+      for (const [index, row] of missingRows.entries()) {
+        if (missingLines.length >= 20) break;
+        const line = "``" + String(index + 1).padStart(2, "0") + "``  " + row.name;
+        if ((missingLines.join("\n") + "\n" + line).length > 2600) break;
+        missingLines.push(line);
+      }
+      const missingRemaining = missingRows.length - missingLines.length;
+      if (!missingLines.length) missingLines.push("Tidak ada nama personel yang dapat ditampilkan.");
+      if (missingRemaining > 0) missingLines.push("Dan " + missingRemaining + " personel lainnya belum ditampilkan.");
+      if (skippedMissing > 0) missingLines.push(skippedMissing + " nama dilewati karena format nama.");
+
+      const confirmationRate = members.length
+        ? ((respondedMembers.length / members.length) * 100).toFixed(1).replace(".", ",")
+        : "0,0";
+      const reportColor = check.status === "closed" ? 0x555555 : 0x8B1E24;
+      return json({ type: 4, data: {
+        flags: 64,
+        embeds: [
+          {
+            color: reportColor,
+            author: { name: "PERSONNEL SUPPORT CENTER  /  BIRO PERSONEL" },
+            title: "📊 DAILY ACTIVITY CHECK",
+            description: [
+              `**${status}**`,
+              `LAPORAN KEHADIRAN PERSONEL  |  ${date} WIB`,
+              "Data konfirmasi harian seluruh personel."
+            ].join("\n"),
+            fields: [
+              { name: "👥 TOTAL PERSONEL", value: `**${members.length}**\nTerdata`, inline: true },
+              { name: "✅ TERKONFIRMASI", value: `**${respondedMembers.length}**\nSudah merespons`, inline: true },
+              { name: "⏳ BELUM KONFIRMASI", value: `**${missing.length}**\nBelum merespons`, inline: true },
+              { name: "📈 PERSENTASE KONFIRMASI", value: `**${confirmationRate}%**\n${respondedMembers.length} dari ${members.length} personel`, inline: false }
+            ],
+            footer: { text: "BIRO PERSONEL  |  DAILY ACTIVITY CONTROL" },
+            timestamp: new Date().toISOString()
+          },
+          {
+            color: 0x555555,
+            title: `✅  PERSONEL TERKONFIRMASI  —  ${respondedMembers.length}`,
+            description: confirmedLines.join("\n"),
+            footer: { text: "PERSONNEL SUPPORT CENTER  |  KONFIRMASI" }
+          },
+          {
+            color: 0x8B1E24,
+            title: `⏳  BELUM MELAKUKAN KONFIRMASI  —  ${missing.length}`,
+            description: missingLines.join("\n"),
+            footer: { text: "PERSONNEL SUPPORT CENTER  |  STATUS PERSONEL" }
+          }
+        ],
+        allowed_mentions: { parse: [] }
+      } });
+    } catch (e) {
+      console.error("dailyactivities command:", (e as Error).message);
+      return json({ type: 4, data: { content: "Gagal mengambil rekap. Pastikan bot memiliki Server Members Intent dan izin yang diperlukan.", flags: 64 } });
+    }
+  }
+  if (i.type === 3 && typeof i.data?.custom_id === "string" && i.data.custom_id.startsWith("bind:")) {
+    const [prefix, action, groupId, actorId] = i.data.custom_id.split(":");
+    const guildId = Deno.env.get("DISCORD_GUILD_ID");
+    const roles: string[] = i.member?.roles ?? [];
+    const clicker = String(i.member?.user?.id || i.user?.id || "");
+    if (!guildId || i.guild_id !== guildId || !roles.includes(HIGH_RANK_ROLE_ID)) return json({ type: 4, data: { content: "Aksi ini hanya untuk High Rank.", flags: 64 } });
+    if (clicker !== actorId) return json({ type: 4, data: { content: "Konfirmasi ini hanya dapat digunakan oleh High Rank yang menjalankan /bind.", flags: 64 } });
+    if (!/^[0-9]{1,20}$/.test(groupId || "") || !["accept", "reject", "close"].includes(action)) return json({ type: 4, data: { content: "Tombol konfirmasi tidak valid.", flags: 64 } });
+    if (action === "close") return json({ type: 7, data: { content: "Konfirmasi ditutup.", embeds: [], components: [] } });
+    if (action === "reject") return json({ type: 7, data: { content: "Pembuatan role dibatalkan. Binding tidak dibuat.", embeds: (i.message?.embeds || []).map((e: any) => ({ ...e, color: 0x747F8D, footer: { text: "Konfirmasi ditolak." } })), components: [] } });
+    EdgeRuntime.waitUntil((async () => {
+      const appId = String(i.application_id || ""), token = String(i.token || "");
+      try {
+        const result = await executeAutomaticGroupBind(guildId, groupId);
+        await fetch("https://discord.com/api/v10/webhooks/" + appId + "/" + token + "/messages/@original", {
+          method: "PATCH", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            content: "Your group binding for [" + String((i.message?.embeds?.[0]?.fields || []).find((f: any) => f.name === "Group")?.value || "Roblox group").replace(/\\[|\\]/g, "") + "] has been saved. When people join your server, they will receive a Discord role that corresponds to their group rank.",
+            embeds: (i.message?.embeds || []).map((e: any) => ({ ...e, color: 0x3BA55D, title: "Group Binding Saved", description: "Binding berhasil disimpan. Anggota server akan menerima Discord Role yang sesuai dengan rank mereka di group Roblox.", fields: [...(e.fields || []), { name: "Role Discord dibuat", value: String(result.created), inline: true }, { name: "Rank group", value: String(result.rankCount), inline: true }], footer: { text: "BINDING AKTIF  |  " + String(result.synced) + " akun disinkronkan." } })),
+            components: []
+          })
+        });
+      } catch (e) {
+        console.error("Bind confirmation:", (e as Error).message);
+        await fetch("https://discord.com/api/v10/webhooks/" + appId + "/" + token + "/messages/@original", {
+          method: "PATCH", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: "Binding gagal diproses: " + (e as Error).message, components: [] })
+        });
+      }
+    })());
+    return json({ type: 6 });
+  }
+  if (i.type === 3 && i.data?.custom_id === "ticket:create") {
+    EdgeRuntime.waitUntil((async () => {
+      try {
+        const result = await createMemberTicket(i);
+        await sendInteractionFollowup(i, result);
+      } catch (e) {
+        console.error("ticket:create:", (e as Error).message);
+        await sendInteractionFollowup(i, { content: "Gagal membuat tiket: " + (e as Error).message, flags: 64 }).catch(() => {});
+      }
+    })());
+    return json({ type: 5, data: { flags: 64 } });
+  }
+  if (i.type === 3 && typeof i.data?.custom_id === "string" && i.data.custom_id.startsWith("ticket:")) {
+    EdgeRuntime.waitUntil((async () => {
+      try {
+        const result = await handleMemberTicketButton(i);
+        await sendInteractionFollowup(i, result);
+      } catch (e) {
+        console.error("ticket button:", (e as Error).message);
+        await sendInteractionFollowup(i, { content: "Gagal memproses tiket. Periksa izin bot dan coba lagi.", flags: 64 }).catch(() => {});
+      }
+    })());
+    return json({ type: 5, data: { flags: 64 } });
+  }
   if (i.type !== 3 || typeof i.data?.custom_id !== "string") return json({ type: 4, data: { content: "Interaksi tidak didukung.", flags: 64 } });
   const parts = i.data.custom_id.split(":");
   const action = parts[1], regId = parts[2];
@@ -39,35 +1742,83 @@ Deno.serve(async (req: Request) => {
     return json({ type: 4, data: { content: "Aksi ini hanya untuk Staff yang berwenang.", flags: 64 } });
   }
   if (!["accept", "reject", "close"].includes(action) || !/^[0-9a-f-]{36}$/i.test(regId)) return json({ type: 4, data: { content: "Tombol tidak valid.", flags: 64 } });
-  const channelId = i.channel_id;
+  const channelId = String(i.channel_id || "");
   const message = i.message;
   if (!channelId || !message?.id) return json({ type: 4, data: { content: "Konteks tiket tidak ditemukan.", flags: 64 } });
-  try {
-    if (action === "accept" || action === "reject") {
-      const status = action === "accept" ? "done" : "rejected";
-      const { error } = await admin.from("official_registrations").update({ status }).eq("id", regId).eq("discord_channel_id", channelId);
-      if (error) throw error;
-      const decisionLabel = action === "accept" ? "DITERIMA" : "DITOLAK";
-      const embeds = (message.embeds ?? []).map((e: any) => ({
-        ...e,
-        color: action === "accept" ? 0x3f6b52 : 0x765252,
-        description: (e.description ?? "").replace("**STATUS  /  OPEN**", "**STATUS  /  " + decisionLabel + "**").replace("Peninjauan belum diselesaikan.", "Keputusan peninjauan telah ditetapkan."),
-        footer: { ...(e.footer ?? {}), text: (e.footer?.text ?? "PERSONNEL INTAKE") + "  |  " + decisionLabel }
-      }));
-      // Tombol keputusan dikunci, tetapi Tutup Tiket tetap aktif sampai petugas menutupnya.
-      const components = (message.components ?? []).map((row: any) => ({
-        ...row,
-        components: (row.components ?? []).map((c: any) => ({ ...c, disabled: !String(c.custom_id ?? "").startsWith("reg:close:") }))
-      }));
-      return json({ type: 7, data: { embeds, components, allowed_mentions: { parse: [] } } });
+
+  // Acknowledge the component immediately. Database and Discord API calls continue in the background,
+  // preventing Discord's 3-second interaction timeout.
+  EdgeRuntime.waitUntil((async () => {
+    const appId = String(i.application_id || "");
+    const interactionToken = String(i.token || "");
+    try {
+      if (action === "accept" || action === "reject") {
+        const status = action === "accept" ? "done" : "rejected";
+        const updated = await admin.from("official_registrations")
+          .update({ status }).eq("id", regId).eq("discord_channel_id", channelId).select("id").maybeSingle();
+        if (updated.error) throw updated.error;
+        if (!updated.data) throw new Error("Data pendaftaran tidak ditemukan untuk tiket ini.");
+
+        const decisionLabel = action === "accept" ? "DITERIMA" : "DITOLAK";
+        const embeds = (message.embeds ?? []).map((e: any) => ({
+          ...e,
+          color: action === "accept" ? 0x3f6b52 : 0x765252,
+          description: (e.description ?? "")
+            .replace("**STATUS  /  OPEN**", "**STATUS  /  " + decisionLabel + "**")
+            .replace("Peninjauan belum diselesaikan.", "Keputusan peninjauan telah ditetapkan."),
+          footer: { ...(e.footer ?? {}), text: (e.footer?.text ?? "PERSONNEL INTAKE") + "  |  " + decisionLabel }
+        }));
+        // Lock decision buttons after a decision; keep Close Ticket active.
+        const components = (message.components ?? []).map((row: any) => ({
+          ...row,
+          components: (row.components ?? []).map((component: any) => ({
+            ...component,
+            disabled: !String(component.custom_id ?? "").startsWith("reg:close:")
+          }))
+        }));
+        const audit = await admin.from("discord_command_audit").insert({
+          guild_id: guildId,
+          actor_user_id: String(i.member?.user?.id || i.user?.id || ""),
+          actor_tag: String(i.member?.user?.global_name || i.member?.user?.username || i.user?.username || "Unknown"),
+          action: "ticket_" + action,
+          target_user_id: null,
+          details: { registration_id: regId, channel_id: channelId, actor_roles: roles }
+        });
+        if (audit.error) console.error("ticket audit:", audit.error.message);
+
+        const patch = await fetch("https://discord.com/api/v10/webhooks/" + appId + "/" + interactionToken + "/messages/@original", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ embeds, components, allowed_mentions: { parse: [] } })
+        });
+        if (!patch.ok) throw new Error("Discord ticket message update returned " + patch.status);
+        return;
+      }
+
+      const updated = await admin.from("official_registrations")
+        .update({ status: "done" }).eq("id", regId).eq("discord_channel_id", channelId).select("id").maybeSingle();
+      if (updated.error) throw updated.error;
+      if (!updated.data) throw new Error("Data pendaftaran tidak ditemukan untuk tiket ini.");
+      const audit = await admin.from("discord_command_audit").insert({
+        guild_id: guildId,
+        actor_user_id: String(i.member?.user?.id || i.user?.id || ""),
+        actor_tag: String(i.member?.user?.global_name || i.member?.user?.username || i.user?.username || "Unknown"),
+        action: "ticket_close",
+        target_user_id: null,
+        details: { registration_id: regId, channel_id: channelId, actor_roles: roles }
+      });
+      if (audit.error) console.error("ticket audit:", audit.error.message);
+      await discord("/channels/" + channelId, "DELETE", undefined);
+    } catch (e) {
+      console.error("registration ticket action:", (e as Error).message);
+      if (appId && interactionToken) {
+        await fetch("https://discord.com/api/v10/webhooks/" + appId + "/" + interactionToken, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: "Aksi tiket gagal diproses. Periksa izin bot atau hubungi administrator.", flags: 64 })
+        }).catch(() => {});
+      }
     }
-    const { error } = await admin.from("official_registrations").update({ status: "done" }).eq("id", regId).eq("discord_channel_id", channelId);
-    if (error) throw error;
-    // Tutup Tiket berarti menghapus channel Discord setelah status tersimpan.
-    await discord(`/channels/${channelId}`, "DELETE", {});
-    return json({ type: 4, data: { content: "Tiket berhasil ditutup. Channel telah dihapus.", flags: 64 } });
-  } catch (e) {
-    console.error("discord-interactions:", (e as Error).message);
-    return json({ type: 4, data: { content: "Aksi gagal diproses. Periksa izin bot dan coba lagi.", flags: 64 } });
-  }
+  })());
+  return json({ type: 6 });
 });
