@@ -237,7 +237,8 @@ client.on("interactionCreate", async interaction => {
     else await interaction.reply(payload).catch(() => {});
   }
 });
-\nclient.on("messageCreate", async (message) => {
+
+client.on("messageCreate", async (message) => {
   if (message.author.bot || !message.guild || !message.content.startsWith(PREFIX)) {
     return;
   }
