@@ -2315,3 +2315,16 @@ body::after {
 
 /* Kontras judul kecil di panel form pengajuan */
 .official-page .official-form>.official-kicker{color:#ffd9de}
+
+/* Toggle Mode 3D: pil putih agar jelas di atas panel merah tua maupun latar terang */
+.mode3d-toggle { background: #fff; color: #4a0d12; border: 2px solid #951b22; box-shadow: 0 12px 28px rgba(0,0,0,.38), 0 0 0 4px rgba(255,255,255,.35); }
+.mode3d-toggle:hover { background: #fff1f2; }
+.mode3d-toggle i { background: #cbd5e1; }
+.mode3d-toggle i:after { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.mode3d-toggle b { color: #951b22; }
+.mode3d-toggle[aria-pressed=true] i { background: #951b22; }
+.mode3d-toggle[aria-pressed=true] i:after { background: #fff; }
+
+/* LIHAT SEMUA & tombol teks di panel merah: tidak pernah putih di atas putih */
+.portal .staff-shell .panel-heading .text-link { background: rgba(255,255,255,.14) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.6) !important; }
+.portal .staff-shell .panel-heading .text-link:hover { background: #fff !important; color: #951b22 !important; }
