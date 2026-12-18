@@ -44,8 +44,13 @@ Deno.serve(async (req: Request) => {
 
     const { data: opening, error: openingError } = await admin.from("recruitment_openings")
       .select("id,title,opening_type,unit_name,target_rank,description,requirements,is_open")
-      .eq("id", openingId).eq("is_open", true).maybeSingle();
-    if (openingError || !opening) return reply(400, { code: "OPENING_CLOSED" });
+      .eq("id", openingId).maybeSingle();
+    if (openingError) {
+      console.error("opening lookup:", openingError.message);
+      return reply(500, { code: "OPENING_LOOKUP_FAILED" });
+    }
+    if (!opening) return reply(404, { code: "OPENING_NOT_FOUND" });
+    if (opening.is_open !== true) return reply(409, { code: "OPENING_CLOSED" });
 
     const { data: row, error: insertError } = await admin.from("recruitment_applications").insert({
       opening_id: openingId, roblox_username: roblox, discord_username: discordName,
