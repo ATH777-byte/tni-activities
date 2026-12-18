@@ -85,7 +85,7 @@ export async function openTicket(r: Reg, regId: string, env: Env, f: typeof fetc
         { name: 'DATA PENDAFTAR', value: '**NAMA ROBLOX**\n> **' + esc(r.roblox_username) + '**\n\n**PANGKAT SAAT INI**\n> **' + esc(r.roblox_rank) + '**', inline: false },
         { name: 'POSISI YANG DIAJUKAN', value: '> **' + esc(r.position) + '**', inline: false },
         { name: 'PROFIL ROBLOX', value: '[Lihat profil Roblox](<' + r.roblox_profile_url + '>)', inline: false },
-        { name: 'KONTAK DISCORD', value: r.discord_username ? '> **@' + esc(r.discord_username) + '**\\n' + (applicantId ? 'Akun ditemukan dan ditambahkan ke tiket.' : 'Akun belum ditemukan di server; verifikasi secara manual.') : '> **Tidak dicantumkan oleh pendaftar.**', inline: false },
+        { name: 'KONTAK DISCORD', value: r.discord_username ? '> **@' + esc(r.discord_username) + '**\n' + (applicantId ? 'Akun ditemukan dan ditambahkan ke tiket.' : 'Akun belum ditemukan di server; verifikasi secara manual.') : '> **Tidak dicantumkan oleh pendaftar.**', inline: false },
         { name: 'PANDUAN STAFF', value: '1. Cocokkan identitas dan profil Roblox.\n2. Tinjau kelayakan posisi yang diajukan.\n3. Pilih **Terima** atau **Tolak** untuk menetapkan keputusan.\n4. Gunakan **Tutup Tiket** setelah seluruh proses selesai.', inline: false },
         { name: 'KETENTUAN PENINJAUAN', value: 'Jaga kerahasiaan informasi pendaftar. Setiap keputusan harus berdasarkan hasil peninjauan dan dilaksanakan secara bertanggung jawab.', inline: false }
       ],
