@@ -825,10 +825,10 @@ async function syncVerifiedRobloxMember(guildId: string, discordUserId: string, 
       .map((mapping: any) => String(roleById.get(String(mapping.discord_role_id))?.name || ""))
       .filter((name: string) => name.length > 0);
     const mainGroupRoleName =
-      activeMappedRoleNames.find((name: string) => /^\\s*\\[WNI\\]/i.test(name)) ||
-      activeMappedRoleNames.find((name: string) => /^\\s*\\[[^\\]]+\\]/.test(name)) ||
+      activeMappedRoleNames.find((name: string) => /^\s*\[WNI\]/i.test(name)) ||
+      activeMappedRoleNames.find((name: string) => /^\s*\[[^\]]+\]/.test(name)) ||
       String(roleById.get(String(firstDesired.discord_role_id))?.name || "");
-    const rolePrefix = mainGroupRoleName.match(/^\\s*(\\[[^\\]]+\\])/);
+    const rolePrefix = mainGroupRoleName.match(/^\s*(\[[^\]]+\])/);
     const prefix = rolePrefix?.[1] || "";
     const proposed = (prefix ? prefix + " " : "") + robloxUsername;
     const clipped = proposed.slice(0, 32);
