@@ -1375,7 +1375,7 @@ async function createTicketPanel(i: any) {
       color: 0x8B1E24,
       author: { name: "PERSONNEL SUPPORT CENTER  /  INDONESIAN ACTIVITIES" },
       title: "🎫 TICKET SUPPORT",
-      description: "Pilih kategori sesuai kebutuhan. Sistem akan membuat channel privat yang hanya dapat diakses oleh pembuat tiket dan tim High Rank.\n\n📌 **PANDUAN**\n1. Pilih kategori yang sesuai.\n2. Jelaskan kebutuhan secara jelas di channel tiket.\n3. Tunggu tanggapan tim High Rank.",
+      description: "**PILIH KATEGORI TIKET**\nSistem akan membuat channel privat untuk pembuat tiket dan tim High Rank.\n\n📌 **PANDUAN PENGGUNAAN**\n**01.** Pilih kategori yang sesuai.\n**02.** Jelaskan kebutuhan secara jelas di channel tiket.\n**03.** Tunggu tanggapan tim High Rank.",
       footer: { text: "PERSONNEL SUPPORT CENTER  |  TICKET SERVICES" }
     }],
     components: [{
@@ -1433,7 +1433,7 @@ async function createMemberTicket(i: any) {
       color: 0x30343B,
       author: { name: "PERSONNEL SUPPORT CENTER  /  BIRO PERSONEL" },
       title: "🎫 TIKET BARU  /  " + selected.label.toUpperCase(),
-      description: "Halo <@" + userId + ">, silakan jelaskan kebutuhanmu. Tim High Rank akan membantu.\n\n📂 **KATEGORI**\n**" + selected.label + "**\n\n🟢 **STATUS  /  OPEN**\nMenunggu penanganan tim High Rank.",
+      description: "Halo <@" + userId + ">, silakan jelaskan kebutuhanmu. Tim High Rank akan membantu.\n\n📂 **KATEGORI TIKET**\n**" + selected.label + "**\n\n🟢 **STATUS TIKET  /  OPEN**\nMenunggu penanganan tim High Rank.",
       footer: { text: "PERSONNEL SUPPORT CENTER  |  TICKET SUPPORT" },
       timestamp: new Date().toISOString()
     }],
