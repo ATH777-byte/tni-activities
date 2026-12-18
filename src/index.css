@@ -2671,3 +2671,94 @@ body::after {
 @media (prefers-reduced-motion:reduce) {
   .portal .recruit-public .recruit-opening-card,.portal .recruit-public .recruit-submit { transition:none; }
 }
+
+
+/* Recruitment public: match the dark crimson treatment used by Pendaftaran Jabatan. */
+.portal .recruit-public {
+  color:#f7eff0;
+}
+.portal .recruit-public .recruit-kicker { color:#f0a6ad; }
+.portal .recruit-public .recruit-hero {
+  background:linear-gradient(115deg,#160609 0%,#3b0b12 58%,#741923 100%);
+  border:1px solid rgba(255,190,198,.18);
+  box-shadow:0 22px 52px rgba(52,8,13,.22);
+}
+.portal .recruit-public .recruit-hero h1 em,
+.portal .recruit-public .recruit-hero-index b { color:#ffb9bf; }
+.portal .recruit-public .recruit-opening-list,
+.portal .recruit-public .recruit-form-panel {
+  background:linear-gradient(145deg,#21090c 0%,#310d12 100%);
+  border:1px solid rgba(255,190,198,.18);
+  border-top:3px solid #a94a55;
+  border-radius:18px;
+  box-shadow:0 18px 42px rgba(28,4,8,.2);
+  color:#fff;
+}
+.portal .recruit-public .recruit-section-heading { border-bottom-color:rgba(255,217,222,.18); }
+.portal .recruit-public .recruit-section-heading > div > span,
+.portal .recruit-public .recruit-selected-opening > span,
+.portal .recruit-public .recruit-opening-requirements strong { color:#ffb9bf; }
+.portal .recruit-public .recruit-section-heading h2,
+.portal .recruit-public .recruit-opening-card > b,
+.portal .recruit-public .recruit-selected-opening > b { color:#fff; }
+.portal .recruit-public .recruit-section-heading > small,
+.portal .recruit-public .recruit-opening-card > small,
+.portal .recruit-public .recruit-selected-opening > small { color:rgba(255,235,237,.65); }
+.portal .recruit-public .recruit-opening-card {
+  background:rgba(17,4,7,.48);
+  border:1px solid rgba(255,220,224,.16);
+  color:#fff;
+}
+.portal .recruit-public .recruit-opening-card:hover,
+.portal .recruit-public .recruit-opening-card.active {
+  border-color:#d27b84;
+  background:rgba(111,24,33,.38);
+  box-shadow:0 12px 28px rgba(0,0,0,.22);
+}
+.portal .recruit-public .opening-type {
+  background:rgba(255,185,191,.13);
+  color:#ffc6cb;
+  border:1px solid rgba(255,185,191,.2);
+}
+.portal .recruit-public .recruit-opening-card > p,
+.portal .recruit-public .recruit-opening-requirements p { color:rgba(255,240,241,.76); }
+.portal .recruit-public .opening-select { color:#ffc6cb; border-color:rgba(255,198,203,.3); }
+.portal .recruit-public .recruit-selected-opening {
+  background:rgba(15,3,6,.42);
+  border:1px solid rgba(255,217,222,.18);
+  border-left:3px solid #ffc0c6;
+}
+.portal .recruit-public .recruit-opening-requirements {
+  border-top-color:rgba(255,217,222,.18);
+}
+.portal .recruit-public .recruit-form label { color:#fff; }
+.portal .recruit-public .recruit-form input {
+  background:rgba(15,3,6,.55);
+  border:1px solid rgba(255,255,255,.25);
+  color:#fff;
+}
+.portal .recruit-public .recruit-form input::placeholder { color:rgba(255,255,255,.48); }
+.portal .recruit-public .recruit-form input:focus {
+  border-color:#ffd9de;
+  box-shadow:0 0 0 3px rgba(255,217,222,.15);
+}
+.portal .recruit-public .recruit-submit {
+  background:linear-gradient(100deg,#541017,#861e27);
+  border:1px solid rgba(255,217,222,.2);
+  color:#fff;
+}
+.portal .recruit-public .recruit-submit:hover:not(:disabled) {
+  background:linear-gradient(100deg,#6b1420,#a12b36);
+}
+.portal .recruit-public .recruit-privacy { color:rgba(255,235,237,.62); }
+.portal .recruit-public .recruit-empty { color:rgba(255,235,237,.68); }
+.portal .recruit-public .recruit-steps {
+  background:linear-gradient(115deg,#160609 0%,#3b0b12 60%,#741923 100%);
+  border:1px solid rgba(255,190,198,.18);
+}
+.portal .recruit-public .recruit-steps article {
+  background:rgba(15,3,6,.35);
+  border-color:rgba(255,255,255,.18);
+}
+.portal .recruit-public .recruit-steps article b { color:#ffb9bf; }
+.portal .recruit-public .recruit-steps article span { color:#fff; }
