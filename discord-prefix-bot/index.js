@@ -123,6 +123,26 @@ client.once("ready", async () => {
   } catch (error) {
     console.error("Failed to register Roblox binding slash commands:", error);
   }
+
+  // Register the ticket command independently so unrelated command errors cannot block it.
+  try {
+    const guildId = process.env.DISCORD_GUILD_ID || client.guilds.cache.first()?.id;
+    const ticketCommand = {
+      name: "ticket-panel",
+      description: "Kirim panel pembukaan tiket di channel ini",
+      default_member_permissions: "32"
+    };
+    const registered = await client.application.commands.fetch({ guildId });
+    const currentTicketCommand = registered.find(item => item.name === "ticket-panel");
+    if (currentTicketCommand) {
+      await client.application.commands.edit(currentTicketCommand.id, ticketCommand, guildId);
+    } else {
+      await client.application.commands.create(ticketCommand, guildId);
+    }
+    console.log("Registered/updated slash command /ticket-panel");
+  } catch (error) {
+    console.error("Failed to register /ticket-panel:", error);
+  }
 });
 
 
