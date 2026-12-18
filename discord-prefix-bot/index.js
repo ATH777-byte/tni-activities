@@ -82,7 +82,7 @@ const UNAVAILABLE = "Discord Belum Tersedia, Kami Developer sedang membuatnya";
 client.once("ready", async () => {
   console.log(`Prefix bot online as ${client.user.tag}`);
   try {
-    const guildId = process.env.DISCORD_GUILD_ID || client.guilds.cache.first()?.id;
+    const guildId = process.env.DISCORD_GUILD_ID || "1540961131986681886";
     if (!guildId) throw new Error("Bot belum berada di server untuk mendaftarkan slash command.");
     const commands = [
       { name: "verify", description: "Tautkan akun Roblox dan sinkronkan role otomatis", options: [
@@ -100,7 +100,7 @@ client.once("ready", async () => {
         { type: 8, name: "discord_role", description: "Role Discord untuk semua anggota group (khusus Choose Specific Role)", required: false }
       ] },
       { name: "bindsync", description: "Sinkronkan ulang role seluruh akun Roblox terverifikasi" },
-      { name: "ticket-panel", description: "Kirim panel pembukaan tiket di channel ini", default_member_permissions: "32" }
+      { name: "ticket-panel", description: "Kirim panel pembukaan tiket di channel ini" }
     ];
     const existing = await client.application.commands.fetch({ guildId });
     for (const command of commands) {
@@ -126,11 +126,10 @@ client.once("ready", async () => {
 
   // Register the ticket command independently so unrelated command errors cannot block it.
   try {
-    const guildId = process.env.DISCORD_GUILD_ID || client.guilds.cache.first()?.id;
+    const guildId = process.env.DISCORD_GUILD_ID || "1540961131986681886";
     const ticketCommand = {
       name: "ticket-panel",
       description: "Kirim panel pembukaan tiket di channel ini",
-      default_member_permissions: "32"
     };
     const registered = await client.application.commands.fetch({ guildId });
     const currentTicketCommand = registered.find(item => item.name === "ticket-panel");
@@ -139,7 +138,9 @@ client.once("ready", async () => {
     } else {
       await client.application.commands.create(ticketCommand, guildId);
     }
-    console.log("Registered/updated slash command /ticket-panel");
+    console.log("Registered/updated slash command /ticket-panel in guild " + guildId);
+    const check = await client.application.commands.fetch({ guildId });
+    console.log("Guild slash commands: " + check.map(command => "/" + command.name).join(", "));
   } catch (error) {
     console.error("Failed to register /ticket-panel:", error);
   }
