@@ -71,22 +71,23 @@ export async function openTicket(r: Reg, regId: string, env: Env, f: typeof fetc
       ]
     }],
     embeds: [{
-      title: 'INDONESIA ACTIVITIES / PENDAFTARAN',
-      color: 0x30343b,
+      author: { name: 'PERSONNEL SUPPORT CENTER / BIRO PERSONEL' },
+      title: 'PENDAFTARAN ANGGOTA',
+      color: 0x8B1E24,
       timestamp: new Date().toISOString(),
       description: [
         '**PUSAT PENDAFTARAN DAN PENINJAUAN ANGGOTA**',
-        'Permohonan bergabung sebagai pengurus telah diterima melalui portal Indonesia Activities. Periksa data berikut sebelum memberikan keputusan.',
+        'Permohonan pendaftaran anggota telah diterima melalui portal Indonesia Activities. Periksa data berikut sebelum menetapkan keputusan.',
         '',
         '**STATUS  /  OPEN**',
-        'Peninjauan belum diselesaikan.'
+        'Belum ada keputusan dari Staff peninjau.'
       ].join('\n'),
       fields: [
-        { name: 'DATA PENDAFTAR', value: '**NAMA ROBLOX**\n> **' + esc(r.roblox_username) + '**\n\n**PANGKAT SAAT INI**\n> **' + esc(r.roblox_rank) + '**', inline: false },
-        { name: 'POSISI YANG DIAJUKAN', value: '> **' + esc(r.position) + '**', inline: false },
-        { name: 'PROFIL ROBLOX', value: '[Lihat profil Roblox](<' + r.roblox_profile_url + '>)', inline: false },
-        { name: 'KONTAK DISCORD', value: r.discord_username ? '> **@' + esc(r.discord_username) + '**\n' + (applicantId ? 'Akun ditemukan dan ditambahkan ke tiket.' : 'Akun belum ditemukan di server; verifikasi secara manual.') : '> **Tidak dicantumkan oleh pendaftar.**', inline: false },
-        { name: 'PANDUAN STAFF', value: '1. Cocokkan identitas dan profil Roblox.\n2. Tinjau kelayakan posisi yang diajukan.\n3. Pilih **Terima** atau **Tolak** untuk menetapkan keputusan.\n4. Gunakan **Tutup Tiket** setelah seluruh proses selesai.', inline: false },
+        { name: 'IDENTITAS PENDAFTAR', value: '**NAMA ROBLOX**\n> **' + esc(r.roblox_username) + '**\n\n**PANGKAT SAAT INI**\n> **' + esc(r.roblox_rank) + '**', inline: false },
+        { name: 'JABATAN YANG DIAJUKAN', value: '> **' + esc(r.position) + '**', inline: false },
+        { name: 'PROFIL AKUN ROBLOX', value: '[Lihat profil Roblox](<' + r.roblox_profile_url + '>)', inline: false },
+        { name: 'IDENTITAS DISCORD', value: r.discord_username ? '> **@' + esc(r.discord_username) + '**\n' + (applicantId ? 'Akun ditemukan dan ditambahkan ke tiket.' : 'Akun belum ditemukan di server; verifikasi secara manual.') : '> **Tidak dicantumkan oleh pendaftar.**', inline: false },
+        { name: 'PANDUAN PENINJAUAN STAFF', value: '1. Cocokkan identitas dan profil Roblox.\n2. Tinjau kelayakan posisi yang diajukan.\n3. Pilih **Terima** atau **Tolak** untuk menetapkan keputusan.\n4. Gunakan **Tutup Tiket** setelah seluruh proses selesai.', inline: false },
         { name: 'KETENTUAN PENINJAUAN', value: 'Jaga kerahasiaan informasi pendaftar. Setiap keputusan harus berdasarkan hasil peninjauan dan dilaksanakan secara bertanggung jawab.', inline: false }
       ],
       footer: { text: 'INDONESIA ACTIVITIES / PENDAFTARAN  |  REFERENCE ' + regId }
