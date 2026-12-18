@@ -49,6 +49,7 @@ export default function Recruitment({ mode = 'public', token }) {
     const rows = await request('/rest/v1/recruitment_openings?select=*&' + (isStaff ? 'order=created_at.desc' : 'is_open=eq.true&order=created_at.desc'), { token })
     setOpenings(rows || [])
     if (!selectedOpening && rows?.length) setSelectedOpening(rows[0].id)
+    if (!formOpening && rows?.length) setFormOpening(rows[0].id)
   }
 
   async function loadApplications(openingId = selectedOpening) {
@@ -60,7 +61,7 @@ export default function Recruitment({ mode = 'public', token }) {
   useEffect(() => {
     let active = true
     request('/rest/v1/recruitment_openings?select=*&' + (isStaff ? 'order=created_at.desc' : 'is_open=eq.true&order=created_at.desc'), { token })
-      .then(rows => { if (active) { setOpenings(rows || []); if (rows?.length) setSelectedOpening(rows[0].id) } })
+      .then(rows => { if (active) { setOpenings(rows || []); if (rows?.length) { setSelectedOpening(rows[0].id); setFormOpening(current => current || rows[0].id) } } })
       .catch(e => { if (active) setError(e.message) })
     return () => { active = false }
   }, [isStaff, token])
@@ -96,6 +97,8 @@ export default function Recruitment({ mode = 'public', token }) {
         const messages = {
           ALREADY_APPLIED: 'Username Roblox ini sudah mendaftar pada gelombang tersebut.',
           OPENING_CLOSED: 'Pendaftaran sudah ditutup.',
+          OPENING_NOT_FOUND: 'Gelombang tidak ditemukan. Muat ulang halaman dan pilih gelombang yang masih dibuka.',
+          OPENING_LOOKUP_FAILED: 'Status pendaftaran gagal diperiksa. Silakan coba kembali beberapa saat lagi.',
           INVALID_INPUT: 'Periksa kembali data pendaftaran dan tautan profil Roblox.',
           TICKET_FAILED: 'Data tersimpan, tetapi tiket Discord gagal dibuat. Hubungi Staff.',
         }
