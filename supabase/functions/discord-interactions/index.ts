@@ -1334,14 +1334,14 @@ async function finishDeferredBindingCommand(i: any) {
 
 
 const TICKET_CATEGORIES = [
-  { label: "Bantuan / Support", value: "support", description: "Bantuan terkait server atau layanan", emoji: { name: "🛠️" } },
-  { label: "Pengaduan", value: "pengaduan", description: "Sampaikan pengaduan kepada High Rank", emoji: { name: "📣" } },
-  { label: "Pelaporan Anggota", value: "pelaporan", description: "Laporkan masalah terkait anggota", emoji: { name: "📋" } },
-  { label: "Permintaan Kerja Sama", value: "kerja-sama", description: "Ajukan permintaan kerja sama", emoji: { name: "🤝" } },
-  { label: "Pendaftaran Umum", value: "pendaftaran-umum", description: "Pendaftaran umum", emoji: { name: "📝" } },
-      { label: "Pendaftaran Pemerintahan & TNI/POLRI", value: "pendaftaran-pemerintahan-tni-polri", description: "Pendaftaran keanggotaan atau instansi", emoji: { name: "🪖" } },
-      { label: "Pengajuan Wirausaha", value: "pengajuan-wirausaha", description: "Pengajuan usaha atau kerja sama bisnis", emoji: { name: "💼" } },
-  { label: "Lainnya", value: "lainnya", description: "Keperluan lain", emoji: { name: "🗂️" } }
+  { label: "𝐁𝐚𝐧𝐭𝐮𝐚𝐧 / 𝐒𝐮𝐩𝐩𝐨𝐫𝐭", value: "support", description: "Bantuan terkait server atau layanan", emoji: { name: "🛠️" } },
+  { label: "𝐏𝐞𝐧𝐠𝐚𝐝𝐮𝐚𝐧", value: "pengaduan", description: "Sampaikan pengaduan kepada High Rank", emoji: { name: "📣" } },
+  { label: "𝐏𝐞𝐥𝐚𝐩𝐨𝐫𝐚𝐧 𝐀𝐧𝐠𝐠𝐨𝐭𝐚", value: "pelaporan", description: "Laporkan masalah terkait anggota", emoji: { name: "📋" } },
+  { label: "𝐏𝐞𝐫𝐦𝐢𝐧𝐭𝐚𝐚𝐧 𝐊𝐞𝐫𝐣𝐚 𝐒𝐚𝐦𝐚", value: "kerja-sama", description: "Ajukan permintaan kerja sama", emoji: { name: "🤝" } },
+  { label: "𝐏𝐞𝐧𝐝𝐚𝐟𝐭𝐚𝐫𝐚𝐧 𝐔𝐦𝐮𝐦", value: "pendaftaran-umum", description: "Pendaftaran umum", emoji: { name: "📝" } },
+      { label: "𝐏𝐞𝐧𝐝𝐚𝐟𝐭𝐚𝐫𝐚𝐧 𝐏𝐞𝐦𝐞𝐫𝐢𝐧𝐭𝐚𝐡𝐚𝐧 & 𝐓𝐍𝐈/𝐏𝐎𝐋𝐑𝐈", value: "pendaftaran-pemerintahan-tni-polri", description: "Pendaftaran keanggotaan atau instansi", emoji: { name: "🪖" } },
+      { label: "𝐏𝐞𝐧𝐠𝐚𝐣𝐮𝐚𝐧 𝐖𝐢𝐫𝐚𝐮𝐬𝐚𝐡𝐚", value: "pengajuan-wirausaha", description: "Pengajuan usaha atau kerja sama bisnis", emoji: { name: "💼" } },
+  { label: "𝐋𝐚𝐢𝐧𝐧𝐲𝐚", value: "lainnya", description: "Keperluan lain", emoji: { name: "🗂️" } }
 ];
 const TICKET_VIEW = 1024, TICKET_SEND = 2048, TICKET_ATTACH = 32768, TICKET_HISTORY = 65536;
 const TICKET_STAFF_ALLOW = String(TICKET_VIEW + TICKET_SEND + TICKET_ATTACH + TICKET_HISTORY + 8192);
