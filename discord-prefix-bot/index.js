@@ -1,4 +1,4 @@
-import { Client, GatewayIntentBits, EmbedBuilder } from "discord.js";
+import { Client, GatewayIntentBits, Partials, EmbedBuilder } from "discord.js";
 
 const token = process.env.DISCORD_BOT_TOKEN;
 
@@ -11,10 +11,64 @@ const client = new Client({
     GatewayIntentBits.Guilds,
     GatewayIntentBits.GuildMessages,
     GatewayIntentBits.MessageContent,
+    GatewayIntentBits.GuildMessageReactions,
   ],
+  partials: [Partials.Message, Partials.Channel, Partials.Reaction],
 });
 
 const PREFIX = "?";
+
+const DAILY_CHECK_CHANNEL_ID = "1582612423368638675";
+const DAILY_CHECK_FUNCTION_URL = "https://ruxnqwkcjfxokzsdocns.supabase.co/functions/v1/discord-daily-activity";
+
+async function forwardDailyReaction(reaction, user, type) {
+  if (user.bot || reaction.emoji.name !== "✅") return;
+  try {
+    if (reaction.partial) await reaction.fetch();
+    if (reaction.message.partial) await reaction.message.fetch();
+    const message = reaction.message;
+    if (!message.guild || message.channelId !== DAILY_CHECK_CHANNEL_ID) return;
+    const response = await fetch(DAILY_CHECK_FUNCTION_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-daily-check-event": "gateway-reaction",
+        "x-discord-bot-token": token,
+      },
+      body: JSON.stringify({
+        type,
+        guild_id: message.guildId,
+        channel_id: message.channelId,
+        message_id: message.id,
+        user: {
+          id: user.id,
+          username: user.username,
+          global_name: user.globalName,
+          bot: user.bot,
+        },
+      }),
+    });
+    if (!response.ok) {
+      const detail = await response.text();
+      throw new Error(`Daily Activity event endpoint ${response.status}: ${detail.slice(0, 250)}`);
+    }
+    const result = await response.json();
+    if (result.logged || result.removed) {
+      console.log(`Daily Activity ${type} processed for ${user.id}`);
+    }
+  } catch (error) {
+    console.error("Failed to forward Daily Activity reaction:", error);
+  }
+}
+
+client.on("messageReactionAdd", (reaction, user) => {
+  void forwardDailyReaction(reaction, user, "reaction_add");
+});
+client.on("messageReactionRemove", (reaction, user) => {
+  void forwardDailyReaction(reaction, user, "reaction_remove");
+});
+
+
 const UNAVAILABLE = "Discord Belum Tersedia, Kami Developer sedang membuatnya";
 
 client.once("ready", async () => {
