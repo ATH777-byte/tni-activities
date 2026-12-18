@@ -1903,6 +1903,93 @@ Deno.serve(async (req: Request) => {
     })());
     return json({ type: 6 });
   }
+  if (i.type === 3 && typeof i.data?.custom_id === "string" && i.data.custom_id.startsWith("recruit:")) {
+    const [prefix, action, applicationId] = i.data.custom_id.split(":");
+    const staffRole = Deno.env.get("DISCORD_STAFF_ROLE_ID");
+    const guildId = Deno.env.get("DISCORD_GUILD_ID");
+    const roles: string[] = i.member?.roles ?? [];
+    const channelId = String(i.channel_id || "");
+    const actorId = String(i.member?.user?.id || i.user?.id || "");
+    if (!staffRole || !guildId || i.guild_id !== guildId || !roles.includes(staffRole)) {
+      return json({ type: 4, data: { content: "Aksi ini hanya untuk Staff yang berwenang.", flags: 64 } });
+    }
+    if (!["accept", "reject", "delete"].includes(action) || !/^[0-9a-f-]{36}$/i.test(applicationId || "") || !channelId) {
+      return json({ type: 4, data: { content: "Tombol tiket tidak valid.", flags: 64 } });
+    }
+    EdgeRuntime.waitUntil((async () => {
+      try {
+        const { data: application, error } = await admin.from("recruitment_applications")
+          .select("id,final_result,discord_channel_id").eq("id", applicationId)
+          .eq("discord_channel_id", channelId).maybeSingle();
+        if (error) throw error;
+        if (!application) throw new Error("Data lamaran tidak cocok dengan channel tiket ini.");
+
+        const actor = i.member?.user || i.user || {};
+        const auditAction = "recruitment_ticket_" + action;
+        if (action === "delete") {
+          await discord("/channels/" + channelId, "DELETE", undefined);
+          const cleared = await admin.from("recruitment_applications").update({ discord_channel_id: null })
+            .eq("id", applicationId).eq("discord_channel_id", channelId);
+          if (cleared.error) throw cleared.error;
+          const audit = await admin.from("discord_command_audit").insert({
+            guild_id: guildId, actor_user_id: actorId,
+            actor_tag: String(actor.global_name || actor.username || actorId),
+            action: auditAction, target_user_id: null,
+            details: { application_id: applicationId, channel_id: channelId, actor_roles: roles }
+          });
+          if (audit.error) console.error("recruitment ticket audit:", audit.error.message);
+          return;
+        }
+
+        if (application.final_result !== "pending") throw new Error("Lamaran ini sudah memiliki keputusan.");
+        const finalResult = action === "accept" ? "passed" : "failed";
+        const updated = await admin.from("recruitment_applications")
+          .update({ final_result: finalResult, reviewed_at: new Date().toISOString() })
+          .eq("id", applicationId).eq("discord_channel_id", channelId).eq("final_result", "pending")
+          .select("id").maybeSingle();
+        if (updated.error) throw updated.error;
+        if (!updated.data) throw new Error("Keputusan tidak tersimpan; lamaran mungkin sudah diproses.");
+
+        const label = action === "accept" ? "DITERIMA" : "DITOLAK";
+        const embeds = (i.message?.embeds ?? []).map((embed: any) => ({
+          ...embed,
+          color: action === "accept" ? 0x3f6b52 : 0x765252,
+          fields: (embed.fields ?? []).map((field: any) =>
+            field.name === "STATUS PENDAFTARAN" ? { ...field, value: label } : field
+          ),
+          footer: { ...(embed.footer ?? {}), text: "INDONESIA ACTIVITIES / REKRUTMEN | " + label }
+        }));
+        const components = (i.message?.components ?? []).map((row: any) => ({
+          ...row,
+          components: (row.components ?? []).map((component: any) => ({
+            ...component,
+            disabled: String(component.custom_id ?? "").startsWith("recruit:") &&
+              !String(component.custom_id ?? "").startsWith("recruit:delete:")
+          }))
+        }));
+        const patch = await fetch("https://discord.com/api/v10/webhooks/" + i.application_id + "/" + i.token + "/messages/@original", {
+          method: "PATCH", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ embeds, components, allowed_mentions: { parse: [] } })
+        });
+        if (!patch.ok) throw new Error("Gagal memperbarui pesan tiket: " + patch.status);
+        const audit = await admin.from("discord_command_audit").insert({
+          guild_id: guildId, actor_user_id: actorId,
+          actor_tag: String(actor.global_name || actor.username || actorId),
+          action: auditAction, target_user_id: null,
+          details: { application_id: applicationId, channel_id: channelId, actor_roles: roles }
+        });
+        if (audit.error) console.error("recruitment ticket audit:", audit.error.message);
+      } catch (e) {
+        console.error("recruitment ticket action:", (e as Error).message);
+        await fetch("https://discord.com/api/v10/webhooks/" + i.application_id + "/" + i.token, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: "Aksi gagal: " + (e as Error).message, flags: 64 })
+        }).catch(() => {});
+      }
+    })());
+    return json({ type: 6 });
+  }
+
   if (i.type === 3 && i.data?.custom_id === "ticket:create") {
     EdgeRuntime.waitUntil((async () => {
       try {
