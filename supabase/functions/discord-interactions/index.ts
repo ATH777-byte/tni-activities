@@ -1396,9 +1396,14 @@ async function createMemberTicket(i: any) {
   const selected = TICKET_CATEGORIES.find(x => x.value === categoryValue);
   if (!selected) throw new Error("Kategori tiket tidak valid.");
   const channels = await discord("/guilds/" + guildId + "/channels", "GET", undefined);
-  const category = Array.isArray(channels) ? channels.find((x: any) => x.type === 4 && String(x.id) === TICKET_CATEGORY_ID) : null;
-  if (!category) throw new Error("Kategori tiket dengan ID yang dikonfigurasi tidak ditemukan atau bot tidak dapat mengaksesnya.");
-  const active = channels.find((x: any) => x.type === 0 && x.parent_id === category.id &&
+  const sourceChannel = Array.isArray(channels) ? channels.find((x: any) => String(x.id) === String(i.channel_id)) : null;
+  const allowedTicketCategoryIds = [TICKET_CATEGORY_ID, "1583217765555372218"];
+  const destinationCategoryId = allowedTicketCategoryIds.includes(String(sourceChannel?.parent_id || ""))
+    ? String(sourceChannel.parent_id)
+    : TICKET_CATEGORY_ID;
+  const category = Array.isArray(channels) ? channels.find((x: any) => x.type === 4 && String(x.id) === destinationCategoryId) : null;
+  if (!category) throw new Error("Kategori tiket tujuan tidak ditemukan atau bot tidak dapat mengaksesnya.");
+  const active = channels.find((x: any) => x.type === 0 && String(x.parent_id) === String(category.id) &&
     String(x.topic || "").includes("ticket-owner:" + userId) && String(x.topic || "").includes("ticket-status:open"));
   if (active) return { content: "Kamu masih memiliki tiket aktif: <#" + active.id + ">.", flags: 64 };
 
