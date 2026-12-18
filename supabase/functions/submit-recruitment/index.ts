@@ -94,15 +94,30 @@ Deno.serve(async (req: Request) => {
         { name: "REFERENSI LAMARAN", value: row.id, inline: false },
       ];
       await discord(`/channels/${channel.id}/messages`, "POST", {
-        content: `<@&${staff}> ${applicantId ? `<@${applicantId}> ` : ""}ada pendaftaran rekrutmen baru untuk ditinjau.`,
+        content: `📨 **PUSAT REKRUTMEN — INDONESIA ACTIVITIES**\n<@&${staff}> ${applicantId ? `<@${applicantId}> ` : ""}terdapat pengajuan baru yang memerlukan pemeriksaan.`,
         allowed_mentions: { parse: [], roles: [staff], users: applicantId ? [applicantId] : [] },
-        embeds: [{ title: "PENDAFTARAN REKRUTMEN BARU", color: 0x555555, fields: [...fields, { name: "STATUS PENDAFTARAN", value: "MENUNGGU PENINJAUAN", inline: false }], timestamp: new Date().toISOString(), footer: { text: "INDONESIA ACTIVITIES / REKRUTMEN" } }],
+        embeds: [{
+          color: 0x287A78,
+          author: { name: "INDONESIA ACTIVITIES  •  BIRO SUMBER DAYA MANUSIA" },
+          title: "📋  BERKAS PENGAJUAN REKRUTMEN",
+          description: "Terima kasih telah mengajukan permohonan. Berikut ringkasan data pelamar untuk ditinjau oleh Staff yang berwenang.\n\n━━━━━━━━━━━━━━━━━━━━",
+          fields: [
+            { name: "👤  IDENTITAS PELAMAR", value: `**Nama Roblox**\n${esc(roblox)}\n\n**Akun Discord**\n${esc(discordName)}\n\n**Usia**\n${age} tahun`, inline: true },
+            { name: "🏛️  FORMASI YANG DIPILIH", value: `**${esc(opening.title)}**\n${esc(opening.unit_name)}${opening.target_rank ? "\nTarget jabatan: " + esc(opening.target_rank) : ""}\nJenis: ${opening.opening_type === "promotion" ? "Kenaikan peran" : "Rekrutmen"}`, inline: true },
+            { name: "🔗  PROFIL ROBLOX", value: `[Lihat profil pelamar](<${profile}>)`, inline: false },
+            { name: "📝  DESKRIPSI & PERSYARATAN", value: [opening.description, opening.requirements].filter(Boolean).map((v: string) => esc(v)).join("\n\n").slice(0, 1024) || "Tidak ada keterangan tambahan.", inline: false },
+            { name: "🆔  NOMOR REFERENSI", value: `\`${row.id}\``, inline: false },
+            { name: "⏳  STATUS PENGAJUAN", value: "**MENUNGGU PENINJAUAN STAFF**", inline: false }
+          ],
+          timestamp: new Date().toISOString(),
+          footer: { text: "INDONESIA ACTIVITIES  |  SISTEM REKRUTMEN RESMI" }
+        }],
         components: [{
           type: 1,
           components: [
-            { type: 2, style: 3, label: "Terima", custom_id: "recruit:accept:${row.id}" },
-            { type: 2, style: 4, label: "Tolak", custom_id: "recruit:reject:${row.id}" },
-            { type: 2, style: 2, label: "Hapus Tiket", custom_id: "recruit:delete:${row.id}" }
+            { type: 2, style: 3, label: "Terima Pengajuan", emoji: { name: "✅" }, custom_id: `recruit:accept:${row.id}` },
+            { type: 2, style: 4, label: "Tolak Pengajuan", emoji: { name: "❌" }, custom_id: `recruit:reject:${row.id}` },
+            { type: 2, style: 2, label: "Hapus Tiket", emoji: { name: "🗑️" }, custom_id: `recruit:delete:${row.id}` }
           ]
         }]
       });
