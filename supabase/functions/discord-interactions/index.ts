@@ -229,6 +229,88 @@ async function ensureTemporaryDocumentationCommand(applicationId: string, guildI
   if (!created.ok) throw new Error("Cannot register temporary documentation command: " + created.status);
 }
 
+
+const VERIFY_PANEL_COMMAND = "panel";
+async function ensureVerificationPanelCommand(applicationId: string, guildId: string) {
+  const token = Deno.env.get("DISCORD_BOT_TOKEN");
+  if (!token || !applicationId || !guildId) return;
+  const base = "https://discord.com/api/v10/applications/" + applicationId + "/guilds/" + guildId + "/commands";
+  const headers = { Authorization: "Bot " + token, "Content-Type": "application/json" };
+  const listed = await fetch(base, { headers: { Authorization: "Bot " + token } });
+  if (!listed.ok) throw new Error("Cannot inspect panel command: " + listed.status);
+  const commands = await listed.json();
+  if (Array.isArray(commands) && commands.some((c: any) => c.name === VERIFY_PANEL_COMMAND)) return;
+  const created = await fetch(base, {
+    method: "POST", headers,
+    body: JSON.stringify({ name: VERIFY_PANEL_COMMAND, description: "Kirim panel verifikasi Roblox ke channel ini" })
+  });
+  if (!created.ok) throw new Error("Cannot register /panel: " + created.status);
+}
+async function sendVerificationPanel(i: any) {
+  const guildId = Deno.env.get("DISCORD_GUILD_ID");
+  const roles: string[] = i.member?.roles ?? [];
+  if (!guildId || String(i.guild_id || "") !== guildId || !roles.includes(HIGH_RANK_ROLE_ID)) {
+    await sendInteractionFollowup(i, { content: "Command /panel hanya dapat digunakan High Rank di server resmi.", flags: 64 });
+    return;
+  }
+  const channelId = String(i.channel_id || "");
+  if (!channelId) throw new Error("Channel tujuan tidak ditemukan.");
+  await discord("/channels/" + channelId + "/messages", "POST", {
+    embeds: [{
+      color: 0x287A78,
+      title: "🏛️ Pusat Verifikasi",
+      description: [
+        "Selamat datang di server **INDONESIA ACTIVITIES**!",
+        "Sesuai ketentuan keanggotaan, seluruh anggota diwajibkan menautkan identitas akun Discord dengan akun Roblox secara resmi.",
+        "",
+        "⌨️ **Cara Verifikasi:**",
+        "Tekan tombol **Verifikasi** di bawah ini. Bot akan meminta username Roblox kamu melalui formulir privat, kemudian memeriksa keanggotaan grup dan menyelaraskan role serta nickname Discord.",
+        "",
+        "*Pastikan username Roblox yang dimasukkan benar dan merupakan akun milikmu.*"
+      ].join("\\n"),
+      footer: { text: "INDONESIA ACTIVITIES  |  ROBLOX GROUP VERIFICATION" }
+    }],
+    components: [{
+      type: 1,
+      components: [{ type: 2, style: 1, label: "Verifikasi", emoji: { name: "🔐" }, custom_id: "roblox:verify:open" }]
+    }],
+    allowed_mentions: { parse: [] }
+  });
+  commandAudit(i, "verification_panel_send", undefined, { channel_id: channelId });
+  await sendInteractionFollowup(i, { content: "Panel verifikasi berhasil dikirim ke channel ini.", flags: 64 });
+}
+async function submitVerificationModal(i: any) {
+  const guildId = Deno.env.get("DISCORD_GUILD_ID");
+  const userId = String(i.member?.user?.id || i.user?.id || "");
+  const username = String(i.data?.components?.[0]?.components?.[0]?.value || "").trim().replace(/^@/, "");
+  if (!guildId || String(i.guild_id || "") !== guildId || !userId) {
+    return json({ type: 4, data: { content: "Verifikasi hanya dapat dilakukan di server resmi.", flags: 64 } });
+  }
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(username)) {
+    return json({ type: 4, data: { content: "Username Roblox tidak valid. Gunakan 3–20 karakter huruf, angka, atau garis bawah.", flags: 64 } });
+  }
+  EdgeRuntime.waitUntil((async () => {
+    try {
+      const synthetic = { ...i, data: { options: [{ name: "username", value: username }] } };
+      const response = await handleRobloxVerify(synthetic);
+      const result = await response.json();
+      const data = result?.data ?? { content: "Verifikasi selesai.", flags: 64 };
+      const followup = await fetch("https://discord.com/api/v10/webhooks/" + i.application_id + "/" + i.token, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...data, flags: 64 })
+      });
+      if (!followup.ok) throw new Error("Discord verification follow-up returned " + followup.status);
+    } catch (e) {
+      console.error("Verification modal:", (e as Error).message);
+      await fetch("https://discord.com/api/v10/webhooks/" + i.application_id + "/" + i.token, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: "Verifikasi gagal diproses. Coba lagi atau hubungi Staff.", flags: 64 })
+      }).catch(() => {});
+    }
+  })());
+  return json({ type: 5, data: { flags: 64 } });
+}
+
 async function sendTemporaryDocumentation(i: any) {
   const guildId = Deno.env.get("DISCORD_GUILD_ID");
   const roles: string[] = i.member?.roles ?? [];
@@ -1675,10 +1757,13 @@ Deno.serve(async (req: Request) => {
   try { i = JSON.parse(raw); } catch { return json({ error: "INVALID_JSON" }, 400); }
   if (i.type === 1) return json({ type: 1 });
   if (i.application_id && i.guild_id === Deno.env.get("DISCORD_GUILD_ID")) {
-    EdgeRuntime.waitUntil(ensureTemporaryDocumentationCommand(String(i.application_id), String(i.guild_id))
-      .catch(e => console.error("temporary command registration:", (e as Error).message)));
+    EdgeRuntime.waitUntil(Promise.all([
+      ensureTemporaryDocumentationCommand(String(i.application_id), String(i.guild_id)),
+      ensureVerificationPanelCommand(String(i.application_id), String(i.guild_id))
+    ]).catch(e => console.error("command registration:", (e as Error).message)));
   }
 
+  if (i.type === 5 && i.data?.custom_id === "roblox:verify:submit") return await submitVerificationModal(i);
   if (i.type === 4) return await handleRobloxAutocomplete(i);
   if (i.type === 2 && i.data?.name === "verify") {
     EdgeRuntime.waitUntil((async () => {
@@ -1725,6 +1810,13 @@ Deno.serve(async (req: Request) => {
   }
   if (i.type === 2 && i.data?.name === TEMP_DOC_COMMAND) {
     EdgeRuntime.waitUntil(sendTemporaryDocumentation(i).catch(e => console.error("documentation sender:", (e as Error).message)));
+    return json({ type: 5, data: { flags: 64 } });
+  }
+  if (i.type === 2 && i.data?.name === VERIFY_PANEL_COMMAND) {
+    EdgeRuntime.waitUntil(sendVerificationPanel(i).catch(async e => {
+      console.error("/panel:", (e as Error).message);
+      await sendInteractionFollowup(i, { content: "Gagal mengirim panel verifikasi. Periksa izin bot dan coba lagi.", flags: 64 }).catch(() => {});
+    }));
     return json({ type: 5, data: { flags: 64 } });
   }
   if (i.type === 2 && i.data?.name === "ticket-panel") {
@@ -1990,6 +2082,20 @@ Deno.serve(async (req: Request) => {
     return json({ type: 6 });
   }
 
+  if (i.type === 3 && i.data?.custom_id === "roblox:verify:open") {
+    return json({ type: 9, data: {
+      custom_id: "roblox:verify:submit",
+      title: "Verifikasi Akun Roblox",
+      components: [{
+        type: 1,
+        components: [{
+          type: 4, custom_id: "roblox_username", label: "Username Roblox",
+          style: 1, min_length: 3, max_length: 20, required: true,
+          placeholder: "Contoh: Rellzzvz"
+        }]
+      }]
+    } });
+  }
   if (i.type === 3 && i.data?.custom_id === "ticket:create") {
     EdgeRuntime.waitUntil((async () => {
       try {
