@@ -194,15 +194,15 @@ export default function Recruitment({ mode = 'public', token }) {
             <div className="idx-head"><span>INDEKS REKRUTMEN / INDONESIAN ACTIVITIES</span><span className="idx-live"><i />LIVE</span></div>
             <div className="idx-tiles">
               <div className="idx-tile"><small>GELOMBANG</small><b>{idxTotal}</b></div>
-              <div className="idx-tile up"><small>DIBUKA</small><b><em>▲</em>{idxOpen}</b></div>
-              <div className="idx-tile down"><small>DITUTUP</small><b><em>▼</em>{idxTotal - idxOpen}</b></div>
+              <div className="idx-tile up"><small>DIBUKA</small><b>{idxOpen}</b></div>
+              <div className="idx-tile down"><small>DITUTUP</small><b>{idxTotal - idxOpen}</b></div>
               <div className="idx-tile"><small>PELAMAR TERPILIH</small><b>{applications.length}</b></div>
             </div>
             <div className="idx-ratio"><span>RASIO TERBUKA</span><div className="idx-meter" style={{ '--r': idxRatio + '%' }}><i /></div><b>{idxRatio}%</b></div>
           </div>
           <h3>Buat gelombang baru</h3>
           <label>JENIS PENDAFTARAN<select value={draft.opening_type} onChange={e=>setDraft(v=>({...v,opening_type:e.target.value}))}><option value="recruitment">Pendaftaran anggota</option><option value="promotion">Kenaikan peran</option></select></label>
-          <label>NAMA PENDAFTARAN<input required minLength="3" maxLength="120" value={draft.title} onChange={e=>setDraft(v=>({...v,title:e.target.value}))} placeholder="Contoh: Pendaftaran Anggota Indonesian Activities"/></label>
+          <label>NAMA PENDAFTARAN<input required minLength="3" maxLength="120" value={draft.title} onChange={e=>setDraft(v=>({...v,title:e.target.value}))} placeholder="Contoh: Pendaftaran Anggota"/></label>
           <label>UNIT / DIVISI<input required value={draft.unit_name} onChange={e=>setDraft(v=>({...v,unit_name:e.target.value}))} placeholder="Indonesian Activities"/></label>
           {draft.opening_type==='promotion'&&<label>JENJANG PERAN<select value={draft.target_rank} onChange={e=>setDraft(v=>({...v,target_rank:e.target.value}))}><option value="">Pilih jenjang</option><option>Junior</option><option>Madya</option><option>Senior</option></select></label>}
           <label>DESKRIPSI<textarea rows="3" value={draft.description} onChange={e=>setDraft(v=>({...v,description:e.target.value}))}/></label>

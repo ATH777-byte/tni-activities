@@ -1940,3 +1940,222 @@ body::after {
   .roblox-v-footer { flex-direction:column; }
   .roblox-verification-page .page-title { align-items:flex-start; flex-direction:column; }
 }
+
+
+/* ==========================================================================
+   TEMA CRIMSON SERAGAM — mengikuti Dashboard (lapisan final, jangan dipindah)
+   ========================================================================== */
+:root {
+  --cr-hero: linear-gradient(125deg,#7f141b 0%,#a3242b 55%,#c24a4d 100%);
+  --cr-card: linear-gradient(160deg,#951b22,#6f141a);
+  --cr-card-deep: linear-gradient(160deg,#7d141b,#5a0f14);
+  --cr-line: rgba(255,255,255,.22);
+  --cr-text-soft: rgba(255,255,255,.76);
+  --cr-field: rgba(60,8,12,.42);
+  --cr-page: #f6eeee;
+}
+
+/* ---- Layout: topbar tidak tembus, sidebar tidak terpotong, ruang untuk toggle ---- */
+.portal .staff-shell { align-items: start; }
+.portal .intelligence-topbar {
+  z-index: 60;
+  background: linear-gradient(120deg,#8a1c24,#b0292f) !important;
+  border-color: rgba(255,255,255,.3);
+  box-shadow: 0 -18px 0 0 var(--cr-page), 0 14px 34px rgba(76,13,18,.22), inset 0 1px 0 rgba(255,255,255,.28);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.portal .intelligence-main { padding-bottom: 96px; }                 /* toggle Mode 3D tidak menutupi footer/konten */
+.portal .intelligence-content > * { scroll-margin-top: 110px; }
+
+.portal .staff-shell .intelligence-sidebar {
+  height: calc(100dvh - 36px); max-height: calc(100dvh - 36px); min-height: 0;
+  display: flex; flex-direction: column; overflow-x: hidden; overflow-y: auto;
+  scrollbar-width: none;
+}
+.portal .staff-shell .intelligence-sidebar::-webkit-scrollbar { display: none; }
+.portal .staff-shell .intelligence-sidebar .side-link { min-height: 42px; margin: 2px 0; flex: 0 0 auto; }
+.portal .staff-shell .sidebar-bottom { flex: 0 0 auto; padding-bottom: 4px; }
+.portal .staff-shell .side-caption { line-height: 1.4; padding: 12px 10px 4px; }
+.portal .staff-shell .side-caption,
+.portal .staff-shell .side-caption-bottom { max-height: 44px !important; flex: 0 0 auto; }
+.portal .staff-shell.sidebar-collapsed .side-caption { max-height: 0 !important; }
+.portal .staff-shell .profile-identity b,
+.portal .staff-shell .profile-identity small { display: block; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 720px) {
+  .portal .staff-shell .intelligence-sidebar { height: auto; max-height: none; flex-direction: row; flex-wrap: wrap; overflow: visible; }
+  .portal .intelligence-topbar { box-shadow: 0 14px 34px rgba(76,13,18,.22); }
+}
+
+/* Toggle Mode 3D: gaya crimson, selalu di atas konten tetapi tidak menutup teks */
+.mode3d-toggle {
+  z-index: 70; right: 18px; bottom: 18px;
+  background: linear-gradient(135deg,#951b22,#6f141a); color: #fff;
+  border: 1px solid rgba(255,255,255,.3); box-shadow: 0 10px 26px rgba(76,13,18,.3);
+}
+.mode3d-toggle i { background: rgba(255,255,255,.28); }
+.mode3d-toggle b { color: #fecaca; }
+.mode3d-toggle[aria-pressed=true] i { background: #fff; }
+.mode3d-toggle[aria-pressed=true] i:after { background: #951b22; }
+
+/* ---- Hero judul halaman: sama dengan hero Dashboard ---- */
+.portal .intelligence-content .page-title,
+.portal .intelligence-content .intel-dashboard-heading,
+.portal .staff-shell .recruit-staff-heading {
+  background: var(--cr-hero) !important; color: #fff;
+  border: 1px solid var(--cr-line); border-radius: 22px;
+  box-shadow: 0 18px 48px rgba(76,13,18,.2), inset 0 1px 0 rgba(255,255,255,.26);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.portal .staff-shell .recruit-staff-heading { padding: 24px 26px; margin-bottom: 16px; }
+.portal .staff-shell .recruit-staff-heading h1,
+.portal .staff-shell .recruit-staff-heading p { color: #fff; }
+.portal .staff-shell .recruit-staff-heading .recruit-overline,
+.portal .staff-shell .recruit-staff-heading .recruit-kicker { color: var(--cr-text-soft); }
+.portal .intelligence-content .page-title p { color: var(--cr-text-soft); }
+.portal .intelligence-content .page-title .eyebrow { color: var(--cr-text-soft); }
+
+/* ---- Semua kartu & panel: satu warna crimson ---- */
+.portal .staff-shell .panel-card,
+.portal .staff-shell .stat-card,
+.portal .staff-shell .welcome-line,
+.portal .staff-shell .attendance-summary-card,
+.portal .staff-shell .filter-panel,
+.portal .staff-shell .table-summary,
+.portal .staff-shell .recruit-admin-panel,
+.portal .staff-shell .notification-panel,
+.portal .staff-shell .settings-card,
+.portal .staff-shell .roblox-v-panel,
+.portal .staff-shell .roblox-v-stat {
+  background: var(--cr-card) !important; color: #fff;
+  border: 1px solid var(--cr-line); border-radius: 20px;
+  box-shadow: 0 16px 40px rgba(76,13,18,.18), inset 0 1px 0 rgba(255,255,255,.2);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.portal .staff-shell .filter-panel { padding: 10px; }
+.portal .staff-shell .panel-card h1, .portal .staff-shell .panel-card h2, .portal .staff-shell .panel-card h3,
+.portal .staff-shell .recruit-admin-panel h2, .portal .staff-shell .recruit-admin-panel h3,
+.portal .staff-shell .recruit-admin-panel b, .portal .staff-shell .recruit-admin-panel label { color: #fff; }
+.portal .staff-shell .panel-card p, .portal .staff-shell .recruit-admin-panel p,
+.portal .staff-shell .recruit-admin-panel small, .portal .staff-shell .recruit-section-heading small,
+.portal .staff-shell .recruit-section-heading span { color: var(--cr-text-soft); }
+
+/* Kartu di dalam panel (rekrutmen) = kaca putih transparan di atas crimson */
+.portal .staff-shell .recruit-admin-panel .recruit-managed-item,
+.portal .staff-shell .recruit-admin-panel .recruit-candidate,
+.portal .staff-shell .recruit-admin-panel .idx-board,
+.portal .staff-shell .recruit-admin-panel .idx-tile,
+.portal .staff-shell .recruit-admin-panel .candidate-scores > span {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: #fff; box-shadow: none;
+}
+.portal .staff-shell .recruit-admin-panel .idx-board { border-top: 3px solid #fecaca; }
+.portal .staff-shell .recruit-admin-panel .idx-tile small,
+.portal .staff-shell .recruit-admin-panel .idx-ratio,
+.portal .staff-shell .recruit-admin-panel .idx-head { color: var(--cr-text-soft); }
+.portal .staff-shell .recruit-admin-panel .idx-tile b,
+.portal .staff-shell .recruit-admin-panel .candidate-scores b { color: #fff; }
+.portal .staff-shell .recruit-admin-panel .idx-meter { background: rgba(255,255,255,.2); }
+.portal .staff-shell .recruit-admin-panel .idx-meter i { background: #fff; }
+.portal .staff-shell .recruit-admin-panel .idx-live { color: #fecaca; }
+.portal .staff-shell .recruit-admin-panel .idx-live i { background: #fecaca; }
+.portal .staff-shell .recruit-close, .portal .staff-shell .recruit-open,
+.portal .staff-shell .candidate-footer button { background: #fff; color: #951b22; }
+.portal .staff-shell .opening-type { background: rgba(255,255,255,.18); color: #fff; }
+.portal .staff-shell .recruit-create-form { grid-template-columns: 1fr; }        /* form tidak sempit, placeholder tidak terpotong */
+.portal .staff-shell .recruit-admin-grid { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+@media (max-width: 1100px) { .portal .staff-shell .recruit-admin-grid { grid-template-columns: 1fr; } }
+
+/* ---- Input, select, textarea: kontras jelas di atas crimson ---- */
+.portal .staff-shell input, .portal .staff-shell select, .portal .staff-shell textarea {
+  background: var(--cr-field); color: #fff; border: 1px solid rgba(255,255,255,.32); min-height: 46px;
+}
+.portal .staff-shell input::placeholder, .portal .staff-shell textarea::placeholder { color: rgba(255,255,255,.62); }
+.portal .staff-shell input:focus, .portal .staff-shell select:focus, .portal .staff-shell textarea:focus {
+  border-color: #fff; box-shadow: 0 0 0 3px rgba(255,255,255,.18);
+}
+.portal .staff-shell option { color: #450a0a; background: #fff; }
+.portal .staff-shell input[type="date"], .portal .staff-shell input[type="month"] { color-scheme: dark; min-width: 170px; }
+.portal .staff-shell input[type="date"]:invalid::-webkit-datetime-edit { color: rgba(255,255,255,.62); }
+.portal .staff-shell .filter-panel .search-box { background: var(--cr-field); }
+
+/* ---- Tabel (termasuk Roblox Verification): crimson, tombol aksi tidak terpotong ---- */
+.portal .staff-shell thead th, .portal .staff-shell .roblox-v-table th {
+  background: rgba(0,0,0,.18); color: var(--cr-text-soft);
+}
+.portal .staff-shell tbody td, .portal .staff-shell .roblox-v-table td { color: #fff; border-top-color: rgba(255,255,255,.14); }
+.portal .staff-shell .roblox-v-table tbody tr:hover { background: rgba(255,255,255,.08); }
+.portal .staff-shell .roblox-v-table { min-width: 980px; }
+.portal .staff-shell .roblox-v-table th:last-child, .portal .staff-shell .roblox-v-table td:last-child {
+  position: sticky; right: 0; background: #7d141b; z-index: 2; box-shadow: -10px 0 18px rgba(0,0,0,.16);
+}
+.portal .staff-shell .roblox-v-toolbar, .portal .staff-shell .roblox-v-footer { border-color: rgba(255,255,255,.18); }
+.portal .staff-shell .roblox-v-toolbar h3, .portal .staff-shell .roblox-v-stat b,
+.portal .staff-shell .roblox-v-identity b, .portal .staff-shell .roblox-v-role-list b { color: #fff; }
+.portal .staff-shell .roblox-v-toolbar p, .portal .staff-shell .roblox-v-stat span, .portal .staff-shell .roblox-v-stat small,
+.portal .staff-shell .roblox-v-kicker, .portal .staff-shell .roblox-v-identity small, .portal .staff-shell .roblox-v-role-list small,
+.portal .staff-shell .roblox-v-date, .portal .staff-shell .roblox-v-footer, .portal .staff-shell .roblox-v-readonly,
+.portal .staff-shell .roblox-v-empty { color: var(--cr-text-soft); }
+.portal .staff-shell .roblox-v-controls { flex: 1 1 320px; }
+.portal .staff-shell .roblox-v-controls input { flex: 1 1 180px; min-width: 160px; }
+.portal .staff-shell .roblox-v-controls select { flex: 0 0 170px; }
+.portal .staff-shell .roblox-v-status { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.12); color: #fff; }
+.portal .staff-shell .roblox-v-status.is-good { background: #fff; color: #7d141b; border-color: #fff; }
+.portal .staff-shell .roblox-v-status.is-alert { background: #fecaca; color: #7f1d1d; border-color: #fecaca; }
+.portal .staff-shell .roblox-v-sync { background: #fff; color: #951b22; border-color: #fff; }
+.portal .staff-shell .roblox-v-sync:hover:not(:disabled) { background: #fee2e2; }
+.portal .staff-shell .roblox-v-note { color: #7f1d1d; padding-right: 150px; }          /* tidak tertutup toggle Mode 3D */
+
+/* ---- Absensi: label kartu statistik terbaca ---- */
+.portal .staff-shell .attendance-summary-card span,
+.portal .staff-shell .attendance-summary-card small { color: var(--cr-text-soft) !important; opacity: 1 !important; }
+.portal .staff-shell .attendance-summary-card strong { color: #fff !important; }
+
+/* ---- Notifikasi: empty state tidak lagi kotak putih kosong ---- */
+.portal .staff-shell .empty-inline, .portal .staff-shell .empty-state, .portal .staff-shell .recruit-empty {
+  background: rgba(0,0,0,.2); color: #fff; border: 1px dashed rgba(255,255,255,.34);
+}
+.portal .staff-shell .empty-state b { color: #fff; }
+.portal .staff-shell .empty-state p { color: var(--cr-text-soft); }
+.portal .staff-shell .notification-item { color: #fff; }
+
+/* ---- Pagination & tombol sekunder: kontras jelas ---- */
+.portal .staff-shell .pagination button,
+.portal .staff-shell .filter-reset, .portal .staff-shell .row-open {
+  background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.4);
+}
+.portal .staff-shell .pagination button:hover:not(:disabled),
+.portal .staff-shell .filter-reset:hover, .portal .staff-shell .row-open:hover { background: #fff; color: #951b22; }
+.portal .staff-shell .pagination { color: var(--cr-text-soft); border-top-color: rgba(255,255,255,.18); }
+.portal .staff-shell .filter-reset { background: #fff; color: #951b22; }
+
+/* ---- Pengaturan: logo tidak membengkak, kartu tidak kosong sangat tinggi ---- */
+.portal .staff-shell .settings-grid { align-items: start; }
+.portal .staff-shell .settings-card { min-height: 0; height: auto; }
+.portal .staff-shell .settings-avatar {
+  width: 88px; height: 88px; display: grid; place-items: center; overflow: hidden;
+  border-radius: 50%; background: #fff; margin-bottom: 14px; flex: 0 0 auto;
+}
+.portal .staff-shell .settings-avatar .holo-card { width: 64px !important; height: 64px !important; display: block; }
+.portal .staff-shell .settings-avatar img { width: 100%; height: 100%; object-fit: contain; }
+.portal .staff-shell .settings-info span { color: var(--cr-text-soft); }
+.portal .staff-shell .role-tag { background: #fff; color: #951b22; }
+
+/* ---- Dashboard: label sumbu chart tidak terpotong ---- */
+.portal .staff-shell .curve-chart { overflow: visible; padding-bottom: 8px; }
+.portal .staff-shell .curve-chart svg { overflow: visible; }
+
+/* ---- Footer staff ---- */
+.portal .intelligence-content .staff-footer { color: #7f1d1d; border-top-color: rgba(127,29,29,.2); }
+
+/* ---- Halaman publik: navbar tidak tembus & tombol Pilih Pendaftaran ---- */
+.portal .public-nav.intelligence-nav, .portal:has(.national-home) .public-nav.intelligence-nav {
+  background: rgba(255,255,255,.95) !important;
+}
+.portal .opening-select {
+  min-height: 46px; padding: 0 16px; border: 0; border-radius: 12px;
+  background: linear-gradient(135deg,#c0242b,#7f1d1d); color: #fff;
+  font-size: 10px; letter-spacing: .1em; box-shadow: 0 10px 22px rgba(153,27,27,.28);
+}
+.portal .recruit-opening-card:hover .opening-select, .portal .recruit-opening-card.active .opening-select { filter: brightness(1.08); }
+.portal .recruit-opening-card { background: var(--cr-card); border-color: var(--cr-line); }
+.portal .recruit-opening-card > b, .portal .recruit-opening-card > small, .portal .recruit-opening-card > p { color: #fff; }
+.portal .recruit-opening-card .opening-type { background: rgba(255,255,255,.18); color: #fff; }
