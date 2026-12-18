@@ -1404,10 +1404,10 @@ async function createMemberTicket(i: any) {
 
   const token = Deno.env.get("DISCORD_BOT_TOKEN") || "";
   const botId = atob(token.split(".")[0]);
-  const username = String(i.member?.user?.username || i.user?.username || "member");
-  const safeName = username.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 16) || "member";
+  const openerName = String(i.member?.user?.global_name || i.user?.global_name || i.member?.user?.username || i.user?.username || "member");
+  const safeName = openerName.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70) || "member";
   const channel = await discord("/guilds/" + guildId + "/channels", "POST", {
-    name: ("ticket-" + safeName).slice(0, 90),
+    name: ("🎟️︱" + safeName).slice(0, 100),
     type: 0,
     parent_id: category.id,
     topic: "ticket-owner:" + userId + " | ticket-type:" + selected.value + " | ticket-status:open | ticket-claimed:none",
