@@ -2482,3 +2482,21 @@ body::after {
 @keyframes status-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .portal .status-card { animation: none; } }
 @media (max-width: 560px) { .portal .status-pill { width: 100%; } }
+
+/* Sidebar layout only: no theme/color overrides */
+.portal .staff-shell .intelligence-sidebar { display:flex; flex-direction:column; overflow:hidden; }
+.portal .staff-shell .sidebar-nav { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; overflow-x:hidden; overflow-y:auto; scrollbar-width:thin; }
+.portal .staff-shell .sidebar-bottom { flex:0 0 auto; margin-top:8px !important; padding-top:12px; }
+.portal .staff-shell .intelligence-sidebar .side-link { min-height:44px; margin:2px 0; }
+.portal .staff-shell .side-link, .portal .staff-shell.sidebar-collapsed .side-link { justify-content:flex-start !important; padding:0 10px 0 16.5px !important; }
+.portal .staff-shell .side-brand, .portal .staff-shell.sidebar-collapsed .side-brand { justify-content:flex-start !important; align-self:stretch; width:100%; padding-inline:6px 0 !important; }
+.portal .staff-shell .side-brand .brand-mark { flex:0 0 auto; }
+.portal .staff-shell .profile-mini, .portal .staff-shell.sidebar-collapsed .profile-mini { position:relative; justify-content:flex-start !important; align-self:stretch; padding-inline-start:10px !important; }
+.portal .staff-shell .sidebar-toggle-symbol { display:inline-block; font-size:20px; line-height:1; font-weight:600; }
+.portal .staff-shell .intelligence-sidebar .logout-link { width:100%; min-height:42px; margin:6px 0 0; border-radius:14px; justify-content:center; }
+@media (min-width:1101px) {
+  .portal .staff-shell, .portal .staff-shell:not(.sidebar-collapsed), .portal .staff-shell.sidebar-collapsed { grid-template-columns:auto minmax(0,1fr) !important; transition:none !important; }
+}
+@media (max-width:1100px) {
+  .portal .staff-shell .sidebar-nav { display:contents; }
+}
