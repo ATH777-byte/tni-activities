@@ -1876,3 +1876,67 @@ body::after {
 .portal .staff-shell .profile-identity *,
 .portal .staff-shell .logout-full-label,
 .portal .staff-shell .side-caption { overflow-wrap: normal !important; word-break: normal !important; white-space: nowrap; }
+
+
+/* Roblox verification workspace */
+.roblox-verification-page { color:#e5e7eb; }
+.roblox-verification-page .page-title { align-items:flex-end; margin-bottom:24px; }
+.roblox-verification-page .page-title h1 { color:#17191d; letter-spacing:-.045em; }
+.roblox-verification-page .page-title p { color:#70757d; max-width:680px; }
+.roblox-verification-page .roblox-verification-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:0 0 18px; }
+.roblox-v-stat { min-height:118px; padding:18px 20px; display:flex; flex-direction:column; gap:8px; border:1px solid #30343a; border-radius:12px; background:linear-gradient(145deg,#171a1f,#101216); box-shadow:0 12px 30px rgba(0,0,0,.08); }
+.roblox-v-stat span,.roblox-v-kicker { color:#9aa1aa; font-size:10px; font-weight:800; letter-spacing:.13em; }
+.roblox-v-stat b { color:#f4f5f6; font:700 30px/1 'Manrope',sans-serif; letter-spacing:-.04em; }
+.roblox-v-stat small { color:#9299a2; font-size:11px; }
+.roblox-v-panel { overflow:hidden; border:1px solid #30343a; border-radius:14px; background:#111419; box-shadow:0 20px 48px rgba(0,0,0,.1); }
+.roblox-v-toolbar { display:flex; align-items:flex-end; justify-content:space-between; gap:22px; padding:22px 24px; border-bottom:1px solid #292e35; }
+.roblox-v-toolbar h3 { margin:7px 0 5px; color:#f1f3f5; font:700 19px/1.25 'Manrope',sans-serif; }
+.roblox-v-toolbar p { margin:0; color:#939aa4; font-size:12px; line-height:1.6; }
+.roblox-v-controls { display:flex; gap:8px; width:min(100%,510px); }
+.roblox-v-controls input,.roblox-v-controls select { min-width:0; height:42px; border:1px solid #343a43; border-radius:8px; outline:none; background:#1a1e24; color:#e5e7eb; padding:0 12px; font-size:12px; }
+.roblox-v-controls input { flex:1; }
+.roblox-v-controls input:focus,.roblox-v-controls select:focus { border-color:#7c8794; box-shadow:0 0 0 3px rgba(148,163,184,.12); }
+.roblox-v-table-wrap { width:100%; overflow-x:auto; }
+.roblox-v-table { width:100%; min-width:1120px; border-collapse:collapse; }
+.roblox-v-table th { padding:13px 15px; background:#191d23; color:#929aa5; text-align:left; white-space:nowrap; font-size:9px; font-weight:800; letter-spacing:.12em; }
+.roblox-v-table td { padding:15px; border-top:1px solid #272c33; color:#d7dbe0; vertical-align:middle; font-size:12px; }
+.roblox-v-table tbody tr { transition:background .18s ease; }
+.roblox-v-table tbody tr:hover { background:#191e25; }
+.roblox-v-identity { display:flex; align-items:center; gap:10px; min-width:190px; color:inherit; text-decoration:none; }
+.roblox-v-identity img,.roblox-v-avatar { width:36px; height:36px; flex:0 0 36px; border-radius:50%; object-fit:cover; background:#2a3038; }
+.roblox-v-avatar { display:grid; place-items:center; color:#dce1e7; font-size:13px; font-weight:800; }
+.roblox-v-identity span:last-child { display:flex; flex-direction:column; min-width:0; gap:4px; }
+.roblox-v-identity b { max-width:180px; overflow:hidden; color:#f0f2f4; font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
+.roblox-v-identity small { color:#929aa4; font-size:10px; overflow-wrap:anywhere; }
+.roblox-v-link:hover b { color:#cbd5e1; text-decoration:underline; }
+.roblox-v-role-list { display:flex; flex-direction:column; gap:6px; max-width:180px; }
+.roblox-v-role-list span { display:flex; flex-direction:column; gap:3px; color:#e1e5e9; font-size:11px; }
+.roblox-v-role-list b { color:#f0f2f4; font-size:11px; }
+.roblox-v-role-list small { color:#929aa4; font-size:10px; line-height:1.45; }
+.roblox-v-role-list .roblox-v-expected { padding-top:5px; border-top:1px solid #30363e; color:#aeb5bf; }
+.roblox-v-status { display:inline-flex; align-items:center; padding:5px 8px; border:1px solid #3b424b; border-radius:5px; font-size:10px; font-weight:800; white-space:nowrap; }
+.roblox-v-status.is-good { border-color:#385747; background:#17271f; color:#9bd0ae; }
+.roblox-v-status.is-alert { border-color:#66513a; background:#292117; color:#e3c18e; }
+.roblox-v-date { display:block; margin-top:7px; color:#858d98; font-size:9px; white-space:nowrap; }
+.roblox-v-sync { min-width:108px; height:34px; padding:0 10px; border:1px solid #67717d; border-radius:6px; background:#252b33; color:#f3f4f6; font-size:9px; font-weight:800; letter-spacing:.06em; cursor:pointer; }
+.roblox-v-sync:hover:not(:disabled) { border-color:#c1c8d0; background:#303842; }
+.roblox-v-sync:disabled { opacity:.55; cursor:wait; }
+.roblox-v-readonly { color:#7e8792; font-size:9px; font-weight:800; letter-spacing:.08em; }
+.roblox-v-empty { display:grid; min-height:150px; place-items:center; padding:30px; color:#a3aab3; text-align:center; font-size:13px; }
+.roblox-v-footer { display:flex; justify-content:space-between; gap:14px; padding:12px 18px; border-top:1px solid #292e35; color:#7f8893; font-size:9px; font-weight:700; letter-spacing:.08em; }
+.roblox-v-note { margin:12px 2px 0; color:#7c838c; font-size:11px; line-height:1.6; }
+@media (max-width:1100px) {
+  .roblox-verification-page .roblox-verification-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .roblox-v-toolbar { align-items:stretch; flex-direction:column; }
+  .roblox-v-controls { width:100%; }
+}
+@media (max-width:620px) {
+  .roblox-verification-page .roblox-verification-stats { gap:8px; }
+  .roblox-v-stat { min-height:104px; padding:14px; }
+  .roblox-v-stat b { font-size:25px; }
+  .roblox-v-toolbar { padding:17px; }
+  .roblox-v-controls { flex-direction:column; }
+  .roblox-v-controls input,.roblox-v-controls select { width:100%; }
+  .roblox-v-footer { flex-direction:column; }
+  .roblox-verification-page .page-title { align-items:flex-start; flex-direction:column; }
+}
