@@ -96,7 +96,7 @@ Deno.serve(async (req: Request) => {
       await discord(`/channels/${channel.id}/messages`, "POST", {
         content: `<@&${staff}> ${applicantId ? `<@${applicantId}> ` : ""}ada pendaftaran rekrutmen baru untuk ditinjau.`,
         allowed_mentions: { parse: [], roles: [staff], users: applicantId ? [applicantId] : [] },
-        embeds: [{ title: "PENDAFTARAN REKRUTMEN BARU", color: 0x555555, fields, timestamp: new Date().toISOString(), footer: { text: "INDONESIA ACTIVITIES / REKRUTMEN" } }],
+        embeds: [{ title: "PENDAFTARAN REKRUTMEN BARU", color: 0x555555, fields: [...fields, { name: "STATUS PENDAFTARAN", value: "MENUNGGU PENINJAUAN", inline: false }], timestamp: new Date().toISOString(), footer: { text: "INDONESIA ACTIVITIES / REKRUTMEN" } }],
         components: [{
           type: 1,
           components: [
