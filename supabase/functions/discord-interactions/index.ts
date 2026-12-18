@@ -103,6 +103,165 @@ function commandAudit(i: any, action: string, target?: string, details: any = {}
 }
 function commandOption(i: any, name: string) { return i.data?.options?.find((x: any) => x.name === name)?.value; }
 
+const TEMP_DOC_COMMAND = "kirim-dokumentasi";
+const TEMP_DOC_CHUNKS = [
+`DOKUMENTASI PROYEK DISCORD BOT INDONESIA ACTIVITIES — 1/4
+
+IDENTITAS
+Repository: ATH777-byte/tni-activities
+Branch: main
+Guild ID: 1540961131986681886
+Roblox Group ID: 361147369
+High Rank Role ID: 1546156082034901133
+Supabase Project: ruxnqwkcjfxokzsdocns
+Edge Function: discord-interactions
+
+INSTRUKSI UTAMA
+Jangan membuat ulang bot dari nol. Audit kode, struktur repository, database, command, dan sistem yang tersedia. Pertahankan fitur lama yang masih berfungsi.
+
+ROBLOX VERIFICATION & ROLE SYNC
+Pertahankan /verify, /update, /bind, /bindsync.
+- /verify memeriksa akun Roblox tertaut, keanggotaan group, rank, dan mencocokkan Discord Role.
+- /update memperbarui nama dan role tanpa mengulang verifikasi.
+- /bind mendukung Bind All Current and Future Group Roles.
+- /bindsync menyinkronkan role yang dikonfigurasi.
+- Dukung beberapa role bila konfigurasi mengizinkan.
+- Warna role mengikuti warna asli Discord.
+
+DASHBOARD VERIFIKASI
+Tampilkan Discord Name, Roblox Name, Roblox ID, Rank, Discord Roles, status Sinkron/Tidak Sinkron/Belum Diverifikasi, tombol Sync Role, dan riwayat perubahan.`,
+`DOKUMENTASI INDONESIA ACTIVITIES — 2/4
+
+ACTIVITY CHECK
+Pantau reaksi anggota secara real-time menggunakan Discord Gateway apabila tersedia.
+1. Bot mengirim pesan Activity Check.
+2. Anggota memberi reaksi ✅.
+3. Bot mencatat aktivitas.
+4. Setiap reaksi baru dicatat.
+5. Penghapusan reaksi memperbarui status.
+6. Sistem menampilkan hasil pemeriksaan.
+
+ACTIVITY LOG
+Catat anggota yang memberi/menghapus reaksi, waktu aktivitas, status, dan seluruh perubahan selama pemeriksaan. Hindari log duplikat dan waktu yang tidak akurat. Buat log akhir sebelum data sementara dibersihkan.
+
+REKAP & RESET
+Simpan rekap akhir, bersihkan data sementara setelah rekap, reset sesuai jadwal WIB, dan jangan hapus riwayat yang masih diperlukan.
+
+COMMAND AKTIVITAS
+/dailyactivities
+/attendance
+/activityprofile
+/leaderboard
+/activityreset
+/activityexport
+/activitylog
+Fungsi harus mengikuti implementasi aktual.
+
+DASHBOARD ADMINISTRASI
+Tampilkan tabel Discord Name, Roblox Name, Roblox ID, Pangkat, Jabatan, Matra, Status Aktivitas, dan Riwayat Aktivitas. Sediakan pencarian anggota.`,
+`DOKUMENTASI INDONESIA ACTIVITIES — 3/4
+
+ADMINISTRASI & MODERASI
+Moderasi: /warn, /warnings, /clearwarn, /timeout, /ban, /baneverytime, /unban, /userinfo.
+Evaluasi: /staffevaluation, /ticketstats.
+Personel: /inactive, /attendancehistory, /memberstats.
+Audit: /modlogs, /systemstatus.
+Informasi: /serverinfo, /stafflist, /rules, /help.
+Anggota biasa tidak boleh menjalankan command khusus High Rank/admin.
+
+TICKET SYSTEM
+Pertahankan /ticket-panel dan kategori:
+1. Bantuan / Support
+2. Pengaduan
+3. Pelaporan Anggota
+4. Permintaan Kerja Sama
+5. Lainnya
+6. Pendaftaran Umum
+7. Pendaftaran Pemerintahan & TNI/POLRI
+8. Pengajuan Wirausaha
+Label kategori menggunakan Unicode bold sesuai desain sebelumnya.
+
+Channel tiket privat dengan akses pemilik, High Rank, dan bot. Format: 🎟️︱nama-pembuka-ticket. Nama harus aman untuk channel Discord.
+
+ROUTING
+Category pertama: 1565182243012350012
+Category kedua: 1583217765555372218
+Panel di category pertama membuat tiket di category pertama; panel di category kedua membuat tiket di category kedua; panel di luar keduanya memakai category pertama sebagai fallback. Jangan ubah aturan ini.
+
+BATASAN & TOMBOL
+Satu anggota maksimal satu tiket aktif per category tujuan. Pisahkan tiket bantuan dari alur tiket pendaftaran.
+Claim Ticket menandai petugas; Close Ticket menutup; Delete Ticket menghapus sesuai izin. Status dan pemilik harus konsisten.`,
+`DOKUMENTASI INDONESIA ACTIVITIES — 4/4
+
+ANNOUNCEMENT
+Pertahankan /announcement dengan parameter Channel, Judul, Pesan, Ping, dan Proof/lampiran. Pilihan ping: none, everyone, here.
+Admin/High Rank memilih channel, mengisi judul/pesan, memilih ping, mengunggah lampiran bila perlu, lalu bot mengirim dan memberi konfirmasi.
+@everyone dan @here harus benar-benar memicu notifikasi sesuai perilaku Discord. none tidak boleh mention. allowed_mentions harus konsisten untuk pesan biasa maupun multipart upload.
+Implementasi sebelumnya disebut menggunakan allowed_mentions parse everyone/here saat ping aktif. Deployment versi 80 pernah dilaporkan ACTIVE; periksa kode dan kondisi terbaru.
+
+KEAMANAN
+Validasi role dan izin. Jangan mengekspos token bot atau secret Supabase. Jangan menghapus data historis sembarangan. Hindari data ganda. Isolasi kegagalan antarfitur.
+
+STANDAR PENGEMBANGAN
+Audit seluruh repository, command, database, dan integrasi sebelum mengubah kode. Jangan membuat command duplikat, menghapus fitur aktif, mengganti nama command tanpa persetujuan, mengarang ID, atau mengubah database tanpa alasan jelas. Periksa TypeScript, Discord API, permission, lalu uji sebelum deploy.
+
+HASIL AUDIT
+Dokumentasikan semua fitur, fungsi command, alur kerja, hubungan antarfitur, struktur, hak akses role, integrasi Discord/Roblox/Supabase, bug, konflik, dan rekomendasi.
+Gunakan status: BERJALAN, PERLU PERBAIKAN, BELUM TERSEDIA, BELUM TERVERIFIKASI.
+
+INSTRUKSI TERAKHIR
+JANGAN LANGSUNG MELAKUKAN PERUBAHAN BESAR. Mulai dengan audit kode dan laporan kondisi sistem. Informasi yang tidak terbukti dari kode/pengujian harus ditandai BELUM TERVERIFIKASI. Jangan membuat asumsi sendiri.`
+];
+
+async function ensureTemporaryDocumentationCommand(applicationId: string, guildId: string) {
+  const token = Deno.env.get("DISCORD_BOT_TOKEN");
+  if (!token || !applicationId || !guildId) return;
+  const base = "https://discord.com/api/v10/applications/" + applicationId + "/guilds/" + guildId + "/commands";
+  const headers = { Authorization: "Bot " + token, "Content-Type": "application/json" };
+  const listed = await fetch(base, { headers: { Authorization: "Bot " + token } });
+  if (!listed.ok) throw new Error("Cannot inspect guild commands: " + listed.status);
+  const commands = await listed.json();
+  if (Array.isArray(commands) && commands.some((c: any) => c.name === TEMP_DOC_COMMAND)) return;
+  const created = await fetch(base, {
+    method: "POST", headers,
+    body: JSON.stringify({ name: TEMP_DOC_COMMAND, description: "Kirim dokumentasi lengkap proyek INDONESIA ACTIVITIES ke channel ini" })
+  });
+  if (!created.ok) throw new Error("Cannot register temporary documentation command: " + created.status);
+}
+
+async function sendTemporaryDocumentation(i: any) {
+  const guildId = Deno.env.get("DISCORD_GUILD_ID");
+  const roles: string[] = i.member?.roles ?? [];
+  if (!guildId || String(i.guild_id || "") !== guildId) {
+    await sendInteractionFollowup(i, { content: "Command hanya dapat digunakan di server resmi.", flags: 64 });
+    return;
+  }
+  if (!roles.includes(HIGH_RANK_ROLE_ID)) {
+    await sendInteractionFollowup(i, { content: "Command ini hanya untuk High Rank.", flags: 64 });
+    return;
+  }
+  const channelId = String(i.channel_id || "");
+  if (!channelId) {
+    await sendInteractionFollowup(i, { content: "Channel tujuan tidak ditemukan.", flags: 64 });
+    return;
+  }
+  try {
+    for (let index = 0; index < TEMP_DOC_CHUNKS.length; index++) {
+      await discord("/channels/" + channelId + "/messages", "POST", {
+        content: TEMP_DOC_CHUNKS[index],
+        allowed_mentions: { parse: [] }
+      });
+      if (index < TEMP_DOC_CHUNKS.length - 1) await new Promise(resolve => setTimeout(resolve, 3500));
+    }
+    commandAudit(i, "send_project_documentation", undefined, { channel_id: channelId, message_count: TEMP_DOC_CHUNKS.length });
+    await sendInteractionFollowup(i, { content: "Dokumentasi berhasil dikirim dalam " + TEMP_DOC_CHUNKS.length + " pesan.", flags: 64 });
+  } catch (e) {
+    console.error("temporary documentation command:", (e as Error).message);
+    await sendInteractionFollowup(i, { content: "Pengiriman berhenti karena Discord/API mengalami kendala. Coba lagi setelah beberapa saat.", flags: 64 }).catch(() => {});
+  }
+}
+
+
 async function resolveBanTarget(input: string, guildId: string) {
   const value = input.trim().replace(/^@/, "");
   if (!value) throw new Error("Masukkan Discord ID atau username Discord.");
@@ -1515,6 +1674,11 @@ Deno.serve(async (req: Request) => {
   let i: any;
   try { i = JSON.parse(raw); } catch { return json({ error: "INVALID_JSON" }, 400); }
   if (i.type === 1) return json({ type: 1 });
+  if (i.application_id && i.guild_id === Deno.env.get("DISCORD_GUILD_ID")) {
+    EdgeRuntime.waitUntil(ensureTemporaryDocumentationCommand(String(i.application_id), String(i.guild_id))
+      .catch(e => console.error("temporary command registration:", (e as Error).message)));
+  }
+
   if (i.type === 4) return await handleRobloxAutocomplete(i);
   if (i.type === 2 && i.data?.name === "verify") {
     EdgeRuntime.waitUntil((async () => {
@@ -1558,6 +1722,10 @@ Deno.serve(async (req: Request) => {
       }
     })());
     return json({ type: 5 });
+  }
+  if (i.type === 2 && i.data?.name === TEMP_DOC_COMMAND) {
+    EdgeRuntime.waitUntil(sendTemporaryDocumentation(i).catch(e => console.error("documentation sender:", (e as Error).message)));
+    return json({ type: 5, data: { flags: 64 } });
   }
   if (i.type === 2 && i.data?.name === "ticket-panel") {
     EdgeRuntime.waitUntil((async () => {
