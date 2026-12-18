@@ -1147,25 +1147,23 @@ async function handleHighRankCommand(i: any) {
       }
     }
     if (name === "announcement") {
-      const channel = String(commandOption(i, "channel") || "");
       const title = String(commandOption(i, "judul") || "PENGUMUMAN RESMI").trim().slice(0, 240);
       const message = String(commandOption(i, "pesan") || "").trim().slice(0, 3800);
       const ping = String(commandOption(i, "ping") || "none");
       const proofId = commandOption(i, "proof");
-      if (!channel || !message) return commandReply("Channel dan isi pengumuman wajib diisi.");
+      const targetChannels = ["1565180082111127622", "1582615660670885888"];
+      if (!message) return commandReply("Isi pengumuman wajib diisi.");
       if (!["none", "everyone", "here"].includes(ping)) return commandReply("Pilihan ping tidak valid.");
       const attachment = proofId ? i.data?.resolved?.attachments?.[String(proofId)] : null;
       if (proofId && !attachment?.url) return commandReply("File proof tidak dapat dibaca. Silakan lampirkan ulang.");
       let proofBlob: Blob | null = null;
       let proofName = "";
-      let proofType = "";
       if (attachment) {
         const fileResponse = await fetch(String(attachment.url));
         if (!fileResponse.ok) throw new Error("Proof attachment could not be fetched: " + fileResponse.status);
         proofBlob = await fileResponse.blob();
         if (proofBlob.size > 8 * 1024 * 1024) return commandReply("Ukuran proof maksimal 8 MB.");
         proofName = String(attachment.filename || "proof").replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 100) || "proof";
-        proofType = String(attachment.content_type || proofBlob.type || "");
       }
       const pingText = ping === "everyone" ? "@everyone" : ping === "here" ? "@here" : "";
       const announcementText = [pingText, "**" + title + "**", message].filter(Boolean).join("\n\n");
@@ -1174,25 +1172,45 @@ async function handleHighRankCommand(i: any) {
         content: announcementText,
         allowed_mentions: { parse: ping === "none" ? [] : ["everyone", "here"] }
       };
-      let sent: any;
-      if (proofBlob) {
-        const form = new FormData();
-        form.append("payload_json", JSON.stringify(payload));
-        form.append("files[0]", proofBlob, proofName);
-        const token = Deno.env.get("DISCORD_BOT_TOKEN");
-        if (!token) throw new Error("Bot token is not configured");
-        const response = await fetch("https://discord.com/api/v10/channels/" + channel + "/messages", {
-          method: "POST",
-          headers: { Authorization: "Bot " + token },
-          body: form
-        });
-        if (!response.ok) throw new Error("Announcement upload failed: " + response.status + " " + (await response.text()).slice(0, 250));
-        sent = await response.json();
-      } else {
-        sent = await discord("/channels/" + channel + "/messages", "POST", payload);
+      const token = Deno.env.get("DISCORD_BOT_TOKEN");
+      if (proofBlob && !token) throw new Error("Bot token is not configured");
+      const results: { channel: string; id?: string; error?: string }[] = [];
+      for (const targetChannel of targetChannels) {
+        try {
+          let sent: any;
+          if (proofBlob) {
+            const form = new FormData();
+            form.append("payload_json", JSON.stringify(payload));
+            form.append("files[0]", proofBlob, proofName);
+            const response = await fetch("https://discord.com/api/v10/channels/" + targetChannel + "/messages", {
+              method: "POST",
+              headers: { Authorization: "Bot " + token },
+              body: form
+            });
+            if (!response.ok) throw new Error("Discord API " + response.status + ": " + (await response.text()).slice(0, 180));
+            sent = await response.json();
+          } else {
+            sent = await discord("/channels/" + targetChannel + "/messages", "POST", payload);
+          }
+          results.push({ channel: targetChannel, id: String(sent.id) });
+        } catch (error) {
+          results.push({ channel: targetChannel, error: String((error as Error).message || error).slice(0, 220) });
+        }
       }
-      await commandAudit(i, name, undefined, { channel_id: channel, message_id: sent.id, ping, proof: proofName || null, title });
-      return commandReply("Pengumuman berhasil dikirim ke kanal <#" + channel + ">." + (proofName ? "\\nProof: " + proofName : "") + "\\nPing: " + (ping === "none" ? "Tidak ada" : ping === "here" ? "@here" : "@everyone"));
+      await commandAudit(i, name, undefined, {
+        channel_ids: results.filter(x => x.id).map(x => x.channel),
+        messages: results.filter(x => x.id).map(x => ({ channel_id: x.channel, message_id: x.id })),
+        failed_channels: results.filter(x => x.error).map(x => ({ channel_id: x.channel, error: x.error })),
+        ping, proof: proofName || null, title
+      });
+      const sentChannels = results.filter(x => x.id).map(x => "<#" + x.channel + ">");
+      const failedChannels = results.filter(x => x.error).map(x => "<#" + x.channel + ">");
+      return commandReply(
+        "PENGUMUMAN OTOMATIS\nBerhasil dikirim: " + (sentChannels.join(", ") || "Tidak ada") +
+        (failedChannels.length ? "\nGagal dikirim: " + failedChannels.join(", ") : "") +
+        (proofName ? "\nProof: " + proofName : "") +
+        "\nPing: " + (ping === "none" ? "Tidak ada" : ping === "here" ? "@here" : "@everyone")
+      );
     }
     if (name === "rules") {
       await commandAudit(i, name);
