@@ -188,7 +188,7 @@ export default function Recruitment({ mode = 'public', token }) {
         <section className="recruit-form-panel">
           <div className="recruit-section-heading"><div><span>APPLICATION / 02</span><h2>Formulir Pendaftaran</h2></div><small>DATA WAJIB</small></div>
           {!formOpening ? <div className="recruit-empty">Pilih gelombang yang tersedia untuk melihat detail dan melanjutkan pendaftaran.</div> : <>
-            <div className="recruit-selected-opening"><span>DETAIL PENDAFTARAN</span><b>{selected?.title}</b><small>{selected?.unit_name}</small></div>
+            <div className="recruit-selected-opening"><span>DETAIL PENDAFTARAN</span><b>{selected?.title}</b><small>{selected?.unit_name}{selected?.target_rank ? ' / ' + selected.target_rank : ''}</small>{selected?.requirements && <div className="recruit-opening-requirements"><strong>PERSYARATAN</strong><p>{selected.requirements}</p></div>}</div>
             <form className="recruit-form" onSubmit={submitApplication}>
               <label>USERNAME ROBLOX<input required minLength="3" maxLength="32" value={form.roblox_username} onChange={e=>setForm(v=>({...v,roblox_username:e.target.value}))} placeholder="Masukkan username Roblox"/></label>
               <label>USERNAME DISCORD<input required minLength="2" maxLength="64" value={form.discord_username} onChange={e=>setForm(v=>({...v,discord_username:e.target.value}))} placeholder="Nama pengguna Discord"/></label>
