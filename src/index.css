@@ -2030,3 +2030,8 @@ body::after {
 .portal .staff-shell .roblox-v-table { min-width: 980px; }
 .portal .staff-shell .roblox-v-controls input { height: 42px; border-radius: 10px; padding: 0 14px; }
 .portal .staff-shell .roblox-v-note { margin-top: 14px; }
+
+/* Aturan lama .sidebar-collapsed .sidebar { align-items:center } membuat area menu menyusut & bergeser */
+.portal .staff-shell .intelligence-sidebar, .portal .staff-shell.sidebar-collapsed .intelligence-sidebar { align-items: stretch !important; }
+.portal .staff-shell .sidebar-nav, .portal .staff-shell .sidebar-bottom { align-self: stretch; width: 100%; }
+.portal .staff-shell .sidebar-toggle { align-self: center; }
