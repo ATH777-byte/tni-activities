@@ -258,17 +258,26 @@ async function sendVerificationPanel(i: any) {
   await discord("/channels/" + channelId + "/messages", "POST", {
     embeds: [{
       color: 0x287A78,
-      title: "🏛️ Pusat Verifikasi",
+      title: "🏛️ PUSAT VERIFIKASI ANGGOTA",
       description: [
-        "Selamat datang di server **INDONESIA ACTIVITIES**!",
-        "Sesuai ketentuan keanggotaan, seluruh anggota diwajibkan menautkan identitas akun Discord dengan akun Roblox secara resmi.",
+        "*INDONESIA ACTIVITIES*",
         "",
-        "⌨️ **Cara Verifikasi:**",
-        "Tekan tombol **Verifikasi** di bawah ini. Bot akan meminta username Roblox kamu melalui formulir privat, kemudian memeriksa keanggotaan grup dan menyelaraskan role serta nickname Discord.",
+        "Selamat datang di **INDONESIA ACTIVITIES!**",
         "",
-        "*Pastikan username Roblox yang dimasukkan benar dan merupakan akun milikmu.*"
-      ].join("\\n"),
-      footer: { text: "INDONESIA ACTIVITIES  |  ROBLOX GROUP VERIFICATION" }
+        "Untuk memenuhi ketentuan keanggotaan, seluruh anggota diwajibkan menghubungkan akun **Discord** dengan akun **Roblox** melalui sistem verifikasi resmi.",
+        "",
+        "> **⌨️ TATA CARA VERIFIKASI**",
+        "> 1. Tekan tombol **Verifikasi** di bawah pesan ini.",
+        "> 2. Masukkan **username Roblox** melalui formulir privat yang disediakan bot.",
+        "> 3. Bot akan memeriksa keanggotaan akun pada grup Roblox.",
+        "> 4. Setelah berhasil, sistem akan menyelaraskan **role** dan **nickname Discord** sesuai identitas keanggotaan.",
+        "",
+        "**PERHATIAN**",
+        "*Pastikan username Roblox yang dimasukkan benar dan merupakan akun milikmu sendiri.*",
+        "",
+        "Verifikasi diperlukan agar identitas dan status keanggotaan setiap anggota tercatat dengan benar."
+      ].join("\n"),
+      footer: { text: "INDONESIA ACTIVITIES  |  OFFICIAL VERIFICATION SYSTEM" }
     }],
     components: [{
       type: 1,
