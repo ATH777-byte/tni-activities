@@ -2568,7 +2568,19 @@ body::after {
   box-shadow:var(--shadow-sm);
 }
 .portal .recruit-public .recruit-steps > div { grid-template-columns:repeat(5,minmax(0,1fr)); }
-.portal .recruit-public .recruit-steps article { min-height:112px; }
+.portal .recruit-public .recruit-steps article {
+  min-height:112px;
+  padding:17px;
+  border:1px solid var(--line);
+  background:#f8fafc;
+}
+.portal .recruit-public .recruit-steps article b {
+  color:var(--red);
+  font-size:22px;
+}
+.portal .recruit-public .recruit-steps article span {
+  color:var(--ink);
+}
 .portal .official-page { padding-top:clamp(32px,4vw,58px); }
 .portal .official-page .official-head {
   position:relative;
