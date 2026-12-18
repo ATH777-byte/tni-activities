@@ -80,22 +80,29 @@ export default function Recruitment({ mode = 'public', token }) {
     if (!formOpening) return
     setBusy(true); setError(''); setNotice('')
     try {
-      const result = await request('/rest/v1/rpc/submit_recruitment_application', {
+      const response = await fetch(SUPABASE_URL + '/functions/v1/submit-recruitment', {
         method: 'POST',
-        body: {
-          p_opening_id: formOpening,
-          p_roblox_username: form.roblox_username.trim(),
-          p_discord_username: form.discord_username.trim(),
-          p_roblox_profile_url: form.roblox_profile_url.trim(),
-          p_real_age: Number(form.real_age),
-        },
+        headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          opening_id: formOpening,
+          roblox_username: form.roblox_username.trim(),
+          discord_username: form.discord_username.trim(),
+          roblox_profile_url: form.roblox_profile_url.trim(),
+          real_age: Number(form.real_age),
+        }),
       })
-      if (result?.code !== 'OK') {
-        const messages = { ALREADY_APPLIED: 'Username Roblox ini sudah mendaftar pada gelombang tersebut.', OPENING_CLOSED: 'Pendaftaran sudah ditutup.', INVALID_INPUT: 'Periksa kembali data pendaftaran dan tautan profil Roblox.' }
+      const result = await response.json().catch(() => null)
+      if (!response.ok || result?.code !== 'OK') {
+        const messages = {
+          ALREADY_APPLIED: 'Username Roblox ini sudah mendaftar pada gelombang tersebut.',
+          OPENING_CLOSED: 'Pendaftaran sudah ditutup.',
+          INVALID_INPUT: 'Periksa kembali data pendaftaran dan tautan profil Roblox.',
+          TICKET_FAILED: 'Data tersimpan, tetapi tiket Discord gagal dibuat. Hubungi Staff.',
+        }
         throw new Error(messages[result?.code] || 'Pendaftaran belum dapat dikirim.')
       }
       setForm({ roblox_username: '', discord_username: '', roblox_profile_url: '', real_age: '' })
-      setNotice('Pendaftaran berhasil dikirim. Simpan username Roblox yang digunakan untuk konfirmasi kepada panitia.')
+      setNotice('Pendaftaran berhasil dikirim dan tiket Discord telah dibuat untuk ditinjau Staff.')
     } catch (e) { setError(e.message) } finally { setBusy(false) }
   }
 
