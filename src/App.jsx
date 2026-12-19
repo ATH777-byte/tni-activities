@@ -861,19 +861,69 @@ function LoginModal({ onClose, onLogin }) {
 function RobloxConnectPage() {
   const state = new URLSearchParams(window.location.search).get('state') || ''
   const valid = /^[0-9a-f-]{36}$/i.test(state)
-  const startUrl = SUPABASE_URL + '/functions/v1/discord-interactions/roblox/oauth/start?state=' + encodeURIComponent(state)
+  const [username, setUsername] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
+
+  async function submit(event) {
+    event.preventDefault()
+    setError('')
+    setSuccess('')
+    const value = username.trim()
+    if (!/^[A-Za-z0-9_]{3,20}$/.test(value)) {
+      setError('Username Roblox harus terdiri dari 3–20 karakter dan hanya memakai huruf, angka, atau garis bawah.')
+      return
+    }
+    setBusy(true)
+    try {
+      const response = await fetch(SUPABASE_URL + '/functions/v1/discord-interactions/roblox/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: SUPABASE_KEY },
+        body: JSON.stringify({ state, username: value }),
+      })
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok || !data.success) throw new Error(data.error || 'Username Roblox belum dapat disimpan.')
+      setSuccess('Akun Roblox @' + data.username + ' berhasil disimpan. Kembali ke Discord dan jalankan /verify untuk memperbarui rank, role, dan nickname.')
+      setUsername(data.username || value)
+    } catch (err) {
+      setError(err.message || 'Terjadi kesalahan. Silakan coba lagi.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return <main className="roblox-connect-page">
     <section className="roblox-connect-card">
       <div className="roblox-connect-kicker">INDONESIAN ACTIVITIES / ACCOUNT LINKING</div>
       <div className="roblox-connect-mark">IA</div>
       <h1>Hubungkan akun Roblox</h1>
       {valid
-        ? <>
-            <p>Hubungkan akun Roblox milikmu melalui halaman autentikasi resmi Roblox. Pastikan akun yang kamu pilih adalah akun yang benar.</p>
-            <a className="roblox-connect-action" href={startUrl}>LANJUTKAN KE ROBLOX</a>
-          </>
+        ? success
+          ? <div className="roblox-connect-success" role="status"><p>{success}</p></div>
+          : <form onSubmit={submit}>
+              <p>Masukkan username Roblox kamu. Sistem akan mencari akun tersebut dan menyimpan kaitannya dengan akun Discord yang menjalankan /verify.</p>
+              <label className="roblox-connect-field">
+                <span>USERNAME ROBLOX</span>
+                <input
+                  type="text"
+                  value={username}
+                  onChange={event => setUsername(event.target.value)}
+                  placeholder="Contoh: RobloxUsername"
+                  minLength={3}
+                  maxLength={20}
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck="false"
+                  required
+                  disabled={busy}
+                />
+              </label>
+              {error && <p className="roblox-connect-error" role="alert">{error}</p>}
+              <button className="roblox-connect-action" type="submit" disabled={busy}>{busy ? 'MENYIMPAN...' : 'SIMPAN AKUN ROBLOX'}</button>
+            </form>
         : <p className="roblox-connect-error" role="alert">Tautan tidak valid atau sudah kedaluwarsa. Kembali ke Discord dan jalankan /verify untuk membuat tautan baru.</p>}
-      <div className="roblox-connect-note">Tautan pribadi ini hanya berlaku selama 15 menit dan hanya dapat digunakan satu kali. Setelah akun berhasil dihubungkan, data langsung tersimpan tanpa persetujuan Staff.</div>
+      <div className="roblox-connect-note">Tautan pribadi berlaku 15 menit dan hanya dapat digunakan satu kali. Akun langsung tersimpan tanpa OAuth dan tanpa persetujuan Staff. Setelah tersimpan, jalankan /verify lagi di Discord.</div>
       <div className="roblox-connect-footer">INDONESIAN ACTIVITIES · AUTOMATED ACCOUNT LINKING</div>
     </section>
   </main>
