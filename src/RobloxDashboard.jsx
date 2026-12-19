@@ -63,7 +63,20 @@ export default function RobloxDashboard({ session, data, loading: externalLoadin
     } catch (e) { throw e }
     finally { setGroupBusy(false) }
   }
-  const unlink = () => toast('Unlink akun belum tersedia. Tidak ada data yang diubah.')
+  const unlink = async discordUserId => {
+    if (!canManage) throw new Error('Hanya Administrator yang dapat memutus akun Roblox.')
+    const response = await fetch(SUPABASE_URL + '/functions/v1/roblox-verification-dashboard', {
+      method: 'POST',
+      headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'unlink', discord_user_id: discordUserId })
+    })
+    const result = await response.json().catch(() => null)
+    if (!response.ok || !result?.success) throw new Error(result?.error || 'Akun Roblox gagal diputus.')
+    await externalRefresh?.()
+    setSelected('')
+    setPage('accounts')
+    toast('Akun Roblox berhasil diputus dari Discord. Role Discord yang sudah ada tidak diubah.')
+  }
 
   return <section className="rbx" id="roblox-dashboard" aria-labelledby="rbx-title">
     <div className="rbx-intro"><span>ROBLOX ACCOUNT MANAGEMENT</span><h2 id="rbx-title">Dashboard akun Roblox</h2><p>Kelola akun Roblox yang terhubung, group, dan sinkronisasi role Discord dalam satu tempat.</p></div>
@@ -73,7 +86,7 @@ export default function RobloxDashboard({ session, data, loading: externalLoadin
         
         {page === 'overview' && <Overview accounts={accounts} groups={liveGroups} go={setPage} open={open} audit={data?.audit || []} summary={data?.summary || {}} />}
         {page === 'accounts' && <LinkedAccounts accounts={accounts} groups={liveGroups} open={open} />}
-        {page === 'details' && (account ? <AccountDetails key={account.id} account={account} back={() => setPage('accounts')} unlink={unlink} /> : <div className="rbx-empty"><b>Belum ada akun tertaut</b><span>Belum ada data akun untuk ditampilkan.</span></div>)}
+        {page === 'details' && (account ? <AccountDetails key={account.id} account={account} back={() => setPage('accounts')} unlink={unlink} canUnlink={canManage} /> : <div className="rbx-empty"><b>Belum ada akun tertaut</b><span>Belum ada data akun untuk ditampilkan.</span></div>)}
         {page === 'verify' && <Verification accounts={accounts} />}
         {page === 'groups' && <GroupBindings groups={liveGroups} loading={loading} busy={busy} canManage={canManage} onRefresh={refresh} onAdd={add} />}
         {page === 'sync' && <RoleSync groups={liveGroups} accounts={accounts} busy={busy} onSync={onSync} />}
