@@ -188,15 +188,14 @@ async function completeRobloxOAuth(req: Request) {
   await admin.from("roblox_oauth_states").delete().eq("state", state);
 
   const clientId = await getRobloxOAuthClientId();
-  const clientSecret = Deno.env.get("ROBLOX_CLIENT_SECRET");
   const redirectUri = Deno.env.get("ROBLOX_REDIRECT_URI") || "https://ruxnqwkcjfxokzsdocns.supabase.co/functions/v1/discord-interactions/roblox/oauth/callback";
   if (!clientId) return oauthHtml("Konfigurasi belum lengkap", "Administrator perlu mengisi Roblox OAuth Client ID pada konfigurasi server.", 500);
 
+  // This flow always uses PKCE; Roblox's PKCE token exchange uses the code verifier instead of a client secret.
   const tokenBody = new URLSearchParams({
     grant_type: "authorization_code", code, redirect_uri: redirectUri,
     client_id: clientId, code_verifier: String(pending.data.code_verifier)
   });
-  if (clientSecret) tokenBody.set("client_secret", clientSecret);
   const tokenResponse = await fetch("https://apis.roblox.com/oauth/v1/token", {
     method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: tokenBody.toString()
   });
