@@ -85,12 +85,7 @@ client.once("ready", async () => {
     const guildId = process.env.DISCORD_GUILD_ID || "1540961131986681886";
     if (!guildId) throw new Error("Bot belum berada di server untuk mendaftarkan slash command.");
     const commands = [
-      { name: "verify", description: "Tautkan akun Roblox dan sinkronkan role otomatis", options: [
-        { type: 3, name: "username", description: "Username Roblox", required: true }
-      ] },
-      { name: "update", description: "Perbarui sinkronisasi akun Roblox Anda", options: [
-        { type: 3, name: "username", description: "Username Roblox yang sudah tertaut (opsional)", required: false }
-      ] },
+      { name: "verify", description: "Hubungkan akun Roblox atau perbarui rank dan role yang sudah terhubung" },
       { name: "bind", description: "Hubungkan Roblox Group dengan role Discord", options: [
         { type: 3, name: "group_id", description: "ID Roblox Group", required: true },
         { type: 3, name: "mode", description: "Pilih metode binding", required: true, choices: [
@@ -113,7 +108,7 @@ client.once("ready", async () => {
         console.log(`Updated slash command /${command.name}`);
       }
     }
-    for (const legacyName of ["bindgroup", "bindmode", "bindrole"]) {
+    for (const legacyName of ["bindgroup", "bindmode", "bindrole", "update"]) {
       const legacy = existing.find(item => item.name === legacyName);
       if (legacy) {
         await client.application.commands.delete(legacy.id, guildId);
