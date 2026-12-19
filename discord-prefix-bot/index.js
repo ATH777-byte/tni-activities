@@ -211,17 +211,39 @@ client.on("guildMemberRemove", member => {
   void sendAuditLog(member.guild, "ANGGOTA KELUAR", "**Anggota:** " + auditMemberLabel(member), 0xc65b5b);
 });
 client.on("guildMemberUpdate", (oldMember, newMember) => {
-  const changes = [];
-  if (oldMember.nickname !== newMember.nickname) changes.push({ name: "Nickname", value: (oldMember.nickname || "Tidak ada") + " → " + (newMember.nickname || "Tidak ada") });
+  const memberLine = "**Anggota:** " + auditMemberLabel(newMember);
+  if (oldMember.nickname !== newMember.nickname) {
+    void sendAuditLog(newMember.guild, "NICKNAME ANGGOTA DIPERBARUI", memberLine, 0xd6a23a, [
+      { name: "Sebelumnya", value: oldMember.nickname || "Tidak ada" },
+      { name: "Sekarang", value: newMember.nickname || "Tidak ada" }
+    ]);
+  }
+
   const before = new Set(oldMember.roles.cache.keys());
   const after = new Set(newMember.roles.cache.keys());
-  const added = [...after].filter(id => !before.has(id)).map(id => newMember.guild.roles.cache.get(id)?.name || "Role");
-  const removed = [...before].filter(id => !after.has(id)).map(id => newMember.guild.roles.cache.get(id)?.name || "Role");
-  if (added.length) changes.push({ name: "Role ditambahkan", value: added.join(", ") });
-  if (removed.length) changes.push({ name: "Role dilepas", value: removed.join(", ") });
-  if (oldMember.communicationDisabledUntilTimestamp !== newMember.communicationDisabledUntilTimestamp)
-    changes.push({ name: "Timeout", value: newMember.communicationDisabledUntil ? "Sampai " + newMember.communicationDisabledUntil.toISOString() : "Dihapus" });
-  if (changes.length) void sendAuditLog(newMember.guild, "PROFIL / ROLE ANGGOTA DIPERBARUI", "**Anggota:** " + auditMemberLabel(newMember), 0xd6a23a, changes);
+  // Use the old member's role cache for removals: the role may already be
+  // absent from the guild cache when Discord deletes it.
+  const added = [...after].filter(id => !before.has(id))
+    .map(id => newMember.guild.roles.cache.get(id)?.name || ("Role " + id));
+  const removed = [...before].filter(id => !after.has(id))
+    .map(id => oldMember.roles.cache.get(id)?.name || ("Role " + id));
+
+  if (added.length) {
+    void sendAuditLog(newMember.guild, "ROLE DITAMBAHKAN KE ANGGOTA", memberLine, 0x3b9b70, [
+      { name: "Role ditambahkan", value: added.join(", ") }
+    ]);
+  }
+  if (removed.length) {
+    void sendAuditLog(newMember.guild, "ROLE DILEPAS DARI ANGGOTA", memberLine, 0xc65b5b, [
+      { name: "Role dilepas", value: removed.join(", ") }
+    ]);
+  }
+
+  if (oldMember.communicationDisabledUntilTimestamp !== newMember.communicationDisabledUntilTimestamp) {
+    void sendAuditLog(newMember.guild, "STATUS TIMEOUT ANGGOTA DIPERBARUI", memberLine, 0xd6a23a, [
+      { name: "Status", value: newMember.communicationDisabledUntil ? "Sampai " + newMember.communicationDisabledUntil.toISOString() : "Dihapus" }
+    ]);
+  }
 });
 
 client.on("guildBanAdd", ban => {
