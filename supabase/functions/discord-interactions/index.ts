@@ -110,13 +110,21 @@ function oauthHtml(title: string, message: string, status = 200) {
   const safe = (v: string) => v.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]!));
   return new Response("<!doctype html><html lang='id'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>" + safe(title) + "</title><body style='margin:0;background:#111827;color:#f9fafb;font:16px system-ui;display:grid;min-height:100vh;place-items:center'><main style='max-width:560px;margin:24px;padding:32px;border:1px solid #374151;border-radius:16px;background:#1f2937'><h1 style='font-size:22px'>" + safe(title) + "</h1><p style='line-height:1.7;color:#d1d5db'>" + safe(message) + "</p><p style='color:#9ca3af;font-size:13px'>INDONESIA ACTIVITIES</p></main></body></html>", { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
 }
+async function getRobloxOAuthClientId() {
+  const envValue = Deno.env.get("ROBLOX_CLIENT_ID");
+  if (envValue) return envValue.trim();
+  const config = await admin.from("roblox_sync_internal_config")
+    .select("roblox_client_id").eq("id", true).maybeSingle();
+  if (config.error) throw config.error;
+  return String(config.data?.roblox_client_id || "").trim();
+}
 function base64Url(bytes: Uint8Array) {
   let binary = "";
   for (const byte of bytes) binary += String.fromCharCode(byte);
   return btoa(binary).split("+").join("-").split("/").join("_").replace(/=+$/g, "");
 }
 async function createRobloxOAuthUrl(guildId: string, discordUserId: string) {
-  const clientId = Deno.env.get("ROBLOX_CLIENT_ID");
+  const clientId = await getRobloxOAuthClientId();
   if (!clientId) throw new Error("ROBLOX_CLIENT_ID belum dikonfigurasi pada Edge Function Secrets.");
   const random = crypto.getRandomValues(new Uint8Array(48));
   const verifier = base64Url(random);
@@ -146,7 +154,7 @@ async function startRobloxOAuth(req: Request) {
     await admin.from("roblox_oauth_states").delete().eq("state", state);
     return oauthHtml("Sesi kedaluwarsa", "Kembali ke Discord dan jalankan /verify untuk membuat tautan baru.", 400);
   }
-  const clientId = Deno.env.get("ROBLOX_CLIENT_ID");
+  const clientId = await getRobloxOAuthClientId();
   const redirectUri = Deno.env.get("ROBLOX_REDIRECT_URI") || "https://ruxnqwkcjfxokzsdocns.supabase.co/functions/v1/discord-interactions/roblox/oauth/callback";
   if (!clientId) return oauthHtml("Konfigurasi belum lengkap", "Administrator perlu mengisi Roblox Client ID pada Supabase Edge Function Secrets.", 500);
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(pending.data.code_verifier)));
@@ -179,7 +187,7 @@ async function completeRobloxOAuth(req: Request) {
   }
   await admin.from("roblox_oauth_states").delete().eq("state", state);
 
-  const clientId = Deno.env.get("ROBLOX_CLIENT_ID");
+  const clientId = await getRobloxOAuthClientId();
   const clientSecret = Deno.env.get("ROBLOX_CLIENT_SECRET");
   const redirectUri = Deno.env.get("ROBLOX_REDIRECT_URI") || "https://ruxnqwkcjfxokzsdocns.supabase.co/functions/v1/discord-interactions/roblox/oauth/callback";
   if (!clientId) return oauthHtml("Konfigurasi belum lengkap", "Administrator perlu mengisi Roblox Client ID pada Supabase Edge Function Secrets.", 500);
@@ -2061,6 +2069,23 @@ async function handleMemberTicketButton(i: any) {
 
 Deno.serve(async (req: Request) => {
   const requestUrl = new URL(req.url);
+  if (req.method === "POST" && requestUrl.pathname.endsWith("/internal/refresh-verify-command")) {
+    const supplied = req.headers.get("x-cron-token") || "";
+    const config = await admin.from("roblox_sync_internal_config").select("cron_token").eq("id", true).maybeSingle();
+    if (config.error || !config.data?.cron_token || supplied !== String(config.data.cron_token)) {
+      return json({ error: "UNAUTHORIZED" }, 401);
+    }
+    const guildId = Deno.env.get("DISCORD_GUILD_ID") || "";
+    const botToken = Deno.env.get("DISCORD_BOT_TOKEN") || "";
+    if (!guildId || !botToken) return json({ error: "DISCORD_BOT_CONFIG_MISSING" }, 500);
+    let applicationId = Deno.env.get("DISCORD_APPLICATION_ID") || "";
+    if (!applicationId) {
+      try { applicationId = atob(botToken.split(".")[0] || ""); } catch { applicationId = ""; }
+    }
+    if (!applicationId) return json({ error: "DISCORD_APPLICATION_ID_MISSING" }, 500);
+    await ensureRobloxVerifyCommand(applicationId, guildId);
+    return json({ ok: true, command: "verify", options: [] });
+  }
   if (req.method === "GET" && requestUrl.pathname.endsWith("/roblox/oauth/start")) {
     try { return await startRobloxOAuth(req); }
     catch (e) {
