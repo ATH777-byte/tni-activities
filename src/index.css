@@ -2564,3 +2564,18 @@ body::after {
 }
 .portal .recruit-form-panel .report-error, .portal .recruit-form-panel .recruit-error { background: #fff1f2; color: #7f1d1d; border: 1px solid #fecaca; border-radius: 12px; padding: 12px 14px; }
 @media (max-width: 980px) { .portal .recruit-public-grid { grid-template-columns: 1fr; } }
+
+
+/* Roblox OAuth account-link page */
+.roblox-connect-page{min-height:calc(100vh - 150px);display:grid;place-items:center;padding:48px 20px 64px;background:radial-gradient(circle at 50% 0%,rgba(185,28,28,.08),transparent 42%),var(--canvas)}
+.roblox-connect-card{width:min(100%,560px);padding:clamp(28px,5vw,48px);border:1px solid var(--line-strong);border-radius:24px;background:rgba(255,255,255,.92);box-shadow:0 24px 70px rgba(69,10,10,.10);text-align:center}
+.roblox-connect-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--red);text-transform:uppercase}
+.roblox-connect-mark{width:58px;height:58px;display:grid;place-items:center;margin:28px auto 22px;border:1px solid var(--line-strong);border-radius:16px;background:#fff5f5;color:var(--red-strong);font:800 18px var(--font-head);letter-spacing:.08em}
+.roblox-connect-card h1{font-size:clamp(26px,5vw,36px);color:var(--ink);margin-bottom:14px}
+.roblox-connect-card>p{font-size:14px;max-width:430px;margin:0 auto;color:var(--muted)}
+.roblox-connect-action{display:inline-flex;justify-content:center;align-items:center;min-height:52px;margin:28px auto 0;padding:0 28px;border-radius:12px;background:var(--red-strong);color:#fff;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.08em;transition:transform .2s,background .2s}
+.roblox-connect-action:hover{transform:translateY(-2px);background:#991b1b}
+.roblox-connect-error{margin-top:24px!important;padding:14px 16px;border:1px solid rgba(185,28,28,.2);border-radius:12px;background:#fff5f5;color:#991b1b!important}
+.roblox-connect-note{margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-size:11px;line-height:1.7;color:var(--subtle)}
+.roblox-connect-footer{margin-top:24px;font-size:9px;font-weight:800;letter-spacing:.13em;color:#8b8791}
+@media(max-width:600px){.roblox-connect-page{min-height:70vh;padding:30px 16px}.roblox-connect-card{border-radius:18px}}
