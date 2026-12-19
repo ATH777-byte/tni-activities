@@ -179,7 +179,7 @@ async function completeRobloxOAuth(req: Request) {
     headers: { Authorization: "Bearer " + String(tokenData.access_token) }
   });
   const profile: any = await profileResponse.json().catch(() => ({}));
-  if (!profileResponse.ok || !/^\\d{1,20}$/.test(String(profile.sub || ""))) {
+  if (!profileResponse.ok || !/^\d{1,20}$/.test(String(profile.sub || ""))) {
     console.error("Roblox OAuth userinfo:", profileResponse.status);
     return oauthHtml("Identitas Roblox tidak terbaca", "Roblox tidak mengirim identitas akun yang valid. Silakan ulangi proses.", 400);
   }
@@ -616,7 +616,7 @@ async function isProtectedByHighRank(targetId: string, guildId: string) {
 async function resolveUnbanTarget(input: string, guildId: string) {
   const value = input.trim().replace(/^@/, "");
   if (!value) throw new Error("Masukkan Discord ID atau username Discord.");
-  if (/^\\d{17,20}$/.test(value)) {
+  if (/^\d{17,20}$/.test(value)) {
     let user: any = { id: value, username: value };
     try { user = await discord("/users/" + value, "GET", undefined); } catch {}
     return { id: value, user };
@@ -969,7 +969,7 @@ async function syncVerifiedRobloxMember(guildId: string, discordUserId: string, 
   ]);
   if (mappingsResponse.error) throw mappingsResponse.error;
   const roleById = new Map<string, any>((roleData || []).map((r: any) => [String(r.id), r]));
-  const normalizeRoleName = (value: string) => String(value || "").normalize("NFKC").trim().replace(/\\s+/g, " ").toLocaleLowerCase("id-ID");
+  const normalizeRoleName = (value: string) => String(value || "").normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase("id-ID");
   const mappings = (mappingsResponse.data || []).filter((m: any) => {
     if (String(m.mapping_source || "") !== "automatic") return false;
     const discordRole = roleById.get(String(m.discord_role_id));
