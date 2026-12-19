@@ -168,14 +168,14 @@ client.on("interactionCreate", async interaction => {
         "　　　　　**J U R N A L I S**",
         "╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯",
         "",
-        "**INFORMASI RESMI**　·　${publishedAt}",
+        "**INFORMASI RESMI**　·　" + publishedAt,
         "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
         "",
         text,
         "",
         "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
         "-# NGI  /  OFFICIAL PUBLICATION DESK"
-      ].join("\\n");
+      ].join("\n");
       await interaction.deferReply({ ephemeral: true });
       await destination.send({
         content: publicationContent,
