@@ -132,6 +132,12 @@ async function getTicketCategory(guild, categoryId) {
 function hasHighRank(member) {
   return Boolean(member.roles?.cache?.has(HIGH_RANK_ROLE_ID));
 }
+async function getReadableMemberName(guild, userId) {
+  const member = await guild.members.fetch(userId).catch(() => null);
+  if (member) return member.displayName || member.user.username;
+  const user = await client.users.fetch(userId).catch(() => null);
+  return user?.globalName || user?.username || "Petugas";
+}
 client.on("interactionCreate", async interaction => {
   console.log("[INTERACTION RECEIVED]", interaction.isChatInputCommand() ? "/" + interaction.commandName : interaction.customId || "other", "guild:", interaction.guildId);
   try {
@@ -216,7 +222,7 @@ client.on("interactionCreate", async interaction => {
       if (active) return interaction.reply({ content: "Kamu masih memiliki tiket aktif: " + active, ephemeral: true });
       await interaction.deferReply({ ephemeral: true });
       const description = interaction.fields.getTextInputValue("description");
-      const safeName = interaction.user.username.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 16) || "member";
+      const safeName = interaction.user.username.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 32) || "member";
       const channel = await interaction.guild.channels.create({
         name: ("🎫︱" + safeName).slice(0, 90), type: ChannelType.GuildText, parent: category.id,
         topic: "ticket-owner:" + interaction.user.id + " | ticket-type:" + selected.value + " | ticket-status:open | ticket-claimed:none | ticket-priority:normal",
@@ -287,9 +293,12 @@ client.on("interactionCreate", async interaction => {
         if (!highRank) return interaction.reply({ content: "Hanya High Rank yang dapat claim tiket.", ephemeral: true });
         if (status !== "open") return interaction.reply({ content: "Tiket sudah ditutup.", ephemeral: true });
         const claimed = channel.topic.match(/ticket-claimed:([^|]+)/)?.[1]?.trim();
-        if (claimed && claimed !== "none") return interaction.reply({ content: "Tiket sudah di-claim oleh <@" + claimed + ">.", ephemeral: true });
+        if (claimed && claimed !== "none") {
+          const claimedName = await getReadableMemberName(interaction.guild, claimed);
+          return interaction.reply({ content: "Tiket sudah di-claim oleh **" + claimedName.replace(/[*_~`|]/g, "") + "**.", ephemeral: true });
+        }
         await channel.setTopic(channel.topic.replace("ticket-claimed:none", "ticket-claimed:" + interaction.user.id));
-        return interaction.reply({ content: "Tiket di-claim oleh " + interaction.user + "." });
+        return interaction.reply({ content: "Tiket di-claim oleh **" + (interaction.member?.displayName || interaction.user.globalName || interaction.user.username).replace(/[*_~`|]/g, "") + "**." });
       }
       if (interaction.customId === "ticket:unclaim") {
         if (!highRank) return interaction.reply({ content: "Hanya High Rank yang dapat melepas claim tiket.", ephemeral: true });
