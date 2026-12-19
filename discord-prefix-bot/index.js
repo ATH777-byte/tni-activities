@@ -222,6 +222,7 @@ client.on("interactionCreate", async interaction => {
       if (active) return interaction.reply({ content: "Kamu masih memiliki tiket aktif: " + active, ephemeral: true });
       await interaction.deferReply({ ephemeral: true });
       const description = interaction.fields.getTextInputValue("description");
+      const openerName = await getReadableMemberName(interaction.guild, interaction.user.id);
       const safeName = interaction.user.username.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 32) || "member";
       const channel = await interaction.guild.channels.create({
         name: ("🎫︱" + safeName).slice(0, 90), type: ChannelType.GuildText, parent: category.id,
@@ -238,13 +239,13 @@ client.on("interactionCreate", async interaction => {
         .setAuthor({ name: "NGI  /  PERSONNEL SUPPORT CENTER", iconURL: client.user.displayAvatarURL() })
         .setTitle("TIKET DUKUNGAN  /  " + selected.label.toUpperCase())
         .setDescription([
-          "Halo " + interaction.user + ", permohonanmu berhasil dibuat.",
+          "Halo **" + openerName.replace(/[*_~`|]/g, "") + "**, permohonanmu berhasil dibuat.",
           "Tim **High Rank** akan meninjau tiket ini dan memberikan tindak lanjut melalui channel ini.",
           "",
           "━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
         ].join("\n"))
         .addFields(
-          { name: "👤  PEMOHON", value: interaction.user.toString() + "\n`" + interaction.user.tag + "`", inline: true },
+          { name: "👤  PEMOHON", value: "**" + openerName.replace(/[*_~`|]/g, "") + "**\n`" + interaction.user.username + "`", inline: true },
           { name: "🗂️  KATEGORI LAYANAN", value: "**" + selected.label + "**", inline: true },
           { name: "📌  STATUS TIKET", value: "🟡 Menunggu petugas", inline: true },
           { name: "⚑  PRIORITAS", value: "Normal", inline: true },
@@ -298,7 +299,8 @@ client.on("interactionCreate", async interaction => {
           return interaction.reply({ content: "Tiket sudah di-claim oleh **" + claimedName.replace(/[*_~`|]/g, "") + "**.", ephemeral: true });
         }
         await channel.setTopic(channel.topic.replace("ticket-claimed:none", "ticket-claimed:" + interaction.user.id));
-        return interaction.reply({ content: "Tiket di-claim oleh **" + (interaction.member?.displayName || interaction.user.globalName || interaction.user.username).replace(/[*_~`|]/g, "") + "**." });
+        const claimantName = await getReadableMemberName(interaction.guild, interaction.user.id);
+        return interaction.reply({ content: "Tiket di-claim oleh **" + claimantName.replace(/[*_~`|]/g, "") + "**." });
       }
       if (interaction.customId === "ticket:unclaim") {
         if (!highRank) return interaction.reply({ content: "Hanya High Rank yang dapat melepas claim tiket.", ephemeral: true });
