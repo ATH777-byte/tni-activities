@@ -118,6 +118,31 @@ async function forwardDailyReaction(reaction, user, type) {
   }
 }
 
+
+const GREETING_BANNER_URL = "https://cdn.discordapp.com/attachments/1583122047863750837/1583892464719364296/Indonesia.jpg?ex=6b280a4e&is=6b26b8ce&hm=678ad9bc18d50a01de06452a02fb69400dd41336af6e7ef4b871e6986bfba05e";
+function buildGreetingPanel({ kind, guildName, memberName, username, memberCount, avatarUrl, mention }) {
+  const welcome = kind === "welcome";
+  const description = welcome
+    ? `Selamat datang di **${guildName}**! Halo ${mention || `**${memberName}**`}, senang kamu bergabung. Baca peraturan dan selesaikan verifikasi untuk memulai.`
+    : `**${memberName}** telah meninggalkan **${guildName}**. Terima kasih telah menjadi bagian dari komunitas kami. Semoga sukses di mana pun kamu berada.`;
+  return {
+    flags: 1 << 15,
+    components: [{
+      type: 17,
+      accent_color: welcome ? 0x3b82a0 : 0x555b63,
+      components: [
+        { type: 10, content: `**INDONESIAN ACTIVITIES  /  COMMUNITY**\n# ${welcome ? "SELAMAT DATANG" : "SAMPAI JUMPA"}\n${welcome ? "PERSONNEL ARRIVAL" : "PERSONNEL DEPARTURE"}` },
+        { type: 14, divider: true, spacing: 1 },
+        { type: 9, components: [{ type: 10, content: description }], accessory: { type: 11, media: { url: avatarUrl } } },
+        { type: 14, divider: true, spacing: 1 },
+        { type: 10, content: `**👤 ${welcome ? "ANGGOTA BARU" : "USERNAME"}**  ${username}     **🌐 ${welcome ? "TOTAL ANGGOTA" : "SISA ANGGOTA"}**  ${memberCount}` },
+        { type: 12, items: [{ media: { url: "https://cdn.discordapp.com/attachments/1583122047863750837/1583892464719364296/Indonesia.jpg?ex=6b280a4e&is=6b26b8ce&hm=678ad9bc18d50a01de06452a02fb69400dd41336af6e7ef4b871e6986bfba05e" } }] },
+        { type: 10, content: `-# NGI  •  ${welcome ? "WELCOME DESK" : "COMMUNITY RECORD"}  •  ${new Date().toLocaleString("id-ID", { timeZone: "Asia/Jakarta" })} WIB` }
+      ]
+    }]
+  };
+}
+
 async function getGreetingChannel(guild, channelId) {
   if (!channelId) return null;
   const channel = guild.channels.cache.get(channelId) || await guild.channels.fetch(channelId).catch(() => null);
@@ -129,30 +154,14 @@ client.on("guildMemberAdd", async member => {
   if (!config?.welcomeChannelId) return;
   try {
     const channel = await getGreetingChannel(member.guild, config.welcomeChannelId);
-    if (!channel) {
-      console.error("Welcome channel is unavailable or not text-based:", config.welcomeChannelId);
-      return;
-    }
-    const embed = new EmbedBuilder()
-      .setColor(0x3b82a0)
-      .setAuthor({ name: "🌐  INDONESIAN ACTIVITIES  /  COMMUNITY" })
-      .setTitle("✨  SELAMAT DATANG  ✨")
-      .setDescription(
-        "**🛡️ PERSONNEL ARRIVAL**  •  Selamat datang di **" + member.guild.name + "**!\n" +
-        "Halo " + member.toString() + ", senang kamu bergabung. Baca peraturan dan selesaikan verifikasi untuk memulai."
-      )
-      .addFields(
-        { name: "👤  ANGGOTA BARU", value: member.user.username, inline: true },
-        { name: "🌐  TOTAL ANGGOTA", value: String(member.guild.memberCount), inline: true }
-      )
-      .setImage("https://cdn.discordapp.com/attachments/1583122047863750837/1583892464719364296/Indonesia.jpg?ex=6b280a4e&is=6b26b8ce&hm=678ad9bc18d50a01de06452a02fb69400dd41336af6e7ef4b871e6986bfba05e")
-      .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
-      .setFooter({ text: "✨  NGI  •  WELCOME DESK  ✨" })
-      .setTimestamp();
-    await channel.send({ embeds: [embed], allowedMentions: { users: [member.id] } });
-  } catch (error) {
-    console.error("Failed to send welcome message:", error);
-  }
+    if (!channel) return console.error("Welcome channel is unavailable:", config.welcomeChannelId);
+    await channel.send(buildGreetingPanel({
+      kind: "welcome", guildName: member.guild.name,
+      memberName: member.displayName || member.user.globalName || member.user.username,
+      username: member.user.username, memberCount: member.guild.memberCount,
+      avatarUrl: member.user.displayAvatarURL({ size: 256 }), mention: member.toString()
+    }));
+  } catch (error) { console.error("Failed to send welcome message:", error); }
 });
 
 client.on("guildMemberRemove", async member => {
@@ -160,30 +169,14 @@ client.on("guildMemberRemove", async member => {
   if (!config?.goodbyeChannelId) return;
   try {
     const channel = await getGreetingChannel(member.guild, config.goodbyeChannelId);
-    if (!channel) {
-      console.error("Goodbye channel is unavailable or not text-based:", config.goodbyeChannelId);
-      return;
-    }
-    const embed = new EmbedBuilder()
-      .setColor(0x555b63)
-      .setAuthor({ name: "🌐  INDONESIAN ACTIVITIES  /  COMMUNITY" })
-      .setTitle("👋  SAMPAI JUMPA  👋")
-      .setDescription(
-        "**📤 PERSONNEL DEPARTURE**  •  **" + (member.user.globalName || member.user.username) + "** telah meninggalkan **" + member.guild.name + "**.\n" +
-        "Terima kasih telah menjadi bagian dari komunitas kami. Semoga sukses di mana pun kamu berada."
-      )
-      .addFields(
-        { name: "👤  USERNAME", value: member.user.username, inline: true },
-        { name: "🌐  SISA ANGGOTA", value: String(member.guild.memberCount), inline: true }
-      )
-      .setImage("https://cdn.discordapp.com/attachments/1583122047863750837/1583892464719364296/Indonesia.jpg?ex=6b280a4e&is=6b26b8ce&hm=678ad9bc18d50a01de06452a02fb69400dd41336af6e7ef4b871e6986bfba05e")
-      .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
-      .setFooter({ text: "💠  NGI  •  COMMUNITY RECORD  💠" })
-      .setTimestamp();
-    await channel.send({ embeds: [embed], allowedMentions: { parse: [] } });
-  } catch (error) {
-    console.error("Failed to send goodbye message:", error);
-  }
+    if (!channel) return console.error("Goodbye channel is unavailable:", config.goodbyeChannelId);
+    await channel.send(buildGreetingPanel({
+      kind: "goodbye", guildName: member.guild.name,
+      memberName: member.user.globalName || member.user.username,
+      username: member.user.username, memberCount: member.guild.memberCount,
+      avatarUrl: member.user.displayAvatarURL({ size: 256 })
+    }));
+  } catch (error) { console.error("Failed to send goodbye message:", error); }
 });
 
 client.on("messageReactionAdd", (reaction, user) => {
@@ -292,46 +285,20 @@ client.on("interactionCreate", async interaction => {
       if (!targetChannel) {
         return interaction.reply({ content: "Channel " + (isWelcome ? "Welcome" : "Goodbye") + " belum tersedia atau bot tidak dapat mengirim pesan ke sana.", ephemeral: true });
       }
-
       const member = interaction.member;
-      const displayName = member.displayName || member.user.globalName || member.user.username;
-      const embed = isWelcome
-        ? new EmbedBuilder()
-            .setColor(0x3b82a0)
-            .setAuthor({ name: "🌐  INDONESIAN ACTIVITIES  /  COMMUNITY" })
-            .setTitle("✨  SELAMAT DATANG  ✨")
-            .setDescription(
-              "**🛡️ PERSONNEL ARRIVAL**  •  Selamat datang di **" + interaction.guild.name + "**!\n" +
-              "Halo " + member.toString() + ", senang kamu bergabung. Baca peraturan dan selesaikan verifikasi untuk memulai."
-            )
-            .addFields(
-              { name: "👤  ANGGOTA BARU", value: member.user.username, inline: true },
-              { name: "🌐  TOTAL ANGGOTA", value: String(interaction.guild.memberCount), inline: true }
-            )
-            .setImage("https://cdn.discordapp.com/attachments/1583122047863750837/1583892464719364296/Indonesia.jpg?ex=6b280a4e&is=6b26b8ce&hm=678ad9bc18d50a01de06452a02fb69400dd41336af6e7ef4b871e6986bfba05e")
-            .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
-            .setFooter({ text: "✨  NGI  •  WELCOME DESK  ✨" })
-            .setTimestamp()
-        : new EmbedBuilder()
-            .setColor(0x555b63)
-            .setAuthor({ name: "🌐  INDONESIAN ACTIVITIES  /  COMMUNITY" })
-            .setTitle("👋  SAMPAI JUMPA  👋")
-            .setDescription(
-              "**📤 PERSONNEL DEPARTURE**  •  **" + displayName + "** telah meninggalkan **" + interaction.guild.name + "**.\n" +
-              "Terima kasih telah menjadi bagian dari komunitas kami. Semoga sukses di mana pun kamu berada."
-            )
-            .addFields(
-              { name: "👤  USERNAME", value: member.user.username, inline: true },
-              { name: "🌐  SISA ANGGOTA", value: String(Math.max(interaction.guild.memberCount - 1, 0)), inline: true }
-            )
-            .setImage("https://cdn.discordapp.com/attachments/1583122047863750837/1583892464719364296/Indonesia.jpg?ex=6b280a4e&is=6b26b8ce&hm=678ad9bc18d50a01de06452a02fb69400dd41336af6e7ef4b871e6986bfba05e")
-            .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
-            .setFooter({ text: "💠  NGI  •  COMMUNITY RECORD  💠" })
-            .setTimestamp();
+      const preview = buildGreetingPanel({
+        kind: isWelcome ? "welcome" : "goodbye",
+        guildName: interaction.guild.name,
+        memberName: member.displayName || member.user.globalName || member.user.username,
+        username: member.user.username,
+        memberCount: isWelcome ? interaction.guild.memberCount : Math.max(interaction.guild.memberCount - 1, 0),
+        avatarUrl: member.user.displayAvatarURL({ size: 256 }),
+        mention: isWelcome ? member.toString() : undefined
+      });
 
       await interaction.deferReply({ ephemeral: true });
       await targetChannel.send({
-        embeds: [embed],
+        ...preview,
         allowedMentions: isWelcome ? { users: [interaction.user.id] } : { parse: [] }
       });
       return interaction.editReply({ content: "Preview " + (isWelcome ? "Welcome" : "Goodbye") + " berhasil dikirim ke " + targetChannel.toString() + "." });
