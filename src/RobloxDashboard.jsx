@@ -54,8 +54,7 @@ export default function RobloxDashboard({ session, onStaff }) {
     <div className="rbx-shell">
       <nav className="rbx-nav" aria-label="Menu dashboard Roblox">{NAV.map(([id, label, icon]) => <button key={id} className={page === id ? 'is-on' : ''} onClick={() => setPage(id)} aria-current={page === id ? 'page' : undefined}><Icon name={icon} />{label}</button>)}</nav>
       <div className="rbx-main">
-        {!session?.access_token ? <div className="rbx-empty"><b>Login Staff diperlukan</b><span>Informasi akun, konfigurasi binding, dan aktivitas integrasi hanya dapat diakses oleh Staff yang berwenang.</span><button className="rbx-btn is-solid" onClick={onStaff}>LOGIN STAFF</button></div> :
-          page === 'groups' ? <GroupBindings groups={groups} loading={loading} busy={busy} canManage={canManage} onRefresh={refresh} onAdd={add} /> :
+        {page === 'groups' ? <GroupBindings groups={groups} loading={loading} busy={busy} canManage={canManage} onRefresh={refresh} onAdd={add} /> :
           <div className="rbx-empty"><b>{labels[page] || 'Modul dashboard'}</b><span>Modul ini belum diaktifkan karena integrasi backend-nya belum selesai. Data contoh sengaja tidak ditampilkan agar tidak disalahartikan sebagai data nyata.</span></div>}
       </div>
     </div>
