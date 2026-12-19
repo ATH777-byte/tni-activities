@@ -1,4 +1,5 @@
 import { motion } from 'motion/react'
+import RobloxDashboard from './RobloxDashboard.jsx'
 
 const services = [
   { number: '01', title: 'Daily Activities', description: 'Kirim laporan kegiatan dan pantau proses peninjauannya.', action: 'BUAT LAPORAN', page: 'daily', icon: '01' },
@@ -46,27 +47,7 @@ export default function StrategicHome({ onStart, onNavigate, onStaff }) {
         </div>
       </section>
 
-      <section className="national-process national-group-bind" aria-labelledby="national-group-bind-title">
-        <div className="national-process__heading">
-          <span className="national-section-kicker">INTEGRASI ROBLOX</span>
-          <h2 id="national-group-bind-title">Group Bind</h2>
-          <p>Informasi group Roblox yang saat ini terhubung dengan server Discord.</p>
-        </div>
-        <div className="national-process__steps">
-          <article>
-            <span>01</span>
-            <div><strong>[RIMF] Government Republic Indonesia</strong><p>Roblox Group ID: 361147369</p></div>
-          </article>
-          <article>
-            <span>02</span>
-            <div><strong>Binding aktif</strong><p>Mode: Bind All Current and Future Group Roles</p></div>
-          </article>
-          <article>
-            <span>03</span>
-            <div><strong>28 role terhubung</strong><p>Role Roblox yang sudah terdaftar dalam sinkronisasi Discord.</p></div>
-          </article>
-        </div>
-      </section>
+      <RobloxDashboard />
       <section className="national-contact"><div><span className="national-section-kicker">INDONESIAN ACTIVITIES</span><h2>Administrasi yang tertata dimulai dari satu langkah.</h2></div><button className="national-button national-button--primary" onClick={onStart}>BUAT LAPORAN AKTIVITAS</button></section>
     </div>
   )
