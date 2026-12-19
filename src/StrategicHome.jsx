@@ -1,5 +1,4 @@
 import { motion } from 'motion/react'
-import RobloxDashboard from './RobloxDashboard.jsx'
 
 const services = [
   { number: '01', title: 'Daily Activities', description: 'Kirim laporan kegiatan dan pantau proses peninjauannya.', action: 'BUAT LAPORAN', page: 'daily', icon: '01' },
@@ -46,7 +45,6 @@ export default function StrategicHome({ onStart, onNavigate, onStaff }) {
           <article><span>03</span><div><strong>Kirim dan pantau</strong><p>Data diteruskan ke sistem untuk dicatat atau ditinjau.</p></div></article>
         </div>
       </section>
-      <RobloxDashboard />
       <section className="national-contact"><div><span className="national-section-kicker">INDONESIAN ACTIVITIES</span><h2>Administrasi yang tertata dimulai dari satu langkah.</h2></div><button className="national-button national-button--primary" onClick={onStart}>BUAT LAPORAN AKTIVITAS</button></section>
     </div>
   )
