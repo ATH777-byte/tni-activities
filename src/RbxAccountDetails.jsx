@@ -1,13 +1,15 @@
 import { useState } from 'react'
 import { Hero, Panel, Avatar, Badge, Modal, Icon } from './RbxUi.jsx'
 
-export default function AccountDetails({ account, back, unlink }) {
+export default function AccountDetails({ account, back, unlink, canUnlink = false }) {
   const [confirm, setConfirm] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
   const a = account
   return <>
     <Hero kicker="DETAIL ANGGOTA" title={a.robloxName} desc={'Terhubung dengan Discord ' + a.discordName}>
       <button className="rbx-btn is-ghost" onClick={back}><Icon name="back" size={14} />KEMBALI</button>
-      <button className="rbx-btn is-danger" onClick={() => setConfirm(true)}><Icon name="unlink" size={14} />UNLINK ACCOUNT</button>
+      {canUnlink && <button className="rbx-btn is-danger" onClick={() => { setError(''); setConfirm(true) }}><Icon name="unlink" size={14} />UNLINK ACCOUNT</button>}
     </Hero>
     <div className="rbx-detail">
       <Panel title="Profil">
@@ -23,7 +25,9 @@ export default function AccountDetails({ account, back, unlink }) {
       <Panel title="Riwayat Sinkronisasi"><ul className="rbx-feed">{a.syncHistory.map((s, i) => <li key={i}><div><b>{s.note}</b><small>{s.time}</small></div><div className="rbx-feed-side"><Badge status={s.result} /></div></li>)}</ul></Panel>
       <Panel title="Riwayat Perubahan Rank"><ul className="rbx-feed">{a.rankHistory.map((r, i) => <li key={i}><div><b>{r.from} ke {r.to}</b><span>Oleh {r.by}</span><small>{r.time}</small></div></li>)}</ul></Panel>
     </div>
-    {confirm && <Modal title="Unlink Account" onClose={() => setConfirm(false)} footer={<><button className="rbx-btn is-ghost" onClick={() => setConfirm(false)}>BATAL</button><button className="rbx-btn is-danger" onClick={() => { setConfirm(false); unlink(a.id) }}>YA, UNLINK</button></>}>
-      <p className="rbx-modal-text">Akun Roblox <b>{a.robloxName}</b> akan diputus dari Discord <b>{a.discordName}</b>. Pada tampilan contoh ini, perubahan hanya berlaku di halaman dan tidak mengubah data apa pun.</p></Modal>}
+    {confirm && <Modal title="Unlink Account" onClose={() => { if (!busy) setConfirm(false) }} footer={<><button className="rbx-btn is-ghost" disabled={busy} onClick={() => setConfirm(false)}>BATAL</button><button className="rbx-btn is-danger" disabled={busy} onClick={async () => { setBusy(true); setError(''); try { await unlink(a.id); setConfirm(false) } catch (e) { setError(e.message || 'Akun gagal diputus.') } finally { setBusy(false) } }}>{busy ? 'MEMUTUS...' : 'YA, UNLINK'}</button></>}>
+      <p className="rbx-modal-text">Akun Roblox <b>{a.robloxName}</b> akan diputus dari Discord <b>{a.discordName}</b>. Data verifikasi akan dihapus dari daftar akun tertaut. Role Discord yang sudah ada tidak diubah.</p>
+      {error && <p className="rbx-modal-text" role="alert">{error}</p>}
+    </Modal>}
   </>
 }
