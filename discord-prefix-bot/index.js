@@ -28,8 +28,8 @@ const SERVER_CONFIGS = {
   "1583746648100569090": {
     dailyCheckChannelId: "1583746649484689462",
     highRankRoleId: "1583746648599830652",
-    ticketPanelChannelId: "1583746650101387364",
-    ticketParentCategoryIds: []
+    ticketPanelChannelId: null,
+    ticketParentCategoryIds: ["1583746650101387364"]
   }
 };
 const ALLOWED_GUILD_IDS = new Set(Object.keys(SERVER_CONFIGS));
@@ -219,7 +219,9 @@ client.on("interactionCreate", async interaction => {
       if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild))
         return interaction.reply({ content: "Kamu tidak memiliki izin memasang panel tiket.", ephemeral: true });
       if (guildConfig.ticketPanelChannelId && interaction.channelId !== guildConfig.ticketPanelChannelId)
-        return interaction.reply({ content: "Panel tiket server ini hanya boleh dipasang di channel yang telah ditentukan.", ephemeral: true });
+        return interaction.reply({ content: "Panel tiket hanya boleh dipasang di channel yang telah ditentukan.", ephemeral: true });
+      if (!guildConfig.ticketPanelChannelId && guildConfig.ticketParentCategoryIds.length && !guildConfig.ticketParentCategoryIds.includes(interaction.channel?.parentId))
+        return interaction.reply({ content: "Panel tiket hanya boleh dipasang di channel teks yang berada di dalam kategori tiket yang telah ditentukan.", ephemeral: true });
       const headerEmbed = new EmbedBuilder()
         .setColor(0x17191d)
         .setAuthor({ name: "NGI  /  COMMUNITY ACTIVITIES", iconURL: client.user.displayAvatarURL() })
