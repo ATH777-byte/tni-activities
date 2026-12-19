@@ -135,20 +135,23 @@ client.on("guildMemberAdd", async member => {
     }
     const embed = new EmbedBuilder()
       .setColor(0x3b82a0)
-      .setAuthor({ name: "INDONESIAN ACTIVITIES  /  COMMUNITY" })
-      .setTitle("SELAMAT DATANG")
+      .setAuthor({ name: "🌐  INDONESIAN ACTIVITIES  /  COMMUNITY" })
+      .setTitle("✨  SELAMAT DATANG  ✨")
       .setDescription([
-        "Selamat datang di **" + member.guild.name + "**.",
-        "",
-        "Halo " + member.toString() + ", senang melihatmu bergabung bersama komunitas kami.",
-        "Silakan membaca peraturan server dan mengikuti proses verifikasi yang tersedia."
+        "╭・🛡️ **PERSONNEL ARRIVAL**",
+        "│",
+        "│  Selamat datang di **" + member.guild.name + "**!",
+        "│  Halo " + member.toString() + ", senang kamu bergabung bersama kami.",
+        "│",
+        "╰・📌 Silakan baca peraturan server dan selesaikan proses verifikasi."
       ].join("\n"))
       .addFields(
-        { name: "ANGGOTA", value: member.user.username, inline: true },
-        { name: "TOTAL ANGGOTA", value: String(member.guild.memberCount), inline: true }
+        { name: "👤  ANGGOTA BARU", value: member.user.username, inline: true },
+        { name: "🌐  TOTAL ANGGOTA", value: String(member.guild.memberCount), inline: true }
       )
+      .setImage("https://cdn.discordapp.com/attachments/1583122047863750837/1583892464719364296/Indonesia.jpg?ex=6b280a4e&is=6b26b8ce&hm=678ad9bc18d50a01de06452a02fb69400dd41336af6e7ef4b871e6986bfba05e")
       .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
-      .setFooter({ text: "NGI  •  WELCOME DESK" })
+      .setFooter({ text: "✨  NGI  •  WELCOME DESK  ✨" })
       .setTimestamp();
     await channel.send({ embeds: [embed], allowedMentions: { users: [member.id] } });
   } catch (error) {
@@ -167,19 +170,23 @@ client.on("guildMemberRemove", async member => {
     }
     const embed = new EmbedBuilder()
       .setColor(0x555b63)
-      .setAuthor({ name: "INDONESIAN ACTIVITIES  /  COMMUNITY" })
-      .setTitle("ANGGOTA MENINGGALKAN SERVER")
+      .setAuthor({ name: "🌐  INDONESIAN ACTIVITIES  /  COMMUNITY" })
+      .setTitle("👋  SAMPAI JUMPA  👋")
       .setDescription([
-        "**" + (member.user.globalName || member.user.username) + "** telah meninggalkan **" + member.guild.name + "**.",
-        "",
-        "Terima kasih telah menjadi bagian dari komunitas kami. Semoga sukses di mana pun kamu berada."
+        "╭・📤 **PERSONNEL DEPARTURE**",
+        "│",
+        "│  **" + (member.user.globalName || member.user.username) + "** telah meninggalkan **" + member.guild.name + "**.",
+        "│  Terima kasih telah menjadi bagian dari komunitas kami.",
+        "│",
+        "╰・🤝 Semoga sukses di mana pun kamu berada."
       ].join("\n"))
       .addFields(
-        { name: "USERNAME", value: member.user.username, inline: true },
-        { name: "SISA ANGGOTA", value: String(member.guild.memberCount), inline: true }
+        { name: "👤  USERNAME", value: member.user.username, inline: true },
+        { name: "🌐  SISA ANGGOTA", value: String(member.guild.memberCount), inline: true }
       )
+      .setImage("https://cdn.discordapp.com/attachments/1583122047863750837/1583892464719364296/Indonesia.jpg?ex=6b280a4e&is=6b26b8ce&hm=678ad9bc18d50a01de06452a02fb69400dd41336af6e7ef4b871e6986bfba05e")
       .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
-      .setFooter({ text: "NGI  •  COMMUNITY RECORD" })
+      .setFooter({ text: "💠  NGI  •  COMMUNITY RECORD  💠" })
       .setTimestamp();
     await channel.send({ embeds: [embed], allowedMentions: { parse: [] } });
   } catch (error) {
