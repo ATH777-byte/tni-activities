@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Hero, Panel, Badge, Search, Select, Pagination, Empty } from './RbxUi.jsx'
-import { AUDIT, AUDIT_TYPES } from './RbxData.js'
+const AUDIT_TYPES = ['Verification', 'Sync', 'Group Binding', 'Account']
 
 const SIZE = 8
-export default function AuditLogs() {
+export default function AuditLogs({ logs = [] }) {
   const [q, setQ] = useState(''), [type, setType] = useState('all'), [status, setStatus] = useState('all'), [page, setPage] = useState(1)
-  const rows = useMemo(() => AUDIT.filter(l => (type === 'all' || l.type === type) && (status === 'all' || l.status === status) && (l.discord + l.roblox + l.description).toLowerCase().includes(q.trim().toLowerCase())), [q, type, status])
+  const rows = useMemo(() => logs.map(l => ({id:l.id,time:l.created_at?new Date(l.created_at).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'}):'-',discord:l.details?.discord_username||l.target_id||'-',roblox:l.details?.roblox_username||'-',type:l.action||'Activity',description:JSON.stringify(l.details||{}),status:'ok'})).filter(l => (type === 'all' || l.type === type) && (status === 'all' || l.status === status) && (l.discord + l.roblox + l.description).toLowerCase().includes(q.trim().toLowerCase())), [q, type, status])
   const pages = Math.max(1, Math.ceil(rows.length / SIZE)), cur = Math.min(page, pages), view = rows.slice((cur - 1) * SIZE, cur * SIZE)
   const reset = fn => v => { fn(v); setPage(1) }
   return <>
