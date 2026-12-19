@@ -137,14 +137,10 @@ client.on("guildMemberAdd", async member => {
       .setColor(0x3b82a0)
       .setAuthor({ name: "🌐  INDONESIAN ACTIVITIES  /  COMMUNITY" })
       .setTitle("✨  SELAMAT DATANG  ✨")
-      .setDescription([
-        "╭・🛡️ **PERSONNEL ARRIVAL**",
-        "│",
-        "│  Selamat datang di **" + member.guild.name + "**!",
-        "│  Halo " + member.toString() + ", senang kamu bergabung bersama kami.",
-        "│",
-        "╰・📌 Silakan baca peraturan server dan selesaikan proses verifikasi."
-      ].join("\n"))
+      .setDescription(
+        "**🛡️ PERSONNEL ARRIVAL**  •  Selamat datang di **" + member.guild.name + "**!\n" +
+        "Halo " + member.toString() + ", senang kamu bergabung. Baca peraturan dan selesaikan verifikasi untuk memulai."
+      )
       .addFields(
         { name: "👤  ANGGOTA BARU", value: member.user.username, inline: true },
         { name: "🌐  TOTAL ANGGOTA", value: String(member.guild.memberCount), inline: true }
@@ -172,14 +168,10 @@ client.on("guildMemberRemove", async member => {
       .setColor(0x555b63)
       .setAuthor({ name: "🌐  INDONESIAN ACTIVITIES  /  COMMUNITY" })
       .setTitle("👋  SAMPAI JUMPA  👋")
-      .setDescription([
-        "╭・📤 **PERSONNEL DEPARTURE**",
-        "│",
-        "│  **" + (member.user.globalName || member.user.username) + "** telah meninggalkan **" + member.guild.name + "**.",
-        "│  Terima kasih telah menjadi bagian dari komunitas kami.",
-        "│",
-        "╰・🤝 Semoga sukses di mana pun kamu berada."
-      ].join("\n"))
+      .setDescription(
+        "**📤 PERSONNEL DEPARTURE**  •  **" + (member.user.globalName || member.user.username) + "** telah meninggalkan **" + member.guild.name + "**.\n" +
+        "Terima kasih telah menjadi bagian dari komunitas kami. Semoga sukses di mana pun kamu berada."
+      )
       .addFields(
         { name: "👤  USERNAME", value: member.user.username, inline: true },
         { name: "🌐  SISA ANGGOTA", value: String(member.guild.memberCount), inline: true }
@@ -308,14 +300,10 @@ client.on("interactionCreate", async interaction => {
             .setColor(0x3b82a0)
             .setAuthor({ name: "🌐  INDONESIAN ACTIVITIES  /  COMMUNITY" })
             .setTitle("✨  SELAMAT DATANG  ✨")
-            .setDescription([
-              "╭・🛡️ **PERSONNEL ARRIVAL**",
-              "│",
-              "│  Selamat datang di **" + interaction.guild.name + "**!",
-              "│  Halo " + member.toString() + ", senang kamu bergabung bersama kami.",
-              "│",
-              "╰・📌 Silakan baca peraturan server dan selesaikan proses verifikasi."
-            ].join("\n"))
+            .setDescription(
+              "**🛡️ PERSONNEL ARRIVAL**  •  Selamat datang di **" + interaction.guild.name + "**!\n" +
+              "Halo " + member.toString() + ", senang kamu bergabung. Baca peraturan dan selesaikan verifikasi untuk memulai."
+            )
             .addFields(
               { name: "👤  ANGGOTA BARU", value: member.user.username, inline: true },
               { name: "🌐  TOTAL ANGGOTA", value: String(interaction.guild.memberCount), inline: true }
@@ -328,14 +316,10 @@ client.on("interactionCreate", async interaction => {
             .setColor(0x555b63)
             .setAuthor({ name: "🌐  INDONESIAN ACTIVITIES  /  COMMUNITY" })
             .setTitle("👋  SAMPAI JUMPA  👋")
-            .setDescription([
-              "╭・📤 **PERSONNEL DEPARTURE**",
-              "│",
-              "│  **" + displayName + "** telah meninggalkan **" + interaction.guild.name + "**.",
-              "│  Terima kasih telah menjadi bagian dari komunitas kami.",
-              "│",
-              "╰・🤝 Semoga sukses di mana pun kamu berada."
-            ].join("\n"))
+            .setDescription(
+              "**📤 PERSONNEL DEPARTURE**  •  **" + displayName + "** telah meninggalkan **" + interaction.guild.name + "**.\n" +
+              "Terima kasih telah menjadi bagian dari komunitas kami. Semoga sukses di mana pun kamu berada."
+            )
             .addFields(
               { name: "👤  USERNAME", value: member.user.username, inline: true },
               { name: "🌐  SISA ANGGOTA", value: String(Math.max(interaction.guild.memberCount - 1, 0)), inline: true }
