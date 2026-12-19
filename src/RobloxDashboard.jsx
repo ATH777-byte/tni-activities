@@ -71,7 +71,7 @@ export default function RobloxDashboard({ session, data, loading: externalLoadin
       await load()
       toast('Group berhasil diikat. ' + Number(data.result?.matched_discord_roles || 0) + ' role Discord cocok.')
     } catch (e) { throw e }
-    finally { setBusy(false) }
+    finally { setGroupBusy(false) }
   }
   const unlink = () => toast('Unlink akun belum tersedia. Tidak ada data yang diubah.')
 
