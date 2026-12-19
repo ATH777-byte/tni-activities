@@ -2083,7 +2083,7 @@ Deno.serve(async (req: Request) => {
     }
   }
   if (req.method === "POST" && requestUrl.pathname.endsWith("/cron/roblox-sync")) {
-    const supplied = (req.headers.get("authorization") || "").replace(/^Bearer\\s+/i, "");
+    const supplied = req.headers.get("x-cron-token") || "";
     const config = await admin.from("roblox_sync_internal_config").select("cron_token").eq("id", true).maybeSingle();
     if (config.error || !config.data?.cron_token || supplied !== String(config.data.cron_token)) {
       return json({ error: "UNAUTHORIZED" }, 401);
