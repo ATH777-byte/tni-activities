@@ -65,7 +65,7 @@ export default function RobloxDashboard({ session, data, loading: externalLoadin
     finally { setGroupBusy(false) }
   }
   const add = async groupId => {
-    setBusy(true)
+    setGroupBusy(true)
     try {
       const data = await request('POST', { action: 'bind', group_id: groupId })
       await load()
