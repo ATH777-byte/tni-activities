@@ -21,11 +21,11 @@ const PREFIX = "?";
 const DAILY_CHECK_CHANNEL_ID = "1582612423368638675";
 const HIGH_RANK_ROLE_ID = "1546156082034901133";
 const TICKET_CATEGORIES = [
-  { label: "Bantuan / Support", value: "support", description: "Bantuan terkait server atau layanan" },
-  { label: "Pengaduan", value: "pengaduan", description: "Sampaikan pengaduan kepada High Rank" },
-  { label: "Pelaporan Anggota", value: "pelaporan", description: "Laporkan masalah terkait anggota" },
-  { label: "Permintaan Kerja Sama", value: "kerja-sama", description: "Ajukan permintaan kerja sama" },
-  { label: "Lainnya", value: "lainnya", description: "Keperluan lain" }
+  { label: "Bantuan / Support", value: "support", description: "Bantuan terkait server atau layanan", emoji: "🛟" },
+  { label: "Pengaduan", value: "pengaduan", description: "Sampaikan pengaduan kepada High Rank", emoji: "📣" },
+  { label: "Pelaporan Anggota", value: "pelaporan", description: "Laporkan masalah terkait anggota", emoji: "📝" },
+  { label: "Permintaan Kerja Sama", value: "kerja-sama", description: "Ajukan permintaan kerja sama", emoji: "🤝" },
+  { label: "Lainnya", value: "lainnya", description: "Keperluan lain", emoji: "🗂️" }
 ];
 const DAILY_CHECK_FUNCTION_URL = "https://ruxnqwkcjfxokzsdocns.supabase.co/functions/v1/discord-daily-activity";
 
@@ -138,50 +138,50 @@ client.on("interactionCreate", async interaction => {
       const headerEmbed = new EmbedBuilder()
         .setColor(0x17191d)
         .setAuthor({ name: "NGI  /  COMMUNITY ACTIVITIES", iconURL: client.user.displayAvatarURL() })
-        .setTitle("PERSONNEL SUPPORT CENTER")
+        .setTitle("🎫  PERSONNEL SUPPORT CENTER")
         .setDescription([
-          "**TICKET SERVICES  /  OFFICIAL SUPPORT DESK**",
+          "**🏛️ TICKET SERVICES  /  OFFICIAL SUPPORT DESK**",
           "",
           "Pusat layanan resmi untuk anggota yang membutuhkan bantuan, ingin menyampaikan pengaduan, atau mengajukan laporan kepada tim High Rank.",
           "",
           "━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
-          "**NEW SUPPORT REQUEST**",
-          "Gunakan menu kategori di bawah untuk memulai permohonan. Setiap tiket akan dibuat sebagai channel privat."
+          "**✨ NEW SUPPORT REQUEST**",
+          "Pilih layanan yang sesuai melalui menu di bawah. Setiap permohonan akan dibuat sebagai channel privat dan ditangani oleh petugas berwenang."
         ].join("\n"))
         .setFooter({ text: "NGI • PERSONNEL SUPPORT CENTER" })
         .setTimestamp();
 
       const categoryEmbed = new EmbedBuilder()
         .setColor(0x292d33)
-        .setTitle("01  /  SERVICE DIRECTORY")
+        .setTitle("🧭  01  /  SERVICE DIRECTORY")
         .setDescription("Pilih layanan berdasarkan kebutuhanmu. Kategori akan menentukan jalur penanganan tiket.")
         .addFields(
-          { name: "01  BANTUAN / SUPPORT", value: "Kendala server, akses, dan bantuan layanan.", inline: true },
-          { name: "02  PENGADUAN", value: "Penyampaian keluhan kepada High Rank.", inline: true },
-          { name: "03  PELAPORAN ANGGOTA", value: "Laporan terkait perilaku atau pelanggaran anggota.", inline: true },
-          { name: "04  PERMINTAAN KERJA SAMA", value: "Pengajuan koordinasi dan kerja sama.", inline: true },
-          { name: "05  LAINNYA", value: "Keperluan yang tidak termasuk kategori di atas.", inline: true }
+          { name: "🛟  01  BANTUAN / SUPPORT", value: "Kendala server, akses, dan bantuan layanan.", inline: true },
+          { name: "📣  02  PENGADUAN", value: "Penyampaian keluhan kepada High Rank.", inline: true },
+          { name: "📝  03  PELAPORAN ANGGOTA", value: "Laporan terkait perilaku atau pelanggaran anggota.", inline: true },
+          { name: "🤝  04  PERMINTAAN KERJA SAMA", value: "Pengajuan koordinasi dan kerja sama.", inline: true },
+          { name: "🗂️  05  LAINNYA", value: "Keperluan yang tidak termasuk kategori di atas.", inline: true }
         );
 
       const guideEmbed = new EmbedBuilder()
         .setColor(0x8f2630)
-        .setTitle("02  /  SUBMISSION PROCEDURE")
+        .setTitle("📌  02  /  SUBMISSION PROCEDURE")
         .setDescription([
-          "**01 — SELECT SERVICE**",
+          "**🔎  01 — SELECT SERVICE**",
           "Pilih satu kategori melalui dropdown.",
           "",
-          "**02 — PROVIDE DETAILS**",
+          "**✍️  02 — PROVIDE DETAILS**",
           "Isi formulir dengan kronologi dan informasi yang jelas.",
           "",
-          "**03 — WAIT FOR REVIEW**",
+          "**⏳  03 — WAIT FOR REVIEW**",
           "Tim High Rank akan meninjau tiket melalui channel privat.",
           "",
           "━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
-          "**ACCESS & CONFIDENTIALITY**",
+          "**🔒  ACCESS & CONFIDENTIALITY**",
           "Channel tiket hanya dapat diakses oleh pembuat tiket dan petugas berwenang. Sertakan informasi seperlunya dan jangan membagikan data sensitif yang tidak relevan."
         ].join("\n"))
         .setFooter({ text: "SUPPORT OPERATIONS  •  INDONESIAN ACTIVITIES" });
-      const menu = new StringSelectMenuBuilder().setCustomId("ticket:create").setPlaceholder("Pilih kategori tiket").addOptions(TICKET_CATEGORIES);
+      const menu = new StringSelectMenuBuilder().setCustomId("ticket:create").setPlaceholder("🎫  Pilih kategori layanan tiket").addOptions(TICKET_CATEGORIES);
       return interaction.reply({ embeds: [headerEmbed, categoryEmbed, guideEmbed], components: [new ActionRowBuilder().addComponents(menu)] });
     }
 
