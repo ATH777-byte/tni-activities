@@ -298,9 +298,24 @@ client.on("interactionCreate", async interaction => {
           const claimedName = await getReadableMemberName(interaction.guild, claimed);
           return interaction.reply({ content: "Tiket sudah di-claim oleh **" + claimedName.replace(/[*_~`|]/g, "") + "**.", ephemeral: true });
         }
-        await channel.setTopic(channel.topic.replace("ticket-claimed:none", "ticket-claimed:" + interaction.user.id));
+        await channel.setTopic(channel.topic
+          .replace("ticket-claimed:none", "ticket-claimed:" + interaction.user.id)
+          .replace(/ticket-work-status:[^|]+/, "ticket-work-status:active"));
         const claimantName = await getReadableMemberName(interaction.guild, interaction.user.id);
-        return interaction.reply({ content: "Tiket di-claim oleh **" + claimantName.replace(/[*_~`|]/g, "") + "**." });
+        const recentMessages = await channel.messages.fetch({ limit: 100 });
+        const ticketMessage = recentMessages.find(message =>
+          message.author.id === client.user.id &&
+          message.embeds.some(embed => embed.title?.startsWith("TIKET DUKUNGAN  /"))
+        );
+        if (ticketMessage) {
+          const updatedEmbed = EmbedBuilder.from(ticketMessage.embeds[0]);
+          const fields = [...(ticketMessage.embeds[0].fields || [])].map(field =>
+            field.name.includes("STATUS TIKET") ? { ...field, value: "🟢 Aktif" } : field
+          );
+          updatedEmbed.setFields(fields);
+          await ticketMessage.edit({ embeds: [updatedEmbed] });
+        }
+        return interaction.reply({ content: "Tiket di-claim oleh **" + claimantName.replace(/[*_~`|]/g, "") + "**. Status tiket otomatis berubah menjadi **Aktif**." });
       }
       if (interaction.customId === "ticket:unclaim") {
         if (!highRank) return interaction.reply({ content: "Hanya High Rank yang dapat melepas claim tiket.", ephemeral: true });
