@@ -155,11 +155,16 @@ client.on("interactionCreate", async interaction => {
       console.log("[TICKET PANEL] Handler matched for", interaction.user.tag);
       if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild))
         return interaction.reply({ content: "Kamu tidak memiliki izin memasang panel tiket.", ephemeral: true });
-      const embed = new EmbedBuilder().setColor(0x2b2d31)
-        .setTitle("WELCOME TO INDONESIAN ACTIVITIES SUPPORT")
-        .setDescription("Choose a category according to your needs.\n\nPlease select the ticket category that suits your needs below. A private ticket channel will be created and handled by the High Rank team.")
-        .setImage("https://tickettool.xyz/images/footer.png")
-        .setFooter({ text: "INDONESIAN ACTIVITIES • TICKET SUPPORT" });
+      const embed = new EmbedBuilder().setColor(0x25272b)
+        .setTitle("PERSONNEL SUPPORT CENTER")
+        .setDescription("INDONESIAN ACTIVITIES  /  TICKET SERVICES\n\nPusat layanan personel untuk menyampaikan kebutuhan, pengaduan, dan laporan kepada tim High Rank. Pilih kategori yang paling sesuai. Sistem akan membuat channel privat khusus untuk penanganan tiketmu.")
+        .addFields(
+          { name: "PILIH KATEGORI TIKET", value: "Bantuan / Support\nPengaduan\nPelaporan Anggota\nPermintaan Kerja Sama\nLainnya", inline: true },
+          { name: "PANDUAN PENGGUNAAN", value: "01  Pilih kategori yang sesuai.\n02  Jelaskan kebutuhan secara jelas.\n03  Tunggu tanggapan tim High Rank.", inline: true },
+          { name: "INFORMASI", value: "Channel tiket hanya dapat dilihat oleh pembuat tiket dan petugas yang berwenang. Hindari mengirim informasi sensitif yang tidak diperlukan.", inline: false }
+        )
+        .setFooter({ text: "PERSONNEL SUPPORT CENTER  •  INDONESIAN ACTIVITIES" })
+        .setTimestamp();
       const menu = new StringSelectMenuBuilder().setCustomId("ticket:create").setPlaceholder("Pilih kategori tiket").addOptions(TICKET_CATEGORIES);
       return interaction.reply({ embeds: [embed], components: [new ActionRowBuilder().addComponents(menu)] });
     }
@@ -199,7 +204,7 @@ client.on("interactionCreate", async interaction => {
           { id: client.user.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.AttachFiles] }
         ]
       });
-      const embed = new EmbedBuilder().setColor(0xc62828).setTitle("TIKET BARU • " + selected.label.toUpperCase())
+      const embed = new EmbedBuilder().setColor(0xb4232f).setTitle("PERSONNEL SUPPORT CENTER  /  " + selected.label.toUpperCase())
         .setDescription("Halo " + interaction.user + ", tiketmu telah dibuat. Petugas High Rank akan segera meninjau permohonan ini.")
         .addFields(
           { name: "PEMILIK", value: interaction.user.tag, inline: true },
@@ -207,9 +212,10 @@ client.on("interactionCreate", async interaction => {
           { name: "STATUS", value: "Menunggu petugas", inline: true },
           { name: "PRIORITAS", value: "Normal", inline: true },
           { name: "DETAIL PERMOHONAN", value: description.slice(0, 1024), inline: false }
-        ).setFooter({ text: "RIMF TICKET SYSTEM • " + channel.name }).setTimestamp();
+        ).setFooter({ text: "PERSONNEL SUPPORT CENTER • " + channel.name }).setTimestamp();
       const buttons = new ActionRowBuilder().addComponents(
-        new ButtonBuilder().setCustomId("ticket:claim").setLabel("Claim").setStyle(ButtonStyle.Primary),
+        new ButtonBuilder().setCustomId("ticket:claim").setLabel("Ambil Penanganan").setStyle(ButtonStyle.Primary),
+        new ButtonBuilder().setCustomId("ticket:unclaim").setLabel("Lepas Claim").setStyle(ButtonStyle.Secondary),
         new ButtonBuilder().setCustomId("ticket:close").setLabel("Tutup Tiket").setStyle(ButtonStyle.Secondary),
         new ButtonBuilder().setCustomId("ticket:delete").setLabel("Hapus").setStyle(ButtonStyle.Danger)
       );
@@ -251,6 +257,38 @@ client.on("interactionCreate", async interaction => {
         await channel.setTopic(channel.topic.replace("ticket-claimed:none", "ticket-claimed:" + interaction.user.id));
         return interaction.reply({ content: "Tiket di-claim oleh " + interaction.user + "." });
       }
+      if (interaction.customId === "ticket:unclaim") {
+        if (!highRank) return interaction.reply({ content: "Hanya High Rank yang dapat melepas claim tiket.", ephemeral: true });
+        const claimed = channel.topic.match(/ticket-claimed:([^|]+)/)?.[1]?.trim();
+        if (!claimed || claimed === "none") return interaction.reply({ content: "Tiket ini belum di-claim.", ephemeral: true });
+        if (claimed !== interaction.user.id && !interaction.memberPermissions?.has(PermissionFlagsBits.Administrator))
+          return interaction.reply({ content: "Hanya petugas yang melakukan claim atau Administrator yang dapat melepasnya.", ephemeral: true });
+        await channel.setTopic(channel.topic.replace("ticket-claimed:" + claimed, "ticket-claimed:none"));
+        return interaction.reply({ content: "Claim tiket telah dilepas. Tiket tersedia untuk petugas lain." });
+      }
+      if (interaction.customId === "ticket:reopen") {
+        if (!highRank) return interaction.reply({ content: "Hanya High Rank yang dapat membuka kembali tiket.", ephemeral: true });
+        if (status !== "closed") return interaction.reply({ content: "Tiket ini masih berstatus aktif.", ephemeral: true });
+        await channel.setTopic(channel.topic.replace("ticket-status:closed", "ticket-status:open").replace(/ticket-claimed:[^|]+/, "ticket-claimed:none"));
+        await channel.permissionOverwrites.edit(ownerId, { SendMessages: true });
+        const reopenedButtons = new ActionRowBuilder().addComponents(
+          new ButtonBuilder().setCustomId("ticket:claim").setLabel("Ambil Penanganan").setStyle(ButtonStyle.Primary),
+          new ButtonBuilder().setCustomId("ticket:unclaim").setLabel("Lepas Claim").setStyle(ButtonStyle.Secondary),
+          new ButtonBuilder().setCustomId("ticket:close").setLabel("Tutup Tiket").setStyle(ButtonStyle.Secondary),
+          new ButtonBuilder().setCustomId("ticket:delete").setLabel("Hapus").setStyle(ButtonStyle.Danger)
+        );
+        const reopenedPriority = new StringSelectMenuBuilder().setCustomId("ticket:priority").setPlaceholder("Atur prioritas (khusus High Rank)").addOptions(
+          { label: "Low", value: "low", description: "Tidak mendesak" },
+          { label: "Normal", value: "normal", description: "Prioritas standar" },
+          { label: "High", value: "high", description: "Perlu ditangani lebih cepat" },
+          { label: "Critical", value: "critical", description: "Kondisi sangat mendesak" }
+        );
+        await channel.send({
+          embeds: [new EmbedBuilder().setColor(0x3b414a).setTitle("TIKET DIBUKA KEMBALI").setDescription("Tiket dibuka kembali oleh " + interaction.user + ". Silakan lanjutkan komunikasi di channel ini.").setTimestamp()],
+          components: [reopenedButtons, new ActionRowBuilder().addComponents(reopenedPriority)]
+        });
+        return interaction.reply({ content: "Tiket berhasil dibuka kembali.", ephemeral: true });
+      }
       if (interaction.customId === "ticket:close") {
         if (!highRank && interaction.user.id !== ownerId) return interaction.reply({ content: "Hanya pemilik tiket atau High Rank yang dapat menutup tiket.", ephemeral: true });
         if (status === "closed") return interaction.reply({ content: "Tiket sudah ditutup.", ephemeral: true });
@@ -261,11 +299,16 @@ client.on("interactionCreate", async interaction => {
           const body = message.content || (message.attachments.size ? "[Lampiran]" : "[Embed/Komponen]");
           return "[" + stamp + "] " + message.author.tag + ": " + body;
         });
-        const transcript = new AttachmentBuilder(Buffer.from(transcriptLines.join("\\n") || "Tidak ada pesan.", "utf8"), { name: channel.name + "-transcript.txt" });
+        const transcript = new AttachmentBuilder(Buffer.from(transcriptLines.join("\n") || "Tidak ada pesan.", "utf8"), { name: channel.name + "-transcript.txt" });
         await channel.send({ embeds: [new EmbedBuilder().setColor(0xc62828).setTitle("TRANSKRIP TIKET").setDescription("Arsip percakapan sebelum tiket ditutup.").setTimestamp()], files: [transcript] });
         await channel.setTopic(channel.topic.replace("ticket-status:open", "ticket-status:closed"));
         await channel.permissionOverwrites.edit(ownerId, { SendMessages: false });
-        await channel.send({ embeds: [new EmbedBuilder().setColor(0xc62828).setTitle("TIKET DITUTUP").setDescription("Ditutup oleh " + interaction.user + ". Transcript telah disimpan di channel ini. Channel tetap tersedia untuk dokumentasi.").setTimestamp()] });
+        await channel.send({
+          embeds: [new EmbedBuilder().setColor(0x3b414a).setTitle("TIKET DITUTUP").setDescription("Ditutup oleh " + interaction.user + ". Transcript telah disimpan di channel ini. High Rank dapat membuka kembali tiket jika diperlukan.").setTimestamp()],
+          components: [new ActionRowBuilder().addComponents(
+            new ButtonBuilder().setCustomId("ticket:reopen").setLabel("Buka Kembali Tiket").setStyle(ButtonStyle.Primary)
+          )]
+        });
         return interaction.editReply({ content: "Tiket ditutup dan transcript berhasil diarsipkan di channel." });
       }
       if (interaction.customId === "ticket:delete") {
