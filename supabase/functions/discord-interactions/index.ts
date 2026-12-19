@@ -1702,7 +1702,7 @@ async function handleHighRankCommand(i: any) {
       if (announcementText.length > 2000) return commandReply("Pengumuman terlalu panjang. Format pesan biasa Discord maksimal 2.000 karakter termasuk judul dan ping.");
       const payload: any = {
         content: announcementText,
-        allowed_mentions: { parse: ping === "none" ? [] : ["everyone", "here"] }
+        allowed_mentions: { parse: ping === "none" ? [] : ["everyone"] }
       };
       const token = Deno.env.get("DISCORD_BOT_TOKEN");
       if (proofBlob && !token) throw new Error("Bot token is not configured");
