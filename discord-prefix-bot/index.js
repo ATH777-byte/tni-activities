@@ -25,6 +25,7 @@ const TICKET_CATEGORIES = [
   { label: "Pengaduan", value: "pengaduan", description: "Sampaikan pengaduan kepada High Rank", emoji: "📣" },
   { label: "Pelaporan Anggota", value: "pelaporan", description: "Laporkan masalah terkait anggota", emoji: "📝" },
   { label: "Permintaan Kerja Sama", value: "kerja-sama", description: "Ajukan permintaan kerja sama", emoji: "🤝" },
+  { label: "Permohonan Perusahaan", value: "permohonan-perusahaan", description: "Ajukan permohonan perusahaan atau organisasi", emoji: "🏢" },
   { label: "Lainnya", value: "lainnya", description: "Keperluan lain", emoji: "🗂️" }
 ];
 const DAILY_CHECK_FUNCTION_URL = "https://ruxnqwkcjfxokzsdocns.supabase.co/functions/v1/discord-daily-activity";
@@ -162,7 +163,8 @@ client.on("interactionCreate", async interaction => {
           { name: "📣  02  PENGADUAN", value: "Penyampaian keluhan kepada High Rank.", inline: true },
           { name: "📝  03  PELAPORAN ANGGOTA", value: "Laporan terkait perilaku atau pelanggaran anggota.", inline: true },
           { name: "🤝  04  PERMINTAAN KERJA SAMA", value: "Pengajuan koordinasi dan kerja sama.", inline: true },
-          { name: "🗂️  05  LAINNYA", value: "Keperluan yang tidak termasuk kategori di atas.", inline: true }
+          { name: "🏢  05  PERMOHONAN PERUSAHAAN", value: "Pengajuan permohonan perusahaan atau organisasi.", inline: true },
+          { name: "🗂️  06  LAINNYA", value: "Keperluan yang tidak termasuk kategori di atas.", inline: true }
         );
 
       const guideEmbed = new EmbedBuilder()
