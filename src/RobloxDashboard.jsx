@@ -1,7 +1,7 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useMemo } from 'react'
 import './roblox-dashboard.css'
 import { Icon } from './RbxUi.jsx'
-import { ACCOUNTS, GROUPS, SAMPLE_NOTICE } from './RbxData.js'
+import { GROUPS } from './RbxData.js'
 import Overview from './RbxOverview.jsx'
 import LinkedAccounts from './RbxLinkedAccounts.jsx'
 import AccountDetails from './RbxAccountDetails.jsx'
@@ -15,14 +15,14 @@ const SUPABASE_URL = 'https://ruxnqwkcjfxokzsdocns.supabase.co'
 const SUPABASE_KEY = 'sb_publishable_7a6US-HslHxNxCp7c1hblQ_jswMgWUZ'
 const NAV = [['overview', 'Overview', 'overview'], ['accounts', 'Linked Accounts', 'accounts'], ['details', 'Account Details', 'details'], ['verify', 'Verification', 'verify'], ['groups', 'Group Bindings', 'groups'], ['sync', 'Role Synchronization', 'sync'], ['audit', 'Audit Logs', 'audit'], ['settings', 'Settings', 'settings']]
 
-export default function RobloxDashboard({ session }) {
+export default function RobloxDashboard({ session, data, loading: externalLoading, busy: externalBusy, onRefresh: externalRefresh, onSync }) {
   const [page, setPage] = useState('overview')
-  const [accounts, setAccounts] = useState(ACCOUNTS)
-  const [groups, setGroups] = useState(GROUPS)
+  const accounts = useMemo(() => (data?.accounts || []).map(a => ({ id:a.discord_user_id, robloxName:a.roblox_username, robloxId:a.roblox_user_id, discordName:a.discord_display_name || a.discord_username, discordId:a.discord_user_id, mainGroup:a.groups?.[0]?.group_name || '-', otherGroups:(a.groups||[]).slice(1).map(g=>g.group_name), rank:a.groups?.[0]?.rank_name || '-', status:a.status==='synced'?'verified':a.status==='role_mismatch'?'failed':'pending', lastSync:a.last_synced_at?new Date(a.last_synced_at).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'}):'-', verifiedAt:a.verified_at?new Date(a.verified_at).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'}):'-', groups:a.groups||[], discordRoles:(a.actual_roles||[]).map(r=>r.name), syncHistory:[], rankHistory:[], raw:a })), [data?.accounts])
+  const groups = GROUPS
   const [liveGroups, setLiveGroups] = useState([])
-  const [loading, setLoading] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [selected, setSelected] = useState(ACCOUNTS[0]?.id)
+  const loading = externalLoading || false
+  const busy = externalBusy || false
+  const [selected, setSelected] = useState('')
   const [note, setNote] = useState('')
   const toast = useCallback(msg => setNote(msg), [])
   useEffect(() => { if (!note) return; const t = setTimeout(() => setNote(''), 3200); return () => clearTimeout(t) }, [note])
@@ -71,28 +71,22 @@ export default function RobloxDashboard({ session }) {
     } catch (e) { throw e }
     finally { setBusy(false) }
   }
-  const unlink = id => {
-    const rest = accounts.filter(a => a.id !== id)
-    setAccounts(rest)
-    setSelected(rest[0]?.id)
-    setPage('accounts')
-    toast('Tindakan unlink pada tampilan contoh hanya berlaku lokal dan tidak mengubah backend.')
-  }
+  const unlink = () => toast('Unlink akun belum tersedia. Tidak ada data yang diubah.')
 
   return <section className="rbx" id="roblox-dashboard" aria-labelledby="rbx-title">
     <div className="rbx-intro"><span>ROBLOX ACCOUNT MANAGEMENT</span><h2 id="rbx-title">Dashboard akun Roblox</h2><p>Kelola akun Roblox yang terhubung, group, dan sinkronisasi role Discord dalam satu tempat.</p></div>
     <div className="rbx-shell">
       <nav className="rbx-nav" aria-label="Menu dashboard Roblox">{NAV.map(([id, label, icon]) => <button key={id} className={page === id ? 'is-on' : ''} onClick={() => setPage(id)} aria-current={page === id ? 'page' : undefined}><Icon name={icon} />{label}</button>)}</nav>
       <div className="rbx-main">
-        <div className="rbx-sample" role="note"><Icon name="alert" size={16} />{SAMPLE_NOTICE}</div>
-        {page === 'overview' && <Overview accounts={accounts} groups={groups} go={setPage} open={open} />}
-        {page === 'accounts' && <LinkedAccounts accounts={accounts} open={open} />}
+        
+        {page === 'overview' && <Overview accounts={accounts} groups={liveGroups} go={setPage} open={open} audit={data?.audit || []} summary={data?.summary || {}} />}
+        {page === 'accounts' && <LinkedAccounts accounts={accounts} groups={liveGroups} open={open} />}
         {page === 'details' && (account ? <AccountDetails key={account.id} account={account} back={() => setPage('accounts')} unlink={unlink} /> : <div className="rbx-empty"><b>Tidak ada akun contoh</b><span>Belum ada data akun untuk ditampilkan.</span></div>)}
-        {page === 'verify' && <Verification />}
+        {page === 'verify' && <Verification accounts={accounts} />}
         {page === 'groups' && <GroupBindings groups={liveGroups} loading={loading} busy={busy} canManage={canManage} onRefresh={refresh} onAdd={add} />}
-        {page === 'sync' && <RoleSync groups={groups} toast={toast} />}
-        {page === 'audit' && <AuditLogs />}
-        {page === 'settings' && <Settings toast={toast} />}
+        {page === 'sync' && <RoleSync groups={liveGroups} accounts={accounts} busy={busy} onSync={onSync} />}
+        {page === 'audit' && <AuditLogs logs={data?.audit || []} />}
+        {page === 'settings' && <Settings />}
       </div>
     </div>
     {note && <div className="rbx-toast" role="status">{note}</div>}
