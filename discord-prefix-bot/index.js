@@ -213,7 +213,7 @@ client.on("interactionCreate", async interaction => {
       const description = interaction.fields.getTextInputValue("description");
       const safeName = interaction.user.username.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 16) || "member";
       const channel = await interaction.guild.channels.create({
-        name: ("ticket-" + safeName + "-" + interaction.user.id.slice(-4)).slice(0, 90), type: ChannelType.GuildText, parent: category.id,
+        name: ("🎫︱" + safeName).slice(0, 90), type: ChannelType.GuildText, parent: category.id,
         topic: "ticket-owner:" + interaction.user.id + " | ticket-type:" + selected.value + " | ticket-status:open | ticket-claimed:none | ticket-priority:normal",
         permissionOverwrites: [
           { id: interaction.guild.roles.everyone.id, deny: [PermissionFlagsBits.ViewChannel] },
