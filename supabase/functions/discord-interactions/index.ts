@@ -892,60 +892,78 @@ async function getRobloxGroupRolesFor(groupId: string) {
   return normalized;
 }
 const roleMappingRefreshCache = new Map<string, { at: number; matched: number }>();
+// Serialize role refreshes per guild within the same Edge Function isolate.
+// Cron sync processes multiple accounts concurrently; without this queue, two
+// accounts can both observe a missing role and create duplicate Discord roles.
+const roleMappingRefreshQueues = new Map<string, Promise<number>>();
 async function refreshAutomaticRoleMappings(guildId: string, groupId: string, force = false) {
   const cacheKey = guildId + ":" + groupId;
   const cached = roleMappingRefreshCache.get(cacheKey);
   if (!force && cached && Date.now() - cached.at < 45_000) return cached.matched;
-  const binding = await admin.from("roblox_group_bindings").select("group_id").eq("guild_id", guildId).eq("group_id", groupId).maybeSingle();
-  if (binding.error) throw binding.error;
-  if (!binding.data) { roleMappingRefreshCache.delete(cacheKey); return 0; }
-  const [groupRoles, discordRoles] = await Promise.all([
-    getRobloxGroupRolesFor(groupId),
-    discord("/guilds/" + guildId + "/roles", "GET", undefined)
-  ]);
-  if (!Array.isArray(discordRoles)) throw new Error("Daftar role Discord tidak dapat dibaca.");
-  const normalizeRoleName = (value: string) => String(value || "").normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase("id-ID");
-  const existingMappings = await admin.from("roblox_role_mappings").select("roblox_role_id,discord_role_id,mapping_source").eq("guild_id", guildId).eq("group_id", groupId);
-  if (existingMappings.error) throw existingMappings.error;
-  let matched = 0;
-  const rows: any[] = [];
-  for (const role of groupRoles) {
-    const rid = String(role.id || ""), roleName = String(role.displayName || role.name || "").trim(), rank = Number(role.rank);
-    if (!rid || !roleName || !Number.isInteger(rank)) continue;
-    const normalizedName = normalizeRoleName(roleName);
-    const candidates = discordRoles.filter((x: any) => String(x.id) !== guildId && normalizeRoleName(String(x.name || "")) === normalizedName);
-    const prior = (existingMappings.data || []).find((m: any) => String(m.roblox_role_id) === rid && candidates.some((candidate: any) => String(candidate.id) === String(m.discord_role_id)));
-    let dr = prior
-      ? candidates.find((candidate: any) => String(candidate.id) === String(prior.discord_role_id))
-      : candidates.length === 1 ? candidates[0] : null;
-    if (!dr && candidates.length > 1) {
-      console.warn("Ambiguous exact Discord role name; skipped to avoid assigning the wrong role:", { groupId, rid, roleName, candidates: candidates.map((candidate: any) => String(candidate.id)) });
-      continue;
-    }
-    if (!dr) {
-      dr = await discord("/guilds/" + guildId + "/roles", "POST", {
-        name: roleName.slice(0, 100),
-        permissions: "0",
-        mentionable: false,
-        hoist: false
+
+  const previous = roleMappingRefreshQueues.get(guildId) ?? Promise.resolve(0);
+  const task = previous.catch(() => 0).then(async () => {
+    const latest = roleMappingRefreshCache.get(cacheKey);
+    if (!force && latest && Date.now() - latest.at < 45_000) return latest.matched;
+
+    const binding = await admin.from("roblox_group_bindings").select("group_id").eq("guild_id", guildId).eq("group_id", groupId).maybeSingle();
+    if (binding.error) throw binding.error;
+    if (!binding.data) { roleMappingRefreshCache.delete(cacheKey); return 0; }
+    const [groupRoles, discordRoles] = await Promise.all([
+      getRobloxGroupRolesFor(groupId),
+      discord("/guilds/" + guildId + "/roles", "GET", undefined)
+    ]);
+    if (!Array.isArray(discordRoles)) throw new Error("Daftar role Discord tidak dapat dibaca.");
+    const normalizeRoleName = (value: string) => String(value || "").normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase("id-ID");
+    const existingMappings = await admin.from("roblox_role_mappings").select("roblox_role_id,discord_role_id,mapping_source").eq("guild_id", guildId).eq("group_id", groupId);
+    if (existingMappings.error) throw existingMappings.error;
+    let matched = 0;
+    const rows: any[] = [];
+    for (const role of groupRoles) {
+      const rid = String(role.id || ""), roleName = String(role.displayName || role.name || "").trim(), rank = Number(role.rank);
+      if (!rid || !roleName || !Number.isInteger(rank)) continue;
+      const normalizedName = normalizeRoleName(roleName);
+      const candidates = discordRoles.filter((x: any) => String(x.id) !== guildId && normalizeRoleName(String(x.name || "")) === normalizedName);
+      const prior = (existingMappings.data || []).find((m: any) => String(m.roblox_role_id) === rid && candidates.some((candidate: any) => String(candidate.id) === String(m.discord_role_id)));
+      let dr = prior
+        ? candidates.find((candidate: any) => String(candidate.id) === String(prior.discord_role_id))
+        : candidates.length === 1 ? candidates[0] : null;
+      if (!dr && candidates.length > 1) {
+        console.warn("Ambiguous exact Discord role name; skipped to avoid assigning the wrong role:", { groupId, rid, roleName, candidates: candidates.map((candidate: any) => String(candidate.id)) });
+        continue;
+      }
+      if (!dr) {
+        dr = await discord("/guilds/" + guildId + "/roles", "POST", {
+          name: roleName.slice(0, 100),
+          permissions: "0",
+          mentionable: false,
+          hoist: false
+        });
+        if (!dr?.id) throw new Error("Discord role creation returned no role ID for Roblox rank: " + roleName);
+        discordRoles.push(dr);
+        console.log("Created missing Discord role for exact Roblox rank:", { groupId, robloxRoleId: rid, discordRoleId: String(dr.id), roleName });
+      }
+      rows.push({
+        guild_id: guildId, group_id: groupId, roblox_role_id: rid, roblox_role_name: roleName,
+        roblox_rank: rank, discord_role_id: String(dr.id), mapping_source: "automatic", updated_at: new Date().toISOString()
       });
-      if (!dr?.id) throw new Error("Discord role creation returned no role ID for Roblox rank: " + roleName);
-      discordRoles.push(dr);
-      console.log("Created missing Discord role for exact Roblox rank:", { groupId, robloxRoleId: rid, discordRoleId: String(dr.id), roleName });
+      matched++;
     }
-    rows.push({
-      guild_id: guildId, group_id: groupId, roblox_role_id: rid, roblox_role_name: roleName,
-      roblox_rank: rank, discord_role_id: String(dr.id), mapping_source: "automatic", updated_at: new Date().toISOString()
-    });
-    matched++;
+    if (rows.length) {
+      const saved = await admin.from("roblox_role_mappings").upsert(rows, { onConflict: "guild_id,group_id,roblox_role_id" });
+      if (saved.error) throw saved.error;
+    }
+    roleMappingRefreshCache.set(cacheKey, { at: Date.now(), matched });
+    console.log("Exact-match Roblox role mapping refresh:", { groupId, groupRoleCount: groupRoles.length, matched, cacheTtlMs: 45000 });
+    return matched;
+  });
+
+  roleMappingRefreshQueues.set(guildId, task);
+  try {
+    return await task;
+  } finally {
+    if (roleMappingRefreshQueues.get(guildId) === task) roleMappingRefreshQueues.delete(guildId);
   }
-  if (rows.length) {
-    const saved = await admin.from("roblox_role_mappings").upsert(rows, { onConflict: "guild_id,group_id,roblox_role_id" });
-    if (saved.error) throw saved.error;
-  }
-  roleMappingRefreshCache.set(cacheKey, { at: Date.now(), matched });
-  console.log("Exact-match Roblox role mapping refresh:", { groupId, groupRoleCount: groupRoles.length, matched, cacheTtlMs: 45000 });
-  return matched;
 }
 async function syncVerifiedRobloxMember(guildId: string, discordUserId: string, robloxUserId: string) {
   const br = await admin.from("roblox_group_bindings").select("group_id,bind_mode").eq("guild_id", guildId);
