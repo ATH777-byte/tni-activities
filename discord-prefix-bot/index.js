@@ -162,24 +162,25 @@ client.on("interactionCreate", async interaction => {
       const publishedAt = new Date().toLocaleDateString("id-ID", {
         day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Jakarta"
       });
-      const publicationContent = [
-        "╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮",
-        "　　　**INDONESIAN ACTIVITIES**",
-        "　　　　　**J U R N A L I S**",
-        "╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯",
-        "",
-        "**INFORMASI RESMI**　·　" + publishedAt,
-        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
-        "",
-        text,
-        "",
-        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
-        "-# NGI  /  OFFICIAL PUBLICATION DESK"
-      ].join("\n");
+      const publication = new EmbedBuilder()
+        .setColor(0x343a40)
+        .setAuthor({ name: "INDONESIAN ACTIVITIES  /  OFFICIAL MEDIA", iconURL: client.user.displayAvatarURL() })
+        .setTitle("JURNALIS  •  INFORMASI RESMI")
+        .setDescription([
+          "**PUBLICATION DESK**  /  " + publishedAt,
+          "",
+          "━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+          "",
+          text,
+          "",
+          "━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+        ].join("\n"))
+        .setFooter({ text: "NGI  •  OFFICIAL PUBLICATION DESK" })
+        .setTimestamp();
+      if (image) publication.setImage(image.url);
       await interaction.deferReply({ ephemeral: true });
       await destination.send({
-        content: publicationContent,
-        files: image ? [{ attachment: image.url, name: image.name || "publikasi-image" }] : [],
+        embeds: [publication],
         allowedMentions: { parse: [] }
       });
       return interaction.editReply({ content: "Publikasi berhasil dikirim ke " + destination.toString() + "." });
