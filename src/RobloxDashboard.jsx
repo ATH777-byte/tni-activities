@@ -33,7 +33,7 @@ export default function RobloxDashboard({ session, data, loading: externalLoadin
   const role = session?.user?.app_metadata?.role
   const canManage = role === 'admin'
 
-  const request = async (method = 'GET', body) => {
+  const request = useCallback(async (method = 'GET', body) => {
     if (!session?.access_token) throw new Error('Sesi Staff diperlukan untuk memuat data Group Bind.')
     const response = await fetch(SUPABASE_URL + '/functions/v1/roblox-group-bindings', {
       method,
@@ -43,7 +43,7 @@ export default function RobloxDashboard({ session, data, loading: externalLoadin
     const data = await response.json().catch(() => null)
     if (!response.ok) throw new Error(data?.error || 'Permintaan Group Bind gagal.')
     return data
-  }
+  }, [session?.access_token])
   const load = useCallback(async () => {
     if (!session?.access_token) return
     setGroupLoading(true)
@@ -52,7 +52,7 @@ export default function RobloxDashboard({ session, data, loading: externalLoadin
       setLiveGroups(Array.isArray(data?.groups) ? data.groups : [])
     } catch (e) { toast(e.message) }
     finally { setGroupLoading(false) }
-  }, [session?.access_token])
+  }, [request, toast])
   useEffect(() => { load() }, [load])
 
   const refresh = async () => {
