@@ -123,9 +123,10 @@ client.once("ready", async () => {
 });
 
 
-const RECRUITMENT_CATEGORY_ID = "1565182243012350012";
-async function getRecruitmentCategory(guild) {
-  const category = guild.channels.cache.get(RECRUITMENT_CATEGORY_ID) || await guild.channels.fetch(RECRUITMENT_CATEGORY_ID).catch(() => null);
+const TICKET_PARENT_CATEGORY_IDS = ["1565182243012350012", "1583217765555372218"];
+async function getTicketCategory(guild, categoryId) {
+  if (!TICKET_PARENT_CATEGORY_IDS.includes(categoryId)) return null;
+  const category = guild.channels.cache.get(categoryId) || await guild.channels.fetch(categoryId).catch(() => null);
   return category?.type === ChannelType.GuildCategory ? category : null;
 }
 function hasHighRank(member) {
@@ -192,23 +193,25 @@ client.on("interactionCreate", async interaction => {
     if (interaction.isStringSelectMenu() && interaction.customId === "ticket:create") {
       const selected = TICKET_CATEGORIES.find(x => x.value === interaction.values[0]);
       if (!selected) return interaction.reply({ content: "Kategori tidak valid.", ephemeral: true });
-      const category = await getRecruitmentCategory(interaction.guild);
-      if (!category) return interaction.reply({ content: "Category **Recruitment** belum ditemukan. Buat category bernama Recruitment terlebih dahulu.", ephemeral: true });
-      const active = interaction.guild.channels.cache.find(c => c.type === ChannelType.GuildText && c.parentId === category.id &&
+      const panelCategoryId = interaction.channel?.parentId;
+      const category = await getTicketCategory(interaction.guild, panelCategoryId);
+      if (!category) return interaction.reply({ content: "Panel tiket harus berada di dalam salah satu kategori tiket yang telah ditentukan.", ephemeral: true });
+      const active = interaction.guild.channels.cache.find(c => c.type === ChannelType.GuildText && TICKET_PARENT_CATEGORY_IDS.includes(c.parentId) &&
         c.topic?.includes("ticket-owner:" + interaction.user.id) && c.topic?.includes("ticket-status:open"));
       if (active) return interaction.reply({ content: "Kamu masih memiliki tiket aktif: " + active, ephemeral: true });
-      const modal = new ModalBuilder().setCustomId("ticket:details:" + selected.value).setTitle("Detail Permohonan");
+      const modal = new ModalBuilder().setCustomId("ticket:details:" + category.id + ":" + selected.value).setTitle("Detail Permohonan");
       const details = new TextInputBuilder().setCustomId("description").setLabel("Jelaskan kebutuhan atau masalahmu").setStyle(TextInputStyle.Paragraph).setPlaceholder("Tuliskan kronologi dan informasi yang diperlukan...").setMinLength(10).setMaxLength(1500).setRequired(true);
       modal.addComponents(new ActionRowBuilder().addComponents(details));
       return interaction.showModal(modal);
     }
 
     if (interaction.isModalSubmit() && interaction.customId.startsWith("ticket:details:")) {
-      const selected = TICKET_CATEGORIES.find(x => x.value === interaction.customId.split(":")[2]);
+      const [, , panelCategoryId, selectedValue] = interaction.customId.split(":");
+      const selected = TICKET_CATEGORIES.find(x => x.value === selectedValue);
       if (!selected) return interaction.reply({ content: "Kategori tidak valid.", ephemeral: true });
-      const category = await getRecruitmentCategory(interaction.guild);
-      if (!category) return interaction.reply({ content: "Category **Recruitment** belum ditemukan.", ephemeral: true });
-      const active = interaction.guild.channels.cache.find(c => c.type === ChannelType.GuildText && c.parentId === category.id &&
+      const category = await getTicketCategory(interaction.guild, panelCategoryId);
+      if (!category) return interaction.reply({ content: "Kategori tujuan tiket tidak ditemukan atau tidak diizinkan.", ephemeral: true });
+      const active = interaction.guild.channels.cache.find(c => c.type === ChannelType.GuildText && TICKET_PARENT_CATEGORY_IDS.includes(c.parentId) &&
         c.topic?.includes("ticket-owner:" + interaction.user.id) && c.topic?.includes("ticket-status:open"));
       if (active) return interaction.reply({ content: "Kamu masih memiliki tiket aktif: " + active, ephemeral: true });
       await interaction.deferReply({ ephemeral: true });
