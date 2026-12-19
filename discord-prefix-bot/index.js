@@ -128,7 +128,7 @@ async function getRecruitmentCategory(guild) {
   return category?.type === ChannelType.GuildCategory ? category : null;
 }
 function hasHighRank(member) {
-  return member.roles?.cache?.has(HIGH_RANK_ROLE_ID) || member.permissions?.has(PermissionFlagsBits.Administrator);
+  return Boolean(member.roles?.cache?.has(HIGH_RANK_ROLE_ID));
 }
 client.on("interactionCreate", async interaction => {
   console.log("[INTERACTION RECEIVED]", interaction.isChatInputCommand() ? "/" + interaction.commandName : interaction.customId || "other", "guild:", interaction.guildId);
@@ -319,7 +319,7 @@ client.on("interactionCreate", async interaction => {
         return interaction.reply({ content: "Tiket berhasil dibuka kembali.", ephemeral: true });
       }
       if (interaction.customId === "ticket:close") {
-        if (!highRank && interaction.user.id !== ownerId) return interaction.reply({ content: "Hanya pemilik tiket atau High Rank yang dapat menutup tiket.", ephemeral: true });
+        if (!highRank) return interaction.reply({ content: "Hanya anggota dengan role High Rank yang dapat menutup tiket.", ephemeral: true });
         if (status === "closed") return interaction.reply({ content: "Tiket sudah ditutup.", ephemeral: true });
         await interaction.deferReply();
         const fetched = await channel.messages.fetch({ limit: 100 });
