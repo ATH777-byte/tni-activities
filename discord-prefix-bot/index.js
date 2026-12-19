@@ -230,7 +230,13 @@ client.once("ready", async () => {
     ];
     for (const guildId of guildIds) {
       const existing = await client.application.commands.fetch({ guildId });
-      for (const command of commands) {
+      const guildCommands = guildId === "1583746648100569090"
+        ? [...commands,
+          { name: "welcome", description: "Uji pesan welcome ke channel yang telah dikonfigurasi" },
+          { name: "goodbye", description: "Uji pesan goodbye ke channel yang telah dikonfigurasi" }
+        ]
+        : commands;
+      for (const command of guildCommands) {
         const current = existing.find(item => item.name === command.name);
         if (!current) {
           await client.application.commands.create(command, guildId);
@@ -280,6 +286,73 @@ client.on("interactionCreate", async interaction => {
       return;
     }
     const guildConfig = getGuildConfig(interaction.guildId);
+
+    if (interaction.isChatInputCommand() && ["welcome", "goodbye"].includes(interaction.commandName)) {
+      if (interaction.guildId !== "1583746648100569090") {
+        return interaction.reply({ content: "Command test welcome/goodbye hanya tersedia di server yang telah dikonfigurasi.", ephemeral: true });
+      }
+      if (!hasHighRank(interaction.member, interaction.guildId)) {
+        return interaction.reply({ content: "Hanya petugas High Rank yang dapat menggunakan command test ini.", ephemeral: true });
+      }
+      const isWelcome = interaction.commandName === "welcome";
+      const targetChannelId = isWelcome ? guildConfig.welcomeChannelId : guildConfig.goodbyeChannelId;
+      const targetChannel = await getGreetingChannel(interaction.guild, targetChannelId);
+      if (!targetChannel) {
+        return interaction.reply({ content: "Channel " + (isWelcome ? "Welcome" : "Goodbye") + " belum tersedia atau bot tidak dapat mengirim pesan ke sana.", ephemeral: true });
+      }
+
+      const member = interaction.member;
+      const displayName = member.displayName || member.user.globalName || member.user.username;
+      const embed = isWelcome
+        ? new EmbedBuilder()
+            .setColor(0x3b82a0)
+            .setAuthor({ name: "🌐  INDONESIAN ACTIVITIES  /  COMMUNITY" })
+            .setTitle("✨  SELAMAT DATANG  ✨")
+            .setDescription([
+              "╭・🛡️ **PERSONNEL ARRIVAL**",
+              "│",
+              "│  Selamat datang di **" + interaction.guild.name + "**!",
+              "│  Halo " + member.toString() + ", senang kamu bergabung bersama kami.",
+              "│",
+              "╰・📌 Silakan baca peraturan server dan selesaikan proses verifikasi."
+            ].join("\n"))
+            .addFields(
+              { name: "👤  ANGGOTA BARU", value: member.user.username, inline: true },
+              { name: "🌐  TOTAL ANGGOTA", value: String(interaction.guild.memberCount), inline: true }
+            )
+            .setImage("https://cdn.discordapp.com/attachments/1583122047863750837/1583892464719364296/Indonesia.jpg?ex=6b280a4e&is=6b26b8ce&hm=678ad9bc18d50a01de06452a02fb69400dd41336af6e7ef4b871e6986bfba05e")
+            .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
+            .setFooter({ text: "✨  NGI  •  WELCOME DESK  ✨" })
+            .setTimestamp()
+        : new EmbedBuilder()
+            .setColor(0x555b63)
+            .setAuthor({ name: "🌐  INDONESIAN ACTIVITIES  /  COMMUNITY" })
+            .setTitle("👋  SAMPAI JUMPA  👋")
+            .setDescription([
+              "╭・📤 **PERSONNEL DEPARTURE**",
+              "│",
+              "│  **" + displayName + "** telah meninggalkan **" + interaction.guild.name + "**.",
+              "│  Terima kasih telah menjadi bagian dari komunitas kami.",
+              "│",
+              "╰・🤝 Semoga sukses di mana pun kamu berada."
+            ].join("\n"))
+            .addFields(
+              { name: "👤  USERNAME", value: member.user.username, inline: true },
+              { name: "🌐  SISA ANGGOTA", value: String(Math.max(interaction.guild.memberCount - 1, 0)), inline: true }
+            )
+            .setImage("https://cdn.discordapp.com/attachments/1583122047863750837/1583892464719364296/Indonesia.jpg?ex=6b280a4e&is=6b26b8ce&hm=678ad9bc18d50a01de06452a02fb69400dd41336af6e7ef4b871e6986bfba05e")
+            .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
+            .setFooter({ text: "💠  NGI  •  COMMUNITY RECORD  💠" })
+            .setTimestamp();
+
+      await interaction.deferReply({ ephemeral: true });
+      await targetChannel.send({
+        embeds: [embed],
+        allowedMentions: isWelcome ? { users: [interaction.user.id] } : { parse: [] }
+      });
+      return interaction.editReply({ content: "Preview " + (isWelcome ? "Welcome" : "Goodbye") + " berhasil dikirim ke " + targetChannel.toString() + "." });
+    }
+
     if (interaction.isChatInputCommand() && ["verify", "update"].includes(interaction.commandName)) {
       await interaction.deferReply({ ephemeral: true });
       try {
