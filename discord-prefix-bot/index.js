@@ -98,7 +98,7 @@ client.once("ready", async () => {
       { name: "bindsync", description: "Sinkronkan ulang role seluruh akun Roblox terverifikasi" },
       { name: "ticket-panels", description: "Kirim panel layanan tiket resmi di channel ini" },
       { name: "jurnalis", description: "Publikasikan informasi atau berita ke channel pilihan", options: [
-        { type: 3, name: "teks", description: "Isi berita atau informasi yang akan dipublikasikan", required: true, max_length: 1800 },
+        { type: 3, name: "teks", description: "Isi berita atau informasi yang akan dipublikasikan", required: true, max_length: 1650 },
         { type: 7, name: "tujuan_channel", description: "Channel tujuan publikasi", required: true, channel_types: [0, 5] },
         { type: 11, name: "gambar", description: "Lampiran gambar untuk publikasi (opsional)", required: false }
       ] }
@@ -162,25 +162,23 @@ client.on("interactionCreate", async interaction => {
       const publishedAt = new Date().toLocaleDateString("id-ID", {
         day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Jakarta"
       });
-      const publication = new EmbedBuilder()
-        .setColor(0x343a40)
-        .setAuthor({ name: "INDONESIAN ACTIVITIES  /  OFFICIAL MEDIA", iconURL: client.user.displayAvatarURL() })
-        .setTitle("JURNALIS  •  INFORMASI RESMI")
-        .setDescription([
-          "**PUBLICATION DESK**  /  " + publishedAt,
-          "",
-          "━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
-          "",
-          text,
-          "",
-          "━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-        ].join("\n"))
-        .setFooter({ text: "NGI  •  OFFICIAL PUBLICATION DESK" })
-        .setTimestamp();
-      if (image) publication.setImage(image.url);
+      const publicationContent = [
+        "**INDONESIAN ACTIVITIES  /  OFFICIAL MEDIA**",
+        "",
+        "# JURNALIS  •  INFORMASI RESMI",
+        "**PUBLICATION DESK**  /  " + publishedAt,
+        "",
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        "",
+        text,
+        "",
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        "*NGI  •  OFFICIAL PUBLICATION DESK*"
+      ].join("\n");
       await interaction.deferReply({ ephemeral: true });
       await destination.send({
-        embeds: [publication],
+        content: publicationContent,
+        files: image ? [image] : [],
         allowedMentions: { parse: [] }
       });
       return interaction.editReply({ content: "Publikasi berhasil dikirim ke " + destination.toString() + "." });
