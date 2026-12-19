@@ -305,7 +305,7 @@ client.on("interactionCreate", async interaction => {
     }
 
     if (interaction.isChatInputCommand() && ["verify", "update"].includes(interaction.commandName)) {
-      await interaction.deferReply({ ephemeral: true });
+      await interaction.deferReply();
       try {
         const response = await fetch(ROBLOX_COMMAND_BRIDGE_URL, {
           method: "POST",
