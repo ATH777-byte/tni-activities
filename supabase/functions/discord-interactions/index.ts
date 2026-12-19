@@ -718,7 +718,7 @@ async function ensureRobloxVerifyCommand(applicationId: string, guildId: string)
   if (!listed.ok) throw new Error("Cannot inspect /verify command: " + listed.status);
   const commands = await listed.json();
   const existing = Array.isArray(commands) ? commands.find((c: any) => c.name === "verify") : null;
-  const payload = { name: "verify", description: "Hubungkan akun Roblox melalui website resmi" };
+  const payload = { name: "verify", description: "Ajukan akun Roblox untuk diperiksa Staff" };
   if (!existing) {
     const created = await fetch(base, { method: "POST", headers, body: JSON.stringify(payload) });
     if (!created.ok) throw new Error("Cannot register /verify: " + created.status);
@@ -2351,12 +2351,12 @@ Deno.serve(async (req: Request) => {
     try {
       const connectUrl = await createRobloxSubmissionUrl(guildId, discordUserId);
       return json({ type: 4, data: {
-        content: "Hubungkan akun Roblox melalui website resmi INDONESIAN ACTIVITIES. Masuk ke akun Roblox milik sendiri dan setujui izin aplikasi. Tidak perlu memasukkan username.",
+        content: "Kirim pengajuan akun Roblox melalui website INDONESIAN ACTIVITIES. Masukkan username Roblox pada formulir; Staff akan memeriksa pengajuan melalui Discord. Akun baru terhubung setelah disetujui.",
         components: [{ type: 1, components: [{ type: 2, style: 5, label: "Buka Website Verifikasi", url: connectUrl }] }],
         flags: 64
       } });
     } catch (e) {
-      console.error("/verify OAuth link:", (e as Error).message);
+      console.error("/verify submission link:", (e as Error).message);
       return json({ type: 4, data: { content: "Tautan pengajuan belum dapat dibuat. Coba lagi atau hubungi Staff.", flags: 64 } });
     }
   }
