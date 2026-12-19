@@ -125,12 +125,13 @@
 .rbx-feed li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
 .rbx-feed li:last-child { border-bottom: 0; }
 .rbx-feed b { display: block; font-size: 13px; }
-.rbx-feed span, .rbx-feed small { display: block; margin-top: 3px; color: var(--rbx-soft); font-size: 11px; line-height: 1.45; }
+.rbx-feed li > div > span, .rbx-feed li > div > small, .rbx-feed-side > small, .rbx-person small { display: block; margin-top: 3px; color: var(--rbx-soft); font-size: 11px; line-height: 1.45; }
 .rbx-feed-side { display: grid; justify-items: end; gap: 6px; flex: 0 0 auto; text-align: right; }
 .rbx-feed.is-people li { padding: 0; }
 .rbx-feed.is-people button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 6px; border: 0; border-radius: 12px; background: transparent; color: #fff; cursor: pointer; text-align: left; }
 .rbx-feed.is-people button:hover { background: rgba(255,255,255,.08); }
-.rbx-feed.is-people button > span { flex: 1; min-width: 0; }
+.rbx-feed.is-people button > .rbx-person { flex: 1; min-width: 0; }
+.rbx-feed.is-people .rbx-avatar, .rbx-feed.is-people .rbx-badge { flex: 0 0 auto; }
 .rbx-bars { display: grid; gap: 14px; }
 .rbx-bars > div { display: grid; grid-template-columns: 90px minmax(0, 1fr) 36px; align-items: center; gap: 12px; font-size: 12px; }
 .rbx-bar { height: 12px; border-radius: 99px; background: rgba(0,0,0,.25); overflow: hidden; }

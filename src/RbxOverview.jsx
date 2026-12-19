@@ -17,7 +17,7 @@ export default function Overview({ accounts, groups, go, open }) {
         <ul className="rbx-feed">{AUDIT.slice(0, 6).map(l => <li key={l.id}><div><b>{l.type}</b><span>{l.description}</span><small>{l.roblox} / {l.discord}</small></div><div className="rbx-feed-side"><Badge status={l.status} /><small>{l.time}</small></div></li>)}</ul>
       </Panel>
       <Panel title="Recent Account Connections" subtitle="Akun yang terakhir dihubungkan" actions={<button className="rbx-btn is-ghost" onClick={() => go('accounts')}>LIHAT SEMUA</button>}>
-        <ul className="rbx-feed is-people">{accounts.slice(0, 5).map(a => <li key={a.id}><button onClick={() => open(a.id)}><Avatar name={a.robloxName} /><span><b>{a.robloxName}</b><small>{a.discordName} / {a.rank}</small></span><Badge status={a.status} /></button></li>)}</ul>
+        <ul className="rbx-feed is-people">{accounts.slice(0, 5).map(a => <li key={a.id}><button onClick={() => open(a.id)}><Avatar name={a.robloxName} /><span className="rbx-person"><b>{a.robloxName}</b><small>{a.discordName} / {a.rank}</small></span><Badge status={a.status} /></button></li>)}</ul>
       </Panel>
     </div>
     <Panel title="Distribusi Verifikasi" subtitle="Perbandingan status verifikasi seluruh akun">
