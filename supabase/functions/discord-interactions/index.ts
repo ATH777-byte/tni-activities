@@ -915,10 +915,23 @@ async function refreshAutomaticRoleMappings(guildId: string, groupId: string, fo
     const normalizedName = normalizeRoleName(roleName);
     const candidates = discordRoles.filter((x: any) => String(x.id) !== guildId && normalizeRoleName(String(x.name || "")) === normalizedName);
     const prior = (existingMappings.data || []).find((m: any) => String(m.roblox_role_id) === rid && candidates.some((candidate: any) => String(candidate.id) === String(m.discord_role_id)));
-    const dr = prior ? candidates.find((candidate: any) => String(candidate.id) === String(prior.discord_role_id)) : candidates.length === 1 ? candidates[0] : null;
-    if (!dr) {
-      console.warn("No unique exact existing Discord role match; skipped without creating or deleting anything:", { groupId, rid, roleName, candidates: candidates.length });
+    let dr = prior
+      ? candidates.find((candidate: any) => String(candidate.id) === String(prior.discord_role_id))
+      : candidates.length === 1 ? candidates[0] : null;
+    if (!dr && candidates.length > 1) {
+      console.warn("Ambiguous exact Discord role name; skipped to avoid assigning the wrong role:", { groupId, rid, roleName, candidates: candidates.map((candidate: any) => String(candidate.id)) });
       continue;
+    }
+    if (!dr) {
+      dr = await discord("/guilds/" + guildId + "/roles", "POST", {
+        name: roleName.slice(0, 100),
+        permissions: "0",
+        mentionable: false,
+        hoist: false
+      });
+      if (!dr?.id) throw new Error("Discord role creation returned no role ID for Roblox rank: " + roleName);
+      discordRoles.push(dr);
+      console.log("Created missing Discord role for exact Roblox rank:", { groupId, robloxRoleId: rid, discordRoleId: String(dr.id), roleName });
     }
     rows.push({
       guild_id: guildId, group_id: groupId, roblox_role_id: rid, roblox_role_name: roleName,
@@ -1023,32 +1036,19 @@ async function syncVerifiedRobloxMember(guildId: string, discordUserId: string, 
   let nickname = currentNickname;
   let nicknameStatus = "Tidak ada perubahan";
   let warning = "";
-  if (firstDesired) {
-    // Nickname prefix comes from the member's Roblox rank/role name
-    // inside the primary Bind All group, never from the Roblox group name.
-    const mainGroupBinding = bindings[0];
-    const mainGroupMembership: any = mainGroupBinding
-      ? membershipByGroup.get(String(mainGroupBinding.group_id))
-      : undefined;
-    const mainRobloxRoleName = String(mainGroupMembership?.role?.name || "");
-    const rolePrefix = mainRobloxRoleName.match(/^\s*(\[[^\]]+\])/);
-    const prefix = rolePrefix?.[1] || "";
-    const proposed = (prefix ? prefix + " " : "") + robloxUsername;
-    const clipped = proposed.slice(0, 32);
-    if (currentNickname !== clipped) {
-      try {
-        await discord("/guilds/" + guildId + "/members/" + discordUserId, "PATCH", { nick: clipped });
-        nickname = clipped;
-        nicknameStatus = "Berhasil diperbarui";
-      } catch (_e) {
-        warning = "Bot tidak memiliki izin untuk mengubah nickname anggota.";
-        nicknameStatus = "Gagal diperbarui";
-      }
-    } else {
-      nicknameStatus = "Sudah sesuai";
+  // Always use the Roblox username as the Discord nickname, without prefixes.
+  const clipped = robloxUsername.slice(0, 32);
+  if (memberBindings.length && currentNickname !== clipped) {
+    try {
+      await discord("/guilds/" + guildId + "/members/" + discordUserId, "PATCH", { nick: clipped });
+      nickname = clipped;
+      nicknameStatus = "Berhasil diperbarui";
+    } catch (_e) {
+      warning = "Bot tidak memiliki izin untuk mengubah nickname anggota.";
+      nicknameStatus = "Gagal diperbarui";
     }
-  } else {
-    nicknameStatus = "Tidak ada role mapping untuk rank pada group yang diikuti";
+  } else if (memberBindings.length) {
+    nicknameStatus = "Sudah sesuai";
   }
   const up = await admin.from("roblox_verified_accounts").update({ last_synced_at: new Date().toISOString() }).eq("guild_id", guildId).eq("discord_user_id", discordUserId);
   if (up.error) throw up.error;
