@@ -115,6 +115,7 @@ async function refreshOne(groupId: string, actorId: string, bindIfMissing = fals
       updated_at: new Date().toISOString()
     }];
   });
+  if (!bindIfMissing && roles.length > 0 && rows.length === 0) throw new Error("Tidak ditemukan role Discord yang cocok. Mapping lama dipertahankan.");
   const { error: deleteError } = await db.from("roblox_role_mappings")
     .delete().eq("guild_id", GUILD_ID).eq("group_id", groupId).eq("mapping_source", "automatic");
   if (deleteError) throw deleteError;
