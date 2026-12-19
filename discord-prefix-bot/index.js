@@ -13,6 +13,10 @@ const client = new Client({
     GatewayIntentBits.MessageContent,
     GatewayIntentBits.GuildMessageReactions,
     GatewayIntentBits.GuildMembers,
+    GatewayIntentBits.GuildModeration,
+    GatewayIntentBits.GuildVoiceStates,
+    GatewayIntentBits.GuildInvites,
+    GatewayIntentBits.GuildEmojisAndStickers,
   ],
   partials: [Partials.Message, Partials.Channel, Partials.Reaction, Partials.GuildMember],
 });
@@ -29,6 +33,7 @@ const SERVER_CONFIGS = {
   "1583746648100569090": {
     dailyCheckChannelId: "1583746649484689462",
     dailyCheckLogChannelId: "1583877815403810958",
+    auditLogChannelId: "1583896962640519350",
     highRankRoleId: "1583746648599830652",
     welcomeChannelId: "1583746649296216121",
     goodbyeChannelId: "1583746649296216122",
@@ -117,6 +122,176 @@ async function forwardDailyReaction(reaction, user, type) {
     console.error("Failed to forward Daily Activity reaction:", error);
   }
 }
+
+
+function clipLog(value, max = 900) {
+  const text = String(value ?? "").trim();
+  if (!text) return "(kosong)";
+  return text.length > max ? text.slice(0, max - 3) + "..." : text;
+}
+
+async function sendAuditLog(guild, title, description, color = 0x4b5563, fields = []) {
+  const config = getGuildConfig(guild?.id);
+  if (!config?.auditLogChannelId) return;
+  try {
+    const channel = guild.channels.cache.get(config.auditLogChannelId)
+      || await guild.channels.fetch(config.auditLogChannelId).catch(() => null);
+    if (!channel?.isTextBased() || !channel.send) {
+      console.error("Audit log channel unavailable:", config.auditLogChannelId);
+      return;
+    }
+    const embed = new EmbedBuilder()
+      .setColor(color)
+      .setTitle("SERVER AUDIT  /  " + clipLog(title, 240))
+      .setDescription(clipLog(description, 3800))
+      .addFields(fields.slice(0, 8).map(field => ({
+        name: clipLog(field.name, 250),
+        value: clipLog(field.value, 1000),
+        inline: Boolean(field.inline)
+      })))
+      .setFooter({ text: guild.name + " • SERVER ACTIVITY LOG" })
+      .setTimestamp();
+    await channel.send({ embeds: [embed], allowedMentions: { parse: [] } });
+  } catch (error) {
+    console.error("Failed to write server audit log:", error);
+  }
+}
+
+function auditMemberLabel(member) {
+  return member?.user
+    ? (member.displayName || member.user.globalName || member.user.username) + " (@" + member.user.username + ")"
+    : "Unknown member";
+}
+
+client.on("messageCreate", message => {
+  if (!message.guild || message.author.bot || !getGuildConfig(message.guildId)?.auditLogChannelId) return;
+  if (message.channelId === getGuildConfig(message.guildId).auditLogChannelId) return;
+  void sendAuditLog(message.guild, "PESAN DIKIRIM", "**Pengirim:** " + auditMemberLabel({ user: message.author, displayName: message.member?.displayName }) +
+    "\\n**Channel:** " + message.channel.toString() + "\\n**Isi:** " + clipLog(message.content || (message.attachments.size ? "[Lampiran]" : "[Pesan tanpa teks]"), 1800) +
+    (message.attachments.size ? "\\n**Lampiran:** " + [...message.attachments.values()].map(a => a.url).join("\\n") : ""), 0x64748b);
+});
+
+client.on("messageUpdate", async (oldMessage, newMessage) => {
+  try {
+    if (oldMessage.partial) await oldMessage.fetch();
+    if (newMessage.partial) await newMessage.fetch();
+    if (!newMessage.guild || newMessage.author?.bot || newMessage.channelId === getGuildConfig(newMessage.guildId)?.auditLogChannelId) return;
+    if (oldMessage.content === newMessage.content) return;
+    await sendAuditLog(newMessage.guild, "PESAN DIEDIT",
+      "**Pengguna:** " + (newMessage.member?.displayName || newMessage.author?.username || "Unknown") +
+      "\\n**Channel:** " + newMessage.channel.toString() +
+      "\\n**Sebelum:** " + clipLog(oldMessage.content, 1400) +
+      "\\n**Sesudah:** " + clipLog(newMessage.content, 1400) +
+      "\\n**Pesan:** " + newMessage.url, 0xd6a23a);
+  } catch (error) { console.error("Message update audit failed:", error); }
+});
+
+client.on("messageDelete", async message => {
+  try {
+    if (message.partial) await message.fetch().catch(() => null);
+    if (!message.guild || message.author?.bot || message.channelId === getGuildConfig(message.guildId)?.auditLogChannelId) return;
+    await sendAuditLog(message.guild, "PESAN DIHAPUS",
+      "**Pengguna:** " + (message.member?.displayName || message.author?.username || "Tidak diketahui") +
+      "\\n**Channel:** " + (message.channel?.toString?.() || "Tidak diketahui") +
+      "\\n**Isi:** " + clipLog(message.content || (message.attachments?.size ? "[Lampiran]" : "[Konten tidak tersedia]"), 1800), 0xc65b5b);
+  } catch (error) { console.error("Message delete audit failed:", error); }
+});
+
+client.on("messageDeleteBulk", messages => {
+  const first = messages.first();
+  if (!first?.guild) return;
+  void sendAuditLog(first.guild, "PESAN DIHAPUS SECARA MASSAL",
+    "**Channel:** " + first.channel.toString() + "\\n**Jumlah pesan:** " + messages.size, 0xc65b5b);
+});
+
+client.on("guildMemberAdd", member => {
+  void sendAuditLog(member.guild, "ANGGOTA BERGABUNG", "**Anggota:** " + auditMemberLabel(member), 0x3b9b70);
+});
+client.on("guildMemberRemove", member => {
+  void sendAuditLog(member.guild, "ANGGOTA KELUAR", "**Anggota:** " + auditMemberLabel(member), 0xc65b5b);
+});
+client.on("guildMemberUpdate", (oldMember, newMember) => {
+  const changes = [];
+  if (oldMember.nickname !== newMember.nickname) changes.push({ name: "Nickname", value: (oldMember.nickname || "Tidak ada") + " → " + (newMember.nickname || "Tidak ada") });
+  const before = new Set(oldMember.roles.cache.keys());
+  const after = new Set(newMember.roles.cache.keys());
+  const added = [...after].filter(id => !before.has(id)).map(id => newMember.guild.roles.cache.get(id)?.name || "Role");
+  const removed = [...before].filter(id => !after.has(id)).map(id => newMember.guild.roles.cache.get(id)?.name || "Role");
+  if (added.length) changes.push({ name: "Role ditambahkan", value: added.join(", ") });
+  if (removed.length) changes.push({ name: "Role dilepas", value: removed.join(", ") });
+  if (oldMember.communicationDisabledUntilTimestamp !== newMember.communicationDisabledUntilTimestamp)
+    changes.push({ name: "Timeout", value: newMember.communicationDisabledUntil ? "Sampai " + newMember.communicationDisabledUntil.toISOString() : "Dihapus" });
+  if (changes.length) void sendAuditLog(newMember.guild, "PROFIL / ROLE ANGGOTA DIPERBARUI", "**Anggota:** " + auditMemberLabel(newMember), 0xd6a23a, changes);
+});
+
+client.on("guildBanAdd", ban => {
+  void sendAuditLog(ban.guild, "ANGGOTA DIBAN", "**Pengguna:** " + (ban.user.globalName || ban.user.username) + " (@" + ban.user.username + ")\\n**Alasan:** " + (ban.reason || "Tidak dicantumkan"), 0xc65b5b);
+});
+client.on("guildBanRemove", ban => {
+  void sendAuditLog(ban.guild, "BAN DICABUT", "**Pengguna:** " + (ban.user.globalName || ban.user.username) + " (@" + ban.user.username + ")", 0x3b9b70);
+});
+
+client.on("voiceStateUpdate", (oldState, newState) => {
+  const member = newState.member || oldState.member;
+  const guild = newState.guild || oldState.guild;
+  if (!guild || !member) return;
+  if (oldState.channelId === newState.channelId && oldState.serverMute === newState.serverMute &&
+      oldState.serverDeaf === newState.serverDeaf && oldState.selfMute === newState.selfMute &&
+      oldState.selfDeaf === newState.selfDeaf && oldState.streaming === newState.streaming &&
+      oldState.selfVideo === newState.selfVideo) return;
+  let action = "STATUS VOICE BERUBAH";
+  let detail = "";
+  if (!oldState.channelId && newState.channelId) { action = "MASUK VOICE"; detail = "**Channel:** " + newState.channel.toString(); }
+  else if (oldState.channelId && !newState.channelId) { action = "KELUAR VOICE"; detail = "**Channel:** " + oldState.channel.toString(); }
+  else if (oldState.channelId !== newState.channelId) { action = "PINDAH VOICE"; detail = "**Dari:** " + oldState.channel.toString() + "\\n**Ke:** " + newState.channel.toString(); }
+  else detail = "**Mute server:** " + newState.serverMute + " • **Deaf server:** " + newState.serverDeaf +
+    "\\n**Mute sendiri:** " + newState.selfMute + " • **Deaf sendiri:** " + newState.selfDeaf +
+    "\\n**Kamera:** " + newState.selfVideo + " • **Streaming:** " + newState.streaming;
+  void sendAuditLog(guild, action, "**Anggota:** " + auditMemberLabel(member) + "\\n" + detail, 0x64748b);
+});
+
+client.on("channelCreate", channel => {
+  if (channel.guild) void sendAuditLog(channel.guild, "CHANNEL DIBUAT", "**Channel:** " + channel.toString() + "\\n**Nama:** " + channel.name + "\\n**Tipe:** " + channel.type, 0x3b9b70);
+});
+client.on("channelDelete", channel => {
+  if (channel.guild) void sendAuditLog(channel.guild, "CHANNEL DIHAPUS", "**Nama:** " + channel.name + "\\n**ID:** " + channel.id, 0xc65b5b);
+});
+client.on("channelUpdate", (oldChannel, newChannel) => {
+  if (!newChannel.guild) return;
+  const changes = [];
+  for (const key of ["name", "topic", "parentId", "nsfw", "rateLimitPerUser", "bitrate", "userLimit"]) {
+    if (oldChannel[key] !== newChannel[key]) changes.push({ name: key, value: String(oldChannel[key] ?? "Tidak ada") + " → " + String(newChannel[key] ?? "Tidak ada") });
+  }
+  if (changes.length) void sendAuditLog(newChannel.guild, "PENGATURAN CHANNEL DIUBAH", "**Channel:** " + newChannel.toString(), 0xd6a23a, changes);
+});
+
+client.on("roleCreate", role => { void sendAuditLog(role.guild, "ROLE DIBUAT", "**Role:** " + role.name, 0x3b9b70); });
+client.on("roleDelete", role => { void sendAuditLog(role.guild, "ROLE DIHAPUS", "**Role:** " + role.name, 0xc65b5b); });
+client.on("roleUpdate", (oldRole, newRole) => {
+  const changes = [];
+  for (const key of ["name", "hexColor", "hoist", "mentionable", "position"]) {
+    if (oldRole[key] !== newRole[key]) changes.push({ name: key, value: String(oldRole[key]) + " → " + String(newRole[key]) });
+  }
+  if (changes.length) void sendAuditLog(newRole.guild, "ROLE DIPERBARUI", "**Role:** " + newRole.name, 0xd6a23a, changes);
+});
+
+client.on("inviteCreate", invite => {
+  if (invite.guild) void sendAuditLog(invite.guild, "INVITE DIBUAT", "**Kode:** " + invite.code + "\\n**Channel:** " + (invite.channel?.toString?.() || "Tidak diketahui") +
+    "\\n**Pembuat:** " + (invite.inviter?.username || "Tidak diketahui"), 0x3b9b70);
+});
+client.on("inviteDelete", invite => {
+  if (invite.guild) void sendAuditLog(invite.guild, "INVITE DIHAPUS", "**Kode:** " + invite.code + "\\n**Channel:** " + (invite.channel?.toString?.() || "Tidak diketahui"), 0xc65b5b);
+});
+
+client.on("guildEmojisUpdate", (guild, oldEmojis, newEmojis) => {
+  void sendAuditLog(guild, "EMOJI SERVER DIPERBARUI", "**Emoji sebelum:** " + oldEmojis.size + "\\n**Emoji sekarang:** " + newEmojis.size, 0xd6a23a);
+});
+client.on("guildStickersUpdate", (guild, oldStickers, newStickers) => {
+  void sendAuditLog(guild, "STICKER SERVER DIPERBARUI", "**Sticker sebelum:** " + oldStickers.size + "\\n**Sticker sekarang:** " + newStickers.size, 0xd6a23a);
+});
+client.on("webhookUpdate", channel => {
+  if (channel.guild) void sendAuditLog(channel.guild, "WEBHOOK CHANNEL DIPERBARUI", "**Channel:** " + channel.toString(), 0xd6a23a);
+});
 
 
 const GREETING_BANNER_URL = "https://cdn.discordapp.com/attachments/1583122047863750837/1583892464719364296/Indonesia.jpg?ex=6b280a4e&is=6b26b8ce&hm=678ad9bc18d50a01de06452a02fb69400dd41336af6e7ef4b871e6986bfba05e";
@@ -217,8 +392,7 @@ client.once("ready", async () => {
       const existing = await client.application.commands.fetch({ guildId });
       const guildCommands = guildId === "1583746648100569090"
         ? [...commands,
-          { name: "welcome", description: "Uji pesan welcome ke channel yang telah dikonfigurasi" },
-          { name: "goodbye", description: "Uji pesan goodbye ke channel yang telah dikonfigurasi" }
+          { name: "welcome", description: "Uji pesan welcome ke channel yang telah dikonfigurasi" },          { name: "goodbye", description: "Uji pesan goodbye ke channel yang telah dikonfigurasi" }
         ]
         : commands;
       for (const command of guildCommands) {
@@ -437,8 +611,7 @@ client.on("interactionCreate", async interaction => {
     if (interaction.isStringSelectMenu() && interaction.customId === "ticket:create") {
       const selected = TICKET_CATEGORIES.find(x => x.value === interaction.values[0]);
       if (!selected) return interaction.reply({ content: "Kategori tidak valid.", ephemeral: true });
-      const panelCategoryId = interaction.channel?.parentId;
-      const category = await getTicketCategory(interaction.guild, panelCategoryId);
+      const panelCategoryId = interaction.channel?.parentId;      const category = await getTicketCategory(interaction.guild, panelCategoryId);
       if (!category) return interaction.reply({ content: "Panel tiket harus berada di dalam salah satu kategori tiket yang telah ditentukan.", ephemeral: true });
       const active = interaction.guild.channels.cache.find(c => c.type === ChannelType.GuildText &&
         (guildConfig.ticketParentCategoryIds.length ? guildConfig.ticketParentCategoryIds.includes(c.parentId) : c.parentId === panelCategoryId) &&
@@ -657,7 +830,6 @@ client.on("messageCreate", async (message) => {
           allowedMentions: { repliedUser: false },
         });
         break;
-
       case "pemerintahan":
         await message.reply({
           content: "Komunitas Pemerintahan:\nhttps://discord.gg/e4mvsQzgm",
