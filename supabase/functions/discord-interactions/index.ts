@@ -596,7 +596,9 @@ Jangan membuat ulang bot dari nol. Audit kode, struktur repository, database, co
 
 ROBLOX VERIFICATION & ROLE SYNC
 Pertahankan /verify, /update, /bind, /bindsync.
-- /verify memeriksa akun Roblox tertaut, keanggotaan group, rank, dan mencocokkan Discord Role.
+- /verify membuat tautan satu kali ke formulir website untuk mengajukan username Roblox; akun baru tertaut setelah Staff menyetujui melalui Discord.
+- Pengajuan dikirim ke channel 1583698807017705512; hanya role 1581277794338340934 yang dapat menyetujui atau menolak.
+- Setelah disetujui, sistem memulai sinkronisasi rank dan pemeriksaan otomatis menggunakan Roblox User ID yang tersimpan.
 - /update memperbarui nama dan role tanpa mengulang verifikasi.
 - /bind mendukung Bind All Current and Future Group Roles.
 - /bindsync menyinkronkan role yang dikonfigurasi.
@@ -783,16 +785,17 @@ async function sendVerificationPanel(i: any) {
         "> **TATA CARA MENGHUBUNGKAN AKUN**",
         "> 1. Tekan tombol **Hubungkan Roblox** di bawah panel.",
         "> 2. Buka halaman verifikasi resmi INDONESIAN ACTIVITIES.",
-        "> 3. Masuk ke akun Roblox milik sendiri dan setujui izin aplikasi.",
-        "> 4. Sistem mengambil Roblox User ID langsung dari Roblox OAuth.",
-        "> 5. Rank group, role Discord, dan nickname akan disinkronkan otomatis.",
+        "> 3. Masukkan username Roblox yang ingin dihubungkan.",
+        "> 4. Bot mengirim data dan informasi group ke channel pemeriksaan Staff.",
+        "> 5. Staff memeriksa data lalu memilih **Setujui** atau **Tolak** melalui Discord.",
+        "> 6. Jika disetujui, akun tertaut dan sinkronisasi rank dimulai.",
         "",
         "**TIDAK PERLU**",
-        "Menghubungkan Roblox melalui Discord Connections, memasukkan username, atau kode bio.",
+        "Login Roblox OAuth dan kode bio tidak diperlukan. Username yang dikirim belum otomatis dianggap terverifikasi.",
         "",
-        "Hubungkan satu kali. Pemeriksaan rank otomatis berjalan setelah akun tertaut."
+        "Akun baru terhubung setelah Staff menyelesaikan pemeriksaan melalui Discord. Staff tidak perlu membuka dashboard website."
       ].join("\n"),
-      footer: { text: "INDONESIA ACTIVITIES  |  OFFICIAL VERIFICATION SYSTEM" }
+      footer: { text: "INDONESIA ACTIVITIES  |  STAFF REVIEW VERIFICATION" }
     }],
     components: [{
       type: 1,
