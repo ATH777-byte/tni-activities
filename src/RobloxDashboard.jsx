@@ -28,7 +28,7 @@ export default function RobloxDashboard({ session, data, loading: externalLoadin
   const toast = useCallback(msg => setNote(msg), [])
   useEffect(() => { if (!note) return; const t = setTimeout(() => setNote(''), 3200); return () => clearTimeout(t) }, [note])
   const open = id => { setSelected(id); setPage('details') }
-  const account = accounts.find(a => a.id === selected) || accounts[0]
+  const account = accounts.find(a => a.id === selected) || null
   const role = session?.user?.app_metadata?.role
   const canManage = role === 'admin'
 
