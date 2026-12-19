@@ -27,6 +27,7 @@ const SERVER_CONFIGS = {
   },
   "1583746648100569090": {
     dailyCheckChannelId: "1583746649484689462",
+    dailyCheckLogChannelId: "1583877815403810958",
     highRankRoleId: "1583746648599830652",
     ticketPanelChannelId: null,
     ticketParentCategoryIds: ["1583746650101387364"]
@@ -85,6 +86,28 @@ async function forwardDailyReaction(reaction, user, type) {
     const result = await response.json();
     if (result.logged || result.removed) {
       console.log(`Daily Activity ${type} processed for ${user.id}`);
+      if (guildConfig.dailyCheckLogChannelId) {
+        const logChannel = message.guild.channels.cache.get(guildConfig.dailyCheckLogChannelId)
+          || await message.guild.channels.fetch(guildConfig.dailyCheckLogChannelId).catch(() => null);
+        if (logChannel?.isTextBased() && logChannel.send) {
+          const memberName = await getReadableMemberName(message.guild, user.id);
+          const actionLabel = type === "reaction_add" ? "Daily Activity ditandai selesai" : "Tanda Daily Activity dibatalkan";
+          const logEmbed = new EmbedBuilder()
+            .setColor(type === "reaction_add" ? 0x2e8b57 : 0x8b6b2e)
+            .setTitle("DAILY ACTIVITIES  /  ACTIVITY LOG")
+            .setDescription([
+              "**ANGGOTA**  /  " + memberName,
+              "**USERNAME**  /  @" + user.username,
+              "**AKSI**  /  " + actionLabel,
+              "**CHANNEL**  /  " + message.channel.toString(),
+              "**PESAN**  /  [Buka pesan Daily Activities](" + message.url + ")"
+            ].join("\\n"))
+            .setTimestamp();
+          await logChannel.send({ embeds: [logEmbed], allowedMentions: { parse: [] } });
+        } else {
+          console.error("Daily Activity log channel is unavailable or not text-based:", guildConfig.dailyCheckLogChannelId);
+        }
+      }
     }
   } catch (error) {
     console.error("Failed to forward Daily Activity reaction:", error);
