@@ -718,7 +718,7 @@ async function ensureRobloxVerifyCommand(applicationId: string, guildId: string)
   if (!listed.ok) throw new Error("Cannot inspect /verify command: " + listed.status);
   const commands = await listed.json();
   const existing = Array.isArray(commands) ? commands.find((c: any) => c.name === "verify") : null;
-  const payload = { name: "verify", description: "Ajukan akun Roblox untuk diperiksa Staff" };
+  const payload = { name: "verify", description: "Hubungkan akun Roblox atau perbarui rank dan role yang sudah terhubung" };
   if (!existing) {
     const created = await fetch(base, { method: "POST", headers, body: JSON.stringify(payload) });
     if (!created.ok) throw new Error("Cannot register /verify: " + created.status);
@@ -1323,11 +1323,20 @@ async function syncVerifiedRobloxMember(guildId: string, discordUserId: string, 
   const discordUsername = String(dm.user?.username || discordUserId);
   const currentNickname = String(dm.nick || dm.user?.global_name || dm.user?.username || "");
   const firstDesired = desiredMappings[0];
+  // The primary group is the configured main Roblox group when it is bound;
+  // otherwise use the first bound group that this member belongs to.
+  const mainBinding = memberBindings.find((b: any) => String(b.group_id) === ROBLOX_GROUP_ID) || memberBindings[0];
+  const mainMembership: any = membershipByGroup.get(String(mainBinding.group_id));
+  const mainRankName = String(mainMembership?.role?.name || mainMembership?.role?.displayName || "Rank");
   let nickname = currentNickname;
   let nicknameStatus = "Tidak ada perubahan";
   let warning = "";
-  // Always use the Roblox username as the Discord nickname, without prefixes.
-  const clipped = robloxUsername.slice(0, 32);
+  // Discord nicknames are limited to 32 characters. Keep the rank prefix intact
+  // whenever possible, then fit the linked Roblox username into the remaining space.
+  const nicknamePrefix = "[" + mainRankName + "] ";
+  const clipped = nicknamePrefix.length >= 32
+    ? nicknamePrefix.slice(0, 31).trimEnd()
+    : nicknamePrefix + robloxUsername.slice(0, 32 - nicknamePrefix.length);
   if (memberBindings.length && currentNickname !== clipped) {
     try {
       await discord("/guilds/" + guildId + "/members/" + discordUserId, "PATCH", { nick: clipped });
@@ -1342,10 +1351,9 @@ async function syncVerifiedRobloxMember(guildId: string, discordUserId: string, 
   }
   const up = await admin.from("roblox_verified_accounts").update({ last_synced_at: new Date().toISOString() }).eq("guild_id", guildId).eq("discord_user_id", discordUserId);
   if (up.error) throw up.error;
-  const firstMembership: any = membershipByGroup.get(String(memberBindings[0].group_id));
   return {
-    roleName: String(firstMembership?.role?.name || "Multiple Groups"),
-    rank: Number(firstMembership?.role?.rank || 0),
+    roleName: mainRankName,
+    rank: Number(mainMembership?.role?.rank || 0),
     discordRoleName: firstDesired ? String(firstDesired.roblox_role_name) : "",
     addedRoles, removedRoles, nickname, nicknameStatus, warning, robloxUsername, discordUsername,
     matchedGroupCount: memberBindings.length,
@@ -2348,17 +2356,69 @@ Deno.serve(async (req: Request) => {
     if (!guildId || guildId !== Deno.env.get("DISCORD_GUILD_ID") || !discordUserId) {
       return json({ type: 4, data: { content: "Command hanya dapat digunakan di server resmi.", flags: 64 } });
     }
-    try {
-      const connectUrl = await createRobloxSubmissionUrl(guildId, discordUserId);
-      return json({ type: 4, data: {
-        content: "Kirim pengajuan akun Roblox melalui website INDONESIAN ACTIVITIES. Masukkan username Roblox pada formulir; Staff akan memeriksa pengajuan melalui Discord. Akun baru terhubung setelah disetujui.",
-        components: [{ type: 1, components: [{ type: 2, style: 5, label: "Buka Website Verifikasi", url: connectUrl }] }],
-        flags: 64
-      } });
-    } catch (e) {
-      console.error("/verify submission link:", (e as Error).message);
-      return json({ type: 4, data: { content: "Tautan pengajuan belum dapat dibuat. Coba lagi atau hubungi Staff.", flags: 64 } });
+
+    const linked = await admin.from("roblox_verified_accounts")
+      .select("roblox_user_id,roblox_username")
+      .eq("guild_id", guildId).eq("discord_user_id", discordUserId).maybeSingle();
+    if (linked.error) {
+      console.error("/verify linked-account lookup:", linked.error.message);
+      return json({ type: 4, data: { content: "Data akun Roblox belum dapat diperiksa. Coba lagi beberapa saat.", flags: 64 } });
     }
+
+    if (!linked.data) {
+      try {
+        const connectUrl = await createRobloxSubmissionUrl(guildId, discordUserId);
+        return json({ type: 4, data: {
+          content: "Hubungkan akun Roblox terlebih dahulu melalui website INDONESIAN ACTIVITIES. Setelah berhasil terhubung, jalankan /verify lagi untuk memperbarui role dan nickname.",
+          components: [{ type: 1, components: [{ type: 2, style: 5, label: "Hubungkan Akun Roblox", url: connectUrl }] }],
+          flags: 64
+        } });
+      } catch (e) {
+        console.error("/verify connection link:", (e as Error).message);
+        return json({ type: 4, data: { content: "Tautan koneksi belum dapat dibuat. Coba lagi atau hubungi Staff.", flags: 64 } });
+      }
+    }
+
+    // The account is already linked: acknowledge immediately, then refresh its Roblox
+    // username, all bound-group roles, and the primary-group nickname in the background.
+    EdgeRuntime.waitUntil((async () => {
+      const appId = String(i.application_id || ""), interactionToken = String(i.token || "");
+      try {
+        const profileResponse = await fetch("https://users.roblox.com/v1/users/" + encodeURIComponent(String(linked.data.roblox_user_id)));
+        const profile: any = await profileResponse.json().catch(() => ({}));
+        if (!profileResponse.ok || !profile?.id) throw new Error("Profil Roblox tidak dapat diperiksa.");
+        const latestUsername = String(profile.name || linked.data.roblox_username || "Roblox Member");
+        const saved = await admin.from("roblox_verified_accounts")
+          .update({ roblox_username: latestUsername })
+          .eq("guild_id", guildId).eq("discord_user_id", discordUserId);
+        if (saved.error) throw saved.error;
+
+        const synced = await syncVerifiedRobloxMember(guildId, discordUserId, String(linked.data.roblox_user_id));
+        const added = synced.addedRoles.length ? synced.addedRoles.map((r: any) => r.name).join(", ") : "Tidak ada";
+        const removed = synced.removedRoles.length ? synced.removedRoles.map((r: any) => r.name).join(", ") : "Tidak ada";
+        const content = [
+          "**VERIFIKASI DAN SINKRONISASI SELESAI**",
+          "Akun Roblox: @" + latestUsername,
+          "Rank Group Utama: " + synced.roleName,
+          "Nickname Discord: " + synced.nickname,
+          "Role ditambahkan: " + added,
+          "Role disesuaikan/dicabut: " + removed,
+          synced.warning || ""
+        ].filter(Boolean).join("\n");
+        const followup = await fetch("https://discord.com/api/v10/webhooks/" + appId + "/" + interactionToken, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: content.slice(0, 1900), flags: 64, allowed_mentions: { parse: [] } })
+        });
+        if (!followup.ok) throw new Error("Discord follow-up returned " + followup.status);
+      } catch (e) {
+        console.error("/verify rank sync:", (e as Error).message);
+        if (appId && interactionToken) await fetch("https://discord.com/api/v10/webhooks/" + appId + "/" + interactionToken, {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: "Pembaruan rank dan role gagal diproses. Coba /verify lagi atau hubungi Staff.", flags: 64 })
+        }).catch(() => {});
+      }
+    })());
+    return json({ type: 5, data: { flags: 64 } });
   }
   if (i.type === 2 && i.data?.name === "update") {
     EdgeRuntime.waitUntil((async () => {
