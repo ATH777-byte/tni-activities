@@ -98,7 +98,7 @@ client.once("ready", async () => {
       { name: "bindsync", description: "Sinkronkan ulang role seluruh akun Roblox terverifikasi" },
       { name: "ticket-panels", description: "Kirim panel layanan tiket resmi di channel ini" },
       { name: "jurnalis", description: "Publikasikan informasi atau berita ke channel pilihan", options: [
-        { type: 3, name: "teks", description: "Isi berita atau informasi yang akan dipublikasikan", required: true, max_length: 4000 },
+        { type: 3, name: "teks", description: "Isi berita atau informasi yang akan dipublikasikan", required: true, max_length: 1800 },
         { type: 7, name: "tujuan_channel", description: "Channel tujuan publikasi", required: true, channel_types: [0, 5] },
         { type: 11, name: "gambar", description: "Lampiran gambar untuk publikasi (opsional)", required: false }
       ] }
@@ -159,13 +159,23 @@ client.on("interactionCreate", async interaction => {
       if (image && !image.contentType?.startsWith("image/")) {
         return interaction.reply({ content: "Lampiran yang dipilih bukan file gambar. Silakan unggah gambar dengan format yang didukung Discord.", ephemeral: true });
       }
+      const publishedAt = new Date().toLocaleDateString("id-ID", {
+        day: "2-digit", month: "long", year: "numeric", timeZone: "Asia/Jakarta"
+      });
       const publicationContent = [
-        "**NGI  /  JURNALIS**",
+        "╭━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╮",
+        "　　　**INDONESIAN ACTIVITIES**",
+        "　　　　　**J U R N A L I S**",
+        "╰━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╯",
+        "",
+        "**INFORMASI RESMI**　·　${publishedAt}",
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
         "",
         text,
         "",
-        "-# INDONESIAN ACTIVITIES  •  INFORMASI RESMI"
-      ].join("\n");
+        "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+        "-# NGI  /  OFFICIAL PUBLICATION DESK"
+      ].join("\\n");
       await interaction.deferReply({ ephemeral: true });
       await destination.send({
         content: publicationContent,
