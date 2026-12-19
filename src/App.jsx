@@ -9,6 +9,7 @@ import OfficialRegistration from './OfficialRegistration'
 import StrategicHome from './StrategicHome.jsx'
 import { clean, cleanDeep, isEmail, loginGate, loginFail, loginOk, useSessionGuard } from './security'
 import StatusCheck from './StatusCheck.jsx'
+import RobloxDashboard from './RobloxDashboard.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -425,7 +426,7 @@ function App() {
           {loading && <div className="data-skeleton" role="status" aria-label="Memuat data"><div className="skeleton-stat-row"><i/><i/><i/><i/></div><div className="skeleton-table"><i/><i/><i/><i/></div></div>}
           <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 26, scale: 0.985, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -14, scale: 1.012, filter: 'blur(9px)' }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
             {page === 'dashboard' && <Dashboard reports={reports} onNavigate={setPage} onOpen={setDetail} onRefresh={loadReports} />}
-            {page==='roblox-verification'&&role!=='operator'&&<RobloxVerificationDashboard data={verificationData} loading={verificationLoading} busy={verificationBusy} role={role} onRefresh={loadRobloxVerification} onSync={syncRobloxAccount}/>}
+            {page==='roblox-verification'&&role!=='operator'&&<RobloxDashboard session={session} data={verificationData} loading={verificationLoading} busy={verificationBusy} onRefresh={loadRobloxVerification} onSync={syncRobloxAccount}/ >}
             {page==='members'&&role==='admin'&&<Members members={members} fieldOptions={fieldOptions} onSave={saveMember} onDelete={removeMember} onRefresh={loadMembers}/>}
             {page==='staff'&&role==='admin'&&<StaffManagement accounts={staffAccounts} onCreate={payload=>manageStaff({action:'create',...payload})} onRemove={user_id=>manageStaff({action:'remove',user_id})} onRefresh={loadStaffAccounts}/>}
             {page==='audit'&&role==='admin'&&<AuditLogs logs={auditLogs} onRefresh={loadAuditLogs}/>}
