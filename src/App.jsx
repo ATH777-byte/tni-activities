@@ -556,7 +556,8 @@ function RobloxVerificationDashboard({data,loading,busy,role,onRefresh,onSync}) 
     role_mismatch:'Role berbeda',
     not_in_bound_group:'Tidak di group terikat',
     discord_member_missing:'Tidak di server Discord',
-    roblox_profile_unavailable:'Profil Roblox tidak tersedia'
+    roblox_profile_unavailable:'Profil Roblox tidak tersedia',
+    roblox_membership_unavailable:'Data keanggotaan Roblox tidak tersedia'
   }
   const filtered=accounts.filter(account=>{
     const haystack=[account.discord_username,account.discord_display_name,account.discord_user_id,account.roblox_username,account.roblox_display_name,account.roblox_user_id,...(account.groups||[]).map(group=>group.rank_name+' '+group.group_name)].join(' ').toLowerCase()
