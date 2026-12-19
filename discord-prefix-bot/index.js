@@ -122,8 +122,10 @@ client.once("ready", async () => {
 });
 
 
+const RECRUITMENT_CATEGORY_ID = "1565182243012350012";
 async function getRecruitmentCategory(guild) {
-  return guild.channels.cache.find(c => c.type === ChannelType.GuildCategory && c.name.toLowerCase() === "recruitment");
+  const category = guild.channels.cache.get(RECRUITMENT_CATEGORY_ID) || await guild.channels.fetch(RECRUITMENT_CATEGORY_ID).catch(() => null);
+  return category?.type === ChannelType.GuildCategory ? category : null;
 }
 function hasHighRank(member) {
   return member.roles?.cache?.has(HIGH_RANK_ROLE_ID) || member.permissions?.has(PermissionFlagsBits.Administrator);
