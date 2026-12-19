@@ -155,18 +155,54 @@ client.on("interactionCreate", async interaction => {
       console.log("[TICKET PANEL] Handler matched for", interaction.user.tag);
       if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild))
         return interaction.reply({ content: "Kamu tidak memiliki izin memasang panel tiket.", ephemeral: true });
-      const embed = new EmbedBuilder().setColor(0x25272b)
+      const headerEmbed = new EmbedBuilder()
+        .setColor(0x17191d)
+        .setAuthor({ name: "NGI  /  COMMUNITY ACTIVITIES", iconURL: client.user.displayAvatarURL() })
         .setTitle("PERSONNEL SUPPORT CENTER")
-        .setDescription("INDONESIAN ACTIVITIES  /  TICKET SERVICES\n\nPusat layanan personel untuk menyampaikan kebutuhan, pengaduan, dan laporan kepada tim High Rank. Pilih kategori yang paling sesuai. Sistem akan membuat channel privat khusus untuk penanganan tiketmu.")
-        .addFields(
-          { name: "PILIH KATEGORI TIKET", value: "Bantuan / Support\nPengaduan\nPelaporan Anggota\nPermintaan Kerja Sama\nLainnya", inline: true },
-          { name: "PANDUAN PENGGUNAAN", value: "01  Pilih kategori yang sesuai.\n02  Jelaskan kebutuhan secara jelas.\n03  Tunggu tanggapan tim High Rank.", inline: true },
-          { name: "INFORMASI", value: "Channel tiket hanya dapat dilihat oleh pembuat tiket dan petugas yang berwenang. Hindari mengirim informasi sensitif yang tidak diperlukan.", inline: false }
-        )
-        .setFooter({ text: "PERSONNEL SUPPORT CENTER  •  INDONESIAN ACTIVITIES" })
+        .setDescription([
+          "**TICKET SERVICES  /  OFFICIAL SUPPORT DESK**",
+          "",
+          "Pusat layanan resmi untuk anggota yang membutuhkan bantuan, ingin menyampaikan pengaduan, atau mengajukan laporan kepada tim High Rank.",
+          "",
+          "━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+          "**NEW SUPPORT REQUEST**",
+          "Gunakan menu kategori di bawah untuk memulai permohonan. Setiap tiket akan dibuat sebagai channel privat."
+        ].join("\n"))
+        .setFooter({ text: "NGI • PERSONNEL SUPPORT CENTER" })
         .setTimestamp();
+
+      const categoryEmbed = new EmbedBuilder()
+        .setColor(0x292d33)
+        .setTitle("01  /  SERVICE DIRECTORY")
+        .setDescription("Pilih layanan berdasarkan kebutuhanmu. Kategori akan menentukan jalur penanganan tiket.")
+        .addFields(
+          { name: "01  BANTUAN / SUPPORT", value: "Kendala server, akses, dan bantuan layanan.", inline: true },
+          { name: "02  PENGADUAN", value: "Penyampaian keluhan kepada High Rank.", inline: true },
+          { name: "03  PELAPORAN ANGGOTA", value: "Laporan terkait perilaku atau pelanggaran anggota.", inline: true },
+          { name: "04  PERMINTAAN KERJA SAMA", value: "Pengajuan koordinasi dan kerja sama.", inline: true },
+          { name: "05  LAINNYA", value: "Keperluan yang tidak termasuk kategori di atas.", inline: true }
+        );
+
+      const guideEmbed = new EmbedBuilder()
+        .setColor(0x8f2630)
+        .setTitle("02  /  SUBMISSION PROCEDURE")
+        .setDescription([
+          "**01 — SELECT SERVICE**",
+          "Pilih satu kategori melalui dropdown.",
+          "",
+          "**02 — PROVIDE DETAILS**",
+          "Isi formulir dengan kronologi dan informasi yang jelas.",
+          "",
+          "**03 — WAIT FOR REVIEW**",
+          "Tim High Rank akan meninjau tiket melalui channel privat.",
+          "",
+          "━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+          "**ACCESS & CONFIDENTIALITY**",
+          "Channel tiket hanya dapat diakses oleh pembuat tiket dan petugas berwenang. Sertakan informasi seperlunya dan jangan membagikan data sensitif yang tidak relevan."
+        ].join("\n"))
+        .setFooter({ text: "SUPPORT OPERATIONS  •  INDONESIAN ACTIVITIES" });
       const menu = new StringSelectMenuBuilder().setCustomId("ticket:create").setPlaceholder("Pilih kategori tiket").addOptions(TICKET_CATEGORIES);
-      return interaction.reply({ embeds: [embed], components: [new ActionRowBuilder().addComponents(menu)] });
+      return interaction.reply({ embeds: [headerEmbed, categoryEmbed, guideEmbed], components: [new ActionRowBuilder().addComponents(menu)] });
     }
 
     if (interaction.isStringSelectMenu() && interaction.customId === "ticket:create") {
