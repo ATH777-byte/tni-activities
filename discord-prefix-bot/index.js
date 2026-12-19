@@ -18,8 +18,27 @@ const client = new Client({
 
 const PREFIX = "?";
 
-const DAILY_CHECK_CHANNEL_ID = "1582612423368638675";
-const HIGH_RANK_ROLE_ID = "1546156082034901133";
+const SERVER_CONFIGS = {
+  "1540961131986681886": {
+    dailyCheckChannelId: "1582612423368638675",
+    highRankRoleId: "1546156082034901133",
+    ticketPanelChannelId: null,
+    ticketParentCategoryIds: ["1565182243012350012", "1583217765555372218"]
+  },
+  "1583746648100569090": {
+    dailyCheckChannelId: "1583746649484689462",
+    highRankRoleId: "1583746648599830652",
+    ticketPanelChannelId: "1583746650101387364",
+    ticketParentCategoryIds: []
+  }
+};
+const ALLOWED_GUILD_IDS = new Set(Object.keys(SERVER_CONFIGS));
+function getGuildConfig(guildId) {
+  return SERVER_CONFIGS[guildId] || null;
+}
+function getHighRankRoleId(guildId) {
+  return getGuildConfig(guildId)?.highRankRoleId || null;
+}
 const TICKET_CATEGORIES = [
   { label: "Bantuan / Support", value: "support", description: "Bantuan terkait server atau layanan", emoji: "🛟" },
   { label: "Pengaduan", value: "pengaduan", description: "Sampaikan pengaduan kepada High Rank", emoji: "📣" },
@@ -36,7 +55,9 @@ async function forwardDailyReaction(reaction, user, type) {
     if (reaction.partial) await reaction.fetch();
     if (reaction.message.partial) await reaction.message.fetch();
     const message = reaction.message;
-    if (!message.guild || message.channelId !== DAILY_CHECK_CHANNEL_ID) return;
+    if (!message.guild || !ALLOWED_GUILD_IDS.has(message.guildId)) return;
+    const guildConfig = getGuildConfig(message.guildId);
+    if (!guildConfig || message.channelId !== guildConfig.dailyCheckChannelId) return;
     const response = await fetch(DAILY_CHECK_FUNCTION_URL, {
       method: "POST",
       headers: {
@@ -83,8 +104,8 @@ const UNAVAILABLE = "Discord Belum Tersedia, Kami Developer sedang membuatnya";
 client.once("ready", async () => {
   console.log(`Prefix bot online as ${client.user.tag}`);
   try {
-    const guildId = process.env.DISCORD_GUILD_ID || "1540961131986681886";
-    if (!guildId) throw new Error("Bot belum berada di server untuk mendaftarkan slash command.");
+    const guildIds = [...ALLOWED_GUILD_IDS];
+    if (!guildIds.length) throw new Error("Belum ada server yang diizinkan untuk mendaftarkan slash command.");
     const commands = [
       { name: "verify", description: "Hubungkan akun Roblox atau perbarui rank dan role yang sudah terhubung" },
       { name: "bind", description: "Hubungkan Roblox Group dengan role Discord", options: [
@@ -103,22 +124,24 @@ client.once("ready", async () => {
         { type: 11, name: "gambar", description: "Lampiran gambar untuk publikasi (opsional)", required: false }
       ] }
     ];
-    const existing = await client.application.commands.fetch({ guildId });
-    for (const command of commands) {
-      const current = existing.find(item => item.name === command.name);
-      if (!current) {
-        await client.application.commands.create(command, guildId);
-        console.log(`Registered slash command /${command.name}`);
-      } else {
-        await client.application.commands.edit(current.id, command, guildId);
-        console.log(`Updated slash command /${command.name}`);
+    for (const guildId of guildIds) {
+      const existing = await client.application.commands.fetch({ guildId });
+      for (const command of commands) {
+        const current = existing.find(item => item.name === command.name);
+        if (!current) {
+          await client.application.commands.create(command, guildId);
+          console.log(`Registered slash command /${command.name} in guild ${guildId}`);
+        } else {
+          await client.application.commands.edit(current.id, command, guildId);
+          console.log(`Updated slash command /${command.name} in guild ${guildId}`);
+        }
       }
-    }
-    for (const legacyName of ["bindgroup", "bindmode", "bindrole", "update", "panel-ticket", "ticket-panel"]) {
-      const legacy = existing.find(item => item.name === legacyName);
-      if (legacy) {
-        await client.application.commands.delete(legacy.id, guildId);
-        console.log(`Removed legacy slash command /${legacyName}`);
+      for (const legacyName of ["bindgroup", "bindmode", "bindrole", "update", "panel-ticket", "ticket-panel"]) {
+        const legacy = existing.find(item => item.name === legacyName);
+        if (legacy) {
+          await client.application.commands.delete(legacy.id, guildId);
+          console.log(`Removed legacy slash command /${legacyName} from guild ${guildId}`);
+        }
       }
     }
   } catch (error) {
@@ -128,14 +151,16 @@ client.once("ready", async () => {
 });
 
 
-const TICKET_PARENT_CATEGORY_IDS = ["1565182243012350012", "1583217765555372218"];
 async function getTicketCategory(guild, categoryId) {
-  if (!TICKET_PARENT_CATEGORY_IDS.includes(categoryId)) return null;
+  const config = getGuildConfig(guild.id);
+  if (!config) return null;
+  if (config.ticketParentCategoryIds.length && !config.ticketParentCategoryIds.includes(categoryId)) return null;
   const category = guild.channels.cache.get(categoryId) || await guild.channels.fetch(categoryId).catch(() => null);
   return category?.type === ChannelType.GuildCategory ? category : null;
 }
-function hasHighRank(member) {
-  return Boolean(member.roles?.cache?.has(HIGH_RANK_ROLE_ID));
+function hasHighRank(member, guildId) {
+  const roleId = getHighRankRoleId(guildId || member?.guild?.id);
+  return Boolean(roleId && member?.roles?.cache?.has(roleId));
 }
 async function getReadableMemberName(guild, userId) {
   const member = await guild.members.fetch(userId).catch(() => null);
@@ -146,8 +171,13 @@ async function getReadableMemberName(guild, userId) {
 client.on("interactionCreate", async interaction => {
   console.log("[INTERACTION RECEIVED]", interaction.isChatInputCommand() ? "/" + interaction.commandName : interaction.customId || "other", "guild:", interaction.guildId);
   try {
+    if (!interaction.guildId || !ALLOWED_GUILD_IDS.has(interaction.guildId)) {
+      if (interaction.isRepliable()) return interaction.reply({ content: "Bot ini hanya diaktifkan pada server yang telah diizinkan pemiliknya.", ephemeral: true }).catch(() => {});
+      return;
+    }
+    const guildConfig = getGuildConfig(interaction.guildId);
     if (interaction.isChatInputCommand() && interaction.commandName === "jurnalis") {
-      if (!hasHighRank(interaction.member)) {
+      if (!hasHighRank(interaction.member, interaction.guildId)) {
         return interaction.reply({ content: "Hanya petugas High Rank yang dapat menggunakan command /jurnalis.", ephemeral: true });
       }
       const text = interaction.options.getString("teks", true).trim();
@@ -188,6 +218,8 @@ client.on("interactionCreate", async interaction => {
       console.log("[TICKET PANELS] Handler matched for", interaction.user.tag);
       if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild))
         return interaction.reply({ content: "Kamu tidak memiliki izin memasang panel tiket.", ephemeral: true });
+      if (guildConfig.ticketPanelChannelId && interaction.channelId !== guildConfig.ticketPanelChannelId)
+        return interaction.reply({ content: "Panel tiket server ini hanya boleh dipasang di channel yang telah ditentukan.", ephemeral: true });
       const headerEmbed = new EmbedBuilder()
         .setColor(0x17191d)
         .setAuthor({ name: "NGI  /  COMMUNITY ACTIVITIES", iconURL: client.user.displayAvatarURL() })
@@ -245,7 +277,8 @@ client.on("interactionCreate", async interaction => {
       const panelCategoryId = interaction.channel?.parentId;
       const category = await getTicketCategory(interaction.guild, panelCategoryId);
       if (!category) return interaction.reply({ content: "Panel tiket harus berada di dalam salah satu kategori tiket yang telah ditentukan.", ephemeral: true });
-      const active = interaction.guild.channels.cache.find(c => c.type === ChannelType.GuildText && TICKET_PARENT_CATEGORY_IDS.includes(c.parentId) &&
+      const active = interaction.guild.channels.cache.find(c => c.type === ChannelType.GuildText &&
+        (guildConfig.ticketParentCategoryIds.length ? guildConfig.ticketParentCategoryIds.includes(c.parentId) : c.parentId === panelCategoryId) &&
         c.topic?.includes("ticket-owner:" + interaction.user.id) && c.topic?.includes("ticket-status:open"));
       if (active) return interaction.reply({ content: "Kamu masih memiliki tiket aktif: " + active, ephemeral: true });
       const modal = new ModalBuilder().setCustomId("ticket:details:" + category.id + ":" + selected.value).setTitle("Detail Permohonan");
@@ -260,7 +293,8 @@ client.on("interactionCreate", async interaction => {
       if (!selected) return interaction.reply({ content: "Kategori tidak valid.", ephemeral: true });
       const category = await getTicketCategory(interaction.guild, panelCategoryId);
       if (!category) return interaction.reply({ content: "Kategori tujuan tiket tidak ditemukan atau tidak diizinkan.", ephemeral: true });
-      const active = interaction.guild.channels.cache.find(c => c.type === ChannelType.GuildText && TICKET_PARENT_CATEGORY_IDS.includes(c.parentId) &&
+      const active = interaction.guild.channels.cache.find(c => c.type === ChannelType.GuildText &&
+        (guildConfig.ticketParentCategoryIds.length ? guildConfig.ticketParentCategoryIds.includes(c.parentId) : c.parentId === panelCategoryId) &&
         c.topic?.includes("ticket-owner:" + interaction.user.id) && c.topic?.includes("ticket-status:open"));
       if (active) return interaction.reply({ content: "Kamu masih memiliki tiket aktif: " + active, ephemeral: true });
       await interaction.deferReply({ ephemeral: true });
@@ -273,7 +307,7 @@ client.on("interactionCreate", async interaction => {
         permissionOverwrites: [
           { id: interaction.guild.roles.everyone.id, deny: [PermissionFlagsBits.ViewChannel] },
           { id: interaction.user.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.AttachFiles] },
-          { id: HIGH_RANK_ROLE_ID, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.AttachFiles] },
+          { id: guildConfig.highRankRoleId, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.AttachFiles] },
           { id: client.user.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.AttachFiles] }
         ]
       });
@@ -309,13 +343,13 @@ client.on("interactionCreate", async interaction => {
         { label: "High", value: "high", description: "Perlu ditangani lebih cepat" },
         { label: "Critical", value: "critical", description: "Kondisi sangat mendesak" }
       );
-      await channel.send({ content: interaction.user.toString() + " <@&" + HIGH_RANK_ROLE_ID + ">", embeds: [embed], components: [buttons, new ActionRowBuilder().addComponents(priority)],
-        allowedMentions: { users: [interaction.user.id], roles: [HIGH_RANK_ROLE_ID] } });
+      await channel.send({ content: interaction.user.toString() + " <@&" + guildConfig.highRankRoleId + ">", embeds: [embed], components: [buttons, new ActionRowBuilder().addComponents(priority)],
+        allowedMentions: { users: [interaction.user.id], roles: [guildConfig.highRankRoleId] } });
       return interaction.editReply({ content: "Tiket berhasil dibuat: " + channel });
     }
 
     if (interaction.isStringSelectMenu() && interaction.customId === "ticket:priority") {
-      if (!hasHighRank(interaction.member)) return interaction.reply({ content: "Hanya High Rank yang dapat mengubah prioritas tiket.", ephemeral: true });
+      if (!hasHighRank(interaction.member, interaction.guildId)) return interaction.reply({ content: "Hanya High Rank yang dapat mengubah prioritas tiket.", ephemeral: true });
       const channel = interaction.channel;
       if (!channel?.topic?.includes("ticket-owner:") || !channel.topic.includes("ticket-status:open")) return interaction.reply({ content: "Tiket tidak aktif.", ephemeral: true });
       const priority = interaction.values[0];
@@ -331,7 +365,7 @@ client.on("interactionCreate", async interaction => {
       if (!channel?.topic?.includes("ticket-owner:")) return interaction.reply({ content: "Tombol hanya berlaku di channel tiket.", ephemeral: true });
       const ownerId = channel.topic.match(/ticket-owner:(\d+)/)?.[1];
       const status = channel.topic.match(/ticket-status:([^|]+)/)?.[1]?.trim();
-      const highRank = hasHighRank(interaction.member);
+      const highRank = hasHighRank(interaction.member, interaction.guildId);
 
       if (interaction.customId === "ticket:claim") {
         if (!highRank) return interaction.reply({ content: "Hanya High Rank yang dapat claim tiket.", ephemeral: true });
@@ -429,7 +463,7 @@ client.on("interactionCreate", async interaction => {
 });
 
 client.on("messageCreate", async (message) => {
-  if (message.author.bot || !message.guild || !message.content.startsWith(PREFIX)) {
+  if (message.author.bot || !message.guild || !ALLOWED_GUILD_IDS.has(message.guildId) || !message.content.startsWith(PREFIX)) {
     return;
   }
 
