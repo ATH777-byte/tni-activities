@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import RobloxDashboard from './roblox/RobloxDashboard.jsx'
+import RobloxDashboard from './RobloxDashboard.jsx'
 
 const services = [
   { number: '01', title: 'Daily Activities', description: 'Kirim laporan kegiatan dan pantau proses peninjauannya.', action: 'BUAT LAPORAN', page: 'daily', icon: '01' },
