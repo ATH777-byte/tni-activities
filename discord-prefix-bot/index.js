@@ -52,6 +52,7 @@ const TICKET_CATEGORIES = [
   { label: "Lainnya", value: "lainnya", description: "Keperluan lain", emoji: "🗂️" }
 ];
 const DAILY_CHECK_FUNCTION_URL = "https://ruxnqwkcjfxokzsdocns.supabase.co/functions/v1/discord-daily-activity";
+const ROBLOX_COMMAND_BRIDGE_URL = "https://ruxnqwkcjfxokzsdocns.supabase.co/functions/v1/discord-interactions/roblox/discord-command";
 
 async function forwardDailyReaction(reaction, user, type) {
   if (user.bot || reaction.emoji.name !== "✅") return;
@@ -203,6 +204,7 @@ client.once("ready", async () => {
     if (!guildIds.length) throw new Error("Belum ada server yang diizinkan untuk mendaftarkan slash command.");
     const commands = [
       { name: "verify", description: "Hubungkan akun Roblox atau perbarui rank dan role yang sudah terhubung" },
+      { name: "update", description: "Perbarui rank, nickname, dan role Roblox akun yang sudah terhubung" },
       { name: "bind", description: "Hubungkan Roblox Group dengan role Discord", options: [
         { type: 3, name: "group_id", description: "ID Roblox Group", required: true },
         { type: 3, name: "mode", description: "Pilih metode binding", required: true, choices: [
@@ -231,7 +233,7 @@ client.once("ready", async () => {
           console.log(`Updated slash command /${command.name} in guild ${guildId}`);
         }
       }
-      for (const legacyName of ["bindgroup", "bindmode", "bindrole", "update", "panel-ticket", "ticket-panel"]) {
+      for (const legacyName of ["bindgroup", "bindmode", "bindrole", "panel-ticket", "ticket-panel"]) {
         const legacy = existing.find(item => item.name === legacyName);
         if (legacy) {
           await client.application.commands.delete(legacy.id, guildId);
@@ -271,6 +273,39 @@ client.on("interactionCreate", async interaction => {
       return;
     }
     const guildConfig = getGuildConfig(interaction.guildId);
+    if (interaction.isChatInputCommand() && ["verify", "update"].includes(interaction.commandName)) {
+      await interaction.deferReply({ ephemeral: true });
+      try {
+        const response = await fetch(ROBLOX_COMMAND_BRIDGE_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-discord-bot-token": token
+          },
+          body: JSON.stringify({
+            command: interaction.commandName,
+            guild_id: interaction.guildId,
+            discord_user_id: interaction.user.id
+          })
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          console.error("Roblox command bridge failed:", response.status, result);
+          return interaction.editReply({ content: result.error || "Layanan verifikasi Roblox sedang tidak tersedia. Coba lagi nanti." });
+        }
+        const payload = result && typeof result === "object" ? result : { content: "Permintaan selesai." };
+        return interaction.editReply({
+          content: payload.content || undefined,
+          embeds: Array.isArray(payload.embeds) ? payload.embeds : [],
+          components: Array.isArray(payload.components) ? payload.components : [],
+          allowedMentions: { parse: [], users: [], roles: [] }
+        });
+      } catch (error) {
+        console.error("Roblox command bridge error:", error);
+        return interaction.editReply({ content: "Tidak dapat menghubungi layanan verifikasi Roblox. Coba lagi beberapa saat." });
+      }
+    }
+
     if (interaction.isChatInputCommand() && interaction.commandName === "jurnalis") {
       if (!hasHighRank(interaction.member, interaction.guildId)) {
         return interaction.reply({ content: "Hanya petugas High Rank yang dapat menggunakan command /jurnalis.", ephemeral: true });
