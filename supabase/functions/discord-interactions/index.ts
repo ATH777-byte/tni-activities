@@ -138,9 +138,6 @@ async function createRobloxSubmissionUrl(guildId: string, discordUserId: string)
     .in("status", ["link_pending", "pending"]).maybeSingle();
   if (previous.error) throw previous.error;
   if (previous.data?.status === "pending") throw new Error("Pengajuan Roblox kamu sedang menunggu pemeriksaan Staff.");
-  if (previous.data?.status === "link_pending" && new Date(previous.data.expires_at).getTime() > Date.now()) {
-    throw new Error("Tautan pengajuan masih aktif. Gunakan tautan yang sudah dikirim bot.");
-  }
   if (previous.data?.status === "link_pending") {
     await admin.from("roblox_link_requests").update({ status: "expired", token_hash: null })
       .eq("id", previous.data.id).eq("status", "link_pending");
@@ -808,7 +805,7 @@ async function sendVerificationPanel(i: any) {
 }
 async function submitVerificationModal(_i: any) {
   return json({ type: 4, data: {
-    content: "Verifikasi manual sudah dinonaktifkan. Jalankan /verify untuk menghubungkan akun melalui website resmi.",
+    content: "Pengajuan akun Roblox dilakukan melalui tautan website dari /verify. Staff akan memeriksa pengajuan melalui channel Discord khusus.",
     flags: 64
   } });
 }
@@ -2257,26 +2254,12 @@ Deno.serve(async (req: Request) => {
       return robloxSubmissionJson({ error: "Pengajuan gagal diproses. Coba lagi atau jalankan /verify kembali." }, 500);
     }
   }
-  if (req.method === "GET" && requestUrl.pathname.endsWith("/roblox/oauth/start")) {
-    try { return await startRobloxOAuth(req); }
-    catch (e) {
-      console.error("Roblox OAuth start:", (e as Error).message);
-      return oauthHtml("Koneksi gagal", "Tautan verifikasi tidak dapat diproses. Kembali ke Discord dan coba lagi.", 500);
-    }
-  }
-  if (req.method === "GET" && requestUrl.pathname.endsWith("/roblox/oauth/callback")) {
-    try { return await completeRobloxOAuth(req); }
-    catch (e) {
-      console.error("Roblox OAuth callback:", (e as Error).message);
-      return oauthHtml("Koneksi gagal", "Terjadi kesalahan saat memproses koneksi Roblox. Kembali ke Discord dan coba lagi.", 500);
-    }
-  }
-  if (req.method === "GET" && requestUrl.pathname.endsWith("/oauth/callback")) {
-    try { return await completeRobloxDiscordOAuth(req); }
-    catch (e) {
-      console.error("Roblox Discord OAuth callback:", (e as Error).message);
-      return oauthHtml("Koneksi gagal", "Terjadi kesalahan saat memproses koneksi. Kembali ke Discord dan coba lagi.", 500);
-    }
+  if (req.method === "GET" && (
+    requestUrl.pathname.endsWith("/roblox/oauth/start") ||
+    requestUrl.pathname.endsWith("/roblox/oauth/callback") ||
+    requestUrl.pathname.endsWith("/oauth/callback")
+  )) {
+    return oauthHtml("Metode lama dinonaktifkan", "Gunakan /verify di Discord untuk mengirim pengajuan akun Roblox. Persetujuan dilakukan Staff melalui Discord.", 410);
   }
   if (req.method === "POST" && requestUrl.pathname.endsWith("/cron/roblox-sync")) {
     const supplied = req.headers.get("x-cron-token") || "";
@@ -2371,7 +2354,7 @@ Deno.serve(async (req: Request) => {
       } });
     } catch (e) {
       console.error("/verify OAuth link:", (e as Error).message);
-      return json({ type: 4, data: { content: "Tautan verifikasi belum dapat dibuat. Periksa konfigurasi Roblox OAuth atau hubungi High Rank.", flags: 64 } });
+      return json({ type: 4, data: { content: "Tautan pengajuan belum dapat dibuat. Coba lagi atau hubungi Staff.", flags: 64 } });
     }
   }
   if (i.type === 2 && i.data?.name === "update") {
