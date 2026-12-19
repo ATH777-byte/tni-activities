@@ -104,7 +104,7 @@ async function forwardDailyReaction(reaction, user, type) {
               "**AKSI**  /  " + actionLabel,
               "**CHANNEL**  /  " + message.channel.toString(),
               "**PESAN**  /  [Buka pesan Daily Activities](" + message.url + ")"
-            ].join("\\n"))
+            ].join("\n"))
             .setTimestamp();
           await logChannel.send({ embeds: [logEmbed], allowedMentions: { parse: [] } });
         } else {
@@ -141,7 +141,7 @@ client.on("guildMemberAdd", async member => {
         "",
         "Halo " + member.toString() + ", senang melihatmu bergabung bersama komunitas kami.",
         "Silakan membaca peraturan server dan mengikuti proses verifikasi yang tersedia."
-      ].join("\\n"))
+      ].join("\n"))
       .addFields(
         { name: "ANGGOTA", value: member.user.username, inline: true },
         { name: "TOTAL ANGGOTA", value: String(member.guild.memberCount), inline: true }
@@ -172,7 +172,7 @@ client.on("guildMemberRemove", async member => {
         "**" + (member.user.globalName || member.user.username) + "** telah meninggalkan **" + member.guild.name + "**.",
         "",
         "Terima kasih telah menjadi bagian dari komunitas kami. Semoga sukses di mana pun kamu berada."
-      ].join("\\n"))
+      ].join("\n"))
       .addFields(
         { name: "USERNAME", value: member.user.username, inline: true },
         { name: "SISA ANGGOTA", value: String(member.guild.memberCount), inline: true }
