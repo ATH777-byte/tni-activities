@@ -998,8 +998,9 @@ async function syncVerifiedRobloxMember(guildId: string, discordUserId: string, 
   // A Discord role may be shared by multiple Roblox groups; deduplicate it.
   const desiredByDiscordId = new Map<string, any>();
   for (const mapping of desiredMappings) desiredByDiscordId.set(String(mapping.discord_role_id), mapping);
-  const safelyManagedGroupIds = new Set(desiredMappings.map((m: any) => String(m.group_id)));
-  const managedMappings = mappings.filter((m: any) => configuredGroupIds.has(String(m.group_id)) && safelyManagedGroupIds.has(String(m.group_id)));
+  // Manage every mapped rank from every currently bound group the system owns.
+  // This also removes stale rank roles when a member changes to an unmapped rank or leaves a bound group.
+  const managedMappings = mappings.filter((m: any) => configuredGroupIds.has(String(m.group_id)));
   const managedIds = [...new Set(managedMappings.map((m: any) => String(m.discord_role_id)))];
   const existing = new Set<string>((dm.roles || []).map((id: any) => String(id)));
   const mappingByDiscordId = new Map<string, any>();
