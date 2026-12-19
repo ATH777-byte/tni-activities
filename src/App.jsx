@@ -901,9 +901,9 @@ function RobloxConnectPage() {
       {valid
         ? success
           ? <div className="roblox-connect-success" role="status"><p>{success}</p></div>
-          : <form onSubmit={submit}>
+          : <form className="roblox-connect-form" onSubmit={submit}>
               <p>Masukkan username Roblox kamu. Sistem akan mencari akun tersebut dan menyimpan kaitannya dengan akun Discord yang menjalankan /verify.</p>
-              <label className="roblox-connect-field">
+              <label>
                 <span>USERNAME ROBLOX</span>
                 <input
                   type="text"
