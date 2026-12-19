@@ -100,6 +100,8 @@ function App() {
   const [auditLogs,setAuditLogs]=useState([])
   const [verificationData,setVerificationData]=useState({summary:{},accounts:[]})
   const [verificationLoading,setVerificationLoading]=useState(false)
+  const [groupBindingsData,setGroupBindingsData]=useState([])
+  const [groupBindingsLoading,setGroupBindingsLoading]=useState(false)
   const [verificationBusy,setVerificationBusy]=useState('')
   const [loading,setLoading]=useState(false)
   const [notice, setNotice] = useState('')
@@ -296,12 +298,34 @@ function App() {
   async function loadRobloxVerification(){
     if(!session?.access_token)return
     setVerificationLoading(true)
+    setGroupBindingsLoading(true)
+    setNotice('')
+    const headers={apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token}
+    const [verificationResult,groupResult]=await Promise.allSettled([
+      fetch(SUPABASE_URL+'/functions/v1/roblox-verification-dashboard',{headers}),
+      fetch(SUPABASE_URL+'/functions/v1/roblox-group-bindings',{headers})
+    ])
+    const errors=[]
     try{
-      const response=await fetch(SUPABASE_URL+'/functions/v1/roblox-verification-dashboard',{headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token}})
+      if(verificationResult.status!=='fulfilled')throw verificationResult.reason
+      const response=verificationResult.value
       const data=await response.json().catch(()=>null)
-      if(!response.ok)throw new Error(data?.error||'Data Roblox Verification gagal dimuat.')
-      setVerificationData(data||{summary:{},accounts:[]})
-    }catch(e){setNotice(e.message)}finally{setVerificationLoading(false)}
+      if(!response.ok)throw new Error(data?.error||'Data Linked Accounts gagal dimuat.')
+      if(!Array.isArray(data?.accounts))throw new Error('Format data Linked Accounts dari server tidak valid.')
+      setVerificationData(data)
+    }catch(e){errors.push(e.message||'Linked Accounts gagal dimuat.')}
+    finally{setVerificationLoading(false)}
+    try{
+      if(groupResult.status!=='fulfilled')throw groupResult.reason
+      const response=groupResult.value
+      const data=await response.json().catch(()=>null)
+      if(!response.ok)throw new Error(data?.error||'Data Group Bind gagal dimuat.')
+      if(!Array.isArray(data?.groups))throw new Error('Format data Group Bind dari server tidak valid.')
+      setGroupBindingsData(data.groups)
+      if(data.warning)errors.push('Group Bind: '+data.warning)
+    }catch(e){setGroupBindingsData([]);errors.push(e.message||'Group Bind gagal dimuat.')}
+    finally{setGroupBindingsLoading(false)}
+    if(errors.length)setNotice(errors.join(' | '))
   }
   async function syncRobloxAccount(discordUserId){
     setVerificationBusy(discordUserId);setNotice('')
@@ -426,7 +450,7 @@ function App() {
           {loading && <div className="data-skeleton" role="status" aria-label="Memuat data"><div className="skeleton-stat-row"><i/><i/><i/><i/></div><div className="skeleton-table"><i/><i/><i/><i/></div></div>}
           <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 26, scale: 0.985, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -14, scale: 1.012, filter: 'blur(9px)' }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
             {page === 'dashboard' && <Dashboard reports={reports} onNavigate={setPage} onOpen={setDetail} onRefresh={loadReports} />}
-            {page==='roblox-verification'&&role!=='operator'&&<RobloxDashboard session={session} data={verificationData} loading={verificationLoading} busy={verificationBusy} onRefresh={loadRobloxVerification} onSync={syncRobloxAccount}/ >}
+            {page==='roblox-verification'&&role!=='operator'&&<RobloxDashboard session={session} data={verificationData} loading={verificationLoading} busy={verificationBusy} groupData={groupBindingsData} groupLoading={groupBindingsLoading} onRefresh={loadRobloxVerification} onRefreshGroups={loadRobloxVerification} onSync={syncRobloxAccount}/ >}
             {page==='members'&&role==='admin'&&<Members members={members} fieldOptions={fieldOptions} onSave={saveMember} onDelete={removeMember} onRefresh={loadMembers}/>}
             {page==='staff'&&role==='admin'&&<StaffManagement accounts={staffAccounts} onCreate={payload=>manageStaff({action:'create',...payload})} onRemove={user_id=>manageStaff({action:'remove',user_id})} onRefresh={loadStaffAccounts}/>}
             {page==='audit'&&role==='admin'&&<AuditLogs logs={auditLogs} onRefresh={loadAuditLogs}/>}
