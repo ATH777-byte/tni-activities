@@ -159,15 +159,19 @@ client.on("interactionCreate", async interaction => {
       if (image && !image.contentType?.startsWith("image/")) {
         return interaction.reply({ content: "Lampiran yang dipilih bukan file gambar. Silakan unggah gambar dengan format yang didukung Discord.", ephemeral: true });
       }
-      const publication = new EmbedBuilder()
-        .setColor(0x292d33)
-        .setAuthor({ name: "NGI  /  JURNALIS", iconURL: client.user.displayAvatarURL() })
-        .setDescription(text)
-        .setFooter({ text: "INDONESIAN ACTIVITIES  •  INFORMASI RESMI" })
-        .setTimestamp();
-      if (image) publication.setImage(image.url);
+      const publicationContent = [
+        "**NGI  /  JURNALIS**",
+        "",
+        text,
+        "",
+        "-# INDONESIAN ACTIVITIES  •  INFORMASI RESMI"
+      ].join("\n");
       await interaction.deferReply({ ephemeral: true });
-      await destination.send({ embeds: [publication], allowedMentions: { parse: [] } });
+      await destination.send({
+        content: publicationContent,
+        files: image ? [{ attachment: image.url, name: image.name || "publikasi-image" }] : [],
+        allowedMentions: { parse: [] }
+      });
       return interaction.editReply({ content: "Publikasi berhasil dikirim ke " + destination.toString() + "." });
     }
 
