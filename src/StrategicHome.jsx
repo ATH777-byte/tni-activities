@@ -8,7 +8,7 @@ const services = [
   { number: '04', title: 'Jabatan', description: 'Informasi dan proses pengajuan jabatan.', action: 'PELAJARI', page: 'official', icon: '04' },
 ]
 
-export default function StrategicHome({ onStart, onNavigate, onStaff }) {
+export default function StrategicHome({ onStart, onNavigate, onStaff, session }) {
   return (
     <div className="national-home">
       <section className="national-hero national-hero--reference" aria-labelledby="national-hero-title">
@@ -47,7 +47,7 @@ export default function StrategicHome({ onStart, onNavigate, onStaff }) {
         </div>
       </section>
 
-      <RobloxDashboard />
+      <RobloxDashboard session={session} onStaff={onStaff} />
       <section className="national-contact"><div><span className="national-section-kicker">INDONESIAN ACTIVITIES</span><h2>Administrasi yang tertata dimulai dari satu langkah.</h2></div><button className="national-button national-button--primary" onClick={onStart}>BUAT LAPORAN AKTIVITAS</button></section>
     </div>
   )
