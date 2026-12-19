@@ -834,20 +834,49 @@ function LoginModal({ onClose, onLogin }) {
 }
 
 function RobloxConnectPage() {
-  const state = new URLSearchParams(window.location.search).get('state') || ''
-  const valid = /^[0-9a-f-]{36}$/i.test(state)
-  const startUrl = 'https://ruxnqwkcjfxokzsdocns.supabase.co/functions/v1/discord-interactions/roblox/oauth/start?state=' + encodeURIComponent(state)
+  const token = new URLSearchParams(window.location.search).get('token') || ''
+  const valid = /^[A-Za-z0-9_-]{40,60}$/.test(token)
+  const [username,setUsername] = useState('')
+  const [busy,setBusy] = useState(false)
+  const [error,setError] = useState('')
+  const [submitted,setSubmitted] = useState(false)
+  async function submit(event) {
+    event.preventDefault()
+    if (!valid || busy || submitted) return
+    setBusy(true); setError('')
+    try {
+      const response = await fetch(SUPABASE_URL + '/functions/v1/discord-interactions/roblox/submit', {
+        method: 'POST',
+        headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token, username: username.trim() })
+      })
+      const data = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(data.error || 'Pengajuan gagal dikirim.')
+      setSubmitted(true)
+    } catch (err) { setError(err.message || 'Pengajuan gagal dikirim.') }
+    finally { setBusy(false) }
+  }
   return <main className="roblox-connect-page">
     <section className="roblox-connect-card">
-      <div className="roblox-connect-kicker">INDONESIAN ACTIVITIES / SECURE ACCOUNT LINK</div>
+      <div className="roblox-connect-kicker">INDONESIAN ACTIVITIES / ACCOUNT REVIEW</div>
       <div className="roblox-connect-mark">IA</div>
-      <h1>Hubungkan akun Roblox</h1>
-      <p>Hubungkan akun Roblox milik Anda melalui proses resmi Roblox OAuth. Identitas akun akan dibaca langsung dari Roblox, bukan dari username yang diketik.</p>
-      {valid
-        ? <a className="roblox-connect-action" href={startUrl}>Lanjutkan ke Roblox</a>
-        : <p className="roblox-connect-error" role="alert">Tautan tidak valid atau tidak lengkap. Kembali ke Discord dan jalankan /verify untuk membuat tautan baru.</p>}
-      <div className="roblox-connect-note">Tautan ini bersifat pribadi dan hanya berlaku selama 10 menit. Jangan bagikan kepada orang lain.</div>
-      <div className="roblox-connect-footer">INDONESIAN ACTIVITIES · OFFICIAL VERIFICATION</div>
+      <h1>Pengajuan akun Roblox</h1>
+      {submitted
+        ? <div className="roblox-connect-success" role="status"><strong>PENGAJUAN TERKIRIM</strong><p>Data berhasil dikirim ke Staff melalui Discord. Akun belum terhubung sampai Staff menyelesaikan pemeriksaan dan menyetujui pengajuan.</p></div>
+        : <>
+          <p>Masukkan username Roblox yang ingin dihubungkan dengan akun Discord yang menjalankan /verify.</p>
+          {valid
+            ? <form className="roblox-connect-form" onSubmit={submit}>
+                <label htmlFor="roblox-username">USERNAME ROBLOX</label>
+                <input id="roblox-username" name="username" autoComplete="off" autoCapitalize="none" spellCheck="false" minLength={3} maxLength={20} pattern="[A-Za-z0-9_]{3,20}" required value={username} onChange={event=>setUsername(event.target.value)} placeholder="Masukkan username Roblox"/>
+                <small>Pastikan ejaan username benar. Staff akan memeriksa data sebelum menyetujui penghubungan.</small>
+                {error&&<p className="roblox-connect-error" role="alert">{error}</p>}
+                <button className="roblox-connect-action" type="submit" disabled={busy}>{busy?'MENGIRIM PENGAJUAN...':'KIRIM PENGAJUAN'}</button>
+              </form>
+            : <p className="roblox-connect-error" role="alert">Tautan tidak valid atau sudah tidak berlaku. Kembali ke Discord dan jalankan /verify untuk membuat tautan baru.</p>}
+        </>}
+      <div className="roblox-connect-note">Tautan pribadi ini hanya berlaku selama 15 menit dan hanya dapat digunakan satu kali. Jangan bagikan kepada orang lain.</div>
+      <div className="roblox-connect-footer">INDONESIAN ACTIVITIES · STAFF REVIEW REQUIRED</div>
     </section>
   </main>
 }
