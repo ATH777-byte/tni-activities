@@ -95,7 +95,7 @@ client.once("ready", async () => {
         { type: 8, name: "discord_role", description: "Role Discord untuk semua anggota group (khusus Choose Specific Role)", required: false }
       ] },
       { name: "bindsync", description: "Sinkronkan ulang role seluruh akun Roblox terverifikasi" },
-      { name: "ticket-panel", description: "Kirim panel pembukaan tiket di channel ini" }
+      { name: "ticket-panels", description: "Kirim panel layanan tiket resmi di channel ini" }
     ];
     const existing = await client.application.commands.fetch({ guildId });
     for (const command of commands) {
@@ -108,7 +108,7 @@ client.once("ready", async () => {
         console.log(`Updated slash command /${command.name}`);
       }
     }
-    for (const legacyName of ["bindgroup", "bindmode", "bindrole", "update"]) {
+    for (const legacyName of ["bindgroup", "bindmode", "bindrole", "update", "panel-ticket", "ticket-panel"]) {
       const legacy = existing.find(item => item.name === legacyName);
       if (legacy) {
         await client.application.commands.delete(legacy.id, guildId);
@@ -119,26 +119,6 @@ client.once("ready", async () => {
     console.error("Failed to register application slash commands:", error);
   }
 
-  // Register the ticket command independently so unrelated command errors cannot block it.
-  try {
-    const guildId = process.env.DISCORD_GUILD_ID || "1540961131986681886";
-    const ticketCommand = {
-      name: "ticket-panel",
-      description: "Kirim panel pembukaan tiket di channel ini",
-    };
-    const registered = await client.application.commands.fetch({ guildId });
-    const currentTicketCommand = registered.find(item => item.name === "ticket-panel");
-    if (currentTicketCommand) {
-      await client.application.commands.edit(currentTicketCommand.id, ticketCommand, guildId);
-    } else {
-      await client.application.commands.create(ticketCommand, guildId);
-    }
-    console.log("Registered/updated slash command /ticket-panel in guild " + guildId);
-    const check = await client.application.commands.fetch({ guildId });
-    console.log("Guild slash commands: " + check.map(command => "/" + command.name).join(", "));
-  } catch (error) {
-    console.error("Failed to register /ticket-panel:", error);
-  }
 });
 
 
@@ -151,8 +131,8 @@ function hasHighRank(member) {
 client.on("interactionCreate", async interaction => {
   console.log("[INTERACTION RECEIVED]", interaction.isChatInputCommand() ? "/" + interaction.commandName : interaction.customId || "other", "guild:", interaction.guildId);
   try {
-    if (interaction.isChatInputCommand() && interaction.commandName === "ticket-panel") {
-      console.log("[TICKET PANEL] Handler matched for", interaction.user.tag);
+    if (interaction.isChatInputCommand() && interaction.commandName === "ticket-panels") {
+      console.log("[TICKET PANELS] Handler matched for", interaction.user.tag);
       if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild))
         return interaction.reply({ content: "Kamu tidak memiliki izin memasang panel tiket.", ephemeral: true });
       const headerEmbed = new EmbedBuilder()
