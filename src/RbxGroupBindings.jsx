@@ -14,7 +14,7 @@ export default function GroupBindings({ groups, loading, busy, canManage, onRefr
   }
   return <>
     <Hero kicker="INTEGRASI" title="Group Bindings" desc="Daftar group Roblox yang benar-benar terikat ke server Discord beserta rank dan kecocokan role yang terdeteksi.">
-      <button className="rbx-btn is-ghost" onClick={onRefresh} disabled={loading || busy}><Icon name="sync" size={14} />{busy ? 'MEMPERBARUI...' : 'REFRESH GROUP ROLES'}</button>
+      {canManage && <button className="rbx-btn is-ghost" onClick={onRefresh} disabled={loading || busy}><Icon name="sync" size={14} />{busy ? 'MEMPERBARUI...' : 'REFRESH GROUP ROLES'}</button>}
       {canManage && <button className="rbx-btn" onClick={() => setAdding(true)}><Icon name="plus" size={14} />BIND NEW GROUP</button>}
     </Hero>
     {loading ? <Panel title="Memuat Group Bind"><p className="rbx-note">Mengambil data binding dari Supabase, Roblox, dan Discord...</p></Panel> :
