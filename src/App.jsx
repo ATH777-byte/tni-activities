@@ -38,9 +38,10 @@ async function api(path, { method = 'GET', body, token } = {}) {
 }
 
 function App() {
+  const isRobloxConnectPage = window.location.pathname.replace(/\/+$/, '') === '/roblox-connect'
   const isRobloxVerificationHost = window.location.hostname === 'indonesian-roblox-verify.vercel.app'
-  const [page, setPage] = useState(() => isRobloxVerificationHost ? 'roblox-verification' : 'home')
-  const [showIntro, setShowIntro] = useState(() => { try { return sessionStorage.getItem('ia-intro') !== '1' } catch { return true } })
+  const [page, setPage] = useState(() => isRobloxConnectPage ? 'roblox-connect' : isRobloxVerificationHost ? 'roblox-verification' : 'home')
+  const [showIntro, setShowIntro] = useState(() => { if (isRobloxConnectPage) return false; try { return sessionStorage.getItem('ia-intro') !== '1' } catch { return true } })
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [introReady, setIntroReady] = useState(false)
   const [introPct, setIntroPct] = useState(0)
@@ -106,7 +107,7 @@ function App() {
   const isDesktop = useMediaQuery('(min-width: 1101px)')
   const sidebarShut = sidebarCollapsed && isDesktop
   useEffect(() => {
-    const titles = { home: 'Beranda', attendance: 'Cek Status', daily: 'Daily Activities', recruitment: 'Rekrutmen', official: 'Pendaftaran Jabatan', dashboard: 'Dashboard Staff', activities: 'Daily Activities', notifications: 'Notifikasi', staff: 'Kelola Staff', audit: 'Audit Log', settings: 'Pengaturan', 'attendance-admin': 'Absensi Website', members: 'Data Pengguna', 'roblox-verification': 'Roblox Verification' }
+    const titles = { home: 'Beranda', attendance: 'Cek Status', daily: 'Daily Activities', recruitment: 'Rekrutmen', official: 'Pendaftaran Jabatan', dashboard: 'Dashboard Staff', activities: 'Daily Activities', notifications: 'Notifikasi', staff: 'Kelola Staff', audit: 'Audit Log', settings: 'Pengaturan', 'attendance-admin': 'Absensi Website', members: 'Data Pengguna', 'roblox-verification': 'Roblox Verification', 'roblox-connect': 'Hubungkan Roblox' }
     document.title = 'INDONESIAN ACTIVITIES — ' + (titles[page] || 'Panel')
   }, [page])
   const role = session?.user?.app_metadata?.role
@@ -394,6 +395,7 @@ function App() {
         </nav>
       </header>
       <AnimatePresence mode="wait" initial={false}><motion.div key={page} className="route-transition" initial={{ opacity: 0, y: 26, scale: 0.985, filter: 'blur(12px)' }} animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }} exit={{ opacity: 0, y: -14, scale: 1.012, filter: 'blur(9px)' }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
+        {page === 'roblox-connect' && <RobloxConnectPage />}
         {page === 'home' && <StrategicHome onStart={() => setPage('daily')} onNavigate={setPage} onStaff={() => openStaff('dashboard')} />}
         {page === 'attendance' && <StatusCheck api={api} />}
          {page === 'daily' && <DailyForm onSuccess={message => { setNotice(message); setPage('home') }} />}
@@ -829,6 +831,25 @@ function LoginModal({ onClose, onLogin }) {
       </section>
     </motion.form>
   </motion.div>
+}
+
+function RobloxConnectPage() {
+  const state = new URLSearchParams(window.location.search).get('state') || ''
+  const valid = /^[0-9a-f-]{36}$/i.test(state)
+  const startUrl = 'https://ruxnqwkcjfxokzsdocns.supabase.co/functions/v1/discord-interactions/roblox/oauth/start?state=' + encodeURIComponent(state)
+  return <main className="roblox-connect-page">
+    <section className="roblox-connect-card">
+      <div className="roblox-connect-kicker">INDONESIAN ACTIVITIES / SECURE ACCOUNT LINK</div>
+      <div className="roblox-connect-mark">IA</div>
+      <h1>Hubungkan akun Roblox</h1>
+      <p>Hubungkan akun Roblox milik Anda melalui proses resmi Roblox OAuth. Identitas akun akan dibaca langsung dari Roblox, bukan dari username yang diketik.</p>
+      {valid
+        ? <a className="roblox-connect-action" href={startUrl}>Lanjutkan ke Roblox</a>
+        : <p className="roblox-connect-error" role="alert">Tautan tidak valid atau tidak lengkap. Kembali ke Discord dan jalankan /verify untuk membuat tautan baru.</p>}
+      <div className="roblox-connect-note">Tautan ini bersifat pribadi dan hanya berlaku selama 10 menit. Jangan bagikan kepada orang lain.</div>
+      <div className="roblox-connect-footer">INDONESIAN ACTIVITIES · OFFICIAL VERIFICATION</div>
+    </section>
+  </main>
 }
 
 export default App
