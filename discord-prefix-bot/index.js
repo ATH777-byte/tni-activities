@@ -96,7 +96,12 @@ client.once("ready", async () => {
         { type: 8, name: "discord_role", description: "Role Discord untuk semua anggota group (khusus Choose Specific Role)", required: false }
       ] },
       { name: "bindsync", description: "Sinkronkan ulang role seluruh akun Roblox terverifikasi" },
-      { name: "ticket-panels", description: "Kirim panel layanan tiket resmi di channel ini" }
+      { name: "ticket-panels", description: "Kirim panel layanan tiket resmi di channel ini" },
+      { name: "jurnalis", description: "Publikasikan informasi atau berita ke channel pilihan", options: [
+        { type: 3, name: "teks", description: "Isi berita atau informasi yang akan dipublikasikan", required: true, max_length: 4000 },
+        { type: 7, name: "tujuan_channel", description: "Channel tujuan publikasi", required: true, channel_types: [0, 5] },
+        { type: 11, name: "gambar", description: "Lampiran gambar untuk publikasi (opsional)", required: false }
+      ] }
     ];
     const existing = await client.application.commands.fetch({ guildId });
     for (const command of commands) {
@@ -141,6 +146,31 @@ async function getReadableMemberName(guild, userId) {
 client.on("interactionCreate", async interaction => {
   console.log("[INTERACTION RECEIVED]", interaction.isChatInputCommand() ? "/" + interaction.commandName : interaction.customId || "other", "guild:", interaction.guildId);
   try {
+    if (interaction.isChatInputCommand() && interaction.commandName === "jurnalis") {
+      if (!hasHighRank(interaction.member)) {
+        return interaction.reply({ content: "Hanya petugas High Rank yang dapat menggunakan command /jurnalis.", ephemeral: true });
+      }
+      const text = interaction.options.getString("teks", true).trim();
+      const destination = interaction.options.getChannel("tujuan_channel", true);
+      const image = interaction.options.getAttachment("gambar");
+      if (![ChannelType.GuildText, ChannelType.GuildAnnouncement].includes(destination.type)) {
+        return interaction.reply({ content: "Tujuan publikasi harus berupa channel teks atau announcement.", ephemeral: true });
+      }
+      if (image && !image.contentType?.startsWith("image/")) {
+        return interaction.reply({ content: "Lampiran yang dipilih bukan file gambar. Silakan unggah gambar dengan format yang didukung Discord.", ephemeral: true });
+      }
+      const publication = new EmbedBuilder()
+        .setColor(0x292d33)
+        .setAuthor({ name: "NGI  /  JURNALIS", iconURL: client.user.displayAvatarURL() })
+        .setDescription(text)
+        .setFooter({ text: "INDONESIAN ACTIVITIES  •  INFORMASI RESMI" })
+        .setTimestamp();
+      if (image) publication.setImage(image.url);
+      await interaction.deferReply({ ephemeral: true });
+      await destination.send({ embeds: [publication], allowedMentions: { parse: [] } });
+      return interaction.editReply({ content: "Publikasi berhasil dikirim ke " + destination.toString() + "." });
+    }
+
     if (interaction.isChatInputCommand() && interaction.commandName === "ticket-panels") {
       console.log("[TICKET PANELS] Handler matched for", interaction.user.tag);
       if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild))
