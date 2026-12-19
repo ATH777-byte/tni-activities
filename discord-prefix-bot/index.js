@@ -222,15 +222,26 @@ client.on("interactionCreate", async interaction => {
           { id: client.user.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ManageMessages, PermissionFlagsBits.AttachFiles] }
         ]
       });
-      const embed = new EmbedBuilder().setColor(0xb4232f).setTitle("PERSONNEL SUPPORT CENTER  /  " + selected.label.toUpperCase())
-        .setDescription("Halo " + interaction.user + ", tiketmu telah dibuat. Petugas High Rank akan segera meninjau permohonan ini.")
+      const embed = new EmbedBuilder()
+        .setColor(0x343a40)
+        .setAuthor({ name: "NGI  /  PERSONNEL SUPPORT CENTER", iconURL: client.user.displayAvatarURL() })
+        .setTitle("TIKET DUKUNGAN  /  " + selected.label.toUpperCase())
+        .setDescription([
+          "Halo " + interaction.user + ", permohonanmu berhasil dibuat.",
+          "Tim **High Rank** akan meninjau tiket ini dan memberikan tindak lanjut melalui channel ini.",
+          "",
+          "━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+        ].join("\n"))
         .addFields(
-          { name: "PEMILIK", value: interaction.user.tag, inline: true },
-          { name: "KATEGORI", value: selected.label, inline: true },
-          { name: "STATUS", value: "Menunggu petugas", inline: true },
-          { name: "PRIORITAS", value: "Normal", inline: true },
-          { name: "DETAIL PERMOHONAN", value: description.slice(0, 1024), inline: false }
-        ).setFooter({ text: "PERSONNEL SUPPORT CENTER • " + channel.name }).setTimestamp();
+          { name: "👤  PEMOHON", value: interaction.user.toString() + "\n`" + interaction.user.tag + "`", inline: true },
+          { name: "🗂️  KATEGORI LAYANAN", value: "**" + selected.label + "**", inline: true },
+          { name: "📌  STATUS TIKET", value: "🟡 Menunggu petugas", inline: true },
+          { name: "⚑  PRIORITAS", value: "Normal", inline: true },
+          { name: "📝  DETAIL PERMOHONAN", value: description.slice(0, 1024) || "Tidak ada detail yang diberikan.", inline: false },
+          { name: "ALUR PENANGANAN", value: "Mohon tunggu petugas High Rank mengambil tiket ini. Sampaikan informasi tambahan di channel ini jika diperlukan.", inline: false }
+        )
+        .setFooter({ text: "NGI  •  SUPPORT DESK  •  " + channel.name })
+        .setTimestamp();
       const buttons = new ActionRowBuilder().addComponents(
         new ButtonBuilder().setCustomId("ticket:claim").setLabel("Ambil Penanganan").setStyle(ButtonStyle.Primary),
         new ButtonBuilder().setCustomId("ticket:unclaim").setLabel("Lepas Claim").setStyle(ButtonStyle.Secondary),
