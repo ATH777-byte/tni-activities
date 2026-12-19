@@ -1,12 +1,13 @@
 import { Hero, Panel, Stat, Badge, Icon } from './RbxUi.jsx'
 
 export default function RoleSync({ groups = [], accounts = [], busy = false, onSync }) {
+  async function runAll(){ for (const account of accounts) await onSync?.(account.discordId) }
   const all = groups.flatMap(x => (x.ranks || []).map(r => ({ ...r, group: x.name })))
   const bad = all.filter(r => !r.matched)
   const synced = accounts.filter(a => a.status === 'verified').length
   return <>
     <Hero kicker="SINKRONISASI" title="Role Synchronization" desc="Status sinkronisasi aktual dari Roblox dan Discord.">
-      <button className="rbx-btn" onClick={onSync} disabled={busy || !accounts.length}><Icon name="sync" size={14} />{busy ? 'MENYINKRONKAN...' : 'SINKRONKAN SEMUA'}</button>
+      <button className="rbx-btn" onClick={runAll} disabled={busy || !accounts.length}><Icon name="sync" size={14} />{busy ? 'MENYINKRONKAN...' : 'SINKRONKAN SEMUA'}</button>
     </Hero>
     <p className="rbx-callout">Sinkronisasi menggunakan Group Bind dan mapping otomatis yang tersimpan di backend. Hanya role Discord yang sudah dipetakan yang dikelola sistem.</p>
     <div className="rbx-stats">
