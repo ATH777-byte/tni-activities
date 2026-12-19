@@ -17,11 +17,13 @@ const NAV = [['overview', 'Overview', 'overview'], ['accounts', 'Linked Accounts
 
 export default function RobloxDashboard({ session, data, loading: externalLoading, busy: externalBusy, onRefresh: externalRefresh, onSync }) {
   const [page, setPage] = useState('overview')
-  const accounts = useMemo(() => (data?.accounts || []).map(a => ({ id:a.discord_user_id, robloxName:a.roblox_username, robloxId:a.roblox_user_id, discordName:a.discord_display_name || a.discord_username, discordId:a.discord_user_id, mainGroup:a.groups?.[0]?.group_name || '-', otherGroups:(a.groups||[]).slice(1).map(g=>g.group_name), rank:a.groups?.[0]?.rank_name || '-', status:a.status==='synced'?'verified':a.status==='role_mismatch'?'failed':'pending', lastSync:a.last_synced_at?new Date(a.last_synced_at).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'}):'-', verifiedAt:a.verified_at?new Date(a.verified_at).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'}):'-', groups:a.groups||[], discordRoles:(a.actual_roles||[]).map(r=>r.name), syncHistory:[], rankHistory:[], raw:a })), [data?.accounts])
+  const accounts = useMemo(() => (data?.accounts || []).map(a => ({ id:a.discord_user_id, robloxName:a.roblox_username, robloxId:a.roblox_user_id, discordName:a.discord_display_name || a.discord_username, discordId:a.discord_user_id, mainGroup:a.groups?.[0]?.group_name || '-', otherGroups:(a.groups||[]).slice(1).map(g=>g.group_name), rank:a.groups?.[0]?.rank_name || '-', status:a.status==='synced'?'verified':a.status==='role_mismatch'?'failed':'pending', lastSync:a.last_synced_at?new Date(a.last_synced_at).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'}):'-', verifiedAt:a.verified_at?new Date(a.verified_at).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'}):'-', groups:(a.groups||[]).map(g=>({name:g.group_name,gid:g.group_id,rank:g.rank_name})), discordRoles:(a.actual_roles||[]).map(r=>r.name), syncHistory:[], rankHistory:[], raw:a })), [data?.accounts])
   const groups = GROUPS
   const [liveGroups, setLiveGroups] = useState([])
-  const loading = externalLoading || false
-  const busy = externalBusy || false
+  const [groupLoading, setGroupLoading] = useState(false)
+  const [groupBusy, setGroupBusy] = useState(false)
+  const loading = externalLoading || groupLoading
+  const busy = externalBusy || groupBusy
   const [selected, setSelected] = useState('')
   const [note, setNote] = useState('')
   const toast = useCallback(msg => setNote(msg), [])
@@ -44,23 +46,23 @@ export default function RobloxDashboard({ session, data, loading: externalLoadin
   }
   const load = useCallback(async () => {
     if (!session?.access_token) return
-    setLoading(true)
+    setGroupLoading(true)
     try {
       const data = await request()
       setLiveGroups(Array.isArray(data?.groups) ? data.groups : [])
     } catch (e) { toast(e.message) }
-    finally { setLoading(false) }
+    finally { setGroupLoading(false) }
   }, [session?.access_token])
   useEffect(() => { load() }, [load])
 
   const refresh = async () => {
-    setBusy(true)
+    setGroupBusy(true)
     try {
       const data = await request('POST', { action: 'refresh' })
       await load()
       toast('Pemeriksaan rank selesai. ' + (data.results || []).reduce((n, x) => n + Number(x.matched_discord_roles || 0), 0) + ' mapping role cocok ditemukan.')
     } catch (e) { toast(e.message) }
-    finally { setBusy(false) }
+    finally { setGroupBusy(false) }
   }
   const add = async groupId => {
     setBusy(true)
@@ -81,7 +83,7 @@ export default function RobloxDashboard({ session, data, loading: externalLoadin
         
         {page === 'overview' && <Overview accounts={accounts} groups={liveGroups} go={setPage} open={open} audit={data?.audit || []} summary={data?.summary || {}} />}
         {page === 'accounts' && <LinkedAccounts accounts={accounts} groups={liveGroups} open={open} />}
-        {page === 'details' && (account ? <AccountDetails key={account.id} account={account} back={() => setPage('accounts')} unlink={unlink} /> : <div className="rbx-empty"><b>Tidak ada akun contoh</b><span>Belum ada data akun untuk ditampilkan.</span></div>)}
+        {page === 'details' && (account ? <AccountDetails key={account.id} account={account} back={() => setPage('accounts')} unlink={unlink} /> : <div className="rbx-empty"><b>Belum ada akun tertaut</b><span>Belum ada data akun untuk ditampilkan.</span></div>)}
         {page === 'verify' && <Verification accounts={accounts} />}
         {page === 'groups' && <GroupBindings groups={liveGroups} loading={loading} busy={busy} canManage={canManage} onRefresh={refresh} onAdd={add} />}
         {page === 'sync' && <RoleSync groups={liveGroups} accounts={accounts} busy={busy} onSync={onSync} />}
