@@ -12,8 +12,9 @@ const client = new Client({
     GatewayIntentBits.GuildMessages,
     GatewayIntentBits.MessageContent,
     GatewayIntentBits.GuildMessageReactions,
+    GatewayIntentBits.GuildMembers,
   ],
-  partials: [Partials.Message, Partials.Channel, Partials.Reaction],
+  partials: [Partials.Message, Partials.Channel, Partials.Reaction, Partials.GuildMember],
 });
 
 const PREFIX = "?";
@@ -29,6 +30,8 @@ const SERVER_CONFIGS = {
     dailyCheckChannelId: "1583746649484689462",
     dailyCheckLogChannelId: "1583877815403810958",
     highRankRoleId: "1583746648599830652",
+    welcomeChannelId: "1583746649296216121",
+    goodbyeChannelId: "1583746649296216122",
     ticketPanelChannelId: null,
     ticketParentCategoryIds: ["1583746650101387364"]
   }
@@ -113,6 +116,75 @@ async function forwardDailyReaction(reaction, user, type) {
     console.error("Failed to forward Daily Activity reaction:", error);
   }
 }
+
+async function getGreetingChannel(guild, channelId) {
+  if (!channelId) return null;
+  const channel = guild.channels.cache.get(channelId) || await guild.channels.fetch(channelId).catch(() => null);
+  return channel?.isTextBased() && channel.send ? channel : null;
+}
+
+client.on("guildMemberAdd", async member => {
+  const config = getGuildConfig(member.guild.id);
+  if (!config?.welcomeChannelId) return;
+  try {
+    const channel = await getGreetingChannel(member.guild, config.welcomeChannelId);
+    if (!channel) {
+      console.error("Welcome channel is unavailable or not text-based:", config.welcomeChannelId);
+      return;
+    }
+    const embed = new EmbedBuilder()
+      .setColor(0x3b82a0)
+      .setAuthor({ name: "INDONESIAN ACTIVITIES  /  COMMUNITY" })
+      .setTitle("SELAMAT DATANG")
+      .setDescription([
+        "Selamat datang di **" + member.guild.name + "**.",
+        "",
+        "Halo " + member.toString() + ", senang melihatmu bergabung bersama komunitas kami.",
+        "Silakan membaca peraturan server dan mengikuti proses verifikasi yang tersedia."
+      ].join("\\n"))
+      .addFields(
+        { name: "ANGGOTA", value: member.user.username, inline: true },
+        { name: "TOTAL ANGGOTA", value: String(member.guild.memberCount), inline: true }
+      )
+      .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
+      .setFooter({ text: "NGI  •  WELCOME DESK" })
+      .setTimestamp();
+    await channel.send({ embeds: [embed], allowedMentions: { users: [member.id] } });
+  } catch (error) {
+    console.error("Failed to send welcome message:", error);
+  }
+});
+
+client.on("guildMemberRemove", async member => {
+  const config = getGuildConfig(member.guild.id);
+  if (!config?.goodbyeChannelId) return;
+  try {
+    const channel = await getGreetingChannel(member.guild, config.goodbyeChannelId);
+    if (!channel) {
+      console.error("Goodbye channel is unavailable or not text-based:", config.goodbyeChannelId);
+      return;
+    }
+    const embed = new EmbedBuilder()
+      .setColor(0x555b63)
+      .setAuthor({ name: "INDONESIAN ACTIVITIES  /  COMMUNITY" })
+      .setTitle("ANGGOTA MENINGGALKAN SERVER")
+      .setDescription([
+        "**" + (member.user.globalName || member.user.username) + "** telah meninggalkan **" + member.guild.name + "**.",
+        "",
+        "Terima kasih telah menjadi bagian dari komunitas kami. Semoga sukses di mana pun kamu berada."
+      ].join("\\n"))
+      .addFields(
+        { name: "USERNAME", value: member.user.username, inline: true },
+        { name: "SISA ANGGOTA", value: String(member.guild.memberCount), inline: true }
+      )
+      .setThumbnail(member.user.displayAvatarURL({ size: 256 }))
+      .setFooter({ text: "NGI  •  COMMUNITY RECORD" })
+      .setTimestamp();
+    await channel.send({ embeds: [embed], allowedMentions: { parse: [] } });
+  } catch (error) {
+    console.error("Failed to send goodbye message:", error);
+  }
+});
 
 client.on("messageReactionAdd", (reaction, user) => {
   void forwardDailyReaction(reaction, user, "reaction_add");
