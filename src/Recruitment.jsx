@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { normalizeRobloxProfileUrl } from './robloxLink.js'
 import { cleanDeep } from './security'
 
 const SUPABASE_URL = 'https://ruxnqwkcjfxokzsdocns.supabase.co'
@@ -88,7 +89,7 @@ export default function Recruitment({ mode = 'public', token }) {
           opening_id: formOpening,
           roblox_username: form.roblox_username.trim(),
           discord_username: form.discord_username.trim(),
-          roblox_profile_url: form.roblox_profile_url.trim(),
+          roblox_profile_url: normalizeRobloxProfileUrl(form.roblox_profile_url),
           real_age: Number(form.real_age),
         }),
       })

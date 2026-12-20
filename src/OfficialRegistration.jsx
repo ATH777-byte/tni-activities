@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { normalizeRobloxProfileUrl } from './robloxLink.js'
 import { clean, cleanDeep } from './security'
 
 const SUPABASE_URL = 'https://ruxnqwkcjfxokzsdocns.supabase.co'
@@ -44,7 +45,7 @@ export default function OfficialRegistration() {
     const data = cleanDeep(form)
     const username = typeof data.roblox_username === 'string' ? data.roblox_username.trim() : ''
     const rank = typeof data.roblox_rank === 'string' ? data.roblox_rank.trim() : ''
-    const profile = typeof data.roblox_profile_url === 'string' ? data.roblox_profile_url.trim() : ''
+    const profile = normalizeRobloxProfileUrl(typeof data.roblox_profile_url === 'string' ? data.roblox_profile_url : '')
     const position = typeof data.position === 'string' ? data.position.trim() : ''
     const discord = typeof data.discord_username === 'string' ? data.discord_username.trim() : ''
 

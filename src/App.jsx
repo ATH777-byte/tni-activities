@@ -10,6 +10,7 @@ import StrategicHome from './StrategicHome.jsx'
 import { clean, cleanDeep, isEmail, loginGate, loginFail, loginOk, useSessionGuard } from './security'
 import StatusCheck from './StatusCheck.jsx'
 import LoadingScreen from './LoadingScreen.jsx'
+import { normalizeRobloxProfileUrl } from './robloxLink.js'
 import RobloxDashboard from './RobloxDashboard.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -507,7 +508,7 @@ function DailyForm({ onSuccess }) {
     try{
       const result=await api('/rest/v1/rpc/submit_daily_activity',{method:'POST',body:{
         p_discord_name:form.discord_name.trim(),p_roblox_name:form.roblox_name.trim(),
-        p_roblox_profile_url:form.roblox_profile_url.trim(),p_activity_date:form.activity_date,
+        p_roblox_profile_url:normalizeRobloxProfileUrl(form.roblox_profile_url),p_activity_date:form.activity_date,
         p_category:form.category,p_description:form.description.trim()
       }})
             if(result?.code==='RATE_LIMITED')throw new Error('Laporan dengan identitas Discord dan Roblox ini sudah diterima. Pengiriman dibuka kembali setiap pukul 06.00 WIB.')
