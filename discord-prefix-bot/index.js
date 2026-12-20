@@ -164,7 +164,7 @@ async function sendAuditLog(guild, title, description, color = 0x4b5563, fields 
       console.error("Audit log channel unavailable:", config.auditLogChannelId);
       return;
     }
-    const normalizedDescription = String(description ?? "").replace(/\\\\n/g, "\n");
+    const normalizedDescription = String(description ?? "").replace(/\\n/g, "\n");
     const embed = new EmbedBuilder()
       .setColor(color)
       .setAuthor({ name: guild.name + "  /  SECURITY & ACTIVITY CENTER" })
@@ -172,7 +172,7 @@ async function sendAuditLog(guild, title, description, color = 0x4b5563, fields 
       .setDescription(clipLog(normalizedDescription, 3900))
       .addFields(fields.slice(0, 10).map(field => ({
         name: clipLog(field.name, 250),
-        value: clipLog(String(field.value ?? "").replace(/\\\\n/g, "\n"), 1024),
+        value: clipLog(String(field.value ?? "").replace(/\\n/g, "\n"), 1024),
         inline: Boolean(field.inline)
       })))
       .setFooter({ text: "NGI  •  SERVER ACTIVITY LOG  •  " + guild.name })
