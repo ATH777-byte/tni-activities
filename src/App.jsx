@@ -531,7 +531,7 @@ function DailyForm({ onSuccess }) {
         <div className="report-section-head report-section-second"><span>02</span><div><b>DETAIL AKTIVITAS</b><small>Isi tanggal, kegiatan, dan uraian pelaksanaan</small></div><i>REQUIRED</i></div>
         <div className="report-fields report-fields-detail">
           <label className="identity-date-field">TANGGAL PELAKSANAAN AKTIVITAS<input required type="date" max={today()} value={form.activity_date} onChange={e=>set('activity_date',e.target.value)} /><small>Tanggal kegiatan benar-benar dilaksanakan.</small></label>
-          <label>KEGIATAN / KATEGORI<select required value={form.category} onChange={e=>set('category',e.target.value)}><option value="">Pilih kategori kegiatan</option><option>Latihan</option><option>Operasional</option><option>Administrasi</option><option>Apel / Upacara</option><option>Aktivitas Lainnya</option><option>Lainnya</option></select></label>
+          <label>KEGIATAN / KATEGORI<select required value={form.category} onChange={e=>set('category',e.target.value)}><option value="">Pilih kategori kegiatan</option><option>Latihan</option><option>Operasional</option><option>Administrasi</option><option>Apel / Upacara</option><option>Kegiatan Komunitas</option><option>Lainnya</option></select></label>
           <label className="report-description">DESKRIPSI KEGIATAN<textarea required rows="6" maxLength={2000} value={form.description} onChange={e=>set('description',e.target.value)} placeholder="Tuliskan rincian aktivitas, lokasi kegiatan, dan hasil yang dicapai..."/><small className="field-counter" aria-live="polite">{form.description.length}/2000 KARAKTER</small></label>
         </div>
         {error&&<p className="report-error" role="alert">{error}</p>}
