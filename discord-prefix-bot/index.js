@@ -125,9 +125,33 @@ async function forwardDailyReaction(reaction, user, type) {
 
 
 function clipLog(value, max = 900) {
-  const text = String(value ?? "").trim();
+  const text = String(value ?? "").replace(/\\r/g, "").trim();
   if (!text) return "(kosong)";
   return text.length > max ? text.slice(0, max - 3) + "..." : text;
+}
+
+const recentAuditMessages = new Map();
+const AUDIT_MESSAGE_CACHE_LIMIT = 2500;
+
+function rememberAuditMessage(message) {
+  if (!message?.guild || !message.author || message.author.bot) return;
+  const config = getGuildConfig(message.guildId);
+  if (!config?.auditLogChannelId || message.channelId === config.auditLogChannelId) return;
+  recentAuditMessages.set(message.id, {
+    guildId: message.guildId,
+    authorId: message.author.id,
+    authorTag: message.author.username,
+    authorName: message.member?.displayName || message.author.globalName || message.author.username,
+    channelId: message.channelId,
+    channelName: message.channel?.name || "Channel tidak diketahui",
+    content: message.content || "",
+    attachments: [...(message.attachments?.values?.() || [])].map(a => a.url),
+    createdTimestamp: message.createdTimestamp
+  });
+  if (recentAuditMessages.size > AUDIT_MESSAGE_CACHE_LIMIT) {
+    const oldest = recentAuditMessages.keys().next().value;
+    recentAuditMessages.delete(oldest);
+  }
 }
 
 async function sendAuditLog(guild, title, description, color = 0x4b5563, fields = []) {
@@ -140,16 +164,18 @@ async function sendAuditLog(guild, title, description, color = 0x4b5563, fields 
       console.error("Audit log channel unavailable:", config.auditLogChannelId);
       return;
     }
+    const normalizedDescription = String(description ?? "").replace(/\\\\n/g, "\n");
     const embed = new EmbedBuilder()
       .setColor(color)
-      .setTitle("SERVER AUDIT  /  " + clipLog(title, 240))
-      .setDescription(clipLog(description, 3800))
-      .addFields(fields.slice(0, 8).map(field => ({
+      .setAuthor({ name: guild.name + "  /  SECURITY & ACTIVITY CENTER" })
+      .setTitle("SERVER AUDIT  •  " + clipLog(title, 220))
+      .setDescription(clipLog(normalizedDescription, 3900))
+      .addFields(fields.slice(0, 10).map(field => ({
         name: clipLog(field.name, 250),
-        value: clipLog(field.value, 1000),
+        value: clipLog(String(field.value ?? "").replace(/\\\\n/g, "\n"), 1024),
         inline: Boolean(field.inline)
       })))
-      .setFooter({ text: guild.name + " • SERVER ACTIVITY LOG" })
+      .setFooter({ text: "NGI  •  SERVER ACTIVITY LOG  •  " + guild.name })
       .setTimestamp();
     await channel.send({ embeds: [embed], allowedMentions: { parse: [] } });
   } catch (error) {
@@ -160,48 +186,73 @@ async function sendAuditLog(guild, title, description, color = 0x4b5563, fields 
 function auditMemberLabel(member) {
   return member?.user
     ? (member.displayName || member.user.globalName || member.user.username) + " (@" + member.user.username + ")"
-    : "Unknown member";
+    : "Identitas pengguna tidak tersedia";
 }
 
 client.on("messageCreate", message => {
   if (!message.guild || message.author.bot || !getGuildConfig(message.guildId)?.auditLogChannelId) return;
   if (message.channelId === getGuildConfig(message.guildId).auditLogChannelId) return;
-  void sendAuditLog(message.guild, "PESAN DIKIRIM", "**Pengirim:** " + auditMemberLabel({ user: message.author, displayName: message.member?.displayName }) +
-    "\\n**Channel:** " + message.channel.toString() + "\\n**Isi:** " + clipLog(message.content || (message.attachments.size ? "[Lampiran]" : "[Pesan tanpa teks]"), 1800) +
-    (message.attachments.size ? "\\n**Lampiran:** " + [...message.attachments.values()].map(a => a.url).join("\\n") : ""), 0x64748b);
+  rememberAuditMessage(message);
+  void sendAuditLog(message.guild, "PESAN BARU DITERIMA",
+    "**INFORMASI PENGIRIM**\n" + auditMemberLabel({ user: message.author, displayName: message.member?.displayName }) +
+    "\n\n**LOKASI PESAN**\n" + message.channel.toString() +
+    "\n\n**ISI PESAN**\n" + clipLog(message.content || (message.attachments.size ? "Pesan berisi lampiran tanpa teks." : "Pesan tanpa teks."), 2600) +
+    (message.attachments.size ? "\n\n**LAMPIRAN**\n" + [...message.attachments.values()].map(a => a.url).join("\n") : "") +
+    "\n\n**WAKTU DIKIRIM**\n<t:" + Math.floor(message.createdTimestamp / 1000) + ":F>", 0x64748b);
 });
 
 client.on("messageUpdate", async (oldMessage, newMessage) => {
   try {
-    if (oldMessage.partial) await oldMessage.fetch();
-    if (newMessage.partial) await newMessage.fetch();
+    if (oldMessage.partial) await oldMessage.fetch().catch(() => null);
+    if (newMessage.partial) await newMessage.fetch().catch(() => null);
     if (!newMessage.guild || newMessage.author?.bot || newMessage.channelId === getGuildConfig(newMessage.guildId)?.auditLogChannelId) return;
     if (oldMessage.content === newMessage.content) return;
     await sendAuditLog(newMessage.guild, "PESAN DIEDIT",
-      "**Pengguna:** " + (newMessage.member?.displayName || newMessage.author?.username || "Unknown") +
-      "\\n**Channel:** " + newMessage.channel.toString() +
-      "\\n**Sebelum:** " + clipLog(oldMessage.content, 1400) +
-      "\\n**Sesudah:** " + clipLog(newMessage.content, 1400) +
-      "\\n**Pesan:** " + newMessage.url, 0xd6a23a);
+      "**PENGGUNA**\n" + auditMemberLabel({ user: newMessage.author, displayName: newMessage.member?.displayName }) +
+      "\n\n**CHANNEL**\n" + (newMessage.channel?.toString?.() || "Channel tidak tersedia") +
+      "\n\n**KONTEN SEBELUM**\n" + clipLog(oldMessage.content || "Konten sebelumnya tidak tersimpan.", 1500) +
+      "\n\n**KONTEN SESUDAH**\n" + clipLog(newMessage.content || "Pesan sekarang tanpa teks.", 1500) +
+      "\n\n**TAUTAN PESAN**\n" + newMessage.url, 0xd6a23a);
+    rememberAuditMessage(newMessage);
   } catch (error) { console.error("Message update audit failed:", error); }
 });
 
 client.on("messageDelete", async message => {
   try {
+    const cached = recentAuditMessages.get(message.id);
     if (message.partial) await message.fetch().catch(() => null);
-    if (!message.guild || message.author?.bot || message.channelId === getGuildConfig(message.guildId)?.auditLogChannelId) return;
-    await sendAuditLog(message.guild, "PESAN DIHAPUS",
-      "**Pengguna:** " + (message.member?.displayName || message.author?.username || "Tidak diketahui") +
-      "\\n**Channel:** " + (message.channel?.toString?.() || "Tidak diketahui") +
-      "\\n**Isi:** " + clipLog(message.content || (message.attachments?.size ? "[Lampiran]" : "[Konten tidak tersedia]"), 1800), 0xc65b5b);
+    const guild = message.guild || (cached ? client.guilds.cache.get(cached.guildId) : null);
+    if (!guild || message.channelId === getGuildConfig(guild.id)?.auditLogChannelId) return;
+    const authorId = message.author?.id || cached?.authorId;
+    if (message.author?.bot) return;
+    const authorName = message.member?.displayName || cached?.authorName || message.author?.globalName || message.author?.username;
+    const authorTag = message.author?.username || cached?.authorTag;
+    const channel = message.channel?.toString?.() || (cached ? "<#" + cached.channelId + ">" : "Channel tidak tersedia");
+    const content = message.content || cached?.content || "";
+    const attachments = [...(message.attachments?.values?.() || [])].map(a => a.url);
+    const allAttachments = attachments.length ? attachments : (cached?.attachments || []);
+    const contentStatus = content
+      ? clipLog(content, 2600)
+      : (allAttachments.length ? "Pesan berisi lampiran tanpa teks." : "Konten tidak tersimpan dalam cache sebelum pesan dihapus.");
+    await sendAuditLog(guild, "PESAN DIHAPUS",
+      "**INFORMASI PENULIS**\n" + (authorName ? authorName + (authorTag ? " (@" + authorTag + ")" : "") : "Identitas tidak tersedia; pesan tidak berada di cache bot.") +
+      (authorId ? "\n**ID PENGGUNA:** " + authorId : "") +
+      "\n\n**LOKASI PESAN**\n" + channel +
+      "\n\n**KONTEN PESAN**\n" + contentStatus +
+      (allAttachments.length ? "\n\n**LAMPIRAN**\n" + allAttachments.join("\n") : "") +
+      (cached?.createdTimestamp ? "\n\n**WAKTU PESAN DIBUAT**\n<t:" + Math.floor(cached.createdTimestamp / 1000) + ":F>" : "") +
+      "\n\n**CATATAN SISTEM**\nLog ini merekam pesan yang diterima bot sebelum penghapusan. Pesan lama sebelum bot aktif atau yang tidak masuk cache mungkin tidak memiliki konten lengkap.", 0xc65b5b);
+    recentAuditMessages.delete(message.id);
   } catch (error) { console.error("Message delete audit failed:", error); }
 });
 
 client.on("messageDeleteBulk", messages => {
   const first = messages.first();
   if (!first?.guild) return;
-  void sendAuditLog(first.guild, "PESAN DIHAPUS SECARA MASSAL",
-    "**Channel:** " + first.channel.toString() + "\\n**Jumlah pesan:** " + messages.size, 0xc65b5b);
+  void sendAuditLog(first.guild, "PENGHAPUSAN PESAN SECARA MASSAL",
+    "**CHANNEL TERDAMPAK**\n" + first.channel.toString() +
+    "\n\n**JUMLAH PESAN DIHAPUS**\n" + messages.size +
+    "\n\n**KETERANGAN**\nDiscord mengirimkan notifikasi penghapusan massal untuk pesan-pesan pada channel ini.", 0xc65b5b);
 });
 
 client.on("guildMemberAdd", member => {
