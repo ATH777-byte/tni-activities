@@ -624,8 +624,10 @@ client.on("interactionCreate", async interaction => {
 
     if (interaction.isChatInputCommand() && interaction.commandName === "ticket-panels") {
       console.log("[TICKET PANELS] Handler matched for", interaction.user.tag);
-      if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild))
-        return interaction.reply({ content: "Kamu tidak memiliki izin memasang panel tiket.", ephemeral: true });
+      if (!hasHighRank(interaction.member, interaction.guildId) &&
+          !interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild)) {
+        return interaction.reply({ content: "Hanya High Rank atau pemegang izin Manage Server yang dapat memasang panel tiket.", ephemeral: true });
+      }
       if (guildConfig.ticketPanelChannelId && interaction.channelId !== guildConfig.ticketPanelChannelId)
         return interaction.reply({ content: "Panel tiket hanya boleh dipasang di channel yang telah ditentukan.", ephemeral: true });
       if (!guildConfig.ticketPanelChannelId && guildConfig.ticketParentCategoryIds.length && !guildConfig.ticketParentCategoryIds.includes(interaction.channel?.parentId))
